@@ -16,7 +16,7 @@ button,select,input{font:inherit;color:inherit}
 .bar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
 .bar input,.bar select{padding:5px 8px;border:1px solid var(--line);background:var(--card);border-radius:6px}
 .bar .sum{margin-left:auto;color:var(--mute)}
-.wrap{overflow:auto;max-height:calc(100vh - 150px);border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.wrap{overflow:auto;overscroll-behavior:contain;max-height:calc(100vh - 150px);border:1px solid var(--line);border-radius:10px;background:var(--card)}
 table{border-collapse:collapse;table-layout:fixed;min-width:100%}
 th{position:sticky;top:0;z-index:2;background:var(--card);text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:9px 8px;border-bottom:2px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:none}
 .rz{position:absolute;right:0;top:0;bottom:0;width:7px;cursor:col-resize;border-right:1px solid var(--line)}.rz:hover{background:var(--acc);border-color:var(--ink)}
@@ -218,3 +218,25 @@ tr.sel td{background:var(--hl)}td.c input[data-sel],#selall{cursor:pointer}.bulk
 .imp{width:min(900px,100%)}.drop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:34px 16px;border:2px dashed var(--line);border-radius:14px;cursor:pointer;margin:12px 0}.drop:hover{border-color:var(--acc);background:var(--hl)}.drop input{display:none}
 .igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 14px;margin:10px 0}.igrid label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute)}.igrid label.row{flex-direction:row;align-items:center;gap:6px;font-size:13px;padding-top:16px}.igrid select,.igrid input[type=number]{padding:6px 8px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;font:inherit;font-size:13px}
 .isum{margin:12px 0 6px;font-size:14px}.itab{width:100%;border-collapse:collapse;font-size:13px}.itab th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink);text-align:left;padding:4px 6px}.itab td{padding:5px 6px;border-top:1px solid var(--line)}.itab .num{text-align:right}.itab tr.dupr td{opacity:.5}
+/* read-only viewing + phone */
+.ro #add,.ro #simport,.ro #tpl,.ro #selmode,.ro #impbtn,.ro #inboxbtn,.ro #xferbtn,.ro #undo,.ro label:has(#editmode),.ro #bulk{display:none!important}
+@media(max-width:700px){
+  header{padding:8px 10px;gap:6px 10px}
+  #nav{order:5;width:100%;display:flex;overflow-x:auto;gap:2px;padding-bottom:2px;-webkit-overflow-scrolling:touch}#nav button{white-space:nowrap;flex:0 0 auto}
+  input,select,textarea{font-size:16px}
+  .bar{gap:6px}.bar input[type=search],.bar #q{flex:1 1 100%}.bar .sum{margin-left:0;flex:1 1 100%}
+  table[data-key=txn]{width:100%!important;display:block}table[data-key=txn] colgroup,table[data-key=txn] thead{display:none}table[data-key=txn] tbody{display:block}
+  table[data-key=txn] tr{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;padding:9px 10px;border-bottom:1px solid var(--line)}
+  table[data-key=txn] td{display:block;border:0;height:auto;padding:0;overflow:visible;white-space:normal}
+  table[data-key=txn] td.c-desc{order:1;flex:1 1 calc(100% - 110px);min-width:0;font-weight:600}
+  table[data-key=txn] td.c-amt{order:2;flex:0 0 auto;margin-left:auto;text-align:right}
+  table[data-key=txn] td.t:not(.c-desc):not(.c-amt){order:3;color:var(--mute);font-size:12px}
+  table[data-key=txn] td.c{display:none}
+  .wrap{max-height:none}
+  .oppop,.drawer{max-width:100%}
+}
+/* duplicates */
+#tb tr.dupr td{background:var(--glow)}#tb tr.dupr td:first-child{box-shadow:inset 4px 0 0 var(--acc)}#tb tr.dupr.review td{background:var(--warn)}
+.dupmark{display:inline-block;font-size:11px;font-weight:700;color:var(--ink);background:var(--warn);border:1px solid var(--acc);border-radius:999px;padding:0 6px;margin-right:4px}
+.dgroup{border-top:1px solid var(--line);padding:10px 0}.dhead{display:flex;align-items:center;gap:8px;margin-bottom:4px}.dm{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:6px 8px;border-radius:8px}.dm:hover{background:var(--hl)}.dm .xs span{white-space:normal}
+@media(max-width:700px){.dm{grid-template-columns:1fr}}
