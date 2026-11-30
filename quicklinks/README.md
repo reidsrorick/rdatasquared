@@ -16,7 +16,7 @@ A private, installable (PWA) hub for all your links. Plain HTML, CSS and JavaScr
 | Import | JSON (this app's format, the older Quick Links Hub export, or a bare array) and **browser bookmarks HTML** (folders become categories). Choose **Merge** (dedupes by URL) or **Replace**, with Undo. You can also drag a file anywhere on the page. |
 | Export | One click downloads `quick-links-YYYY-MM-DD.json`. A dot and a banner remind you after several unsaved changes. |
 | Manage groups | **Groups** button in the header (or the dashed *Manage groups* chip): add, rename, recolour, reorder, remove a group (keep its links) or delete it with its links. **Start from scratch** empties the page; **Reset to starter links** restores the defaults. Everything has Undo. |
-| Organise | Groups (as above), tags, favorites, drag-and-drop reordering (also drag a card onto another category), sort (manual, A→Z, newest, most opened). |
+| Organise | Groups (as above, with sort A→Z, Z→A, most or fewest links, and drag handles), tags, favorites (drag the favorite tiles to order them), drag-and-drop reordering of cards (also drag a card onto another category), sort (manual, A→Z, newest, most opened). |
 | Find | Instant search across title, URL, description, tags and notes. Press `/` or `Ctrl/Cmd+K` to focus it and `Enter` to open the first match. Filters for Favorites, Recent and Most used. |
 | Views | Card grid or compact list, grouped or flat, collapsible sections, light/dark/system theme. |
 | Save from anywhere | *(hosted copy only)* Settings → **Save from any page** gives you a bookmarklet. When the app is installed on Android, the system **Share** sheet can send pages to it. |

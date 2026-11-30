@@ -172,6 +172,7 @@ function cleanLink(r, idToName) {
     category,
     tags: parseTags(r.tags),
     favorite: !!(r.favorite ?? r.favourite ?? r.starred),
+    favRank: Math.max(0, parseInt(r.favRank) || 0), // position among favorites (0 = not ordered yet)
     created: toMs(r.created ?? r.createdAt) || Date.now(),
     lastOpened: toMs(r.lastOpened ?? r.lastUsed),
     opens: Math.max(0, parseInt(r.opens ?? r.openCount) || 0),
@@ -337,6 +338,26 @@ function moveCategory(name, dir) {
   commit();
 }
 
+/** Drag-and-drop ordering of groups: place `name` before/after `targetName`. */
+function moveCategoryTo(name, targetName, { after = false } = {}) {
+  const from = state.categories.findIndex((c) => c.name === name);
+  if (from < 0 || name === targetName) return;
+  const [cat] = state.categories.splice(from, 1);
+  const to = state.categories.findIndex((c) => c.name === targetName);
+  state.categories.splice(to < 0 ? state.categories.length : after ? to + 1 : to, 0, cat);
+  commit();
+}
+
+/** Sort all groups at once: 'az', 'za', 'most' (most links first) or 'least'. */
+function sortCategories(mode) {
+  const n = (c) => state.links.filter((l) => l.category === c.name).length;
+  const byName = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base', numeric: true });
+  const sorters = { az: byName, za: (a, b) => byName(b, a), most: (a, b) => n(b) - n(a) || byName(a, b), least: (a, b) => n(a) - n(b) || byName(a, b) };
+  if (!sorters[mode]) return;
+  state.categories.sort(sorters[mode]);
+  commit();
+}
+
 /** Removes a group. Its links move to Uncategorized, or are deleted too when withLinks is true. */
 function deleteCategory(name, withLinks = false) {
   const i = state.categories.findIndex((c) => c.name === name);
@@ -395,6 +416,29 @@ function toggleFavorite(id) {
   const l = getLink(id);
   if (!l) return;
   l.favorite = !l.favorite;
+  // A newly favorited link joins the end of the favorites order.
+  l.favRank = l.favorite ? Math.max(0, ...state.links.map((x) => x.favRank || 0)) + 1 : 0;
+  commit();
+}
+
+/** Favorites in the order the user arranged them (unranked ones keep their list order, after the ranked ones). */
+function favoriteLinks() {
+  return state.links
+    .map((l, i) => [l, i])
+    .filter(([l]) => l.favorite)
+    .sort(([a, i], [b, j]) => (a.favRank || Infinity) - (b.favRank || Infinity) || i - j)
+    .map(([l]) => l);
+}
+
+/** Drag-and-drop ordering of the favorites strip. */
+function moveFavorite(id, targetId, { after = false } = {}) {
+  const favs = favoriteLinks();
+  const from = favs.findIndex((l) => l.id === id);
+  if (from < 0 || id === targetId) return;
+  const [moved] = favs.splice(from, 1);
+  const to = favs.findIndex((l) => l.id === targetId);
+  favs.splice(to < 0 ? favs.length : after ? to + 1 : to, 0, moved);
+  favs.forEach((l, i) => (l.favRank = i + 1));
   commit();
 }
 
@@ -513,6 +557,7 @@ function exportData() {
       category: l.category,
       tags: l.tags,
       favorite: l.favorite,
+      favRank: l.favRank || 0,
       created: l.created,
       lastOpened: l.lastOpened,
       opens: l.opens,
@@ -547,5 +592,5 @@ function clearAll() {
 }
 
 window.QLH = window.QLH || {};
-QLH.store = { UNCATEGORIZED, PALETTE, DEFAULT_SETTINGS, state, subscribe, onStorageError, setSetting, init, parseImport, parseBookmarksHtml, parseBulkLines, findCategory, categoryColor, addCategory, renameCategory, setCategoryColor, moveCategory, deleteCategory, getLink, addLink, addLinks, updateLink, toggleFavorite, removeLink, restoreLink, recordOpen, moveLink, snapshot, restoreSnapshot, importData, exportData, markExported, resetToDefaults, clearAll };
+QLH.store = { UNCATEGORIZED, PALETTE, DEFAULT_SETTINGS, state, subscribe, onStorageError, setSetting, init, parseImport, parseBookmarksHtml, parseBulkLines, findCategory, categoryColor, addCategory, renameCategory, setCategoryColor, moveCategory, moveCategoryTo, sortCategories, deleteCategory, getLink, addLink, addLinks, updateLink, toggleFavorite, favoriteLinks, moveFavorite, removeLink, restoreLink, recordOpen, moveLink, snapshot, restoreSnapshot, importData, exportData, markExported, resetToDefaults, clearAll };
 })();

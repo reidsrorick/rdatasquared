@@ -237,6 +237,7 @@ function wireLinkDialog() {
 }
 
 /* ---------- categories ---------- */
+let catDrag = null;
 function renderCats() {
   const list = $('#cat-list');
   const counts = new Map();
@@ -254,7 +255,39 @@ function renderCats() {
         renderCats();
       },
     });
-    return el('li', { class: 'cat-row' },
+    const grip = el('span', {
+      class: 'grip', draggable: true, title: 'Drag to reorder', 'aria-hidden': 'true',
+      ondragstart: (e) => {
+        catDrag = c.name;
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', c.name);
+        e.dataTransfer.setDragImage(e.target.closest('.cat-row'), 12, 18);
+      },
+      ondragend: () => {
+        catDrag = null;
+        $$('#cat-list .drop-before, #cat-list .drop-after').forEach((n) => n.classList.remove('drop-before', 'drop-after'));
+      },
+    }, icon('grip'));
+    return el('li', {
+      class: 'cat-row',
+      dataset: { name: c.name },
+      ondragover: (e) => {
+        if (!catDrag) return;
+        e.preventDefault();
+        $$('#cat-list .drop-before, #cat-list .drop-after').forEach((n) => n.classList.remove('drop-before', 'drop-after'));
+        if (catDrag !== c.name) e.currentTarget.classList.add(e.clientY > e.currentTarget.getBoundingClientRect().top + e.currentTarget.offsetHeight / 2 ? 'drop-after' : 'drop-before');
+      },
+      ondrop: (e) => {
+        if (!catDrag) return;
+        e.preventDefault();
+        const r = e.currentTarget.getBoundingClientRect();
+        const from = catDrag;
+        catDrag = null;
+        store.moveCategoryTo(from, c.name, { after: e.clientY > r.top + r.height / 2 });
+        renderCats();
+      },
+    },
+      grip,
       el('input', { type: 'color', value: c.color, 'aria-label': `Colour for ${c.name}`, onchange: (e) => store.setCategoryColor(c.name, e.target.value) }),
       name,
       el('span', { class: 'n', title: 'Links in this category' }, counts.get(c.name) || 0),
@@ -349,6 +382,14 @@ function wireCategories() {
     if (!store.addCategory(input.value)) toast('That group already exists (or the name is empty).', { error: true });
     else input.value = '';
     renderCats();
+  });
+  $('#cat-sort').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-sort]');
+    if (!b || state.categories.length < 2) return;
+    const snap = store.snapshot();
+    store.sortCategories(b.dataset.sort);
+    renderCats();
+    toast(`Groups sorted: ${b.textContent.trim()}.`, { action: { label: 'Undo', fn: () => (store.restoreSnapshot(snap), renderCats()) } });
   });
   $('#cats-scratch').addEventListener('click', async () => {
     if (await startFromScratch()) $('#dlg-cats').close();

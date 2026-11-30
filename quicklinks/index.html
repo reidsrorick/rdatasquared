@@ -44,7 +44,8 @@
       <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
       <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
-      <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></symbol>
+      <symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3"/></symbol>
+      <symbol id="i-note"viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></symbol>
     </defs>
   </svg>
 
@@ -225,7 +226,14 @@
         <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
       </header>
       <div class="dlg-body">
-        <p class="set-note">Rename a group by editing its name, pick a colour, or reorder with the arrows. The folder button removes a group but keeps its links; the bin deletes the group and its links.</p>
+        <p class="set-note">Rename a group by editing its name, pick a colour, and drag the dots (or use the arrows) to reorder. The folder button removes a group but keeps its links; the bin deletes the group and its links.</p>
+        <div class="sort-row" id="cat-sort" role="group" aria-label="Sort groups">
+          <span class="sort-label">Sort groups</span>
+          <button type="button" class="btn btn-sm" data-sort="az">A → Z</button>
+          <button type="button" class="btn btn-sm" data-sort="za">Z → A</button>
+          <button type="button" class="btn btn-sm" data-sort="most">Most links</button>
+          <button type="button" class="btn btn-sm" data-sort="least">Fewest links</button>
+        </div>
         <ul class="cat-list" id="cat-list"></ul>
         <form class="cat-add" id="cat-add">
           <input type="text" id="cat-new" maxlength="60" placeholder="New group name" aria-label="New group name" autocomplete="off">

@@ -46,7 +46,7 @@ function sortList(list) {
     case 'az': return out.sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }));
     case 'newest': return out.sort((a, b) => b.created - a.created);
     case 'opens': return out.sort((a, b) => b.opens - a.opens || a.title.localeCompare(b.title));
-    default: return out;
+    default: return ui.filter === 'fav' ? store.favoriteLinks().filter((l) => out.includes(l)) : out;
   }
 }
 
@@ -179,11 +179,11 @@ function anchorProps(l) {
 
 function renderFavorites() {
   const box = $('#favorites');
-  const favs = state.links.filter((l) => l.favorite);
+  const favs = store.favoriteLinks();
   if (ui.filter !== 'all' || isFiltering() || !favs.length) return box.replaceChildren();
   box.replaceChildren(
-    el('h2', { class: 'section-label' }, icon('star', 'ic-fill'), 'Favorites'),
-    el('div', { class: 'fav-strip' }, favs.map((l) => el('a', { class: 'fav-tile', ...anchorProps(l), title: l.url }, avatar(l, true), el('span', { class: 't' }, l.title))))
+    el('h2', { class: 'section-label' }, icon('star', 'ic-fill'), 'Favorites', favs.length > 1 ? el('span', { class: 'section-hint' }, 'drag to reorder') : null),
+    el('div', { class: 'fav-strip' }, favs.map((l) => el('a', { class: 'fav-tile', draggable: favs.length > 1, ...anchorProps(l), title: `${l.title} — ${l.url}` }, avatar(l, true), el('span', { class: 't' }, l.title))))
   );
 }
 
@@ -195,10 +195,14 @@ function card(l, drag) {
       avatar(l),
       el('div', { class: 'card-title' }, el('a', { class: 'card-link', ...anchorProps(l) }, l.title), el('span', { class: 'host' }, hostOf(l.url) || l.url)),
       el('div', { class: 'card-actions' },
-        el('button', { type: 'button', class: 'act fav' + (l.favorite ? ' is-on' : ''), dataset: { act: 'fav' }, 'aria-pressed': String(l.favorite), 'aria-label': l.favorite ? `Remove ${l.title} from favorites` : `Add ${l.title} to favorites`, title: 'Favorite' }, icon('star')),
-        el('button', { type: 'button', class: 'act', dataset: { act: 'edit' }, 'aria-label': `Edit ${l.title}`, title: 'Edit' }, icon('pencil')),
-        el('button', { type: 'button', class: 'act del', dataset: { act: 'del' }, 'aria-label': `Delete ${l.title}`, title: 'Delete' }, icon('trash')))),
-    l.description ? el('p', { class: 'desc' }, l.description) : null,
+        // Edit/Delete float above the card's top edge on hover so they never cover the title.
+        el('span', { class: 'card-menu' },
+          el('button', { type: 'button', class: 'act', dataset: { act: 'edit' }, 'aria-label': `Edit ${l.title}`, title: 'Edit' }, icon('pencil')),
+          el('button', { type: 'button', class: 'act del', dataset: { act: 'del' }, 'aria-label': `Delete ${l.title}`, title: 'Delete' }, icon('trash'))),
+        // The star always sits in the same corner; it is only shown when set (or on hover).
+        el('button', { type: 'button', class: 'act fav' + (l.favorite ? ' is-on' : ''), dataset: { act: 'fav' }, 'aria-pressed': String(l.favorite), 'aria-label': l.favorite ? `Remove ${l.title} from favorites` : `Add ${l.title} to favorites`, title: l.favorite ? 'Remove from favorites' : 'Add to favorites' }, icon('star')))),
+    // Always present so the list view keeps its description column (hidden in the grid when empty).
+    el('p', { class: 'desc' + (l.description ? '' : ' empty') }, l.description || null),
     (l.tags.length || showCat || l.notes)
       ? el('div', { class: 'card-foot' },
         el('div', { class: 'card-tags' }, l.tags.slice(0, 4).map((t) => el('button', { type: 'button', class: 'tag', dataset: { tag: t } }, '#' + t))),
@@ -420,6 +424,7 @@ function wireEvents() {
   });
 
   wireDragAndDrop();
+  wireFavoriteDrag();
   wireFileDrop();
 
   // Keyboard shortcuts
@@ -500,6 +505,50 @@ function wireDragAndDrop() {
     dragId = null;
     clear();
     $$('.dragging', root).forEach((n) => n.classList.remove('dragging'));
+  });
+}
+
+/* ---------- drag to reorder favorites ---------- */
+function wireFavoriteDrag() {
+  const box = $('#favorites');
+  let dragId = null;
+  const clear = () => $$('.drop-before, .drop-after', box).forEach((n) => n.classList.remove('drop-before', 'drop-after'));
+  const after = (tile, e) => e.clientX > tile.getBoundingClientRect().left + tile.offsetWidth / 2;
+
+  box.addEventListener('dragstart', (e) => {
+    const t = e.target.closest?.('.fav-tile');
+    if (!t) return;
+    dragId = t.dataset.id;
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', dragId);
+    requestAnimationFrame(() => t.classList.add('dragging'));
+  });
+  box.addEventListener('dragover', (e) => {
+    if (!dragId) return;
+    const t = e.target.closest('.fav-tile');
+    if (!t) return;
+    e.preventDefault();
+    clear();
+    if (t.dataset.id !== dragId) t.classList.add(after(t, e) ? 'drop-after' : 'drop-before');
+  });
+  box.addEventListener('dragleave', (e) => {
+    if (!box.contains(e.relatedTarget)) clear();
+  });
+  box.addEventListener('drop', (e) => {
+    if (!dragId) return;
+    const t = e.target.closest('.fav-tile');
+    const id = dragId;
+    dragId = null;
+    clear();
+    if (t && t.dataset.id !== id) {
+      e.preventDefault();
+      store.moveFavorite(id, t.dataset.id, { after: after(t, e) });
+    }
+  });
+  box.addEventListener('dragend', () => {
+    dragId = null;
+    clear();
+    $$('.dragging', box).forEach((n) => n.classList.remove('dragging'));
   });
 }
 
