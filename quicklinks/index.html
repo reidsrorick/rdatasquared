@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quick Links Hub</title>
+  <meta name="description" content="A private, installable hub for all your links. Everything is stored only in your browser.">
+  <meta name="theme-color" content="#ffb300">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script>
+    /* Apply the saved theme before first paint so there is no light/dark flash. */
+    try {
+      var s = JSON.parse(localStorage.getItem('qlh:settings:v1') || '{}');
+      if (s.theme === 'light' || s.theme === 'dark') document.documentElement.dataset.theme = s.theme;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 6 6.6.8-4.9 4.5 1.3 6.7L12 17.7 6.2 21l1.3-6.7L2.6 9.8 9.2 9z"/></symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+      <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+      <symbol id="i-install" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9.5 11.5L12 14l2.5-2.5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.6 3.6 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4 0 2 .8 3 2 3-.6-3-.4-6 1-9z"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="blobs" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Quick Links Hub — home">
+        <img class="brand-logo" src="icons/icon.svg" alt="" width="36" height="36">
+        <span class="brand-name">Quick Links</span>
+      </a>
+      <nav class="nav" aria-label="Actions">
+        <button class="btn btn-primary btn-sm" id="btn-add" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="lbl">Add link</span></button>
+        <button class="btn btn-sm" id="btn-import" type="button" title="Import a JSON or bookmarks file"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg><span class="lbl">Import</span></button>
+        <button class="btn btn-sm" id="btn-export" type="button" title="Download your links as JSON"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span class="lbl">Export</span><span class="dot" id="export-dot" hidden></span></button>
+        <button class="icon-btn" id="btn-install" type="button" title="Install app" aria-label="Install app" hidden><svg class="ic" aria-hidden="true"><use href="#i-install"/></svg></button>
+        <button class="icon-btn" id="btn-settings" type="button" title="Settings" aria-label="Settings"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button>
+        <button class="icon-btn" id="btn-theme" type="button" title="Toggle light/dark theme" aria-label="Toggle light/dark theme"><svg class="ic" aria-hidden="true"><use href="#i-contrast"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> Private · stored only in this browser</p>
+      <h1 class="hero-title">Your links,<br><span class="grad">one click away</span></h1>
+      <div class="search">
+        <svg class="ic search-ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="Search titles, URLs, tags, notes…" autocomplete="off" spellcheck="false" aria-label="Search links">
+        <kbd class="kbd" id="search-hint" aria-hidden="true">/</kbd>
+      </div>
+      <p class="stats" id="stats" aria-live="polite"></p>
+    </section>
+
+    <section class="wrap controls" aria-label="Filters">
+      <div class="toolbar">
+        <div class="chips" id="filter-chips" role="tablist" aria-label="Views and categories"></div>
+        <div class="tool-right">
+          <label class="select-wrap" title="Sort">
+            <span class="sr-only">Sort links</span>
+            <select id="sort" class="select">
+              <option value="manual">Manual order</option>
+              <option value="az">A → Z</option>
+              <option value="newest">Newest first</option>
+              <option value="opens">Most opened</option>
+            </select>
+          </label>
+          <div class="seg" role="group" aria-label="Layout">
+            <button type="button" id="view-grid" class="seg-btn" title="Card view" aria-label="Card view"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></button>
+            <button type="button" id="view-list" class="seg-btn" title="List view" aria-label="List view"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="chips tag-chips" id="tag-chips" aria-label="Tags"></div>
+    </section>
+
+    <section class="wrap" id="banners"></section>
+    <section class="wrap" id="favorites" aria-label="Favorites"></section>
+    <section class="wrap content" id="content" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> Your links never leave this device. Export a backup now and then.</span>
+      <a href="#top" class="to-top">Back to top <svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></a>
+    </div>
+  </footer>
+
+  <!-- ===== Add / edit link ===== -->
+  <dialog id="dlg-link" class="dlg" aria-labelledby="dlg-link-title">
+    <form id="form-link" novalidate>
+      <header class="dlg-head">
+        <h2 id="dlg-link-title">Add link</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </header>
+      <div class="tabs" id="link-tabs" role="tablist">
+        <button type="button" role="tab" data-tab="single" aria-selected="true">Single link</button>
+        <button type="button" role="tab" data-tab="bulk" aria-selected="false">Paste many</button>
+      </div>
+      <div class="dlg-body">
+        <div id="pane-single">
+          <div class="field">
+            <label for="f-url">URL</label>
+            <input id="f-url" type="text" inputmode="url" placeholder="example.com/page" autocomplete="off" spellcheck="false" required>
+            <p class="hint" id="f-url-hint"></p>
+          </div>
+          <div class="field">
+            <label for="f-title">Title <span class="opt">optional</span></label>
+            <input id="f-title" type="text" maxlength="200" autocomplete="off" placeholder="Defaults to the site name">
+          </div>
+          <div class="field">
+            <label for="f-desc">Description <span class="opt">optional</span></label>
+            <input id="f-desc" type="text" maxlength="300" autocomplete="off" placeholder="What is this for?">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-cat">Category</label>
+              <input id="f-cat" type="text" list="dl-cats" maxlength="60" autocomplete="off" placeholder="Pick or type a new one">
+              <datalist id="dl-cats"></datalist>
+            </div>
+            <div class="field">
+              <label for="f-tags">Tags <span class="opt">comma separated</span></label>
+              <input id="f-tags" type="text" autocomplete="off" placeholder="work, docs">
+            </div>
+          </div>
+          <div class="tag-suggest" id="tag-suggest"></div>
+          <div class="field" id="f-notes-field">
+            <label for="f-notes">Private notes <span class="opt">optional</span></label>
+            <textarea id="f-notes" rows="2" maxlength="2000" placeholder="Login hints, context, anything you want to remember"></textarea>
+          </div>
+          <label class="check"><input type="checkbox" id="f-fav"><span class="check-box"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span> Favorite (pin to the top)</label>
+        </div>
+
+        <div id="pane-bulk" hidden>
+          <div class="field">
+            <label for="b-text">Paste links, one per line</label>
+            <textarea id="b-text" rows="8" spellcheck="false" placeholder="https://github.com&#10;Docs | https://developer.mozilla.org&#10;[Maps](https://maps.google.com)"></textarea>
+            <p class="hint">Accepts plain URLs, <code>Title | URL</code>, or Markdown links. Duplicates are skipped.</p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="b-cat">Category for all</label>
+              <input id="b-cat" type="text" list="dl-cats" maxlength="60" autocomplete="off" placeholder="Optional">
+            </div>
+            <div class="field"><label>Detected</label><p class="detected" id="b-count">0 links</p></div>
+          </div>
+        </div>
+        <p class="form-error" id="link-error" role="alert" hidden></p>
+      </div>
+      <footer class="dlg-foot">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary" id="link-submit">Save link</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ===== Import choice ===== -->
+  <dialog id="dlg-import" class="dlg dlg-sm" aria-labelledby="dlg-import-title">
+    <form method="dialog">
+      <header class="dlg-head">
+        <h2 id="dlg-import-title">Import links</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </header>
+      <div class="dlg-body">
+        <p id="import-summary" class="lead"></p>
+        <div class="choice-list">
+          <button type="button" class="choice" data-mode="merge">
+            <strong>Merge with my current links</strong>
+            <span>Adds new links and categories. Anything you already have (same URL) is kept as is.</span>
+          </button>
+          <button type="button" class="choice" data-mode="replace">
+            <strong>Replace everything</strong>
+            <span>Swaps your current links for the ones in this file. You can undo right after.</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Generic confirm ===== -->
+  <dialog id="dlg-confirm" class="dlg dlg-sm" aria-labelledby="dlg-confirm-title">
+    <form method="dialog">
+      <header class="dlg-head"><h2 id="dlg-confirm-title">Are you sure?</h2></header>
+      <div class="dlg-body"><p id="confirm-msg" class="lead"></p></div>
+      <footer class="dlg-foot">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary" id="confirm-ok" value="ok">Confirm</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ===== Categories ===== -->
+  <dialog id="dlg-cats" class="dlg" aria-labelledby="dlg-cats-title">
+    <div>
+      <header class="dlg-head">
+        <h2 id="dlg-cats-title">Categories</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </header>
+      <div class="dlg-body">
+        <ul class="cat-list" id="cat-list"></ul>
+        <form class="cat-add" id="cat-add">
+          <input type="text" id="cat-new" maxlength="60" placeholder="New category name" aria-label="New category name" autocomplete="off">
+          <button class="btn btn-primary btn-sm" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Add</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== Settings ===== -->
+  <dialog id="dlg-settings" class="dlg" aria-labelledby="dlg-settings-title">
+    <div>
+      <header class="dlg-head">
+        <h2 id="dlg-settings-title">Settings</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </header>
+      <div class="dlg-body settings">
+        <h3 class="set-title">Appearance</h3>
+        <div class="set-row">
+          <div><strong>Theme</strong><span>Match your device, or force one.</span></div>
+          <select id="s-theme" class="select"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+        </div>
+        <label class="set-row switch-row">
+          <div><strong>Group by category</strong><span>Show sections on the “All” view.</span></div>
+          <input type="checkbox" id="s-grouped" class="switch">
+        </label>
+
+        <h3 class="set-title">Behaviour</h3>
+        <label class="set-row switch-row">
+          <div><strong>Open links in a new tab</strong><span>Keeps the hub open while you browse.</span></div>
+          <input type="checkbox" id="s-newtab" class="switch">
+        </label>
+        <label class="set-row switch-row">
+          <div><strong>Show site icons</strong><span>Fetches icons from Google’s favicon service, which tells Google which sites you save. Off keeps everything private.</span></div>
+          <input type="checkbox" id="s-favicons" class="switch">
+        </label>
+
+        <h3 class="set-title">Your data</h3>
+        <p class="set-note" id="s-data-note"></p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm" id="s-export"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Export JSON</button>
+          <button type="button" class="btn btn-sm" id="s-import"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg> Import file</button>
+          <button type="button" class="btn btn-sm" id="s-cats"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg> Categories</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm btn-danger" id="s-reset">Reset to starter links</button>
+          <button type="button" class="btn btn-sm btn-danger" id="s-clear">Delete all my links</button>
+        </div>
+
+        <div id="bookmarklet-section">
+          <h3 class="set-title">Save from any page</h3>
+          <p class="set-note">Drag this to your bookmarks bar. On any page, click it to open the hub with that page ready to save.</p>
+          <p><a class="btn btn-sm bookmarklet" id="bookmarklet" href="#" draggable="true">＋ Save to Quick Links</a></p>
+        </div>
+
+        <h3 class="set-title">About</h3>
+        <p class="set-note">Links are stored in this browser only (localStorage) and are never uploaded. Keyboard: <kbd class="kbd">/</kbd> search · <kbd class="kbd">N</kbd> new link · <kbd class="kbd">Esc</kbd> clear. On iPhone/iPad, use Share → Add to Home Screen to install.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="drop-overlay" id="drop-overlay" hidden><div><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg><p>Drop a JSON or bookmarks file to import</p></div></div>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <input type="file" id="file-input" accept=".json,.html,.htm,application/json,text/html" hidden>
+
+  <div class="boot-error" id="boot-error" role="alert" hidden>
+    <strong>The app didn’t start, so the buttons won’t work.</strong>
+    <p id="boot-error-msg"></p>
+  </div>
+
+  <noscript><p style="padding:24px;text-align:center">Quick Links Hub needs JavaScript to run.</p></noscript>
+  <script>
+    /* If the app never reports in (a script failed to load), say so instead of leaving dead buttons. */
+    setTimeout(function () {
+      if (window.__qlhBooted) return;
+      document.getElementById('boot-error-msg').textContent =
+        'A script failed to load. Make sure the whole folder (css, js, data, icons) is kept together next to index.html, then refresh. If it persists, press F12 and check the Console for errors.';
+      document.getElementById('boot-error').hidden = false;
+    }, 2500);
+  </script>
+
+  <!-- Plain scripts (no ES modules, no fetch) so this works when index.html is opened straight from disk. Order matters. -->
+  <script src="data/default-links.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/dialogs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
