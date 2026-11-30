@@ -386,6 +386,7 @@ input.who:focus{border-color:var(--accent)}
 .pgh{display:flex;gap:6px;align-items:center;padding:6px 10px 2px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);cursor:pointer;user-select:none}.pgh small{text-transform:none;letter-spacing:0}.pgh:hover{color:var(--text)}.tag.idle{opacity:.55}.tag.idle.on{opacity:1}.pgtool{padding:4px 10px}.pgtool a{font-size:11.5px;color:var(--mute);cursor:pointer}.pgtool a:hover{color:var(--text);text-decoration:underline}
 .sfhead{display:flex;align-items:center}.sfhead .pinhead{flex:1}.sfbtns{display:flex;gap:2px;padding-right:8px}.sfbtns button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:12px;padding:2px 5px;border-radius:5px}.sfbtns button:hover{background:var(--hover2);color:var(--text)}
 .impto{margin:-2px 0 8px 28px;font-size:12.5px;color:var(--mute)}.impto select{font:inherit;max-width:60%}
+.lockbar{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--accent) 14%,transparent);font-size:13px}.lockbar button{border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:7px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer}
 .pxfer{margin-left:auto;display:inline-flex;gap:6px}.pxfer button{border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:7px;padding:3px 10px;font-size:12.5px;cursor:pointer}.pxfer button:hover{background:var(--hover2)}
 .nbempty{padding:10px 16px 12px 30px;color:var(--mute);font-size:12.5px;border-bottom:1px solid var(--line)}
 [data-nbdrop].over{outline:2px dashed var(--accent);outline-offset:-2px;background:var(--soft)}
@@ -1206,8 +1207,18 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 const MOBILE = /[?&]mobile=1\b/.test(location.search) || (!(typeof window.showOpenFilePicker === 'function' && typeof window.showSaveFilePicker === 'function') && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform))));
 if(MOBILE) document.body.classList.add('mobile');
 const SHEETS_APART = !MOBILE;                              // spreadsheets have their own section (the phone copy has no such section, so there they stay in Notes)
-const APP_VERSION = '1.73.1';
+const APP_VERSION = '1.74.0';
 const CHANGELOG = /*CL*/[
+ {
+  "v": "1.74.0",
+  "title": "Lock, hide and password protect a note",
+  "items": [
+   "New Privacy menu on every note (button at the top of a note, and in the right-click menu): Lock, Hide and Password protect.",
+   "Lock makes a note read-only: it cannot be edited, moved or deleted until you unlock it. A 🔒 shows beside its title.",
+   "Hide takes a note out of the Notes lists, search, Today, link suggestions and the Actions page (its actions are hidden with it). Notes has a Show hidden link when you need them back. Hidden notes are never written to a feed, shared page or calendar.",
+   "Password protect scrambles a note's text and its action items inside your saved file with a password you choose (the title stays readable). When you open the app the note shows a 🔑 and asks for the password; once opened it stays open until you close the app or press Close it now. Protected notes are never shared. If you forget the password the text cannot be recovered, and earlier copies the app kept before you protected it (Earlier versions, change history, backups) still hold the readable text."
+  ]
+ },
  {
   "v": "1.73.1",
   "title": "Capital on Enter, cleaner paste, Enter after Tab",
@@ -2849,7 +2860,7 @@ function normalizeBody(d){
     id: i.id || uid(), type: i.type === 'task' ? 'task' : 'note',      // older files had a separate "meeting" type: meetings are now just notes that have a date
     title: i.title || '', body: conv(i.body), tags: Array.isArray(i.tags) ? i.tags : [], category: i.category || '',
     due: i.due || '', date: i.date || '', time: i.time || '', attendees: i.attendees || '', repeat: cleanRepeat(i.repeat),
-    done: !!i.done, doneAt: i.done ? (okIso(i.doneAt) || '') : '', doneBy: i.done ? clipS(i.doneBy, 40).trim() : '', pinned: !!i.pinned, pinAll: !!i.pinned && !!i.pinAll, proposed: cleanProposed(i.proposed), rv: okDate(i.rv), pr: i.pr === 'h' || i.pr === 'l' ? i.pr : '', fl: !!i.fl, snz: okIso(i.snz), psnz: okIso(i.psnz), fu: okDate(i.fu), todayPin: i.type !== 'task' && !!i.todayPin, shared: i.shared && i.shared.on ? cleanShared(i.shared) : null, notebook: typeof i.notebook === 'string' ? i.notebook : '', sfolder: typeof i.sfolder === 'string' ? i.sfolder : '', assignee: typeof i.assignee === 'string' ? i.assignee.trim() : '', raid: isRaidKind(i.raid) ? i.raid : '', checklist: Array.isArray(i.checklist) ? i.checklist.map(c => ({id:c.id || uid(), text:c.text || '', done:!!c.done, doneAt:c.done ? (okIso(c.doneAt) || '') : '', doneBy:c.done ? clipS(c.doneBy, 40).trim() : '', due:c.due || '', time:c.time || '', cat:c.cat || '', assignee: typeof c.assignee === 'string' ? c.assignee.trim() : '', raid: isRaidKind(c.raid) ? c.raid : '', src: c.src === 'tag' ? 'tag' : '', note:conv(c.note), repeat:cleanRepeat(c.repeat), proposed:cleanProposed(c.proposed), rv: okDate(c.rv), pr: c.pr === 'h' || c.pr === 'l' ? c.pr : '', fl: !!c.fl, snz: okIso(c.snz), psnz: okIso(c.psnz), fu: okDate(c.fu)})) : [],
+    done: !!i.done, doneAt: i.done ? (okIso(i.doneAt) || '') : '', doneBy: i.done ? clipS(i.doneBy, 40).trim() : '', pinned: !!i.pinned, pinAll: !!i.pinned && !!i.pinAll, proposed: cleanProposed(i.proposed), rv: okDate(i.rv), pr: i.pr === 'h' || i.pr === 'l' ? i.pr : '', fl: !!i.fl, snz: okIso(i.snz), psnz: okIso(i.psnz), locked: !!i.locked && i.type !== 'task', hidden: !!i.hidden && i.type !== 'task', enc: i.type === 'task' ? null : cleanEnc(i.enc), fu: okDate(i.fu), todayPin: i.type !== 'task' && !!i.todayPin, shared: i.shared && i.shared.on ? cleanShared(i.shared) : null, notebook: typeof i.notebook === 'string' ? i.notebook : '', sfolder: typeof i.sfolder === 'string' ? i.sfolder : '', assignee: typeof i.assignee === 'string' ? i.assignee.trim() : '', raid: isRaidKind(i.raid) ? i.raid : '', checklist: Array.isArray(i.checklist) ? i.checklist.map(c => ({id:c.id || uid(), text:c.text || '', done:!!c.done, doneAt:c.done ? (okIso(c.doneAt) || '') : '', doneBy:c.done ? clipS(c.doneBy, 40).trim() : '', due:c.due || '', time:c.time || '', cat:c.cat || '', assignee: typeof c.assignee === 'string' ? c.assignee.trim() : '', raid: isRaidKind(c.raid) ? c.raid : '', src: c.src === 'tag' ? 'tag' : '', note:conv(c.note), repeat:cleanRepeat(c.repeat), proposed:cleanProposed(c.proposed), rv: okDate(c.rv), pr: c.pr === 'h' || c.pr === 'l' ? c.pr : '', fl: !!c.fl, snz: okIso(c.snz), psnz: okIso(c.psnz), fu: okDate(c.fu)})) : [],
     replies: cleanReplies(i.replies), autoDt: i.type === 'note' && !!i.autoDt && !!(i.date || i.time), created: i.created || now(), updated: i.updated || now(), ...(sh ? {sheet: sh} : {})
   }); };          // a spreadsheet note keeps its cells in `sheet` (only notes that are spreadsheets have one)
   d.items = (d.items || []).map(item);
@@ -2914,6 +2925,7 @@ function sfRename(id){ const f = sfById(id); if(!f) return; const nm = (prompt('
 function sfDelete(id){ const f = sfById(id); if(!f) return; const n = db.items.filter(i => i.sheet && i.sfolder === f.id).length; if(!confirm(`Delete the folder “${f.name}”?${n ? ` Its ${n} spreadsheet${n === 1 ? '' : 's'} move to Unfiled; none is deleted.` : ''}`)) return; db.items.forEach(i => { if(i.sheet && i.sfolder === f.id){ i.sfolder = ''; i.updated = now(); } }); db.sfolders = db.sfolders.filter(x => x !== f); if(lastSF === f.id) lastSF = ''; if(sfView === f.id) sfView = ''; touch(); renderAll(); }
 function sfMoveBy(id, dir){ const a = db.sfolders || [], k = a.findIndex(f => f.id === id), t = k + dir; if(k < 0 || t < 0 || t >= a.length) return; [a[k], a[t]] = [a[t], a[k]]; touch(); renderList(); }
 function moveSheet(i, id){          // id: a folder id, or '' for Unfiled
+  if(i.locked){ lockMsg(); return; }
   const prev = i.sfolder || ''; if((id || '') === prev) return; const f = sfById(id), name = f ? f.name : 'Unfiled';
   i.sfolder = f ? id : ''; i.updated = now(); touch(); fixSelection(); renderAll();
   toast(`Moved “${i.title || 'Untitled'}” to ${name}.`, () => { i.sfolder = prev; i.updated = now(); touch(); renderAll(); });
@@ -2957,6 +2969,7 @@ async function flush(){
   if(fileState !== 'ready'){ renderStatus(); return; }
   if(saving){ pending = true; return; }
   saving = true; renderStatus();
+  try { await sealDirty(); } catch {}          // protected notes that are open: scramble their latest text before it is written
   let merged = false;
   try {                                                    // the file changed on disk since this page last read or wrote it (another device, or OneDrive): merge, never overwrite
     const f0 = await fileHandle.getFile();
@@ -3180,7 +3193,7 @@ function bucketOf(e){
 const chipView = () => filter === 'note' ? 'note' : 'all';          // chip choices are remembered separately for "Notes & meetings" and for everything else
 const catChipsShown = () => filter !== 'actions' && filter !== 'note' && filter !== 'sheet' && !filter.startsWith('cat:') && db.categories.length > 0;          // the Notes list has no category chips: notebooks do that job
 function filteredItems(opts = {}){
-  let a = db.items.slice();
+  let a = db.items.filter(i => showHidden || !i.hidden);
   if(['task','note'].includes(filter) && !search.trim()) a = a.filter(i => i.type === filter && !(filter === 'note' && SHEETS_APART && i.sheet));          // typing in the search box looks through everything
   else if(filter === 'sheet') a = a.filter(i => i.sheet);          // the Spreadsheets section only ever lists spreadsheets, searching included
   else if(filter.startsWith('nb:') && !(search.trim() && searchAll)) a = a.filter(i => i.type === 'note' && !(SHEETS_APART && i.sheet) && nbKey(i) === filter.slice(3));          // inside a notebook, search stays in it (unless you tick “All notebooks”)
@@ -3270,7 +3283,9 @@ function renderFilterBar(){
   const bar = $('#nbbar'); bar.style.display = filter === 'note' || filter === 'sheet' ? '' : 'none';
   if(filter === 'sheet') bar.innerHTML = `<a data-act="newsf" title="Make a folder to group spreadsheets">＋ Folder</a>`;
   if(filter === 'sheet') bar.style.display = sfShown() && !search.trim() ? 'none' : '';
+  if(filter === 'sheet'){ const nh = db.items.filter(i => i.hidden).length; if(nh || showHidden) bar.insertAdjacentHTML('beforeend', `<a data-act="showhidden" title="Hidden notes are left out of every list until you ask to see them">${showHidden ? '🙈 Hide the hidden again' : '👁 Show hidden (' + nh + ')'}</a>`); }
   if(filter === 'note') bar.innerHTML = `<a data-act="newnbtab">＋ Notebook</a><a data-act="editnb" title="Rename, recolour or delete notebooks">⚙ Manage (${db.notebooks.length})</a><a data-act="nbimport" title="Add notes or notebooks from a file, or from text copied on another device">⤒ Import</a>`;
+  if(filter === 'note'){ const nh = db.items.filter(i => i.hidden).length; if(nh || showHidden) bar.insertAdjacentHTML('beforeend', `<a data-act="showhidden" title="Hidden notes are left out of every list until you ask to see them">${showHidden ? '🙈 Hide the hidden again' : '👁 Show hidden (' + nh + ')'}</a>`); }
   const opts = document.querySelector('.list .opts'); if(opts) opts.classList.toggle('nblist', filter === 'note' && !nbView && !search.trim());
   $('#datewrap').style.display = filter === 'note' ? '' : 'none'; $('#dfield').value = dateField; $('#dpreset').value = datePreset; $('#dcustom').style.display = datePreset === 'custom' ? '' : 'none'; $('#dfrom').value = dateFrom; $('#dto').value = dateTo;
   $('#datedwrap').style.display = sortMode === 'date' ? '' : 'none';
@@ -3540,7 +3555,7 @@ function renderRail(){
   const openActions = allActions().filter(x => !x.done && x.text.trim()).length;
   const planned = db.plan.filter(b => b.repeat ? !b.until || b.until >= todayStr() : !b.done && b.end >= todayStr()).length;
   const T0 = todayStr(), dueNow = allEntries().filter(x => !x.done && x.text.trim() && x.due && x.due <= T0 && !snoozed(oOf(x))), overdueN = dueNow.filter(x => x.due < T0).length;
-  const F = [['today','☀ Today',dueNow.length,overdueN ? 'hot' : ''],['actions','⚑ Actions',openActions],['note','✎ Notes',db.items.filter(i => i.type === 'note' && !(SHEETS_APART && i.sheet)).length],...(SHEETS_APART ? [['sheet','⊞ Spreadsheets',db.items.filter(i => i.sheet).length]] : []),['timeline','▦ Timeline',planned]];
+  const F = [['today','☀ Today',dueNow.length,overdueN ? 'hot' : ''],['actions','⚑ Actions',openActions],['note','✎ Notes',db.items.filter(i => i.type === 'note' && !(SHEETS_APART && i.sheet) && (showHidden || !i.hidden)).length],...(SHEETS_APART ? [['sheet','⊞ Spreadsheets',db.items.filter(i => i.sheet).length]] : []),['timeline','▦ Timeline',planned]];
   $('#filters').innerHTML = F.map(([k,l,n,cls]) => `<div class="f ${filter === k || (k === 'actions' && filter === 'task') || (k === 'note' && filter.startsWith('nb:')) ? 'on' : ''}" data-filter="${k}">${l} <small class="${cls || ''}">${n}</small></div>`).join('') + waitingRailHtml() + inboxRailHtml();
   $('#trashrow').innerHTML = `<div class="f trashlink ${filter === 'trash' ? 'on' : ''}" data-filter="trash" title="Deleted items are kept for ${TRASH_DAYS} days (press 8)">🗑 Trash <small>${db.trash.length || ''}</small></div>`;
   try { $('#trashrow').insertAdjacentHTML('afterbegin', reviewRailHtml()); } catch {}
@@ -3593,7 +3608,7 @@ function entryHtml(e, withNb){
   if(i.type === 'note'){                                          // a page: the title across the whole row, its date and time on the line below
     const when = sortMode === 'date' && dateField !== 'page' && i.created ? 'Created ' + (() => { const c = new Date(i.created); return fmtDay(dstr(c)) + ', ' + fmtTime(pad(c.getHours()) + ':' + pad(c.getMinutes())); })() : pageWhen(i);
     return `<div draggable="true" data-nbdrop="${esc(nbKey(i))}" class="it noterow ${onRow ? 'on' : ''}" data-id="${i.id}">
-      <div><b>${i.pinAll ? '📍 ' : i.pinned ? '📌 ' : ''}${i.shared && i.shared.on ? '⇪ ' : ''}${pendingOf(i) ? '💬 ' : ''}${catDot(i.category)}${esc(i.title || 'Untitled')}</b><small class="when">${esc(when)}${withNb && nbById(nbKey(i)) ? ' · ' + esc(nbById(nbKey(i)).name) : ''}</small></div></div>`;
+      <div><b>${i.pinAll ? '📍 ' : i.pinned ? '📌 ' : ''}${i.locked ? '🔒 ' : ''}${i.enc ? '🔑 ' : ''}${i.hidden ? '🙈 ' : ''}${i.shared && i.shared.on ? '⇪ ' : ''}${pendingOf(i) ? '💬 ' : ''}${catDot(i.category)}${esc(i.title || 'Untitled')}</b><small class="when">${esc(when)}${withNb && nbById(nbKey(i)) ? ' · ' + esc(nbById(nbKey(i)).name) : ''}</small></div></div>`;
   }
   return `<div ${i.type === 'note' ? `draggable="true" data-nbdrop="${esc(nbKey(i))}" ` : ''}class="it ${onRow?'on':''} ${i.type==='task'&&i.done?'done':''} ${openT && dd && i.type === 'task' && dd < todayStr() ? 'late' : openT && dd === todayStr() ? 'todayrow' : ''}" data-id="${i.id}">
       <span class="ic">${i.type==='task' ? `<input type="checkbox" class="lc" ${i.done?'checked':''} aria-label="Done">` : isMeeting(i) ? '◷' : '✎'}</span>
@@ -3615,7 +3630,7 @@ function renderList(){
     if(searching) html = v.map(e => entryHtml(e, true)).join('');
     else if(!nbView){
       html = pinHtml + (pins.length ? '<div class="pinhead">Notebooks</div>' : '') + db.notebooks.map(nb => {
-        const pages = notebookPages(nb.id).filter(pg => !(SHEETS_APART && pg.sheet)), last = pages.reduce((mx, pg) => (pg.updated || '') > mx ? pg.updated : mx, '');
+        const pages = notebookPages(nb.id).filter(pg => !(SHEETS_APART && pg.sheet) && (showHidden || !pg.hidden)), last = pages.reduce((mx, pg) => (pg.updated || '') > mx ? pg.updated : mx, '');
         return `<div class="nbgh big" data-nbfold="${esc(nb.id)}" data-nbdrop="${esc(nb.id)}" data-nbmenu="${esc(nb.id)}" draggable="true" title="Click to open. Drag to reorder." style="--nbc:${esc(nb.color)}"><div class="nbtxt"><b>${esc(nb.name)}${nb.shared && nb.shared.on ? ` <span title="Shared to a folder${shareState === 'paused' ? ' (paused: the browser needs you to allow the folder again)' : ''}" style="color:var(--accent);font-weight:400">⇪${shareState === 'paused' ? ' paused' : ''}</span>` : ''}</b><small>${pages.length} page${pages.length === 1 ? '' : 's'}${last ? ' · edited ' + esc(fmtDay(dstr(new Date(last)))) : ''}</small></div><span class="nbgo">›</span></div>`;
       }).join('');
     } else {
@@ -3670,6 +3685,7 @@ function allRaid(){                                           // risks, issues a
   const out = [];
   for(const it of db.items){
     if(it.type === 'task' && it.raid) out.push({key:it.id, kind:'task', item:it, text:it.title, due:it.due, time:it.time, repeat:null, note:it.body, cat:it.category, own:it.category, done:it.done, assignee:it.assignee || '', raid:it.raid});
+    if(it.hidden) continue;
     for(const c of it.checklist) if(c.raid) out.push({key:c.id, kind:'ck', item:it, ck:c, text:c.text, due:c.due, time:c.time, repeat:null, note:c.note, cat:c.cat || it.category, own:c.cat, done:c.done, assignee:c.assignee || '', raid:c.raid});
   }
   return out;
@@ -3680,6 +3696,7 @@ function allActions(){
   const out = [];
   for(const it of db.items){
     if(it.type === 'task' && !it.raid) out.push({key:it.id, kind:'task', item:it, text:it.title, due:it.due, time:it.time, repeat:it.repeat, note:it.body, cat:it.category, own:it.category, done:it.done, assignee:it.assignee || ''});
+    if(it.hidden) continue;          // the actions of a hidden note are hidden with it
     for(const c of it.checklist) if(!c.raid) out.push({key:c.id, kind:'ck', item:it, ck:c, text:c.text, due:c.due, time:c.time, repeat:c.repeat, note:c.note, cat:c.cat || it.category, own:c.cat, done:c.done, assignee:c.assignee || ''});
   }
   return out;
@@ -4528,6 +4545,7 @@ function renderDetail(){
   if(filter === 'person'){ renderPerson(); return; }
   const el = $('#detail'), i = byId(selId);
   if(!i){ el.innerHTML = `<div class="welcome"><p style="font-size:18px;margin-bottom:12px">Nothing selected</p><button data-new="task">+ Action</button><button data-new="note">+ Note</button></div>`; return; }
+  if(isSealed(i)){ el.innerHTML = sealedHtml(i); el.dataset.item = i.id; return; }
   const fld = (f, label, type = 'text', extra = '') => `<label>${label} <input type="${type}" data-f="${f}" value="${esc(i[f])}" ${extra}></label>`;
   let meta = '';
   if(i.type === 'task') meta = fld('due', 'Due', 'date') + fld('time', 'Time', 'time') + `<label>Repeat <select data-rp="item">${repeatOptions(i.repeat)}</select></label><label class="chk"><input type="checkbox" data-f="done" ${i.done?'checked':''}> Done</label>`;
@@ -4547,7 +4565,7 @@ function renderDetail(){
   el.innerHTML = `
     ${i.type === 'task' && proposalOf(i) ? propLine(i, i.id) : ''}
     ${replyBanner(i)}
-    <div class="typerow"><div class="type">${i.type === 'task' ? (i.raid ? RAID_META[i.raid].one : 'Action') : 'Note'}</div><span class="typebtns"><button class="stkbtn" data-act="panels" title="Hide the sidebar and the list so the note has the whole window (Ctrl+.)">${panelsHidden() ? '⇥ Show panels' : '⇤ Hide panels'}</button><button class="stkbtn" data-act="focus" title="Hide everything but this page (Ctrl+Shift+F)">⛶ Focus</button>${i.type === 'note' && !i.sheet ? '<button class="stkbtn" data-act="mtg" title="A running clock, the agenda, and fast ACTION: capture for this meeting">◷ Meeting mode</button>' : ''}${i.type === 'note' ? `<button class="stkbtn" data-act="todaypin" title="Keep this note at the top of Today until you take it off. It does not reset each day.">${i.todayPin ? '☀ Pinned to Today' : '☀ Pin to Today'}</button>` : ''}<button class="stkbtn" data-act="sharehtml" title="Save this page as one HTML file to send to someone">🌐 Share as HTML</button>${i.type === 'note' && !i.sheet ? '<button class="stkbtn" data-act="savetpl" title="Keep this note as a template to start new notes from">📄 Save as template</button>' : ''}${i.type === 'note' && !i.sheet && STICKY_OK() ? `<button class="stkbtn" data-act="sticky" title="Open this note in a small window that floats above your other programs">▭ Sticky note</button>` : ''}</span></div>
+    <div class="typerow"><div class="type">${i.type === 'task' ? (i.raid ? RAID_META[i.raid].one : 'Action') : 'Note'}</div><span class="typebtns">${i.type === 'note' ? '<button class="stkbtn" data-act="privacy" title="Lock it, hide it, or protect it with a password">🔒 Privacy</button>' : ''}<button class="stkbtn" data-act="panels" title="Hide the sidebar and the list so the note has the whole window (Ctrl+.)">${panelsHidden() ? '⇥ Show panels' : '⇤ Hide panels'}</button><button class="stkbtn" data-act="focus" title="Hide everything but this page (Ctrl+Shift+F)">⛶ Focus</button>${i.type === 'note' && !i.sheet ? '<button class="stkbtn" data-act="mtg" title="A running clock, the agenda, and fast ACTION: capture for this meeting">◷ Meeting mode</button>' : ''}${i.type === 'note' ? `<button class="stkbtn" data-act="todaypin" title="Keep this note at the top of Today until you take it off. It does not reset each day.">${i.todayPin ? '☀ Pinned to Today' : '☀ Pin to Today'}</button>` : ''}<button class="stkbtn" data-act="sharehtml" title="Save this page as one HTML file to send to someone">🌐 Share as HTML</button>${i.type === 'note' && !i.sheet ? '<button class="stkbtn" data-act="savetpl" title="Keep this note as a template to start new notes from">📄 Save as template</button>' : ''}${i.type === 'note' && !i.sheet && STICKY_OK() ? `<button class="stkbtn" data-act="sticky" title="Open this note in a small window that floats above your other programs">▭ Sticky note</button>` : ''}</span></div>
     <textarea class="title" rows="1" data-f="title" placeholder="Untitled">${esc(i.title)}</textarea>
     <div class="metahead"><a data-act="togglemeta" title="Show or hide date, time, category and the other fields">${metaOff ? '▸' : '▾'} Details</a>${metaOff ? `<small>${esc(metaSummary(i))}</small>` : ''}</div>
     <div class="meta ${metaOff ? 'off' : ''}">${meta}</div>
@@ -4602,9 +4620,81 @@ function renderAll(){
 }
 
 /* ================= actions ================= */
+/* ---- Lock (read-only), Hide (out of the lists) and Password protect (the text is encrypted in the saved file) ----
+   enc = {v, s: salt, iv, ct}: AES-GCM over {body, checklist}, key from the password (PBKDF2). While the file is closed a protected note has an empty body and no action items.
+   After you enter the password the text is in memory (i._k holds the key); toJSON makes every save, snapshot, history entry, cache and copy of the note carry only `enc`. */
+const cleanEnc = e => e && typeof e === 'object' && /^[A-Za-z0-9+\/=]{8,40}$/.test(e.s || '') && /^[A-Za-z0-9+\/=]{8,24}$/.test(e.iv || '') && /^[A-Za-z0-9+\/=]{16,}$/.test(e.ct || '') && String(e.ct).length < 3e6 ? {v:1, s:e.s, iv:e.iv, ct:e.ct} : null;
+let showHidden = false;          // “Show hidden” in the Notes list (not saved)
+const isSealed = i => !!i && !!i.enc && !i._k;
+const b64 = u8 => { let s = ''; for(let k = 0; k < u8.length; k += 8192) s += String.fromCharCode.apply(null, u8.subarray(k, k + 8192)); return btoa(s); };
+const unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+const defHid = (o, k, v) => Object.defineProperty(o, k, {value: v, enumerable: false, writable: true, configurable: true});
+async function pwKey(pw, salt){ const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:250000, hash:'SHA-256'}, km, {name:'AES-GCM', length:256}, false, ['encrypt', 'decrypt']); }
+function attachSeal(i){ defHid(i, 'toJSON', function(){ const o = Object.assign({}, this); o.body = ''; o.checklist = []; return o; }); }
+async function sealItem(i){ if(!i._k || !i.enc) return; const iv = crypto.getRandomValues(new Uint8Array(12)), ct = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv}, i._k, new TextEncoder().encode(JSON.stringify({body:i.body, checklist:i.checklist})))); i.enc = {v:1, s:i.enc.s, iv:b64(iv), ct:b64(ct)}; defHid(i, '_su', i.updated); }
+async function sealDirty(){ const all = db.items.concat((db.trash || []).map(t => t.item).filter(Boolean)); for(const i of all) if(i._k && i._su !== i.updated) await sealItem(i); }
+function askPassword(title, text, again){
+  return new Promise(res => {
+    const d = document.createElement('dialog'); d.className = 'shdlg';
+    d.innerHTML = `<h3>${esc(title)}</h3><div class="shdbody"><p style="margin:0 0 8px;color:var(--mute);font-size:13px">${text}</p><input type="password" class="pw1" autocomplete="off" placeholder="Password" style="width:100%">${again ? '<input type="password" class="pw2" autocomplete="off" placeholder="Type it again" style="width:100%;margin-top:6px">' : ''}</div><p class="shmsg" hidden></p><div class="dfoot"><span></span><span><button class="pri" data-d="ok">OK</button> <button data-d="close">Cancel</button></span></div>`;
+    document.body.appendChild(d); let out = null;
+    const go = () => { const a = d.querySelector('.pw1').value, b = d.querySelector('.pw2'); if(!a){ shMsg(d, 'Type a password.'); return; } if(again){ if(a.length < 4){ shMsg(d, 'Use at least 4 characters.'); return; } if(a !== b.value){ shMsg(d, 'The two do not match.'); return; } } out = a; d.close(); };
+    d.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if(!b) return; if(b.dataset.d === 'ok') go(); else d.close(); });
+    d.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); go(); } });
+    d.addEventListener('close', () => { d.remove(); res(out); });
+    d.showModal(); d.querySelector('.pw1').focus();
+  });
+}
+async function unlockNote(i){
+  if(!i.enc || i._k) return true;
+  const pw = await askPassword('Open “' + (i.title || 'Untitled') + '”', 'Enter the password for this note.'); if(pw === null) return false;
+  try {
+    const key = await pwKey(pw, unb64(i.enc.s)), pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(i.enc.iv)}, key, unb64(i.enc.ct)), o = JSON.parse(new TextDecoder().decode(pt));
+    const n = normalize({bodyFormat:'html', items:[Object.assign(JSON.parse(JSON.stringify(i)), {body: typeof o.body === 'string' ? o.body : '', checklist: Array.isArray(o.checklist) ? o.checklist : []})]}).items[0];
+    i.body = n.body; i.checklist = n.checklist; defHid(i, '_k', key); defHid(i, '_su', i.updated); attachSeal(i); healIds(db);
+    renderAll(); return true;
+  } catch { toast('That password did not open the note.'); return false; }
+}
+async function protectNote(i){
+  if(i.enc || i.sheet || i.type !== 'note') return;
+  if(!window.crypto || !crypto.subtle){ toast('This browser cannot encrypt here.'); return; }
+  const pw = await askPassword('Password protect this note', 'The text of the note and its action items are scrambled in your saved file and can only be read with this password. <b>If you forget it, nothing can bring the text back.</b> Earlier copies kept by the app (Earlier versions, the change history, backups you made) may still hold the old, readable text.', true); if(pw === null) return;
+  const salt = crypto.getRandomValues(new Uint8Array(16)); i.enc = {v:1, s:b64(salt), iv:'AAAAAAAAAAAAAAAA', ct:'AAAAAAAAAAAAAAAA'}; defHid(i, '_k', await pwKey(pw, salt)); attachSeal(i);
+  i.updated = now(); await sealItem(i); touch(); renderAll();
+  toast('Protected. It stays open until you close the app or choose “Close it now” in Privacy.');
+}
+async function sealNow(i){ if(!i._k) return; await sealItem(i); i.body = ''; i.checklist = []; delete i._k; delete i._su; delete i.toJSON; touch(); renderAll(); }
+async function changePw(i){
+  if(!i._k) return; const pw = await askPassword('New password', 'Choose the new password for this note.', true); if(pw === null) return;
+  const salt = crypto.getRandomValues(new Uint8Array(16)); i.enc = Object.assign({}, i.enc, {s:b64(salt)}); defHid(i, '_k', await pwKey(pw, salt)); i.updated = now(); await sealItem(i); touch(); renderAll(); toast('Password changed.');
+}
+function removePw(i){ if(!i._k) return; if(!confirm('Remove the password? The note will be saved as ordinary readable text again.')) return; i.enc = null; delete i._k; delete i._su; delete i.toJSON; i.updated = now(); touch(); renderAll(); toast('The password is removed.'); }
+function setLocked(i, v){ i.locked = !!v; i.updated = now(); touch(); renderAll(); toast(v ? 'Locked: read-only until you unlock it (Privacy menu).' : 'Unlocked.'); }
+function setHidden(i, v){
+  i.hidden = !!v; i.updated = now(); touch(); if(v && !showHidden) fixSelection(); renderAll();
+  toast(v ? 'Hidden from the lists, search, Today and the Actions page. Use “Show hidden” in Notes to see it again.' : 'No longer hidden.', () => { i.hidden = !v; i.updated = now(); touch(); renderAll(); });
+}
+function privacyItems(i){
+  const m = [{l: i.locked ? 'Unlock (allow editing)' : 'Lock (make read-only)', ic: i.locked ? '🔓' : '🔒', fn: () => setLocked(i, !i.locked)}, {l: i.hidden ? 'Stop hiding it' : 'Hide from lists', ic: i.hidden ? '👁' : '🙈', fn: () => setHidden(i, !i.hidden)}];
+  if(i.type === 'note' && !i.sheet){
+    if(!i.enc) m.push({l:'Password protect…', ic:'🔑', fn: () => protectNote(i)});
+    else if(!i._k) m.push({l:'Enter the password…', ic:'🔑', fn: () => unlockNote(i)});
+    else m.push({l:'Close it now (ask for the password again)', ic:'🔑', fn: () => sealNow(i)}, {l:'Change the password…', ic:'🔑', fn: () => changePw(i)}, {l:'Remove the password…', ic:'🔓', fn: () => removePw(i)});
+  }
+  return m;
+}
+const lockMsg = () => toast('This note is locked (read-only). Open the Privacy menu to unlock it.');
+function lockUi(i){                                         // a locked note shows but cannot be changed
+  const d = $('#detail'); if(!i || !i.locked || d.dataset.item !== i.id) return;
+  d.querySelectorAll('.rt, .anote, .cknote').forEach(x => { if(x.getAttribute('contenteditable') !== 'false') x.setAttribute('contenteditable', 'false'); });
+  d.querySelectorAll('input, textarea, select').forEach(x => { if(x.closest('.typerow, .lockbar')) return; if(x.tagName === 'SELECT' || ['date', 'time', 'checkbox'].includes(x.type)) x.disabled = true; else x.readOnly = true; });
+  if(!d.querySelector('.lockbar')) d.insertAdjacentHTML('afterbegin', '<div class="lockbar">🔒 This note is locked (read-only). <button data-act="privacy">Unlock…</button></div>');
+}
+new MutationObserver(() => { try { lockUi(byId($('#detail').dataset.item)); } catch {} }).observe(document.getElementById('detail'), {childList:true, subtree:true});
+const sealedHtml = i => `<div class="typerow"><div class="type">Note</div><span class="typebtns"><button class="stkbtn" data-act="privacy">🔒 Privacy</button></span></div><h1 class="ptitle">🔑 ${esc(i.title || 'Untitled')}</h1><p class="psub">This note is password protected. Its text and action items are scrambled in your saved file.</p><div class="setbtns"><button class="pri" data-act="unlocknote">Enter the password…</button></div>`;
 function edited(i){ i.updated = now(); touch(); renderList(); renderRail(); if(stickyId && stickyId === i.id) stickyPull(); try { histNote(i); } catch {} if(stickyWin) floatSoon(); }
 function parseTags(s){ return [...new Set(s.split(/[,\s]+/).map(t => t.replace(/^#/, '').toLowerCase()).filter(Boolean))]; }
-const isEmptyItem = i => !i.title.trim() && isBlank(i.body) && !i.checklist.some(c => c.text.trim() || !isBlank(c.note)) && !i.tags.length && !i.attendees && !i.assignee
+const isEmptyItem = i => !i.enc && !i.title.trim() && isBlank(i.body) && !i.checklist.some(c => c.text.trim() || !isBlank(c.note)) && !i.tags.length && !i.attendees && !i.assignee
   && !(i.type === 'task' ? (i.due || i.time) : (!i.autoDt && (i.date || i.time))) && !(i.replies || []).length && !(i.shared && i.shared.on) && !i.pinned && !shHas(i.sheet);
 function dropEmptyNew(){                                  // a new note or action you left without typing anything is not kept
   const gone = db.items.filter(i => i.id !== selId && isEmptyItem(i));
@@ -4963,6 +5053,7 @@ function feedItems(f){
   const entry = (o, it, isCk) => ({id:isCk ? o.id : it.id, type:raidWire(isCk ? o.raid : it.raid) || 'action', text:isCk ? o.text : it.title, done:!!o.done, ...(o.done && o.doneAt ? {doneAt:o.doneAt, doneBy:o.doneBy || ''} : {}), due:o.due || '', time:o.time || '', details:htmlToPlain(isCk ? o.note : it.body).slice(0, 600), inNote:isCk,
     ...(isCk && f.titles ? {noteTitle:it.title} : {}), ...(isCk && it.shared && it.shared.on && (it.shared.with || []).some(w => w.toLowerCase() === want) ? {page:{id:it.id, title:it.title, file:shareFileName(it)}} : {}), proposal:lastProposalFor(isCk ? o.id : it.id)});
   for(const it of db.items){
+    if(it.enc || it.hidden) continue;          // protected and hidden notes are never written to a feed
     if(it.type === 'task' && (it.assignee || '').toLowerCase() === want && it.title.trim() && (!it.done || Date.parse(it.updated) > cutoff)) out.push(entry(it, it, false));
     for(const c of it.checklist) if((c.assignee || '').toLowerCase() === want && c.text.trim() && (!c.done || Date.parse(it.updated) > cutoff)) out.push(entry(c, it, true));
   }
@@ -5153,7 +5244,7 @@ const nbShareDirName = nb => { const base = (nb.name || 'notebook').replace(/[^\
 const shareNbWritten = new Map();                          // page id → what was last written into its notebook folder
 async function writeSharedNotebook(nb, sub, force){
   const dirName = nbShareDirName(nb), dir = await sub.getDirectoryHandle(dirName, {create:true});
-  const pages = notebookPages(nb.id), wanted = new Set(), oldFiles = new Set(nb.shared.files || []);
+  const pages = notebookPages(nb.id).filter(p => !p.enc && !p.hidden), wanted = new Set(), oldFiles = new Set(nb.shared.files || []);
   let changed = force || nb.shared.dir !== dirName;
   for(const i of pages){
     const name = shareFileName(i), key = shareStamp(i) + '|' + dirName; wanted.add(name);
@@ -5170,7 +5261,7 @@ async function writeSharedNotebook(nb, sub, force){
   nb.shared.dir = dirName; nb.shared.files = [...wanted]; nb.shared.last = now();
 }
 async function runShareWrites(force, only){                 // only: a person's key, to write just that person's feed (Write now, Keep a feed)
-  let pages = db.items.filter(i => i.shared && i.shared.on && (force || shareWritten.get(i.id) !== shareStamp(i))), nbs = db.notebooks.filter(n => n.shared && n.shared.on), feeds = (db.feeds || []).filter(f => f.on);
+  let pages = db.items.filter(i => i.shared && i.shared.on && !i.enc && !i.hidden && (force || shareWritten.get(i.id) !== shareStamp(i))), nbs = db.notebooks.filter(n => n.shared && n.shared.on), feeds = (db.feeds || []).filter(f => f.on);
   if(only){ pages = []; nbs = []; feeds = feeds.filter(f => personKey(f.person) === only); }
   if(!pages.length && !nbs.length && !feeds.length) return;
   await personDirsReady;
@@ -5214,7 +5305,7 @@ function renderShareBadge(){
   renderList();
 }
 let shareDlgItem = '';
-function startSharing(i){ openShareDlg(i); }
+function startSharing(i){ if(i.enc || i.hidden){ toast('Protected and hidden notes are never shared.'); return; } openShareDlg(i); }
 function renderShareRows(checked){
   const has = new Set(checked.map(personKey));
   $('#sharepeople').innerHTML = db.people.length ? db.people.slice().sort((a, b) => a.localeCompare(b)).map(n => { const h = personDirs.get(personKey(n));
@@ -5249,6 +5340,7 @@ async function stopSharing(i, deleteFile){
   renderAll(); toast(deleteFile ? 'Stopped sharing and removed the files.' : 'Stopped sharing. The last files were left in the folders.');
 }
 function sharePageAction(i, x, y){
+  if(i.enc || i.hidden){ toast('Protected and hidden notes are never shared.'); return; }
   if(!i.shared || !i.shared.on){ startSharing(i); return; }
   const r = $('#sharebtn') ? $('#sharebtn').getBoundingClientRect() : {left:x || 200, bottom:y || 200};
   openMenu(r.left, r.bottom + 4, [
@@ -5483,6 +5575,7 @@ function moveNotebookBy(id, dir){
   [db.notebooks[k], db.notebooks[t]] = [db.notebooks[t], db.notebooks[k]]; touch(); if($('#nbdlg').open) renderNbDlg(); renderAll();
 }
 function moveNote(i, id){
+  if(i.locked){ lockMsg(); return; }
   const nb = nbById(id); if(!nb || nbKey(i) === id) return;
   const prev = nbKey(i), prevCat = i.category; i.notebook = id; if(!i.category && catById(nb.category)) i.category = nb.category; i.updated = now(); lastNb = id; nbFold.delete(id); saveUi(); touch(); fixSelection(); renderAll();
   toast(`Moved “${i.title || 'Untitled'}” to ${nb.name}.`, () => { i.notebook = prev; i.category = prevCat; i.updated = now(); touch(); renderAll(); });
@@ -5518,7 +5611,8 @@ function dupCk(i, c){
   i.checklist.splice(i.checklist.indexOf(c) + 1, 0, n); i.updated = now(); touch(); renderAll();
   toast(`Duplicated the action.`, () => { i.checklist = i.checklist.filter(x => x !== n); i.updated = now(); touch(); renderAll(); });
 }
-function deleteItemUndo(i){                               // no confirm box: it goes to the Trash, and the toast can put it straight back
+function deleteItemUndo(i){
+  if(i.locked){ lockMsg(); return; }                               // no confirm box: it goes to the Trash, and the toast can put it straight back
   const at = db.items.indexOf(i), v = visible(), vi = v.findIndex(x => x === i), links = db.plan.filter(b => b.link && b.link.item === i.id).map(b => [b, b.link]);
   const entry = {item:i, deleted:now()};
   db.items = db.items.filter(x => x !== i); db.trash.unshift(entry); links.forEach(([b]) => { b.link = null; });
@@ -5546,6 +5640,7 @@ function menuForObj(i, c, openFn){
     if(i.type === 'note' && !i.pinAll) m.push({l:'Pin everywhere', ic:'📍', fn: () => setPin(i, 'all')});
   }
   m.push({sep:1}, {l: c ? 'Duplicate action' : 'Duplicate', ic: '⧉', fn: () => c ? dupCk(i, c) : dupItem(i)}, {l: c ? 'Copy action as text' : 'Copy as text', ic: '⎘', fn: () => copyText(c ? ckAsText(c, i) : itemAsText(i))});
+  if(!c && i.type === 'note') m.push({sep:1}, {hd:'Privacy'}, ...privacyItems(i));
   if(!c) m.push({hd:'Export'}, ...exportEntries(i), {l: i.shared && i.shared.on ? 'Sharing options…' : 'Share to a folder…', ic:'⇪', fn: () => sharePageAction(i, innerWidth / 2, innerHeight / 3)});
   if(isTask){
     const cur2 = (c ? c.raid : i.raid) || 'action', setType = k => { const v = k === 'action' ? '' : k; if(c){ c.raid = v; c.src = ''; } else i.raid = v; edited(i); refreshViews(); };
@@ -7814,7 +7909,7 @@ function shGrew(i){                                        // a quiet warning at
   const s = i.sheet; if((s.r >= SH_MAX_R * .8 || s.c >= SH_MAX_C * .8) && !shWarned.has(i.id)){ shWarned.add(i.id); toast(`This sheet is getting big (${s.r.toLocaleString()} of ${SH_MAX_R.toLocaleString()} rows, ${s.c} of ${SH_MAX_C} columns). At the limit it stops growing. For bigger tables, use Excel.`); }
 }
 function shDo(i, fn, o){                                   // every change goes through here: remembered for Undo, saved, and drawn
-  if(MOBILE || !i || !i.sheet) return false;
+  if(MOBILE || !i || !i.sheet) return false; if(i.locked){ lockMsg(); return false; }
   const s = i.sheet, before = JSON.stringify(s), rb = s.r, cb = s.c;
   if(fn(s) === false) return false;
   shFit(s);
@@ -7861,7 +7956,7 @@ function shMove(i, dr, dc){
 function shExtend(i, dr, dc){ const sel = shSelOf(i); shSetSel(i, sel.ar, sel.ac, sel.er + dr, sel.ec + dc); shScrollTo(Math.max(0, Math.min(sel.er, i.sheet.r - 1)), Math.max(0, Math.min(sel.ec, i.sheet.c - 1))); }
 /* ---- typing into a cell ---- */
 function shStartEdit(i, r, c, init){
-  if(MOBILE) return; if(shEdit) shEndEdit(true);
+  if(MOBILE) return; if(i.locked){ lockMsg(); return; } if(shEdit) shEndEdit(true);
   const td = shTd(r, c); if(!td) return;
   const raw = i.sheet.cells[shKey(r, c)] || '';
   td.classList.add('ed'); td.innerHTML = '<input class="shin" spellcheck="false" autocomplete="off">';
@@ -8922,7 +9017,7 @@ function stickyMain(j, force){                                                  
   if(t && t.value !== j.title) t.value = j.title;
 }
 function stickyWrite(what){
-  const j = byId(stickyId); if(!j || j.type !== 'note' || j.sheet){ floatNoNote(); return; }
+  const j = byId(stickyId); if(!j || j.type !== 'note' || j.sheet){ floatNoNote(); return; } if(j.locked || isSealed(j)) return;
   const d = stickyWin.document, ed = d.querySelector('.stkr'), ti = d.querySelector('.stkt');
   if(what === 'title'){ j.title = ti.value.replace(/\s*\n\s*/g, ' '); floatTitle(); }
   else { j.body = cleanHtml(ed.innerHTML); ed.toggleAttribute('data-empty', isBlank(j.body)); }
@@ -8958,7 +9053,7 @@ function lpUpdate(ed){
   const n = sel.anchorNode; if(!n || n.nodeType !== 3 || !ed.contains(n)) return lpClose();
   const m = /\[\[([^\[\]]{0,40})$/.exec(n.nodeValue.slice(0, sel.anchorOffset)); if(!m) return lpClose();
   const q = m[1].toLowerCase(), self = $('#detail').dataset.item, ttl = x => (x.title || 'Untitled');
-  const items = db.items.filter(x => x.id !== self && ttl(x).toLowerCase().includes(q))
+  const items = db.items.filter(x => x.id !== self && !x.hidden && ttl(x).toLowerCase().includes(q))
     .sort((a, b) => (ttl(a).toLowerCase().startsWith(q) ? 0 : 1) - (ttl(b).toLowerCase().startsWith(q) ? 0 : 1) || String(b.updated || '').localeCompare(String(a.updated || ''))).slice(0, 8);
   const keep = lpick && lpick.ed === ed ? Math.min(lpick.at, Math.max(0, items.length - 1)) : 0;
   lpick = {ed, node: n, items, at: keep};
@@ -9090,7 +9185,7 @@ setInterval(() => { try { backupMaybe(); } catch {} }, 30 * 60 * 1000);
 
 /* ---- pin a note to Today ---- */
 function pinnedNotesHtml(){
-  const q = pageQ.trim().toLowerCase(), list = db.items.filter(i => i.type === 'note' && i.todayPin).filter(i => !q || ((i.title || '') + ' ' + htmlText(i.body || '')).toLowerCase().includes(q));
+  const q = pageQ.trim().toLowerCase(), list = db.items.filter(i => i.type === 'note' && i.todayPin && (showHidden || !i.hidden)).filter(i => !q || ((i.title || '') + ' ' + htmlText(i.body || '')).toLowerCase().includes(q));
   if(!list.length) return '';
   return `<h4 class="gh">Pinned notes <small>${list.length}</small></h4>` + list.map(i => {
     const txt = i.sheet ? shSummary(i.sheet) : htmlText(i.body || '').replace(/\s+/g, ' ').trim().slice(0, 170);
@@ -9201,7 +9296,7 @@ document.addEventListener('change', e => { if(e.target && e.target.id === 'stale
 /* ---- process the Inbox: one unfiled note at a time ---- */
 const inboxIdQuiet = () => { const nb = db.notebooks.find(n => n.id === 'inbox' || n.name.trim().toLowerCase() === 'inbox'); return nb ? nb.id : ''; };
 let procSkip = new Set(), procDoneN = 0;
-function procQueue(){ const id = inboxIdQuiet(); return id ? db.items.filter(i => i.type === 'note' && i.notebook === id && !isEmptyItem(i)) : []; }
+function procQueue(){ const id = inboxIdQuiet(); return id ? db.items.filter(i => i.type === 'note' && i.notebook === id && !i.hidden && !isEmptyItem(i)) : []; }
 function renderProcInbox(){
   const all = procQueue(), left = all.filter(i => !procSkip.has(i.id)), i = left[0], total = procDoneN + all.length;
   const head = `<div class="type">Review</div><h1 class="ptitle">Process my Inbox</h1><a class="backnote" data-act="procback">‹ Back to the Inbox</a>`;
@@ -9993,6 +10088,9 @@ document.addEventListener('click', e => {
     else if(act === 'tlskip') skipOccurrence(); else if(act === 'tlopen') openLinkedFromBlock(); else if(act === 'tlunlink'){ tlEdit.b.link = null; renderTlDlg(); }
     else if(act === 'resetfilters'){ chipsOff[chipView()] = []; listCat = ''; datedOnly = false; hideDone = false; saveUi(); fixSelection(); renderList(); renderDetail(); }
     else if(act === 'refresh') refreshAll();
+    else if(act === 'privacy'){ const i = byId($('#detail').dataset.item || selId); if(i){ const r = a.getBoundingClientRect(); openMenu(r.left, r.bottom + 4, [{hd:'Privacy'}, ...privacyItems(i)], null); } }
+    else if(act === 'unlocknote'){ const i = byId($('#detail').dataset.item || selId); if(i) unlockNote(i); }
+    else if(act === 'showhidden'){ showHidden = !showHidden; fixSelection(); renderAll(); }
     else if(act === 'togglemeta'){ metaOff = !metaOff; saveUi(); renderDetail(); }
     else if(act === 'snaps') openSnaps(); else if(act === 'snapclose') $('#snapdlg').close();
     else if(act === 'snappick'){ snapSel = +a.dataset.i; renderSnaps(); }
@@ -10531,7 +10629,7 @@ if(MOBILE){          // these run on window (capture), so they get every event b
 }
 (MOBILE ? mobInit : init)();
 </script>
-<script>window.NB_BUILD = '20261130115004';</script>
+<script>window.NB_BUILD = '20261130120005';</script>
 <script>if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>
