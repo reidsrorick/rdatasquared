@@ -1,4 +1,13 @@
-{"version":"1.73.0","build":"20261124111842","changelog":[
+{"version":"1.73.1","build":"20261130115004","changelog":[
+ {
+  "v": "1.73.1",
+  "title": "Capital on Enter, cleaner paste, Enter after Tab",
+  "items": [
+   "The capital letter at the start of a line now also happens when you press Enter: finish a line, press Enter, and its first word is capitalised (even a one-word line). Titles and the add boxes (Quick add, Actions, Today, People) capitalise the first word when you press Enter to save.",
+   "Pasting into a note no longer brings along the background highlight or text colour of the page you copied from. Text copied from one of your own notes keeps its highlights and colours.",
+   "Spreadsheet: after typing across a row with Tab, Enter goes to the next row in the column where you started, like Excel. Enter on its own still moves straight down."
+  ]
+ },
  {
   "v": "1.73.0",
   "title": "Choose the notebook on import, snooze answers, history",

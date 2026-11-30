@@ -1206,8 +1206,17 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 const MOBILE = /[?&]mobile=1\b/.test(location.search) || (!(typeof window.showOpenFilePicker === 'function' && typeof window.showSaveFilePicker === 'function') && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform))));
 if(MOBILE) document.body.classList.add('mobile');
 const SHEETS_APART = !MOBILE;                              // spreadsheets have their own section (the phone copy has no such section, so there they stay in Notes)
-const APP_VERSION = '1.73.0';
+const APP_VERSION = '1.73.1';
 const CHANGELOG = /*CL*/[
+ {
+  "v": "1.73.1",
+  "title": "Capital on Enter, cleaner paste, Enter after Tab",
+  "items": [
+   "The capital letter at the start of a line now also happens when you press Enter: finish a line, press Enter, and its first word is capitalised (even a one-word line). Titles and the add boxes (Quick add, Actions, Today, People) capitalise the first word when you press Enter to save.",
+   "Pasting into a note no longer brings along the background highlight or text colour of the page you copied from. Text copied from one of your own notes keeps its highlights and colours.",
+   "Spreadsheet: after typing across a row with Tab, Enter goes to the next row in the column where you started, like Excel. Enter on its own still moves straight down."
+  ]
+ },
  {
   "v": "1.73.0",
   "title": "Choose the notebook on import, snooze answers, history",
@@ -2316,7 +2325,7 @@ function hlClass(bg){                                       // which of our high
   let best = '', bd = 1e9; for(const [k, c] of Object.entries(HL_COLORS)){ const d = (c[0] - rgb[0]) ** 2 + (c[1] - rgb[1]) ** 2 + (c[2] - rgb[2]) ** 2; if(d < bd){ bd = d; best = k; } }
   return best === 'yellow' ? '' : best;
 }
-function cleanHtml(html){
+function cleanHtml(html, opt){          // opt.fromOutside: text copied from another program or web page: its background and font colours are left behind
   if(!html) return '';
   const doc = new DOMParser().parseFromString('<!doctype html><body>' + html, 'text/html');
   const walk = n => {
@@ -2330,7 +2339,7 @@ function cleanHtml(html){
       return /^(?:https?:|mailto:)/i.test(href) ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${inner}</a>` : inner;
     }
     if(tag === 'FONT'){
-      const z = +n.getAttribute('size'), c = z && z <= 2 ? 'sz-s' : z >= 6 ? 'sz-xl' : z >= 4 ? 'sz-l' : '', fc = fcClass(n.getAttribute('color'));
+      const z = +n.getAttribute('size'), c = z && z <= 2 ? 'sz-s' : z >= 6 ? 'sz-xl' : z >= 4 ? 'sz-l' : '', fc = opt && opt.fromOutside ? '' : fcClass(n.getAttribute('color'));
       let o = inner; if(c) o = `<span class="${c}">${o}</span>`; if(fc) o = `<span class="fc-${fc}">${o}</span>`; return o;
     }       // text size (the browser's own size command makes <font size>)
     if(tag === 'SPAN'){
@@ -2364,7 +2373,7 @@ function cleanHtml(html){
     if(t !== 'u' && /underline/.test(td)) out = `<u>${out}</u>`;
     if(t !== 's' && /line-through/.test(td)) out = `<s>${out}</s>`;
     const bg = st.backgroundColor;
-    if(t !== 'mark' && bg && !/transparent|rgba\(0, ?0, ?0, ?0\)|^white$|rgb\(255, ?255, ?255\)|^#fff(?:fff)?$/i.test(bg)){ const hc = hlClass(bg); out = `<mark${hc ? ` class="h-${hc}"` : ''}>${out}</mark>`; }
+    if(!(opt && opt.fromOutside) && t !== 'mark' && bg && !/transparent|rgba\(0, ?0, ?0, ?0\)|^white$|rgb\(255, ?255, ?255\)|^#fff(?:fff)?$/i.test(bg)){ const hc = hlClass(bg); out = `<mark${hc ? ` class="h-${hc}"` : ''}>${out}</mark>`; }
     return out;
   };
   const out = Array.from(doc.body.childNodes, walk).join('');
@@ -3869,7 +3878,7 @@ function addAction(){
     toast('Type what needs doing first, then press Add.'); return;
   }
   const nt = $('#anotefld'), noteText = nt ? nt.value.trim() : '';
-  const i = {id:uid(), pinned:false, pinAll:false, type:'task', title:t.value.trim(), body:noteText ? plainToHtml(noteText) : '', tags:[], category:$('#acat').value, due:$('#adue').value, date:'', time:'', attendees:'', repeat:null, done:false, checklist:[], created:now(), updated:now(), assignee:''};
+  const i = {id:uid(), pinned:false, pinAll:false, type:'task', title:autoCapOn() ? capLine(t.value.trim()) : t.value.trim(), body:noteText ? plainToHtml(noteText) : '', tags:[], category:$('#acat').value, due:$('#adue').value, date:'', time:'', attendees:'', repeat:null, done:false, checklist:[], created:now(), updated:now(), assignee:''};
   db.items.push(i); autoDate(i, i.title, i, !qaNoDate); qaNoDate = false;
   const hid = [];                                         // don't let a filter hide what was just added
   if(actCat === 'none' ? !!i.category : actCat ? i.category !== actCat : false){ actCat = ''; hid.push('category'); }
@@ -5809,7 +5818,7 @@ function qaSummary(q){
   return [{task:'☐ Action', note:'✎ Note', meeting:'✎ Note'}[q.kind] || (RAID_META[q.kind] ? RAID_META[q.kind].icon + ' ' + RAID_META[q.kind].one : ''),[date ? fmtDay(date) : '', q.time ? fmtTime(q.time) : ''].filter(Boolean).join(' '), q.repeat ? '↻ ' + describeRepeat(q.repeat) : '', q.assignee ? '→ ' + q.assignee : ''].filter(Boolean).join(' · ');
 }
 function quickAdd(raw, who){                    // who: the person whose page you are on, so what you add is theirs
-  const q = qaParse(raw); if(!q.title) return null;
+  const q = qaParse(raw); if(!q.title) return null; if(autoCapOn()) q.title = capLine(q.title);
   let unknownWho = '';
   const i = {id:uid(), pinned:false, pinAll:false, type: q.kind === 'task' || RAID_META[q.kind] ? 'task' : 'note', raid: RAID_META[q.kind] ? q.kind : '', title:q.title, body:'', tags:[], category:'', due:'', date:'', time:'', attendees:'', repeat:null, done:false, checklist:[], created:now(), updated:now()};
   if(q.kind === 'task' || RAID_META[q.kind]){ i.due = q.date; i.time = q.time; i.repeat = RAID_META[q.kind] ? null : q.repeat; if(q.assignee){ const tn = knownName(q.assignee); if(tn) i.assignee = tn; else if(!db.strict){ i.assignee = canonPerson(q.assignee); addPerson(i.assignee); } else unknownWho = q.assignee; } } else { i.date = q.date || (q.kind === 'meeting' ? todayStr() : ''); i.time = q.time; i.notebook = insideNotebook() ? nbView : inboxId(); const qnb = nbById(i.notebook); if(qnb && catById(qnb.category)) i.category = qnb.category; }
@@ -6325,6 +6334,31 @@ document.addEventListener('input', e => {
     const at = lineStart + m[1].length; el.setRangeText(m[2].toUpperCase(), at, at + 1, 'preserve');
   }
 });
+const AC_START = /^([\s\u00a0]*(?:(?:[-*•–—>☐☑☒]|\d{1,3}[.)]|[a-z][.)]|\[[ xX]?\])[\s\u00a0]+)?)([a-z])([a-z']*)(?=[\s\u00a0]|$)/;          // a line that starts with a plain lower-case word
+const capLine = t => { const m = AC_START.exec(t); return m ? t.slice(0, m[1].length) + m[2].toUpperCase() + t.slice(m[1].length + 1) : t; };          // the same line with its first letter capitalised (if it needed it)
+document.addEventListener('input', e => {                    // Enter: the line you just finished gets its capital even if you never pressed Space after the first word
+  if(e.inputType !== 'insertParagraph' || !autoCapOn() || MOBILE) return;
+  const el = e.target; if(!el || !el.isContentEditable || !el.classList.contains('rt')) return;
+  const sel = getSelection(); if(!sel.rangeCount || !sel.isCollapsed) return;
+  let blk = sel.anchorNode; while(blk && blk !== el && !/^(DIV|P|LI|H[1-6]|BLOCKQUOTE)$/.test(blk.nodeName)) blk = blk.parentNode; if(!blk || blk === el) return;
+  const BLK = /^(DIV|P|LI|H[1-6]|BLOCKQUOTE|UL|OL|TABLE|PRE)$/, line = [];          // the line before: a block, or (the very first line of a note) loose text before this block
+  for(let x = blk.previousSibling; x && !(x.nodeType === 1 && BLK.test(x.nodeName)); x = x.previousSibling) line.unshift(x);
+  if(!line.length){ const pb = blk.previousElementSibling; if(!pb || pb.nextSibling !== blk || !/^(DIV|P|LI|H[1-6]|BLOCKQUOTE)$/.test(pb.nodeName) || (pb.closest && pb.closest('pre, code'))) return; line.push(pb); }
+  const texts = []; for(const nd of line){ if(nd.nodeType === 3) texts.push(nd); else if(nd.nodeType === 1){ const w0 = document.createTreeWalker(nd, NodeFilter.SHOW_TEXT); for(let x = w0.nextNode(); x; x = w0.nextNode()) texts.push(x); } }
+  const m = AC_START.exec(texts.map(x => x.nodeValue).join('')); if(!m) return;
+  const want = m[1].length; let seen = 0, tn = null, to = 0;
+  for(const x of texts){ const L = x.nodeValue.length; if(seen + L > want){ tn = x; to = want - seen; break; } seen += L; }
+  if(!tn || tn.nodeValue[to] !== m[2]) return;
+  const keep = sel.getRangeAt(0).cloneRange(), r = document.createRange(); r.setStart(tn, to); r.setEnd(tn, to + 1); sel.removeAllRanges(); sel.addRange(r);
+  let ok = false; try { ok = document.execCommand('insertText', false, m[2].toUpperCase()); } catch {}
+  if(!ok) tn.replaceData(to, 1, m[2].toUpperCase());
+  sel.removeAllRanges(); sel.addRange(keep);
+});
+document.addEventListener('keydown', e => {                  // Enter in a title or an add box: capitalise before it is saved
+  if(e.key !== 'Enter' || e.isComposing || !autoCapOn() || MOBILE) return;
+  const el = e.target; if(!el || el.tagName !== 'TEXTAREA' || !(el.classList.contains('title') || el.classList.contains('qawrap')) || el.readOnly || el.disabled) return;
+  const m = AC_START.exec(el.value); if(!m) return; const at = m[1].length; el.setRangeText(m[2].toUpperCase(), at, at + 1, 'preserve');
+}, true);
 function insertToday(){
   const d = todayStr(), el = document.activeElement;
   const text = !!el && !el.readOnly && !el.disabled && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && /^(text|search|)$/i.test(el.getAttribute('type') || '')) || el.isContentEditable);
@@ -8219,14 +8253,18 @@ $('#detail').addEventListener('focusout', e => {
   if(t.classList.contains('shin') && shEdit && shEdit.inp === t) shEndEdit(true);
   else if(t.classList.contains('shfxin')){ shAcHide(); shPointHide(); setTimeout(() => { const j = shItem(); if(j) shGuideIdle(j); }, 0); const i = shItem(), p = shPos(t.dataset.k || ''); if(i && p && !MOBILE && t.value !== (i.sheet.cells[t.dataset.k] || '')) shCommitCell(i, p.r, p.c, t.value); }          // the cell it was showing when you started typing, even if you clicked another one
 });
+let shTabChain = null;          // {r, c0, next}: Tab went along row r from column c0, so Enter goes to the next row in c0 (Excel does this)
 function shInputKey(e, i){
   const k = e.key; e.stopPropagation();
   const done = (dr, dc) => { e.preventDefault(); shEndEdit(true); shMove(i, dr, dc); shFocus(); };
   const inp = e.target, ac = shAcMatches(inp), formula = inp.value[0] === '=';
   if(ac && k === 'Tab' && !e.shiftKey){ e.preventDefault(); shAcAccept(inp, ac.list[Math.min(shAcIdx, ac.list.length - 1)][0]); return; }
   if(ac && ac.list.length > 1 && (k === 'ArrowDown' || k === 'ArrowUp')){ e.preventDefault(); shAcIdx = (shAcIdx + (k === 'ArrowDown' ? 1 : ac.list.length - 1)) % ac.list.length; shAcShow(inp); return; }
-  if(k === 'Enter') done(e.shiftKey ? -1 : 1, 0);
-  else if(k === 'Tab') done(0, e.shiftKey ? -1 : 1);
+  if(k === 'Enter'){
+    const ed = shEdit, back = !e.shiftKey && ed && shTabChain && shTabChain.r === ed.r && shTabChain.next === ed.c && shTabChain.c0 !== ed.c ? shTabChain.c0 : null; shTabChain = null;
+    if(back !== null){ e.preventDefault(); shEndEdit(true); const sl = shSelOf(i); shMove(i, 1, back - sl.ac); shFocus(); } else done(e.shiftKey ? -1 : 1, 0);
+  }
+  else if(k === 'Tab'){ const ed = shEdit; if(ed){ const same = shTabChain && shTabChain.r === ed.r && shTabChain.next === ed.c; shTabChain = {r: ed.r, c0: same ? shTabChain.c0 : ed.c, next: ed.c + (e.shiftKey ? -1 : 1)}; } done(0, e.shiftKey ? -1 : 1); }
   else if(k === 'Escape'){ if(ac){ e.preventDefault(); shAcHide(); } else { e.preventDefault(); shEndEdit(false); shFocus(); } }
   else if(shEdit && shEdit.entry && !formula && k === 'ArrowDown') done(1, 0);
   else if(shEdit && shEdit.entry && !formula && k === 'ArrowUp') done(-1, 0);
@@ -8241,7 +8279,7 @@ function shGridKey(e, i){
   else if(k === 'ArrowDown') nav(1, 0); else if(k === 'ArrowUp') nav(-1, 0); else if(k === 'ArrowLeft') nav(0, -1); else if(k === 'ArrowRight') nav(0, 1);
   else if(k === 'PageDown') nav(10, 0); else if(k === 'PageUp') nav(-10, 0);
   else if(k === 'Home'){ if(mod){ shSetSel(i, 0, 0, 0, 0); shScrollTo(0, 0); } else { shSetSel(i, sel.ar, 0, sel.ar, 0); shScrollTo(sel.ar, 0); } }
-  else if(k === 'Tab') shMove(i, 0, sh ? -1 : 1);
+  else if(k === 'Tab'){ const same = shTabChain && shTabChain.r === sel.ar && shTabChain.next === sel.ac; shTabChain = {r: sel.ar, c0: same ? shTabChain.c0 : sel.ac, next: sel.ac + (sh ? -1 : 1)}; shMove(i, 0, sh ? -1 : 1); }
   else if(k === 'Enter' || k === 'F2') shStartEdit(i, sel.ar, sel.ac);
   else if(k === 'Delete' || k === 'Backspace') shClearSel(i);
   else if(mod && lk === 'a') shSetSel(i, 0, 0, s.r - 1, s.c - 1);
@@ -10389,7 +10427,8 @@ document.addEventListener('paste', e => {                                       
   const ed = e.target.closest && e.target.closest('.rt'); if(!ed || !e.clipboardData) return;
   e.preventDefault();
   const html = e.clipboardData.getData('text/html');
-  if(html) document.execCommand('insertHTML', false, forEditor(cleanHtml(html))); else document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
+  const ours = /class="[^"]*\b(?:h-(?:green|blue|pink|orange)|fc-[a-z]+)\b/.test(html) || /data-cb=|data-rid=|class="notelink"/.test(html);          // copied from one of your own notes: keep its highlights and colours
+  if(html) document.execCommand('insertHTML', false, forEditor(cleanHtml(html, {fromOutside: !ours}))); else document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
 });
 document.addEventListener('drop', e => { if(e.target.closest && e.target.closest('.rt') && e.dataTransfer && e.dataTransfer.files.length) e.preventDefault(); });
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.rt a'); if(a && (e.ctrlKey || e.metaKey)){ e.preventDefault(); window.open(a.href, '_blank', 'noopener'); } });
@@ -10492,7 +10531,7 @@ if(MOBILE){          // these run on window (capture), so they get every event b
 }
 (MOBILE ? mobInit : init)();
 </script>
-<script>window.NB_BUILD = '20261124111842';</script>
+<script>window.NB_BUILD = '20261130115004';</script>
 <script>if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>
