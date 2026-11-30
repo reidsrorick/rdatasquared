@@ -337,11 +337,13 @@ function moveCategory(name, dir) {
   commit();
 }
 
-function deleteCategory(name) {
+/** Removes a group. Its links move to Uncategorized, or are deleted too when withLinks is true. */
+function deleteCategory(name, withLinks = false) {
   const i = state.categories.findIndex((c) => c.name === name);
   if (i < 0) return;
   state.categories.splice(i, 1);
-  for (const l of state.links) if (l.category === name) l.category = '';
+  if (withLinks) state.links = state.links.filter((l) => l.category !== name);
+  else for (const l of state.links) if (l.category === name) l.category = '';
   commit();
 }
 
@@ -533,11 +535,13 @@ async function resetToDefaults() {
   emit();
 }
 
+/** Start from scratch: no links, no groups, no collapsed-section memory. Saved as the user's own (empty) page. */
 function clearAll() {
   state.categories = [];
   state.links = [];
   state.source = 'local';
   state.changes = 0;
+  if (Object.keys(state.settings.collapsed || {}).length) setSetting({ collapsed: {} });
   persist();
   emit();
 }

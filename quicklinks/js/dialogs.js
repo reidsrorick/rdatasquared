@@ -263,23 +263,77 @@ function renderCats() {
       el('button', {
         type: 'button',
         class: 'act del',
-        'aria-label': `Delete ${c.name}`,
+        title: 'Remove this group but keep its links',
+        'aria-label': `Remove group ${c.name}, keep its links`,
         onclick: async () => {
           const n = counts.get(c.name) || 0;
           const ok = await confirmDialog({
-            title: `Delete “${c.name}”?`,
-            message: n ? `${n} link${n === 1 ? '' : 's'} will move to Uncategorized. The links themselves are kept.` : 'This category is empty.',
-            confirmLabel: 'Delete category',
+            title: `Remove “${c.name}”?`,
+            message: n ? `${n} link${n === 1 ? '' : 's'} will move to Uncategorized. The links themselves are kept.` : 'This group is empty.',
+            confirmLabel: 'Remove group',
             danger: true,
           });
-          if (ok) store.deleteCategory(c.name);
+          if (!ok) return;
+          const snap = store.snapshot();
+          store.deleteCategory(c.name);
           renderCats();
+          toast(`Removed “${c.name}”.`, { action: { label: 'Undo', fn: () => (store.restoreSnapshot(snap), renderCats()) } });
+        },
+      }, icon('folder')),
+      el('button', {
+        type: 'button',
+        class: 'act del',
+        title: 'Delete this group and all its links',
+        'aria-label': `Delete group ${c.name} and its links`,
+        onclick: async () => {
+          const n = counts.get(c.name) || 0;
+          const ok = await confirmDialog({
+            title: `Delete “${c.name}” and its links?`,
+            message: n ? `This permanently removes the group and its ${n} link${n === 1 ? '' : 's'}. You can undo right afterwards.` : 'This group is empty, so only the group is removed.',
+            confirmLabel: n ? `Delete group + ${n} link${n === 1 ? '' : 's'}` : 'Delete group',
+            danger: true,
+          });
+          if (!ok) return;
+          const snap = store.snapshot();
+          store.deleteCategory(c.name, true);
+          renderCats();
+          toast(`Deleted “${c.name}”${n ? ` and ${n} link${n === 1 ? '' : 's'}` : ''}.`, { action: { label: 'Undo', fn: () => (store.restoreSnapshot(snap), renderCats()) } });
         },
       }, icon('trash'))
     );
   });
-  if (!rows.length) rows.push(el('li', { class: 'set-note' }, 'No categories yet — add one below, or just type a new category when you add a link.'));
+  if (!rows.length) rows.push(el('li', { class: 'set-note' }, 'No groups yet — add one below, or just type a new group name when you add a link.'));
   list.replaceChildren(...rows);
+}
+
+/* Shared by Settings and the Groups dialog so both behave identically. */
+async function startFromScratch() {
+  const n = state.links.length;
+  const ok = await confirmDialog({
+    title: 'Start from scratch?',
+    message: `This empties the page: all ${n} link${n === 1 ? '' : 's'} and every group are removed from this browser. Your theme and display settings stay. Export first if you want a copy. You can undo right afterwards.`,
+    confirmLabel: 'Delete everything',
+    danger: true,
+  });
+  if (!ok) return false;
+  const snap = store.snapshot();
+  store.clearAll();
+  toast('Page cleared. Add a group or a link to begin.', { action: { label: 'Undo', fn: () => store.restoreSnapshot(snap) } });
+  return true;
+}
+
+async function resetToStarter() {
+  const ok = await confirmDialog({
+    title: 'Reset to starter links?',
+    message: 'This replaces your links and groups with the default set that ships with the app. You can undo right afterwards.',
+    confirmLabel: 'Reset',
+    danger: true,
+  });
+  if (!ok) return false;
+  const snap = store.snapshot();
+  await store.resetToDefaults();
+  toast('Back to the starter links.', { action: { label: 'Undo', fn: () => store.restoreSnapshot(snap) } });
+  return true;
 }
 
 function openCategories() {
@@ -292,9 +346,15 @@ function wireCategories() {
     e.preventDefault();
     const input = $('#cat-new');
     if (!input.value.trim()) return;
-    if (!store.addCategory(input.value)) toast('That category already exists.', { error: true });
+    if (!store.addCategory(input.value)) toast('That group already exists (or the name is empty).', { error: true });
     else input.value = '';
     renderCats();
+  });
+  $('#cats-scratch').addEventListener('click', async () => {
+    if (await startFromScratch()) $('#dlg-cats').close();
+  });
+  $('#cats-starter').addEventListener('click', async () => {
+    if (await resetToStarter()) $('#dlg-cats').close();
   });
 }
 
@@ -347,34 +407,13 @@ function wireSettings({ onExport, onImport }) {
   });
 
   $('#s-reset').addEventListener('click', async () => {
-    const ok = await confirmDialog({
-      title: 'Reset to starter links?',
-      message: 'This replaces your links with the default set that ships with the app. You can undo right afterwards.',
-      confirmLabel: 'Reset',
-      danger: true,
-    });
-    if (!ok) return;
-    const snap = store.snapshot();
-    await store.resetToDefaults();
-    $('#dlg-settings').close();
-    toast('Back to the starter links.', { action: { label: 'Undo', fn: () => store.restoreSnapshot(snap) } });
+    if (await resetToStarter()) $('#dlg-settings').close();
   });
-
   $('#s-clear').addEventListener('click', async () => {
-    const ok = await confirmDialog({
-      title: 'Delete all your links?',
-      message: `This removes all ${state.links.length} links and categories from this browser. Export first if you want a copy. You can undo right afterwards.`,
-      confirmLabel: 'Delete everything',
-      danger: true,
-    });
-    if (!ok) return;
-    const snap = store.snapshot();
-    store.clearAll();
-    $('#dlg-settings').close();
-    toast('All links deleted.', { action: { label: 'Undo', fn: () => store.restoreSnapshot(snap) } });
+    if (await startFromScratch()) $('#dlg-settings').close();
   });
 }
 
 window.QLH = window.QLH || {};
-QLH.dialogs = { toast, wireDialogs, anyDialogOpen, confirmDialog, chooseImportMode, openLinkDialog, wireLinkDialog, openCategories, wireCategories, openSettings, wireSettings };
+QLH.dialogs = { toast, wireDialogs, anyDialogOpen, confirmDialog, chooseImportMode, openLinkDialog, wireLinkDialog, openCategories, wireCategories, openSettings, wireSettings, startFromScratch, resetToStarter };
 })();

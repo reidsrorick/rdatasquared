@@ -106,6 +106,7 @@ function renderChips() {
   }
   const loose = L.filter((l) => !l.category).length;
   if (loose && state.categories.length) nodes.push(chip(store.UNCATEGORIZED, { key: 'none', count: loose, selected: ui.filter === 'none' }));
+  nodes.push(el('button', { type: 'button', class: 'chip chip-manage', title: 'Add, rename, reorder or delete groups', onclick: () => dlg.openCategories() }, icon('folder'), 'Manage groups'));
   $('#filter-chips').replaceChildren(...nodes);
 }
 
@@ -140,6 +141,8 @@ function renderBanners() {
       el('p', {}, el('strong', {}, 'Welcome! '), 'These are starter links. Import your own JSON or just start adding — your links are saved privately in this browser and nobody else can see them.'),
       el('div', { class: 'btn-row' },
         el('button', { type: 'button', class: 'btn btn-sm btn-primary', onclick: openFilePicker }, 'Import my links'),
+        el('button', { type: 'button', class: 'btn btn-sm', onclick: () => dlg.startFromScratch() }, 'Start from scratch'),
+        el('button', { type: 'button', class: 'btn btn-sm', onclick: () => dlg.openCategories() }, 'Manage groups'),
         el('button', { type: 'button', class: 'btn btn-sm', onclick: () => ((ui.dismissed.starter = true), render()) }, 'Dismiss'))));
   } else if (state.source === 'local' && state.changes >= 5 && !ui.dismissed.backup) {
     nodes.push(el('div', { class: 'banner' },
@@ -257,6 +260,7 @@ function emptyState(title, text, showActions) {
   if (showActions) {
     row.append(
       el('button', { type: 'button', class: 'btn btn-primary', onclick: () => dlg.openLinkDialog() }, icon('plus'), 'Add a link'),
+      el('button', { type: 'button', class: 'btn', onclick: () => dlg.openCategories() }, icon('folder'), 'Add a group'),
       el('button', { type: 'button', class: 'btn', onclick: openFilePicker }, icon('upload'), 'Import file')
     );
   }
@@ -320,6 +324,7 @@ function toggleTheme() {
    ========================================================= */
 function wireEvents() {
   $('#btn-add').addEventListener('click', () => dlg.openLinkDialog());
+  $('#btn-groups').addEventListener('click', dlg.openCategories);
   $('#btn-import').addEventListener('click', openFilePicker);
   $('#btn-export').addEventListener('click', doExport);
   $('#btn-settings').addEventListener('click', dlg.openSettings);

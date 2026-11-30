@@ -171,6 +171,8 @@ main { flex: 1; padding-bottom: 56px; }
 .chip[aria-selected="true"], .chip.active { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
 .chip .swatch { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--muted)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c, var(--muted)) 25%, transparent); }
 .chip .n { font-weight: 600; opacity: .65; font-size: .8rem; }
+.chip-manage { margin-left: auto; border-style: dashed; }
+.chip-manage .ic { width: 14px; height: 14px; }
 .chip-sep { width: 1px; height: 22px; background: var(--border); margin: 0 4px; }
 .tag-chips { margin-top: 10px; }
 .tag-chips .chip { font-size: .8rem; padding: 4px 11px; background: var(--chip); border-color: transparent; }
@@ -369,14 +371,17 @@ main { flex: 1; padding-bottom: 56px; }
 .choice span { color: var(--muted); font-size: .88rem; }
 
 /* Categories dialog */
-.cat-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
-.cat-row { display: flex; align-items: center; gap: 8px; }
+.cat-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.cat-row { display: flex; align-items: center; gap: 4px; }
+.cat-row input[type="color"] { margin-right: 4px; }
+.cat-row .act { flex: none; width: 30px; height: 30px; }
+#dlg-cats .dlg-body { overflow-x: hidden; }
 .cat-row input[type="color"] { flex: none; width: 36px; height: 36px; padding: 2px; border: 1.5px solid var(--border); border-radius: 50%; background: var(--bg); cursor: pointer; }
 .cat-row input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
 .cat-row input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 50%; }
 .cat-row input[type="text"] { flex: 1; min-width: 0; font: inherit; padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); }
 .cat-row input[type="text"]:focus { outline: none; border-color: var(--accent); }
-.cat-row .n { width: 3ch; text-align: right; color: var(--muted); font-size: .85rem; font-weight: 700; }
+.cat-row .n { flex: none; width: 2.2ch; margin: 0 2px; text-align: right; color: var(--muted); font-size: .85rem; font-weight: 700; }
 .cat-add { display: flex; gap: 8px; }
 .cat-add input { flex: 1; }
 
