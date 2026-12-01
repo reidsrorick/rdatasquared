@@ -472,7 +472,7 @@ body.focus .rail,body.focus .list,body.focus #banner,body.focus #status,body.foc
 body.focus .app{grid-template-columns:1fr !important}
 body.focus #detail>:not(.title):not(.rt):not(#sheet):not(.shfx):not(.mtgbar):not(.shhead){display:none !important}
 body.focus .shhead>:not(.title){display:none !important}
-body.focus #detail{max-width:860px;margin:0 auto;width:100%}
+body.focus #detail{max-width:min(2200px,100%);margin:0 auto;width:100%;padding-left:clamp(20px,4vw,90px);padding-right:clamp(20px,4vw,90px)}
 body.focus.focus-sheet #detail{max-width:none}
 body.focus #sheet .shrib,body.focus #sheet .shhint{display:none}
 #focusbar{position:fixed;right:14px;bottom:12px;z-index:80;display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:5px 8px 5px 14px;font-size:12.5px;color:var(--mute);box-shadow:0 2px 10px #0003}
@@ -721,6 +721,7 @@ h4.gh.folded::before{content:"▸"}
 h4.gh[data-gk]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .gh-hid{display:none !important}
 .donewhen{margin-left:8px;color:var(--mute);font-size:12px}
+.cremade{margin-left:8px;color:var(--mute);font-size:12px;white-space:nowrap}
 .railbtns{display:flex;gap:2px}
 .bellbtn{position:relative}
 .bellbtn .bellN{position:absolute;top:-2px;right:-3px;min-width:16px;height:16px;border-radius:99px;background:var(--accent);color:#fff;font:700 10px/16px inherit;text-align:center;padding:0 4px}
@@ -1207,8 +1208,17 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 const MOBILE = /[?&]mobile=1\b/.test(location.search) || (!(typeof window.showOpenFilePicker === 'function' && typeof window.showSaveFilePicker === 'function') && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform))));
 if(MOBILE) document.body.classList.add('mobile');
 const SHEETS_APART = !MOBILE;                              // spreadsheets have their own section (the phone copy has no such section, so there they stay in Notes)
-const APP_VERSION = '1.74.0';
+const APP_VERSION = '1.75.0';
 const CHANGELOG = /*CL*/[
+ {
+  "v": "1.75.0",
+  "title": "Select several blocks in a spreadsheet, wider focus mode, find actions by created date",
+  "items": [
+   "Spreadsheet: hold Ctrl and click cells (or drag blocks, column letters or row numbers) to select several separate blocks at once. Bold, colours, number formats, wrap, Delete and the totals bar then apply to all of them. Ctrl+click a single cell you added to take it out again. Copy, merge, sort, fill and inserting or deleting rows still work on one block, and say so.",
+   "Focus mode now uses almost the whole width of the window instead of a narrow column in the middle.",
+   "Actions: new Created filter (Today, Yesterday, Last 7 days, Last 30 days) and a Group by Date created choice (newest first). Each action shows when it was added. Actions inside notes record their day from now on; older ones count as added when their note was."
+  ]
+ },
  {
   "v": "1.74.0",
   "title": "Lock, hide and password protect a note",
@@ -2860,7 +2870,7 @@ function normalizeBody(d){
     id: i.id || uid(), type: i.type === 'task' ? 'task' : 'note',      // older files had a separate "meeting" type: meetings are now just notes that have a date
     title: i.title || '', body: conv(i.body), tags: Array.isArray(i.tags) ? i.tags : [], category: i.category || '',
     due: i.due || '', date: i.date || '', time: i.time || '', attendees: i.attendees || '', repeat: cleanRepeat(i.repeat),
-    done: !!i.done, doneAt: i.done ? (okIso(i.doneAt) || '') : '', doneBy: i.done ? clipS(i.doneBy, 40).trim() : '', pinned: !!i.pinned, pinAll: !!i.pinned && !!i.pinAll, proposed: cleanProposed(i.proposed), rv: okDate(i.rv), pr: i.pr === 'h' || i.pr === 'l' ? i.pr : '', fl: !!i.fl, snz: okIso(i.snz), psnz: okIso(i.psnz), locked: !!i.locked && i.type !== 'task', hidden: !!i.hidden && i.type !== 'task', enc: i.type === 'task' ? null : cleanEnc(i.enc), fu: okDate(i.fu), todayPin: i.type !== 'task' && !!i.todayPin, shared: i.shared && i.shared.on ? cleanShared(i.shared) : null, notebook: typeof i.notebook === 'string' ? i.notebook : '', sfolder: typeof i.sfolder === 'string' ? i.sfolder : '', assignee: typeof i.assignee === 'string' ? i.assignee.trim() : '', raid: isRaidKind(i.raid) ? i.raid : '', checklist: Array.isArray(i.checklist) ? i.checklist.map(c => ({id:c.id || uid(), text:c.text || '', done:!!c.done, doneAt:c.done ? (okIso(c.doneAt) || '') : '', doneBy:c.done ? clipS(c.doneBy, 40).trim() : '', due:c.due || '', time:c.time || '', cat:c.cat || '', assignee: typeof c.assignee === 'string' ? c.assignee.trim() : '', raid: isRaidKind(c.raid) ? c.raid : '', src: c.src === 'tag' ? 'tag' : '', note:conv(c.note), repeat:cleanRepeat(c.repeat), proposed:cleanProposed(c.proposed), rv: okDate(c.rv), pr: c.pr === 'h' || c.pr === 'l' ? c.pr : '', fl: !!c.fl, snz: okIso(c.snz), psnz: okIso(c.psnz), fu: okDate(c.fu)})) : [],
+    done: !!i.done, doneAt: i.done ? (okIso(i.doneAt) || '') : '', doneBy: i.done ? clipS(i.doneBy, 40).trim() : '', pinned: !!i.pinned, pinAll: !!i.pinned && !!i.pinAll, proposed: cleanProposed(i.proposed), rv: okDate(i.rv), pr: i.pr === 'h' || i.pr === 'l' ? i.pr : '', fl: !!i.fl, snz: okIso(i.snz), psnz: okIso(i.psnz), locked: !!i.locked && i.type !== 'task', hidden: !!i.hidden && i.type !== 'task', enc: i.type === 'task' ? null : cleanEnc(i.enc), fu: okDate(i.fu), todayPin: i.type !== 'task' && !!i.todayPin, shared: i.shared && i.shared.on ? cleanShared(i.shared) : null, notebook: typeof i.notebook === 'string' ? i.notebook : '', sfolder: typeof i.sfolder === 'string' ? i.sfolder : '', assignee: typeof i.assignee === 'string' ? i.assignee.trim() : '', raid: isRaidKind(i.raid) ? i.raid : '', checklist: Array.isArray(i.checklist) ? i.checklist.map(c => ({id:c.id || uid(), text:c.text || '', done:!!c.done, doneAt:c.done ? (okIso(c.doneAt) || '') : '', doneBy:c.done ? clipS(c.doneBy, 40).trim() : '', due:c.due || '', time:c.time || '', cat:c.cat || '', assignee: typeof c.assignee === 'string' ? c.assignee.trim() : '', raid: isRaidKind(c.raid) ? c.raid : '', src: c.src === 'tag' ? 'tag' : '', note:conv(c.note), repeat:cleanRepeat(c.repeat), proposed:cleanProposed(c.proposed), rv: okDate(c.rv), pr: c.pr === 'h' || c.pr === 'l' ? c.pr : '', fl: !!c.fl, snz: okIso(c.snz), psnz: okIso(c.psnz), fu: okDate(c.fu), created: okIso(c.created)})) : [],
     replies: cleanReplies(i.replies), autoDt: i.type === 'note' && !!i.autoDt && !!(i.date || i.time), created: i.created || now(), updated: i.updated || now(), ...(sh ? {sheet: sh} : {})
   }); };          // a spreadsheet note keeps its cells in `sheet` (only notes that are spreadsheets have one)
   d.items = (d.items || []).map(item);
@@ -2910,7 +2920,7 @@ const curNb = () => nbById(nbView) ? nbView : (nbById(lastNb) ? lastNb : db.note
 /* ================= UI state ================= */
 let selCk = '';                    // when you open an action item from the list, which one (so it can be highlighted in its note)
 let selId = null, filter = 'today', search = '', sortMode = 'updated', hideDone = false;
-let actGroup = 'due', actCat = '', actDone = false, actTimer = null, autoDates = true, railOff = false, listOff = false;
+let actGroup = 'due', actCat = '', actCreated = '', actDone = false, actTimer = null, autoDates = true, railOff = false, listOff = false;
 const sheetFold = new Set();
 const pgFold = new Set(); let pgIdle = false;          // sidebar People: which groups are folded, and whether people with nothing open are hidden (kept per computer)
 try { (JSON.parse(localStorage.getItem('notebook-pgfold') || '[]') || []).forEach(k => pgFold.add(k)); pgIdle = localStorage.getItem('notebook-pgidle') === '1'; } catch {}
@@ -2937,9 +2947,9 @@ let tlWork = false, tlCat = '', tlHideDone = false, tlLayer = 'blocks';        /
 let chipsOff = {all:[], note:[]}, listCat = '', datedOnly = false;     // list filter bar: which type chips are switched off (remembered), category, dated-only
 const openTrail = new Set();       // ids of actions whose history of answers is open (not saved)
 const openNotes = new Set();       // ids of actions whose notes box is expanded (not saved)
-try { const u = JSON.parse(localStorage.getItem('notebook-ui') || '{}'); filter = u.filter === 'meeting' || String(u.filter).startsWith('nb:') ? 'note' : (u.filter && u.filter !== 'all' ? u.filter : 'today'); sortMode = ['updated', 'date', 'az', 'za'].includes(u.sort) ? u.sort : 'updated'; hideDone = !!u.hideDone; actGroup = u.actGroup || 'due'; actCat = u.actCat || ''; actDone = !!u.actDone; autoDates = u.autoDates !== false; railOff = !!u.railOff; listOff = !!u.listOff; listCat = u.listCat || ''; datedOnly = !!u.datedOnly; tlWork = !!u.tlWork; tlCat = u.tlCat || ''; tlHideDone = !!u.tlHideDone; tlLayer = ['blocks', 'due', 'both'].includes(u.tlLayer) ? u.tlLayer : 'blocks'; theme = ['light', 'dark'].includes(u.theme) ? u.theme : 'auto'; actPerson = u.actPerson || ''; todayMine = !!u.todayMine; actNb = u.actNb || ''; lastNb = u.lastNb || ''; nbView = typeof u.nbView === 'string' ? u.nbView : ''; lastNoteSel = typeof u.lastNoteSel === 'string' ? u.lastNoteSel : ''; hideCkDone = !!u.hideCkDone; metaOff = !!u.metaOff; dateField = ['updated', 'created', 'page'].includes(u.dateField) ? u.dateField : 'updated'; datePreset = ['today', 'week', 'month', 'thismonth', 'custom'].includes(u.datePreset) ? u.datePreset : ''; dateFrom = /^\d{4}-\d\d-\d\d$/.test(u.dateFrom || '') ? u.dateFrom : ''; dateTo = /^\d{4}-\d\d-\d\d$/.test(u.dateTo || '') ? u.dateTo : ''; (Array.isArray(u.nbFold) ? u.nbFold : []).forEach(x => nbFold.add(x)); (Array.isArray(u.pinFold) ? u.pinFold : []).forEach(x => pinFold.add(x));
+try { const u = JSON.parse(localStorage.getItem('notebook-ui') || '{}'); filter = u.filter === 'meeting' || String(u.filter).startsWith('nb:') ? 'note' : (u.filter && u.filter !== 'all' ? u.filter : 'today'); sortMode = ['updated', 'date', 'az', 'za'].includes(u.sort) ? u.sort : 'updated'; hideDone = !!u.hideDone; actGroup = ['due', 'source', 'category', 'created'].includes(u.actGroup) ? u.actGroup : 'due'; actCat = u.actCat || ''; actCreated = ['today', 'yesterday', 'week', 'month'].includes(u.actCreated) ? u.actCreated : ''; actDone = !!u.actDone; autoDates = u.autoDates !== false; railOff = !!u.railOff; listOff = !!u.listOff; listCat = u.listCat || ''; datedOnly = !!u.datedOnly; tlWork = !!u.tlWork; tlCat = u.tlCat || ''; tlHideDone = !!u.tlHideDone; tlLayer = ['blocks', 'due', 'both'].includes(u.tlLayer) ? u.tlLayer : 'blocks'; theme = ['light', 'dark'].includes(u.theme) ? u.theme : 'auto'; actPerson = u.actPerson || ''; todayMine = !!u.todayMine; actNb = u.actNb || ''; lastNb = u.lastNb || ''; nbView = typeof u.nbView === 'string' ? u.nbView : ''; lastNoteSel = typeof u.lastNoteSel === 'string' ? u.lastNoteSel : ''; hideCkDone = !!u.hideCkDone; metaOff = !!u.metaOff; dateField = ['updated', 'created', 'page'].includes(u.dateField) ? u.dateField : 'updated'; datePreset = ['today', 'week', 'month', 'thismonth', 'custom'].includes(u.datePreset) ? u.datePreset : ''; dateFrom = /^\d{4}-\d\d-\d\d$/.test(u.dateFrom || '') ? u.dateFrom : ''; dateTo = /^\d{4}-\d\d-\d\d$/.test(u.dateTo || '') ? u.dateTo : ''; (Array.isArray(u.nbFold) ? u.nbFold : []).forEach(x => nbFold.add(x)); (Array.isArray(u.pinFold) ? u.pinFold : []).forEach(x => pinFold.add(x));
   if(u.chipsOff){ const ok = a => Array.isArray(a) ? a.filter(k => ['note','action'].includes(k)) : []; chipsOff = {all: ok(u.chipsOff.all), note: ok(u.chipsOff.note)}; } } catch {}
-function saveUi(){ try { localStorage.setItem('notebook-ui', JSON.stringify({filter, sort:sortMode, hideDone, actGroup, actCat, actDone, autoDates, railOff, listOff, chipsOff, listCat, datedOnly, tlWork, tlCat, tlHideDone, tlLayer, theme, actPerson, todayMine, actNb, lastNb, nbView, lastNoteSel, hideCkDone, metaOff, dateField, datePreset, dateFrom, dateTo, nbFold:[...nbFold], pinFold:[...pinFold]})); } catch {} }
+function saveUi(){ try { localStorage.setItem('notebook-ui', JSON.stringify({filter, sort:sortMode, hideDone, actGroup, actCat, actCreated, actDone, autoDates, railOff, listOff, chipsOff, listCat, datedOnly, tlWork, tlCat, tlHideDone, tlLayer, theme, actPerson, todayMine, actNb, lastNb, nbView, lastNoteSel, hideCkDone, metaOff, dateField, datePreset, dateFrom, dateTo, nbFold:[...nbFold], pinFold:[...pinFold]})); } catch {} }
 
 function applyTheme(){ if(theme === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', theme); }
 applyTheme();
@@ -3686,7 +3696,7 @@ function allRaid(){                                           // risks, issues a
   for(const it of db.items){
     if(it.type === 'task' && it.raid) out.push({key:it.id, kind:'task', item:it, text:it.title, due:it.due, time:it.time, repeat:null, note:it.body, cat:it.category, own:it.category, done:it.done, assignee:it.assignee || '', raid:it.raid});
     if(it.hidden) continue;
-    for(const c of it.checklist) if(c.raid) out.push({key:c.id, kind:'ck', item:it, ck:c, text:c.text, due:c.due, time:c.time, repeat:null, note:c.note, cat:c.cat || it.category, own:c.cat, done:c.done, assignee:c.assignee || '', raid:c.raid});
+    for(const c of it.checklist) if(c.raid) out.push({key:c.id, kind:'ck', item:it, ck:c, text:c.text, due:c.due, time:c.time, repeat:null, note:c.note, cat:c.cat || it.category, own:c.cat, done:c.done, assignee:c.assignee || '', raid:c.raid, created:c.created || '', createdGuess:!c.created, noteCreated:it.created || ''});
   }
   return out;
 }
@@ -3695,12 +3705,26 @@ const findEntry = key => allEntries().find(x => x.key === key) || null;
 function allActions(){
   const out = [];
   for(const it of db.items){
-    if(it.type === 'task' && !it.raid) out.push({key:it.id, kind:'task', item:it, text:it.title, due:it.due, time:it.time, repeat:it.repeat, note:it.body, cat:it.category, own:it.category, done:it.done, assignee:it.assignee || ''});
+    if(it.type === 'task' && !it.raid) out.push({key:it.id, kind:'task', item:it, text:it.title, due:it.due, time:it.time, repeat:it.repeat, note:it.body, cat:it.category, own:it.category, done:it.done, assignee:it.assignee || '', created:it.created || ''});
     if(it.hidden) continue;          // the actions of a hidden note are hidden with it
-    for(const c of it.checklist) if(!c.raid) out.push({key:c.id, kind:'ck', item:it, ck:c, text:c.text, due:c.due, time:c.time, repeat:c.repeat, note:c.note, cat:c.cat || it.category, own:c.cat, done:c.done, assignee:c.assignee || ''});
+    for(const c of it.checklist) if(!c.raid) out.push({key:c.id, kind:'ck', item:it, ck:c, text:c.text, due:c.due, time:c.time, repeat:c.repeat, note:c.note, cat:c.cat || it.category, own:c.cat, done:c.done, assignee:c.assignee || '', created:c.created || '', createdGuess:!c.created, noteCreated:it.created || ''});
   }
   return out;
 }
+const createdDay = x => { const t = x.created || x.noteCreated || ''; return t ? dayKey(new Date(t)) : ''; };          // an action in a note from before this feature has no stamp of its own: its note's day
+function dayKey(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function createdPass(x){                                                    // the "Created" filter on Actions and the RAID pages
+  if(!actCreated) return true;
+  const d = createdDay(x); if(!d) return false; const n = dayDiff(d);        // n = days ago, as a negative number
+  return actCreated === 'today' ? n === 0 : actCreated === 'yesterday' ? n === -1 : actCreated === 'week' ? n >= -6 : n >= -29;
+}
+function createdBucket(x){
+  const d = createdDay(x); if(!d) return 'Unknown'; const n = -dayDiff(d);
+  return n <= 0 ? 'Today' : n === 1 ? 'Yesterday' : n <= 6 ? 'Earlier this week' : n <= 13 ? 'Last week' : n <= 29 ? 'Earlier this month' : 'Older';
+}
+const CREATED_ORDER = ['Today', 'Yesterday', 'Earlier this week', 'Last week', 'Earlier this month', 'Older', 'Unknown'];
+const createdText = (x, long) => { const t = createdStamp(x); if(!t) return ''; let d; try { d = new Date(t); } catch { return ''; } if(isNaN(d)) return ''; const day = dayKey(d), n = -dayDiff(day); const w = n <= 0 ? 'today' : n === 1 ? 'yesterday' : d.toLocaleDateString([], {month:'short', day:'numeric', ...(d.getFullYear() !== new Date().getFullYear() ? {year:'numeric'} : {})}); return long ? (x.createdGuess ? 'Added on or after the day its note was made: ' : 'Added ') + d.toLocaleString([], {weekday:'short', month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit'}) : (x.createdGuess ? 'note from ' : 'added ') + w; };
+const createdStamp = x => x.created || x.noteCreated || '';
 function setAction(a, f, v){
   if(a.kind === 'task'){ a.item[{text:'title', due:'due', time:'time', cat:'category', done:'done', note:'body', assignee:'assignee'}[f]] = v; }
   else { a.ck[f] = v; }
@@ -3711,14 +3735,16 @@ function groupActions(list){
   for(const x of list){
     if(actGroup === 'source') add(x.kind === 'task' ? '~standalone' : x.item.id, x.kind === 'task' ? 'Standalone actions' : (x.item.title || 'Untitled'), x);
     else if(actGroup === 'category'){ const c = catById(x.cat); add(c ? c.id : '~none', c ? c.name : 'No category', x); }
+    else if(actGroup === 'created'){ const b = createdBucket(x); add(b, b, x); }
     else { const b = dueBucket(x.due, x.done, true); add(b, b, x); }
   }
   const groups = [...map.values()];
   if(actGroup === 'due') groups.sort((p, q) => BUCKETS.indexOf(p.k) - BUCKETS.indexOf(q.k));
+  else if(actGroup === 'created') groups.sort((p, q) => CREATED_ORDER.indexOf(p.k) - CREATED_ORDER.indexOf(q.k));
   else if(actGroup === 'category'){ const o = db.categories.map(c => c.id), r = k => k === '~none' ? 999 : o.indexOf(k); groups.sort((p, q) => r(p.k) - r(q.k)); }
   else groups.sort((p, q) => p.l.localeCompare(q.l));
   const dk = x => (x.due || '9999') + sortTime(x.time, x.text);
-  groups.forEach(g => g.rows.sort((p, q) => dk(p) < dk(q) ? -1 : dk(p) > dk(q) ? 1 : p.text.localeCompare(q.text)));
+  groups.forEach(g => g.rows.sort(actGroup === 'created' ? (p, q) => createdStamp(q).localeCompare(createdStamp(p)) || p.text.localeCompare(q.text) : (p, q) => dk(p) < dk(q) ? -1 : dk(p) > dk(q) ? 1 : p.text.localeCompare(q.text)));          // by created: newest first
   return groups;
 }
 const whenFmt = iso => iso ? new Date(iso).toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) : '';
@@ -3788,7 +3814,7 @@ function actRow(x){
   const po = x.kind === 'task' ? x.item : x.ck, pp = proposalOf(po);
   return `<div class="act ${x.done?'done':''} ${late ? 'late' : !x.done && x.due === todayStr() ? 'today' : ''} ${pp && pp.kind === 'done' ? 'hasprop' : ''}" data-key="${x.key}">
     <input type="checkbox" data-ax="done" class="${pp && pp.kind === 'done' ? 'pcb' : ''}" ${x.done?'checked':''}>
-    <div class="atext"><textarea class="tx" rows="1" data-ax="text">${esc(x.text)}</textarea><div class="srcline">${x.raid ? raidBadge(x.raid) : ''}<a class="src" data-open="${x.item.id}" title="Open the original">${src}</a><a class="nlink ${isBlank(x.note) ? '' : 'has'}" data-act="anote" data-key="${x.key}">📝 ${isBlank(x.note) ? 'Add note' : 'Notes'}</a><a class="nlink" data-act="flpin" data-key="${x.key}" title="Keep this action in the floating window">⇱ ${po.fl ? 'Pinned' : 'Float'}</a><a class="nlink" data-act="fuset" data-key="${x.key}" title="Pick a day to check back on this. If it is not done by then it shows on Today.">↻ ${po.fu ? 'Change check-back' : 'Check back'}</a><a class="nlink" data-act="snzopen" data-key="${x.key}" title="Hide this for a while">⏰ Snooze</a>${trailOf(x.key).length ? `<a class="nlink" data-act="trail" data-key="${x.key}" title="What was said about this action, and how you answered">💬 History (${trailOf(x.key).length})</a>` : ''}${chipsFor(po, x.key)}${doneText(po) ? `<small class="donewhen">✓ ${esc(doneText(po))}</small>` : ''}</div></div>
+    <div class="atext"><textarea class="tx" rows="1" data-ax="text">${esc(x.text)}</textarea><div class="srcline">${x.raid ? raidBadge(x.raid) : ''}<a class="src" data-open="${x.item.id}" title="Open the original">${src}</a><a class="nlink ${isBlank(x.note) ? '' : 'has'}" data-act="anote" data-key="${x.key}">📝 ${isBlank(x.note) ? 'Add note' : 'Notes'}</a><a class="nlink" data-act="flpin" data-key="${x.key}" title="Keep this action in the floating window">⇱ ${po.fl ? 'Pinned' : 'Float'}</a><a class="nlink" data-act="fuset" data-key="${x.key}" title="Pick a day to check back on this. If it is not done by then it shows on Today.">↻ ${po.fu ? 'Change check-back' : 'Check back'}</a><a class="nlink" data-act="snzopen" data-key="${x.key}" title="Hide this for a while">⏰ Snooze</a>${trailOf(x.key).length ? `<a class="nlink" data-act="trail" data-key="${x.key}" title="What was said about this action, and how you answered">💬 History (${trailOf(x.key).length})</a>` : ''}${chipsFor(po, x.key)}${createdText(x) ? `<small class="cremade" title="${esc(createdText(x, true))}">${esc(createdText(x))}</small>` : ''}${doneText(po) ? `<small class="donewhen">✓ ${esc(doneText(po))}</small>` : ''}</div></div>
     <input type="date" class="${late?'late':''}" data-ax="due" value="${esc(x.due)}">
     <input type="time" data-ax="time" value="${esc(x.time)}" title="Time">
     <select data-ax="repeat" title="Repeat">${repeatOptions(x.repeat)}</select>
@@ -3803,6 +3829,7 @@ function renderActions(){
   if(actPerson === 'none') list = list.filter(x => !x.assignee); else if(actPerson) list = list.filter(x => (x.assignee || '').toLowerCase() === actPerson.toLowerCase());
   if(actNb === 'none') list = list.filter(x => !(x.kind === 'ck' && x.item.type === 'note')); else if(actNb) list = list.filter(x => x.kind === 'ck' && x.item.type === 'note' && nbKey(x.item) === actNb);
   if(!actDone) list = list.filter(x => !x.done);
+  list = list.filter(createdPass);
   const snzN = list.filter(x => !x.done && snoozed(oOf(x))).length; if(!actSnz) list = list.filter(x => x.done || !snoozed(oOf(x)));
   list = list.filter(matchQ).filter(matchD);
   const groups = groupActions(list);
@@ -3816,14 +3843,15 @@ function renderActions(){
     <textarea id="anotefld" class="addnote" rows="3" hidden placeholder="Note for this action (optional)…"></textarea>
     <div class="qapv" id="apv"></div>
     <div class="afilters">
-      <label>Group by <select id="agroup">${opt('due','Due date',actGroup)}${opt('source','Note',actGroup)}${opt('category','Category',actGroup)}</select></label>
+      <label>Group by <select id="agroup">${opt('due','Due date',actGroup)}${opt('source','Note',actGroup)}${opt('category','Category',actGroup)}${opt('created','Date created',actGroup)}</select></label>
+      <label title="When the action was added. Actions inside a note from before this was recorded count as added when their note was.">Created <select id="acreated">${opt('', 'Any time', actCreated)}${opt('today', 'Today', actCreated)}${opt('yesterday', 'Yesterday', actCreated)}${opt('week', 'Last 7 days', actCreated)}${opt('month', 'Last 30 days', actCreated)}</select></label>
       <label>Category <select id="acatf">${opt('','All',actCat)}${opt('none','No category',actCat)}${db.categories.map(c => opt(esc(c.id), esc(c.name), actCat)).join('')}</select></label>
       ${db.notebooks.length > 1 ? `<label>Notebook <select id="anb">${opt('', 'Everywhere', actNb)}${opt('none', 'Not from a note', actNb)}${db.notebooks.map(n => opt(esc(n.id), esc(n.name), actNb)).join('')}</select></label>` : ''}
       <label>Assigned to <select id="apers">${opt('', 'Everyone', actPerson)}${opt('none', 'Unassigned', actPerson)}${everyone().sort((a, b) => a.localeCompare(b)).map(n => opt(esc(n), esc(n), actPerson)).join('')}</select></label>
       <label><input type="checkbox" id="adone" ${actDone?'checked':''}> Show completed</label>
       ${snzN || actSnz ? `<label title="Actions you snoozed are hidden until their time comes"><input type="checkbox" id="asnz" ${actSnz ? 'checked' : ''}> Show snoozed${snzN ? ' (' + snzN + ')' : ''}</label>` : ''}
       <label title="When an action has no date, look for things like “by Friday 3pm” or “in 3 days” in its text"><input type="checkbox" id="aauto" ${autoDates?'checked':''}> Auto-detect dates</label>
-      ${(actCat || actPerson || actNb || actDone || pageQ.trim() || pageDate) ? '<a data-act="clearafilters" class="clearf" title="Show everything again">✕ Clear all filters</a>' : ''}
+      ${(actCat || actPerson || actNb || actCreated || actDone || pageQ.trim() || pageDate) ? '<a data-act="clearafilters" class="clearf" title="Show everything again">✕ Clear all filters</a>' : ''}
       <a data-act="sendact" style="margin-left:auto;cursor:pointer;color:var(--accent)" title="Pack up one person's actions to take to another notebook">Send actions…</a><a data-act="bringact" style="cursor:pointer;color:var(--accent)" title="Add actions sent from another notebook">Bring in actions…</a><a data-act="scandates" style="cursor:pointer;color:var(--accent)">Find dates in my existing actions</a><a data-act="bulktoggle" style="cursor:pointer;color:var(--accent)" title="Tick several actions and change them together">${bulkMode ? '✕ Stop selecting' : '☑ Select several'}</a>
     </div>
     ${bulkMode ? bulkBarHtml() : ''}
@@ -3839,7 +3867,7 @@ function renderRaid(kind){
   if(actPerson === 'none') list = list.filter(x => !x.assignee); else if(actPerson) list = list.filter(x => (x.assignee || '').toLowerCase() === actPerson.toLowerCase());
   if(actNb === 'none') list = list.filter(x => !(x.kind === 'ck' && x.item.type === 'note')); else if(actNb) list = list.filter(x => x.kind === 'ck' && x.item.type === 'note' && nbKey(x.item) === actNb);
   if(!actDone) list = list.filter(x => !x.done);
-  list = list.filter(matchQ).filter(matchD);
+  list = list.filter(createdPass).filter(matchQ).filter(matchD);
   const groups = groupActions(list), opt = (v, l, cur) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${l}</option>`;
   $('#detail').innerHTML = `
     <div class="type">${esc(raidTitle())}</div>
@@ -3848,13 +3876,14 @@ function renderRaid(kind){
     ${pageSearchBox('Filter by text, owner, category or note…', true)}
     <div class="addrow"><textarea class="qawrap" rows="1" id="rnew" data-raid="${kind}" placeholder="${M.add}" autocomplete="off" spellcheck="true"></textarea><input type="date" id="rdue" title="Date to revisit"><select id="rcat">${catOptions('', 'No category')}</select><button data-act="addraid" data-raid="${kind}">Add</button></div>
     <div class="afilters">
+      <label title="When the action was added. Actions inside a note from before this was recorded count as added when their note was.">Created <select id="acreated">${opt('', 'Any time', actCreated)}${opt('today', 'Today', actCreated)}${opt('yesterday', 'Yesterday', actCreated)}${opt('week', 'Last 7 days', actCreated)}${opt('month', 'Last 30 days', actCreated)}</select></label>
       <label>Category <select id="acatf">${opt('', 'All', actCat)}${opt('none', 'No category', actCat)}${db.categories.map(c => opt(esc(c.id), esc(c.name), actCat)).join('')}</select></label>
       ${db.notebooks.length > 1 ? `<label>Notebook <select id="anb">${opt('', 'Everywhere', actNb)}${opt('none', 'Not from a note', actNb)}${db.notebooks.map(n => opt(esc(n.id), esc(n.name), actNb)).join('')}</select></label>` : ''}
       <label>Owner <select id="apers">${opt('', 'Everyone', actPerson)}${opt('none', 'Nobody yet', actPerson)}${everyone().sort((a, b) => a.localeCompare(b)).map(n => opt(esc(n), esc(n), actPerson)).join('')}</select></label>
       <label><input type="checkbox" id="adone" ${actDone ? 'checked' : ''}> Show ${M.done.toLowerCase()}</label>
-      ${(actCat || actPerson || actNb || actDone || pageQ.trim() || pageDate) ? '<a data-act="clearafilters" class="clearf" title="Show everything again">✕ Clear all filters</a>' : ''}
+      ${(actCat || actPerson || actNb || actCreated || actDone || pageQ.trim() || pageDate) ? '<a data-act="clearafilters" class="clearf" title="Show everything again">✕ Clear all filters</a>' : ''}
     </div>
-    ${groups.length ? groups.map(g => `<h4 class="gh ${g.k === 'Past due' && actGroup === 'due' ? 'late' : g.k === 'Today' && actGroup === 'due' ? 'today' : ''}">${esc(g.l)} <small>${g.rows.length}</small></h4>${g.rows.map(actRow).join('')}`).join('') : `<div class="empty">${(actCat || actPerson || actNb || pageQ.trim() || pageDate) && open ? `No ${M.many.toLowerCase()} match these filters.<br><a data-act="clearafilters">✕ Clear all filters</a>` : `No ${M.many.toLowerCase()} yet.`}</div>`}`;
+    ${groups.length ? groups.map(g => `<h4 class="gh ${g.k === 'Past due' && actGroup === 'due' ? 'late' : g.k === 'Today' && actGroup === 'due' ? 'today' : ''}">${esc(g.l)} <small>${g.rows.length}</small></h4>${g.rows.map(actRow).join('')}`).join('') : `<div class="empty">${(actCat || actPerson || actNb || actCreated || pageQ.trim() || pageDate) && open ? `No ${M.many.toLowerCase()} match these filters.<br><a data-act="clearafilters">✕ Clear all filters</a>` : `No ${M.many.toLowerCase()} yet.`}</div>`}`;
   $('#detail').querySelectorAll('.anote').forEach(grow);
 }
 /* ---- a person's page: everything assigned to them, actions and RAID together ---- */
@@ -4961,7 +4990,7 @@ function runBring(){
   for(const it of chosen){
     const raid = it.raid && raidOn(it.raid) ? it.raid : '', note = isBlank(it.note) ? '' : cleanHtml(it.note), newId = uid();
     if(host){
-      const c = {id:newId, text:it.text, done:it.done, due:it.due, time:it.time, cat:catId(it.category), assignee, raid, src:'', note, repeat:cleanRepeat(it.repeat)};
+      const c = {id:newId, text:it.text, done:it.done, due:it.due, time:it.time, cat:catId(it.category), assignee, raid, src:'', note, repeat:cleanRepeat(it.repeat), created:now()};
       host.checklist.push(c); made.push({host, c});
     } else {
       const o = sanitizePage({id:newId, type:'task', title:it.text, body:note, tags:tag ? [tag] : [], category:catId(it.category), due:it.due, time:it.time, repeat:it.repeat, done:it.done, assignee, raid});
@@ -5488,7 +5517,7 @@ function applyChange(i, ch){                              // returns '' when it 
     return '';
   }
   if(ch.kind === 'addAction'){
-    i.checklist.push({id:uid(), text:ch.text, done:false, due:ch.due, time:ch.time, cat:'', assignee:ch.assignee, raid:ch.raid, src:'', note:'', repeat:null});
+    i.checklist.push({id:uid(), text:ch.text, done:false, due:ch.due, time:ch.time, cat:'', assignee:ch.assignee, raid:ch.raid, src:'', note:'', repeat:null, created:now()});
     if(ch.assignee) rememberName(ch.assignee);
     return '';
   }
@@ -6900,7 +6929,7 @@ function syncTags(i, live){
     seen.add(rid); b.setAttribute('data-raid', kind);
     const text = own.slice(own.indexOf(span) + 1).map(n => n.textContent).join('').replace(/\s+/g, ' ').trim();
     let e = i.checklist.find(c => c.id === rid); const want = kind === 'action' ? '' : kind;
-    if(!e){ if(text){ e = {id:rid, text, done:false, due:'', time:'', cat:'', assignee:'', raid:want, src:'tag', note:'', repeat:null}; i.checklist.push(e); applyParsed(e, text, i); created.push(e); } }
+    if(!e){ if(text){ e = {id:rid, text, done:false, due:'', time:'', cat:'', assignee:'', raid:want, src:'tag', note:'', repeat:null, created:now()}; i.checklist.push(e); applyParsed(e, text, i); created.push(e); } }
     else if(e.src === 'tag'){
       if(e.raid !== want){ e.raid = want; updated++; }
       if(text && e.text !== text){ e.text = text; applyParsed(e, text, i); updated++; }
@@ -7012,7 +7041,7 @@ function addCk(){
   let text = inp.value.trim(), raid = '';
   const TR = tagRes(), tm = TR.add.exec(text);          // "Decision: ship Friday", "RISK vendor late", "[Issue] login fails" (only the types that are switched on, under their current or default names)
   if(tm){ const kd = TR.on[tm[1].toUpperCase()]; raid = kd === 'action' ? '' : (kd || ''); text = tm[2].trim(); }
-  const c = {id:uid(), text, done:false, due:'', time:'', cat:'', assignee:'', raid, src:'', note:'', repeat:null};
+  const c = {id:uid(), text, done:false, due:'', time:'', cat:'', assignee:'', raid, src:'', note:'', repeat:null, created:now()};
   i.checklist.push(c); autoDate(c, c.text, i);
   $('#cklist').innerHTML = ckRows(i); inp.value = ''; inp.focus(); edited(i);
 }
@@ -7761,9 +7790,22 @@ function shToText(rows, delim){ return rows.map(r => r.map(v => shQuote(v, delim
 /* ================= spreadsheet notes: the grid on screen ================= */
 const SH_W = 110;                                          // default column width in px
 const shSelMap = new Map(), shHist = new Map(), shWarned = new Set();
-let shHdrAnchor = 0, shEdit = null, shDragging = false, shResize = null, shResizeR = null, shClip = null, shShown = new Map();
+let shAddMode = false, shHdrAnchor = 0, shEdit = null, shDragging = false, shResize = null, shResizeR = null, shClip = null, shShown = new Map();
 const shItem = () => { const id = $('#detail').dataset.item; const i = id ? byId(id) : null; return i && i.sheet ? i : null; };          // the sheet the screen was drawn for
-const shSelOf = i => { let s = shSelMap.get(i.id); if(!s){ s = {ar:0, ac:0, er:0, ec:0, r1:0, c1:0, r2:0, c2:0}; shSelMap.set(i.id, s); } return s; };
+const shSelOf = i => { let s = shSelMap.get(i.id); if(!s){ s = {ar:0, ac:0, er:0, ec:0, r1:0, c1:0, r2:0, c2:0, more:[]}; shSelMap.set(i.id, s); } return s; };
+/* Ctrl+click: several blocks selected at once. `more` holds the earlier blocks, the current block (r1..c2) is the last one. Formatting, clearing and the totals use all of them. */
+const shAllRects = i => { const q = shSelOf(i); return (q.more || []).concat([{r1:q.r1, c1:q.c1, r2:q.r2, c2:q.c2}]); };
+const shMulti = i => !!(shSelOf(i).more || []).length;
+function shSingle(i, what){ if(!shMulti(i)) return true; toast(what + ' works on one block of cells at a time. Click a cell to go back to one block.'); return false; }
+function shInSel(i){ const rs = shAllRects(i); return p => rs.some(g => p.r >= g.r1 && p.r <= g.r2 && p.c >= g.c1 && p.c <= g.c2); }
+function shSelKeys(i){                                        // every selected cell (only the filled ones inside a very big block)
+  const out = new Set(), cells = i.sheet.cells;
+  for(const g of shAllRects(i)){
+    if((g.r2 - g.r1 + 1) * (g.c2 - g.c1 + 1) <= 5000){ for(let r = g.r1; r <= g.r2; r++) for(let c = g.c1; c <= g.c2; c++) out.add(shKey(r, c)); }
+    else for(const k of Object.keys(cells)){ const p = shPos(k); if(p.r >= g.r1 && p.r <= g.r2 && p.c >= g.c1 && p.c <= g.c2) out.add(k); }
+  }
+  return [...out];
+}
 const shTd = (r, c) => { const j = shItem(), a = j && j.sheet.mg ? shAnchorOf(j.sheet, r, c) : null; return document.querySelector(`#detail .shgrid td[data-k="${a ? shKey(a.r, a.c) : shKey(r, c)}"]`); };          // a cell inside a merged cell gives the merged cell
 const shFocus = () => { const g = document.querySelector('#detail .shgrid'); if(g) g.focus({preventScroll:true}); };
 const shCls = (v, wrapped) => ((typeof v === 'number' ? 'sn' : typeof v === 'boolean' ? 'sbool' : v instanceof ShErr ? 'se' : '') + (wrapped ? ' sw' : '')).trim();
@@ -7863,26 +7905,28 @@ function shZoomApply(i){
 }
 function shZoomStep(i, dir){ const k = SH_ZOOMS.findIndex(z => Math.abs(z - shZoomV) < .01); let n = k < 0 ? SH_ZOOMS.findIndex(z => z > shZoomV) - (dir > 0 ? 0 : 1) : k + dir; n = Math.max(0, Math.min(SH_ZOOMS.length - 1, n < 0 ? 0 : n)); shZoomSet(i, SH_ZOOMS[n]); }
 function shZoomSet(i, z){ shZoomV = z; try { localStorage.setItem('notebook-shzoom', String(z)); } catch {} shZoomApply(i); }
-function shAfterRender(i){ const s = shSelOf(i); shTabSet(shTabNow()); shZoomApply(null); shFreeze(i); shOverflow(); shSetSel(i, s.ar, s.ac, s.er, s.ec); shFindReapply(i); }
+function shAfterRender(i){ const s = shSelOf(i); shTabSet(shTabNow()); shZoomApply(null); shFreeze(i); shOverflow(); shSetSel(i, s.ar, s.ac, s.er, s.ec, true); shFindReapply(i); }
 function shShowSel(i){
-  const sel = shSelOf(i), box = document.querySelector('#detail .shsel'), a = shTd(sel.r1, sel.c1), b = shTd(sel.r2, sel.c2); if(!box || !a || !b) return;
+  const sel = shSelOf(i), box = document.querySelector('#detail .shsel:not(.shsel2)'), a = shTd(sel.r1, sel.c1), b = shTd(sel.r2, sel.c2); if(!box || !a || !b) return;
   box.style.cssText = `left:${a.offsetLeft}px;top:${a.offsetTop}px;width:${b.offsetLeft + b.offsetWidth - a.offsetLeft}px;height:${b.offsetTop + b.offsetHeight - a.offsetTop}px`;
+  box.parentNode.querySelectorAll('.shsel2').forEach(x => x.remove());          // the blocks added with Ctrl
+  for(const g of (sel.more || [])){ const p = shTd(g.r1, g.c1), q = shTd(g.r2, g.c2); if(!p || !q) continue; const d = document.createElement('div'); d.className = 'shsel shsel2'; d.style.cssText = `left:${p.offsetLeft}px;top:${p.offsetTop}px;width:${q.offsetLeft + q.offsetWidth - p.offsetLeft}px;height:${q.offsetTop + q.offsetHeight - p.offsetTop}px`; box.parentNode.appendChild(d); }
   document.querySelectorAll('#detail .shgrid td.sa').forEach(x => x.classList.remove('sa')); const act = shTd(sel.ar, sel.ac); if(act) act.classList.add('sa');
   const k = shKey(sel.ar, sel.ac), nm = document.querySelector('#detail .shname'), fx = document.querySelector('#detail .shfxin'), fm = document.querySelector('#detail [data-shfmt]');
-  if(nm) nm.textContent = sel.r1 === sel.r2 && sel.c1 === sel.c2 ? k : shKey(sel.r1, sel.c1) + ':' + shKey(sel.r2, sel.c2);
+  if(nm) nm.textContent = (sel.more || []).length ? (sel.more.length + 1) + ' blocks' : sel.r1 === sel.r2 && sel.c1 === sel.c2 ? k : shKey(sel.r1, sel.c1) + ':' + shKey(sel.r2, sel.c2);
   if(fx && document.activeElement !== fx){ fx.value = i.sheet.cells[k] || ''; fx.dataset.k = k; }
   if(fm){ const fv = i.sheet.f[k] || (i.sheet.cells[k] ? shFmtOf(i.sheet, k, i.sheet.cells[k]) : '') || 'g', xo = fm.querySelector('option[value=x]'); if(xo) xo.textContent = fv[0] === 'x' ? 'Custom: ' + fv.slice(2) : 'Custom format…'; fm.value = fv[0] === 'x' ? 'x' : fv; if(fm.value !== (fv[0] === 'x' ? 'x' : fv)) fm.value = 'g'; }
   const wb = document.querySelector('#detail [data-sh=wrap]'); if(wb) wb.classList.toggle('on', !!i.sheet.wr[k]);
   shToolbarState(i); shGuideIdle(i);
   const fz = document.querySelector('#detail [data-shfz]'), z = i.sheet.fz; if(fz){ fz.options[0].textContent = z ? 'Frozen: ' + [z.r ? z.r + (z.r === 1 ? ' row' : ' rows') : '', z.c ? z.c + (z.c === 1 ? ' column' : ' columns') : ''].filter(Boolean).join(', ') : 'Freeze: off'; fz.value = ''; }
 }
-function shSetSel(i, ar, ac, er, ec){
+function shSetSel(i, ar, ac, er, ec, keep){
   const s = i.sheet, cl = (v, m) => Math.max(0, Math.min(v, m - 1)), sel = shSelOf(i);
   ar = cl(ar, s.r); ac = cl(ac, s.c); er = cl(er, s.r); ec = cl(ec, s.c);
   let r1 = Math.min(ar, er), r2 = Math.max(ar, er), c1 = Math.min(ac, ec), c2 = Math.max(ac, ec);
   if(s.mg && s.mg.length){ const a = shAnchorOf(s, ar, ac); ar = a.r; ac = a.c; r1 = Math.min(ar, er); r2 = Math.max(ar, er); c1 = Math.min(ac, ec); c2 = Math.max(ac, ec);
     [r1, c1, r2, c2] = shExpandSel(s, r1, c1, r2, c2); er = er >= ar ? r2 : r1; ec = ec >= ac ? c2 : c1; }          // the moving corner is the far one, so Shift+arrows go on from there
-  Object.assign(sel, {ar, ac, er, ec, r1, r2, c1, c2});
+  Object.assign(sel, {ar, ac, er, ec, r1, r2, c1, c2}); if(!keep) sel.more = [];          // any ordinary click or arrow key goes back to one block
   shShowSel(i);
 }
 const shScrollTo = (r, c) => { const td = shTd(r, c); if(td) td.scrollIntoView({block:'nearest', inline:'nearest'}); };
@@ -8106,6 +8150,7 @@ function shCopy(e, cut){
   if(!e.target.closest || !e.target.closest('.shgrid') || e.target.classList.contains('shin')) return;
   const i = shItem(); if(!i) return; const s = i.sheet, sel = shSelOf(i);
   e.preventDefault();
+  if(!shSingle(i, cut ? 'Cut' : 'Copy')) return;
   const text = shToText(shRect(s, sel.r1, sel.c1, sel.r2, sel.c2), '\t'), raw = [], fm = [], sm = [];
   for(let r = sel.r1; r <= sel.r2; r++){ const a = [], b = [], m = []; for(let c = sel.c1; c <= sel.c2; c++){ const k = shKey(r, c); a.push(s.cells[k] || ''); b.push(s.f[k] || ''); m.push({st: s.st[k] ? {...s.st[k]} : null, wr: !!s.wr[k]}); } raw.push(a); fm.push(b); sm.push(m); }
   shClip = {text, raw, fm, sm, r:sel.r1, c:sel.c1};
@@ -8129,8 +8174,8 @@ function shPaste(e){
   shPutBlock(i, sel.r1, sel.c1, rows, {fm, sm});
 }
 function shClearSel(i){
-  const sel = shSelOf(i);
-  shDo(i, s => { let n = 0; for(const k of Object.keys(s.cells)){ const p = shPos(k); if(p.r >= sel.r1 && p.r <= sel.r2 && p.c >= sel.c1 && p.c <= sel.c2){ delete s.cells[k]; n++; } } if(!n) return false; });
+  const inS = shInSel(i);
+  shDo(i, s => { let n = 0; for(const k of Object.keys(s.cells)){ if(inS(shPos(k))){ delete s.cells[k]; n++; } } if(!n) return false; });
 }
 function shExportCsv(i){
   const s = i.sheet, x = shExtent(s, shValues(s)); if(!x.r){ toast('This sheet is empty. There is nothing to export yet.'); return; }
@@ -8163,9 +8208,7 @@ function shFill(i, dir){
   });
 }
 function shWrap(i){                                        // wrapped text on or off for the selected cells
-  const sel = shSelOf(i), area = (sel.r2 - sel.r1 + 1) * (sel.c2 - sel.c1 + 1), keys = [];
-  if(area <= 5000){ for(let r = sel.r1; r <= sel.r2; r++) for(let c = sel.c1; c <= sel.c2; c++) keys.push(shKey(r, c)); }
-  else for(const k of Object.keys(i.sheet.cells)){ const p = shPos(k); if(p.r >= sel.r1 && p.r <= sel.r2 && p.c >= sel.c1 && p.c <= sel.c2) keys.push(k); }
+  const keys = shSelKeys(i);
   const on = !keys.every(k => i.sheet.wr[k]);
   shDo(i, s => { if(!s.wr) s.wr = {}; for(const k of keys){ if(on) s.wr[k] = 1; else delete s.wr[k]; } }, {redraw:true});
 }
@@ -8204,14 +8247,11 @@ function shCustomFormat(i){                                 // type your own for
   upd(); inp.focus(); d.addEventListener('close', () => { try { shToolbarState(i); } catch {} });
 }
 function shSetFormat(i, f){
-  const sel = shSelOf(i), area = (sel.r2 - sel.r1 + 1) * (sel.c2 - sel.c1 + 1);
-  shDo(i, s => {
-    const each = k => { if(f === 'g') delete s.f[k]; else s.f[k] = f; };
-    if(area <= 5000){ for(let r = sel.r1; r <= sel.r2; r++) for(let c = sel.c1; c <= sel.c2; c++) each(shKey(r, c)); }
-    else for(const k of Object.keys(s.cells)){ const p = shPos(k); if(p.r >= sel.r1 && p.r <= sel.r2 && p.c >= sel.c1 && p.c <= sel.c2) each(k); }
-  });
+  const keys = shSelKeys(i);
+  shDo(i, s => { for(const k of keys){ if(f === 'g') delete s.f[k]; else s.f[k] = f; } });
 }
 function shMergeSel(i){
+  if(!shSingle(i, 'Merging')) return;
   const s = i.sheet, sel = shSelOf(i), n = (sel.r2 - sel.r1 + 1) * (sel.c2 - sel.c1 + 1);
   if(n < 2){ toast('Select two or more cells first, then merge them.'); return; }
   const inside = shMerges(s).list.filter(m => m.r1 >= sel.r1 && m.r2 <= sel.r2 && m.c1 >= sel.c1 && m.c2 <= sel.c2);
@@ -8228,6 +8268,7 @@ function shMergeSel(i){
   shSetSel(i, R1, C1, R2, C2); shFocus();
 }
 function shUnmergeSel(i){
+  if(!shSingle(i, 'Unmerging')) return;
   const s = i.sheet, sel = shSelOf(i), hit = shMerges(s).list.filter(m => m.r1 <= sel.r2 && m.r2 >= sel.r1 && m.c1 <= sel.c2 && m.c2 >= sel.c1);
   if(!hit.length){ toast('There is no merged cell in the selection.'); return; }
   shDo(i, s2 => { s2.mg = (s2.mg || []).filter(t => { const g = shRectOf(t); return !(g && hit.some(m => m.r1 === g.r1 && m.c1 === g.c1 && m.r2 === g.r2 && m.c2 === g.c2)); }); if(!s2.mg.length) delete s2.mg; }, {redraw: true});
@@ -8237,6 +8278,7 @@ function shOp(i, op){
   const sel = shSelOf(i), nr = sel.r2 - sel.r1 + 1, nc = sel.c2 - sel.c1 + 1;
   if(op === 'undo') return shUndoStep(i, -1);
   if(op === 'redo') return shUndoStep(i, 1);
+  if(/^(add|del)(row|col)/.test(op) && !shSingle(i, 'Adding or deleting rows and columns')) return;
   if(op === 'import') return document.getElementById('shfile').click();
   if(op === 'export') return shExportCsv(i);
   if(op === 'xlsx') return shExportXlsx(i);
@@ -8281,15 +8323,23 @@ $('#detail').addEventListener('mousedown', e => {
   else if(rh){ const r = +rh.dataset.rh; a = e.shiftKey ? [sel.ar, 0, r, s.c - 1] : [r, 0, r, s.c - 1]; shDragging = 'row'; shHdrAnchor = e.shiftKey ? sel.ar : r; }
   else if(co) a = [0, 0, s.r - 1, s.c - 1];
   if(!a) return;
-  e.preventDefault(); shSetSel(i, ...a); shFocus();
+  e.preventDefault();
+  const add = (e.ctrlKey || e.metaKey) && !e.shiftKey && !co; shAddMode = add;
+  if(add){
+    const more = sel.more || (sel.more = []), one = g => g.r1 === g.r2 && g.c1 === g.c2, same = (g, h) => g.r1 === h.r1 && g.c1 === h.c1 && g.r2 === h.r2 && g.c2 === h.c2, cur = {r1:sel.r1, c1:sel.c1, r2:sel.r2, c2:sel.c2};
+    const hit = td ? more.findIndex(g => one(g) && g.r1 === a[0] && g.c1 === a[1]) : -1;
+    if(hit >= 0){ more.splice(hit, 1); shDragging = false; shAddMode = false; shShowSel(i); shFocus(); return; }          // Ctrl+click on a block you added: take it out again
+    if(!more.some(g => same(g, cur))) more.push(cur);
+  }
+  shSetSel(i, ...a, add); shFocus();
 });
 $('#detail').addEventListener('mouseover', e => {
   if(!shDragging) return;
-  if(shDragging === 'col' || shDragging === 'row'){ const th = e.target.closest && e.target.closest(shDragging === 'col' ? 'th[data-ch]' : 'th[data-rh]'), j = shItem(); if(th && j) shDragging === 'col' ? shSetSel(j, 0, shHdrAnchor, j.sheet.r - 1, +th.dataset.ch) : shSetSel(j, shHdrAnchor, 0, +th.dataset.rh, j.sheet.c - 1); return; }
+  if(shDragging === 'col' || shDragging === 'row'){ const th = e.target.closest && e.target.closest(shDragging === 'col' ? 'th[data-ch]' : 'th[data-rh]'), j = shItem(); if(th && j) shDragging === 'col' ? shSetSel(j, 0, shHdrAnchor, j.sheet.r - 1, +th.dataset.ch, shAddMode) : shSetSel(j, shHdrAnchor, 0, +th.dataset.rh, j.sheet.c - 1, shAddMode); return; }
   const td = e.target.closest && e.target.closest('td[data-k]'); if(!td) return;
   if(shDragging === 'fill'){ const j = shItem(); if(j) shFhOver(j, shPos(td.dataset.k)); return; }
   if(shDragging === 'point'){ const q = shPos(td.dataset.k); shPointSet(q.r, q.c); return; }
-  const i = shItem(); if(!i) return; const p = shPos(td.dataset.k), sel = shSelOf(i); shSetSel(i, sel.ar, sel.ac, p.r, p.c);
+  const i = shItem(); if(!i) return; const p = shPos(td.dataset.k), sel = shSelOf(i); shSetSel(i, sel.ar, sel.ac, p.r, p.c, shAddMode);
 });
 document.addEventListener('mousemove', e => {
   if(shResizeR){ const q = shResizeR, h = Math.max(20, Math.min(600, Math.round(q.h + e.clientY - q.y))); q.tr.style.height = h + 'px'; q.now = Math.round(q.tr.offsetHeight); const i = shItem(); if(i){ if(i.sheet.fz) shFreeze(i); shShowSel(i); } return; }
@@ -8299,7 +8349,7 @@ document.addEventListener('mousemove', e => {
   const i = shItem(); if(i){ if(i.sheet.fz && i.sheet.fz.c) shFreeze(i); shShowSel(i); shOverSoon(); }
 });
 document.addEventListener('mouseup', () => {
-  shDragging = false;
+  shDragging = false; shAddMode = false;
   if(shResizeR){ const q = shResizeR; shResizeR = null; const i = byId(q.id); if(i && i.sheet && q.now !== q.h){ const was = i.sheet.rh && i.sheet.rh[q.r]; q.tr.style.height = was ? was + 'px' : ''; shDo(i, s => { if(!s.rh) s.rh = {}; if(q.now <= 26) delete s.rh[q.r]; else s.rh[q.r] = q.now; if(!Object.keys(s.rh).length) delete s.rh; }, {redraw:true}); } else if(i && i.sheet && q.tr.isConnected && !(i.sheet.rh && i.sheet.rh[q.r])) q.tr.style.height = ''; }
   if(shResize){ const r = shResize; shResize = null; const i = byId(r.id); if(i && i.sheet && r.now !== r.w){ if(r.now === SH_W) delete i.sheet.w[r.c]; else i.sheet.w[r.c] = r.now; edited(i); } }
 });
@@ -8462,7 +8512,7 @@ function shCssText(m){
 const shCtx = (s, vals) => ({hidR: shHiddenRows(s, vals), hidC: new Set(s.hc || []), rules: shRules(s, vals), mg: shMerges(s)});
 
 /* ---- toolbar: bold, italic, colours, alignment ---- */
-function shEachSel(i, limit){ const sel = shSelOf(i), n = (sel.r2 - sel.r1 + 1) * (sel.c2 - sel.c1 + 1); if(n > limit){ toast('Select a smaller block first (up to ' + limit.toLocaleString() + ' cells).'); return null; } const ks = []; for(let r = sel.r1; r <= sel.r2; r++) for(let c = sel.c1; c <= sel.c2; c++) ks.push(shKey(r, c)); return ks; }
+function shEachSel(i, limit){ const rs = shAllRects(i); let n = 0; for(const g of rs) n += (g.r2 - g.r1 + 1) * (g.c2 - g.c1 + 1); if(n > limit){ toast('Select a smaller block first (up to ' + limit.toLocaleString() + ' cells).'); return null; } const ks = new Set(); for(const g of rs) for(let r = g.r1; r <= g.r2; r++) for(let c = g.c1; c <= g.c2; c++) ks.add(shKey(r, c)); return [...ks]; }
 function shStyle(i, fn){                                    // fn(styleObject, keys) changes the style of every selected cell
   const ks = shEachSel(i, 20000); if(!ks) return;
   shDo(i, s => { for(const k of ks){ const o = Object.assign({}, s.st[k]); fn(o); if(Object.keys(o).length) s.st[k] = o; else delete s.st[k]; } }, {redraw:true});
@@ -8488,13 +8538,13 @@ let shStatTimer = null;
 function shStatSoon(i){ clearTimeout(shStatTimer); shStatTimer = setTimeout(() => { const j = shItem(); if(j && j.id === i.id) shStat(j); }, 90); }
 function shStat(i){
   const el = document.querySelector('#detail .shstat'); if(!el) return;
-  const s = i.sheet, sel = shSelOf(i), n = (sel.r2 - sel.r1 + 1) * (sel.c2 - sel.c1 + 1);
+  const s = i.sheet, sel = shSelOf(i), rs = shAllRects(i); let n = 0; for(const g of rs) n += (g.r2 - g.r1 + 1) * (g.c2 - g.c1 + 1);
   if(n < 2){ el.textContent = 'Ready · select several cells to see their count, sum and average'; el.hidden = false; return; }
   const vals = shValues(s); let cnt = 0, num = 0, sum = 0, min = Infinity, max = -Infinity;
-  for(let r = sel.r1; r <= sel.r2; r++) for(let c = sel.c1; c <= sel.c2; c++){ const v = vals.get(shKey(r, c)); if(shBlank(v)) continue; cnt++; if(typeof v === 'number'){ num++; sum += v; if(v < min) min = v; if(v > max) max = v; } }
+  const done = new Set(); for(const g of rs) for(let r = g.r1; r <= g.r2; r++) for(let c = g.c1; c <= g.c2; c++){ const kk = shKey(r, c); if(rs.length > 1){ if(done.has(kk)) continue; done.add(kk); } const v = vals.get(kk); if(shBlank(v)) continue; cnt++; if(typeof v === 'number'){ num++; sum += v; if(v < min) min = v; if(v > max) max = v; } }
   const ak = shKey(sel.ar, sel.ac), f = shFmtOf(s, ak, s.cells[ak]), nf = shIsTimeFmt(f) ? shDurOf(f) : (f && f[0] !== 'd' ? f : ''), fmt = x => shNumText(+x.toPrecision(12), nf);
   el.hidden = false;
-  el.innerHTML = num ? `<span>Sum <b>${esc(fmt(sum))}</b></span><span>Average <b>${esc(fmt(sum / num))}</b></span><span>Count <b>${cnt}</b></span><span>Min <b>${esc(fmt(min))}</b></span><span>Max <b>${esc(fmt(max))}</b></span>` : `<span>Count <b>${cnt}</b></span>`;
+  el.innerHTML = (rs.length > 1 ? `<span>${rs.length} blocks</span>` : '') + (num ? `<span>Sum <b>${esc(fmt(sum))}</b></span><span>Average <b>${esc(fmt(sum / num))}</b></span><span>Count <b>${cnt}</b></span><span>Min <b>${esc(fmt(min))}</b></span><span>Max <b>${esc(fmt(max))}</b></span>` : `<span>Count <b>${cnt}</b></span>`);
 }
 
 /* ---- dialogs ---- */
@@ -8618,6 +8668,7 @@ function shCommentDialog(i){
 
 /* ---- hide, sort, filter ---- */
 function shHide(i, axis){
+  if(!shSingle(i, 'Hiding')) return;
   const sel = shSelOf(i), s = i.sheet, a = axis === 'r' ? sel.r1 : sel.c1, b = axis === 'r' ? sel.r2 : sel.c2, key = axis === 'r' ? 'hr' : 'hc', have = new Set(s[key] || []);
   for(let x = a; x <= b; x++) have.add(x);
   if(have.size >= s[axis]){ toast('Leave at least one ' + (axis === 'r' ? 'row' : 'column') + ' showing.'); return; }
@@ -8627,6 +8678,7 @@ function shHide(i, axis){
 }
 function shShowAll(i){ shDo(i, s => { delete s.hr; delete s.hc; delete s.fl; }, {redraw:true}); }
 function shSortCmd(i, dir){
+  if(!shSingle(i, 'Sorting')) return;
   const s = i.sheet, sel = shSelOf(i), vals = shValues(s); let r1, r2, c1, c2, col = sel.ac;
   if(sel.r1 === sel.r2 && sel.c1 === sel.c2){ const x = shExtent(s, vals); if(!x.r){ toast('There is nothing to sort yet.'); return; } r1 = 0; r2 = x.r - 1; c1 = 0; c2 = x.c - 1; }
   else { r1 = sel.r1; r2 = sel.r2; c1 = sel.c1; c2 = sel.c2; if(col < c1 || col > c2) col = c1; }
@@ -8715,7 +8767,7 @@ document.addEventListener('mousedown', e => { const m = document.querySelector('
 /* ---- the fill handle: the little square at the bottom right of the selection ---- */
 function shFhPlace(i){
   const h = document.querySelector('#detail .shfh'); if(!h) return; const sel = shSelOf(i), td = shTd(sel.r2, sel.c2);
-  if(MOBILE || shEdit || !td || td.offsetParent === null){ h.hidden = true; return; }
+  if(MOBILE || shEdit || !td || td.offsetParent === null || shMulti(i)){ h.hidden = true; return; }
   h.hidden = false; h.style.left = (td.offsetLeft + td.offsetWidth - 6) + 'px'; h.style.top = (td.offsetTop + td.offsetHeight - 6) + 'px';
 }
 function shSeriesOf(raws, s, ks){                         // how a run of cells goes on: numbers, dates and "Row 1, Row 2" continue; anything else repeats. Returns (steps, forward) -> text, or null
@@ -10007,6 +10059,7 @@ $('#detail').addEventListener('change', e => {            // Actions tab control
   }
   else if(t.id === 'agroup'){ actGroup = t.value; saveUi(); renderDetail(); }
   else if(t.id === 'acatf'){ actCat = t.value; saveUi(); renderDetail(); }
+  else if(t.id === 'acreated'){ actCreated = t.value; saveUi(); renderDetail(); }
   else if(t.id === 'adone'){ actDone = t.checked; saveUi(); renderDetail(); }
   else if(t.id === 'aauto'){ autoDates = t.checked; saveUi(); }
   else if(t.dataset.ax === 'due' || t.dataset.ax === 'cat' || t.dataset.ax === 'repeat') renderDetail();
@@ -10095,7 +10148,7 @@ document.addEventListener('click', e => {
     else if(act === 'snaps') openSnaps(); else if(act === 'snapclose') $('#snapdlg').close();
     else if(act === 'snappick'){ snapSel = +a.dataset.i; renderSnaps(); }
     else if(act === 'snaprestore') restoreSnapItem(+a.dataset.i, a.dataset.id); else if(act === 'snapdl') downloadSnap(+a.dataset.i);
-    else if(act === 'clearafilters'){ actCat = ''; actPerson = ''; actNb = ''; actDone = false; pageQ = ''; pageDate = ''; pageDF = ''; pageDT = ''; saveUi(); renderDetail(); }
+    else if(act === 'clearafilters'){ actCat = ''; actPerson = ''; actNb = ''; actCreated = ''; actDone = false; pageQ = ''; pageDate = ''; pageDF = ''; pageDT = ''; saveUi(); renderDetail(); }
     else if(act === 'addnotetoggle'){ const nf = $('#anotefld'); if(nf){ nf.hidden = !nf.hidden; a.classList.toggle('on', !nf.hidden); if(!nf.hidden) nf.focus(); } }
     else if(act === 'qanodate' || act === 'qadateon'){ qaNoDate = act === 'qanodate'; const pv = a.closest('.qapv'), bx = pv && document.getElementById(QA_BOXES[pv.id] || ''); qaPvRefresh(bx); if(bx) bx.focus(); }
     else if(act === 'autoon'){ autoDates = true; saveUi(); const an = $('#anew'); renderDetail(); const n2 = $('#anew'); if(n2 && an){ n2.value = an.value; n2.dispatchEvent(new Event('input', {bubbles:true})); n2.focus(); } }
@@ -10629,7 +10682,7 @@ if(MOBILE){          // these run on window (capture), so they get every event b
 }
 (MOBILE ? mobInit : init)();
 </script>
-<script>window.NB_BUILD = '20261130120005';</script>
+<script>window.NB_BUILD = '20261201152611';</script>
 <script>if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>

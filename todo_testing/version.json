@@ -1,4 +1,13 @@
-{"version":"1.74.0","build":"20261130120005","changelog":[
+{"version":"1.75.0","build":"20261201152611","changelog":[
+ {
+  "v": "1.75.0",
+  "title": "Select several blocks in a spreadsheet, wider focus mode, find actions by created date",
+  "items": [
+   "Spreadsheet: hold Ctrl and click cells (or drag blocks, column letters or row numbers) to select several separate blocks at once. Bold, colours, number formats, wrap, Delete and the totals bar then apply to all of them. Ctrl+click a single cell you added to take it out again. Copy, merge, sort, fill and inserting or deleting rows still work on one block, and say so.",
+   "Focus mode now uses almost the whole width of the window instead of a narrow column in the middle.",
+   "Actions: new Created filter (Today, Yesterday, Last 7 days, Last 30 days) and a Group by Date created choice (newest first). Each action shows when it was added. Actions inside notes record their day from now on; older ones count as added when their note was."
+  ]
+ },
  {
   "v": "1.74.0",
   "title": "Lock, hide and password protect a note",
