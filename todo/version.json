@@ -1,4 +1,23 @@
-{"version":"1.73.0","build":"20261124111842","changelog":[
+{"version":"1.74.0","build":"20261130120005","changelog":[
+ {
+  "v": "1.74.0",
+  "title": "Lock, hide and password protect a note",
+  "items": [
+   "New Privacy menu on every note (button at the top of a note, and in the right-click menu): Lock, Hide and Password protect.",
+   "Lock makes a note read-only: it cannot be edited, moved or deleted until you unlock it. A 🔒 shows beside its title.",
+   "Hide takes a note out of the Notes lists, search, Today, link suggestions and the Actions page (its actions are hidden with it). Notes has a Show hidden link when you need them back. Hidden notes are never written to a feed, shared page or calendar.",
+   "Password protect scrambles a note's text and its action items inside your saved file with a password you choose (the title stays readable). When you open the app the note shows a 🔑 and asks for the password; once opened it stays open until you close the app or press Close it now. Protected notes are never shared. If you forget the password the text cannot be recovered, and earlier copies the app kept before you protected it (Earlier versions, change history, backups) still hold the readable text."
+  ]
+ },
+ {
+  "v": "1.73.1",
+  "title": "Capital on Enter, cleaner paste, Enter after Tab",
+  "items": [
+   "The capital letter at the start of a line now also happens when you press Enter: finish a line, press Enter, and its first word is capitalised (even a one-word line). Titles and the add boxes (Quick add, Actions, Today, People) capitalise the first word when you press Enter to save.",
+   "Pasting into a note no longer brings along the background highlight or text colour of the page you copied from. Text copied from one of your own notes keeps its highlights and colours.",
+   "Spreadsheet: after typing across a row with Tab, Enter goes to the next row in the column where you started, like Excel. Enter on its own still moves straight down."
+  ]
+ },
  {
   "v": "1.73.0",
   "title": "Choose the notebook on import, snooze answers, history",
