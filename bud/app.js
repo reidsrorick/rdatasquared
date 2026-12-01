@@ -11,17 +11,38 @@ const opts = (list, val, blank = true) => (blank ? '<option value=""></option>' 
 const toISO = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const today = () => toISO(new Date());
 const dim = (y, m) => new Date(y, m, 0).getDate();
+const WD = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'], MN = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const shiftDay = (iso, n, u) => { const d = new Date(iso + 'T00:00:00'); if (u === 'd') d.setDate(d.getDate() + n); else if (u === 'w') d.setDate(d.getDate() + 7 * n); else if (u === 'm') { const day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n); d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); } else d.setFullYear(d.getFullYear() + n); return toISO(d); };
+function parseDay(txt, base) { // a date as you'd say it → YYYY-MM-DD, or '' if it isn't one. Relative to `base` (today)
+  const s = String(txt || '').trim().toLowerCase().replace(/[,.]/g, ' ').replace(/\s+/g, ' ').trim(); if (!s) return ''; let m;
+  const ok = (y, mo, d) => { const dt = new Date(y, mo - 1, d); return dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d ? toISO(dt) : ''; }, yr = v => (v < 100 ? 2000 + v : v);
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) return ok(+m[1], +m[2], +m[3]);
+  if (/^(today|now)$/.test(s)) return base; if (s === 'yesterday') return shiftDay(base, -1, 'd'); if (s === 'tomorrow') return shiftDay(base, 1, 'd');
+  const U = { d: 'd', w: 'w', m: 'm', y: 'y' };
+  if ((m = s.match(/^(\d+) ?(day|week|wk|month|mo|year|yr)s? (ago|before)$/))) return shiftDay(base, -m[1], U[m[2][0]] === 'm' || m[2] === 'mo' ? 'm' : U[m[2][0]]);
+  if ((m = s.match(/^(?:in )?(\d+) ?(day|week|wk|month|mo|year|yr)s?(?: (?:from now|later|ahead))?$/)) && /^in |from now|later|ahead/.test(s)) return shiftDay(base, +m[1], m[2][0] === 'm' ? 'm' : U[m[2][0]]);
+  if ((m = s.match(/^(last|next|this) (day|week|month|year)$/))) return shiftDay(base, m[1] === 'last' ? -1 : m[1] === 'next' ? 1 : 0, U[m[2][0]]);
+  if ((m = s.match(/^(?:(last|next|this) )?(sun|mon|tue|wed|thu|fri|sat)[a-z]*$/))) { const want = WD.indexOf(m[2]), cur = new Date(base + 'T00:00:00').getDay(); let diff = want - cur;
+    if (m[1] === 'next') { if (diff <= 0) diff += 7; } else if (m[1] === 'last') { if (diff >= 0) diff -= 7; } else if (diff > 0) diff -= 7; return shiftDay(base, diff, 'd'); }
+  const by = +base.slice(0, 4);
+  if ((m = s.match(/^(\d{1,2})[\/-](\d{1,2})(?:[\/-](\d{2,4}))?$/))) return ok(m[3] ? yr(+m[3]) : by, +m[1], +m[2]);
+  if ((m = s.match(/^([a-z]{3})[a-z]* (\d{1,2})(?:st|nd|rd|th)?(?: (\d{2,4}))?$/)) && MN.includes(m[1])) return ok(m[3] ? yr(+m[3]) : by, MN.indexOf(m[1]) + 1, +m[2]);
+  if ((m = s.match(/^(\d{1,2})(?:st|nd|rd|th)? ([a-z]{3})[a-z]*(?: (\d{2,4}))?$/)) && MN.includes(m[2])) return ok(m[3] ? yr(+m[3]) : by, MN.indexOf(m[2]) + 1, +m[1]);
+  return '';
+}
 const mk = (y, m, d) => { const f = new Date(y, m - 1, 1), yy = f.getFullYear(), mm = f.getMonth() + 1; return toISO(new Date(yy, mm - 1, Math.min(d, dim(yy, mm)))); }; // month may overflow (13 = next January)
 const fmt = s => { const d = new Date(s + 'T00:00:00'); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(d.getFullYear() !== new Date().getFullYear() ? { year: 'numeric' } : {}) }); };
 
-const VERSION = '1.12.0', BUILT = '2026-11-29'; // bump these whenever the app changes: the number at the bottom of every page (and in Settings) shows whether the copy you host is behind
-const CHANGES = [['1.12.0', '2026-11-29', 'Duplicates: whole rows are tinted (also in table-edit mode) and a Review window lets you keep one of each set'], ['1.11.0', '2026-11-28', 'Filters for no category and blank From, inactive items hidden on Trends, one scrollbar on Transactions, duplicates found a day or two apart, read-only viewing and a phone layout'], ['1.10.0', '2026-11-27', 'Bank CSV import: map the columns once per account, skip what you already have, guess categories'], ['1.9.0', '2026-11-27', 'Transfer matching: pair the two sides of a transfer so neither counts as spending or income'], ['1.8.0', '2026-11-27', 'Bulk edit: select several transactions to set category, accounts, recurring item, add a tag, or delete'], ['1.7.0', '2026-11-27', 'Undo and redo for edits and deletes (this session)'], ['1.6.0', '2026-11-27', 'Command palette (Ctrl+K): pages, commands, filters and transactions'], ['1.5.0', '2026-11-27', 'Tags: #words in the notes, filter by tag, tag totals on the Year page'], ['1.4.0', '2026-11-27', 'Inbox: sort uncategorized transactions one at a time from the keyboard'], ['1.3.0', '2026-11-27', 'Duplicate detector: flags look-alike transactions, with “not a duplicate”'], ['1.2.0', '2026-11-27', 'Year page: income, spent, saved, top categories and places, month by month'], ['1.1.0', '2026-11-27', 'Version number, N to add a transaction, category colors and icons, duplicate and templates']];
+const VERSION = '1.15.1', BUILT = '2026-12-01'; // bump these whenever the app changes: the number at the bottom of every page (and in Settings) shows whether the copy you host is behind
+const CHANGES = [['1.15.1', '2026-12-01', 'The type-a-date options now live in the Transactions date filter (quick ranges, exact or typed dates, months); other date boxes are back to normal'], ['1.15.0', '2026-12-01', 'Export to Excel moved to Settings, a better date picker (type a date like “3 days ago” or “last fri”, quick buttons, calendar), more room between receipts and tags on a transaction'], ['1.14.2', '2026-12-01', 'Dashboard Owed to me: the total sits in the amount column with a subtle requested, unpaid line under it'], ['1.14.1', '2026-12-01', 'Owed to me: the requested total sits with the other amounts on the Dashboard, and unmatched incoming payments can be ignored'], ['1.14.0', '2026-11-30', 'Future-dated transactions are counted unless you switch that off, Trends toggles between table and line graph, tidier Owed to me panels, hiding amounts when you leave is a setting (off by default)'], ['1.13.0', '2026-11-30', 'Tick-box filters, receipts folders, Trends total and graph, sort and filter on Recurring, hide amounts when you switch away (H), remove old transactions, create the other side of a transfer, requested items stand out under Owed to me, a welcome for first-time visitors'], ['1.12.0', '2026-11-29', 'Duplicates: whole rows are tinted (also in table-edit mode) and a Review window lets you keep one of each set'], ['1.11.0', '2026-11-28', 'Filters for no category and blank From, inactive items hidden on Trends, one scrollbar on Transactions, duplicates found a day or two apart, read-only viewing and a phone layout'], ['1.10.0', '2026-11-27', 'Bank CSV import: map the columns once per account, skip what you already have, guess categories'], ['1.9.0', '2026-11-27', 'Transfer matching: pair the two sides of a transfer so neither counts as spending or income'], ['1.8.0', '2026-11-27', 'Bulk edit: select several transactions to set category, accounts, recurring item, add a tag, or delete'], ['1.7.0', '2026-11-27', 'Undo and redo for edits and deletes (this session)'], ['1.6.0', '2026-11-27', 'Command palette (Ctrl+K): pages, commands, filters and transactions'], ['1.5.0', '2026-11-27', 'Tags: #words in the notes, filter by tag, tag totals on the Year page'], ['1.4.0', '2026-11-27', 'Inbox: sort uncategorized transactions one at a time from the keyboard'], ['1.3.0', '2026-11-27', 'Duplicate detector: flags look-alike transactions, with “not a duplicate”'], ['1.2.0', '2026-11-27', 'Year page: income, spent, saved, top categories and places, month by month'], ['1.1.0', '2026-11-27', 'Version number, N to add a transaction, category colors and icons, duplicate and templates']];
 { const v = document.getElementById('ver'); if (v) v.textContent = `Version ${VERSION} · ${BUILT}`; }
 function savedView() { try { const v = sessionStorage.getItem('view'); return v === 'roommate' ? 'owed' : ['dashboard', 'transactions', 'recurring', 'owed', 'trends', 'year', 'settings'].includes(v) ? v : 'dashboard'; } catch { return 'dashboard'; } } // opening the app lands on the dashboard; refreshing keeps the page you were on
 /* ───────── state ───────── */
 let viewOnly = false, demo = false, freshUser = false, handle = null, D = null, mtime = 0, pending = null, view = savedView(), recOrder = null, queue = Promise.resolve();
 const F = { q: '', month: '', cat: '', from: '', review: false, rec: '', split: '', dups: false, tag: '', limit: 300 }; // the Transactions filters; kept for a page refresh
-try { const f = JSON.parse(sessionStorage.getItem('filters')); if (f && typeof f === 'object') for (const k in F) if (typeof f[k] === typeof F[k]) F[k] = f[k]; } catch {}
+const MFK = ['month', 'cat', 'from', 'tag', 'split']; // these filters hold '' (everything), one value, or the list of values that are ticked
+const selOf = v => (Array.isArray(v) ? new Set(v) : v ? new Set([v]) : null), inSel = (v, x) => { const set = selOf(v); return !set || set.has(x); };
+try { const f = JSON.parse(sessionStorage.getItem('filters')); if (f && typeof f === 'object') for (const k in F) if (typeof f[k] === typeof F[k] || (MFK.includes(k) && Array.isArray(f[k]))) F[k] = f[k]; } catch {}
 
 /* ───────── remembered file handle (IndexedDB) ───────── */
 const idb = () => new Promise((res, rej) => { const r = indexedDB.open('budget', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
@@ -77,10 +98,20 @@ function migrate(d) {
 
 /* ───────── status / gate / storage (JSON is the source of truth) ───────── */
 const setStatus = (t, err) => { const s = $('#status'); s.textContent = t; s.className = 'status' + (err ? ' err' : ''); if (!err && /^(Saved|Exported)/.test(t)) setTimeout(() => { if (s.textContent === t) s.textContent = ''; }, 4000); };
-const gate = html => { $('#export').hidden = true; $('#nav').hidden = true; $('#demobar').hidden = true; $('#robar').hidden = true; document.body.classList.remove('ro'); $('#view').innerHTML = `<div class="card">${html}</div>`; };
+const gate = html => { $('#nav').hidden = true; $('#demobar').hidden = true; $('#robar').hidden = true; document.body.classList.remove('ro'); $('#view').innerHTML = `<div class="card">${html}</div>`; };
 const startHtml = () => `<h2>Set up your data file</h2><p>Your transactions are saved in a JSON file you choose, and you can export to Excel any time. Open your data file, or start a new one.</p>
   <button class="btn" id="open">Open data file…</button> <button class="btn ghost" id="create">Start a new data file…</button>
   <p class="muted small">Just looking? <a href="#" id="sample">Try it with sample data</a> — a made-up budget to click around in. Nothing is saved.</p>`;
+function welcomePop() { // first visit: three clear ways to begin
+  if ($('#welcome')) return; const el = document.createElement('div'); el.id = 'welcome'; el.className = 'opscrim';
+  el.innerHTML = `<div class="oppop welcome" role="dialog" aria-label="Welcome"><h2>Welcome to Budget</h2><p class="muted">Your budget lives in one file on your computer — nothing is uploaded. How would you like to begin?</p>
+    <div class="wopts"><button class="wopt primary" id="create"><b>Start from scratch</b><span>A blank budget with a few common accounts and categories. You choose where the file is saved, and rename anything later in Settings.</span></button>
+    <button class="wopt" id="open"><b>Open my data file</b><span>Already use Budget? Pick your budget-data.json.</span></button>
+    <button class="wopt" id="sample"><b>Look at sample data first</b><span>A made-up budget to click around in, with a short tour. Nothing is saved.</span></button></div>
+    <p class="muted small"><a href="#" id="wclose">Not now</a></p></div>`;
+  document.body.append(el);
+  el.addEventListener('click', e => { if (e.target === el || e.target.id === 'wclose') { e.preventDefault(); el.remove(); } else if (e.target.closest('.wopt')) setTimeout(() => el.remove(), 0); });
+}
 const emptyData = () => ({ version: 8, updated: '', groups: [], people: [], settings: {}, lists: { accounts: ['Checking', 'Savings', 'Credit Card'], categories: ['Food & Dining', 'Shopping', 'Bills & Utilities', 'Transportation', 'Entertainment', 'Income', 'Transfer', 'Other'] }, recurring: [], transactions: [] });
 const XLSX_TYPE = [{ description: 'Excel workbook', accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] } }];
 const JSON_TYPE = [{ description: 'Budget data (JSON)', accept: { 'application/json': ['.json'] } }];
@@ -122,7 +153,7 @@ async function boot() {
   try { if (sessionStorage.getItem('demo') === '1' && window.SAMPLE_DATA) return enterDemo(false, true); } catch {}
   if (!('showOpenFilePicker' in window)) return gate(roHtml());
   try { handle = await kv('readonly', s => s.get('handle')); } catch { handle = null; }
-  if (!handle || typeof handle.queryPermission !== 'function') { freshUser = !tourDone(); return gate(startHtml()); }
+  if (!handle || typeof handle.queryPermission !== 'function') { freshUser = !tourDone(); gate(startHtml()); if (freshUser) welcomePop(); return; }
   if (!tourDone()) markTourDone(); // someone who already uses the app doesn't need the first-run tour
   let perm = 'prompt'; try { perm = await handle.queryPermission({ mode: 'readwrite' }); } catch {}
   if (perm === 'granted') return start();
@@ -156,7 +187,7 @@ async function start() {
     $('#file').textContent = '';
     return gate(`<p><b>Couldn't open the remembered file.</b> ${esc(e.message)}</p>` + startHtml());
   }
-  render();
+  render(); rcptRoot(false).catch(() => {});
   if (freshUser && !tourDone()) startTour();
 }
 async function reload() { const file = await handle.getFile(); D = parseData(await file.text()); mtime = file.lastModified; clearUndo(); }
@@ -239,7 +270,7 @@ const TABLES = { // [id, label, default width]
 const savedWidths = key => { try { const m = JSON.parse(localStorage.getItem('cw:' + key)); return m && !Array.isArray(m) ? m : {}; } catch { return {}; } };
 function tableHtml(key, bodyId, cols, sort, fit) { // sort (optional) = { k, dir } makes the headers clickable · fit = the columns share the window's width instead of having a fixed one (so the page never scrolls sideways)
   const saved = savedWidths(key), w = c => saved[c[0]] || c[2], total = cols.reduce((a, c) => a + w(c), 0);
-  return `<div class="wrap"><table data-key="${key}"${fit ? ' data-fit="1"' : ''} style="width:${fit ? '100%' : total + 'px'}"><colgroup>${cols.map(c => `<col data-k="${c[0]}" data-dw="${c[2]}" style="width:${fit ? (w(c) / total * 100).toFixed(3) + '%' : w(c) + 'px'}">`).join('')}</colgroup><thead><tr>${cols.map(c => `<th${sort && !['open', 'sel'].includes(c[0]) ? ` data-k="${c[0]}" class="sortable" title="Click to sort"` : ''}>${c[1]}${sort && sort.k === c[0] ? (sort.dir > 0 ? ' ▲' : ' ▼') : ''}<i class="rz" title="Drag to resize · double-click to reset"></i></th>`).join('')}</tr></thead><tbody id="${bodyId}"></tbody></table></div>`;
+  return `<div class="wrap"><table data-key="${key}"${fit ? ' data-fit="1"' : ''} style="width:${fit ? '100%' : total + 'px'}"><colgroup>${cols.map(c => `<col data-k="${c[0]}" data-dw="${c[2]}" style="width:${fit ? (w(c) / total * 100).toFixed(3) + '%' : w(c) + 'px'}">`).join('')}</colgroup><thead><tr>${cols.map(c => `<th${sort && !['open', 'sel', 'del', 'view'].includes(c[0]) ? ` data-k="${c[0]}" class="sortable" title="Click to sort"` : ''}>${c[1]}${sort && sort.k === c[0] ? (sort.dir > 0 ? ' ▲' : ' ▼') : ''}<i class="rz" title="Drag to resize · double-click to reset"></i></th>`).join('')}</tr></thead><tbody id="${bodyId}"></tbody></table></div>`;
 }
 function setColWidth(table, i, w, save = true) {
   const cols = [...table.querySelectorAll('col')], ths = [...table.querySelectorAll('thead th')];
@@ -280,14 +311,14 @@ const flash = (el, p) => p.then(() => { if (el.isConnected && !$('#status').clas
 /* ───────── render / navigation ───────── */
 function render() {
   if (!D) return;
-  $('#export').hidden = demo || viewOnly; $('#nav').hidden = false; $('#demobar').hidden = !demo; $('#robar').hidden = !viewOnly; document.body.classList.toggle('ro', viewOnly);
+  $('#welcome')?.remove(); $('#nav').hidden = false; $('#demobar').hidden = !demo; $('#robar').hidden = !viewOnly; document.body.classList.toggle('ro', viewOnly);
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.view === view));
   try { sessionStorage.setItem('view', view); sessionStorage.setItem('filters', JSON.stringify(F)); } catch {}
   const a = document.activeElement, tr = a?.closest?.('#view tr'), key = tr && a.dataset?.f ? [tr.dataset.id, a.dataset.f] : null; // keep focus across redraws
   (view === 'settings' ? vSettings : view === 'year' ? vYear : view === 'dashboard' ? vDashboard : view === 'recurring' ? vRecurring : view === 'trends' ? vTrends : view === 'owed' ? vOwed : vTransactions)();
   if (key) $(`#view tr[data-id="${key[0]}"] [data-f="${key[1]}"]`)?.focus();
   if (cardId != null) { if (view === 'transactions' || view === 'owed') renderCard(); else closeCard(); } // an open card follows the data
-  if (viewOnly && (view === 'recurring' || view === 'settings')) document.querySelectorAll('#view input,#view select,#view textarea').forEach(x => { if (!/^(showoff|rview|shide|sthe|expall|colall)$/.test(x.id)) x.disabled = true; }); // nothing to type into when you can only look
+  if (viewOnly && (view === 'recurring' || view === 'settings')) document.querySelectorAll('#view input,#view select,#view textarea').forEach(x => { if (!/^(showoff|rview|shide|sauto|sthe|expall|colall|rq|rrep|tmode|fut)$/.test(x.id)) x.disabled = true; }); // nothing to type into when you can only look
   fitTable();
 }
 function fitTable() { // the table scrolls on its own inside the window, so size it to what's left of the window — otherwise the page and the table both scroll, and the wheel jumps between them
@@ -302,7 +333,7 @@ const DEFAULT_COLS = ['date', 'desc', 'cat', 'amt', 'from'], LOCKED = ['desc', '
 const txnSel = (list, f) => t => comboHtml(f, f, t[f]);
 const TXN_COLS = { // what each optional column shows (read) and how it edits (edit)
   date: { h: 'Date', w: 115, read: t => fmt(t.date), edit: t => `<input type="date" data-f="date" value="${t.date}">` },
-  desc: { h: 'Description', w: 340, read: t => esc(t.desc) + (t.pair != null ? ' <span class="chip dupchip pairchip" title="One side of a transfer between your accounts — left out of spending and income">⇄</span>' : '') + (DUPS.has(t.id) ? ' <span class="chip dupchip" title="Same amount and description as another transaction, on the same day or up to 2 days apart">dup?</span>' : '') + tagsOf(t).slice(0, 3).map(g => ` <span class="chip tagchip" data-tag="${esc(g)}" title="Show only ${esc(g)}">${esc(g)}</span>`).join('') + ((t.parts || []).length ? ` <span class="chip" title="Split into ${t.parts.length} line items">÷${t.parts.length}</span>` : ''), edit: t => `<input data-f="desc" value="${esc(t.desc)}" title="${esc(t.desc)}">` },
+  desc: { h: 'Description', w: 340, read: t => esc(t.desc) + (t.date > today() ? ' <span class="chip" title="Dated in the future — counted in your totals unless you turn that off (Dashboard or Settings)">upcoming</span>' : '') + (t.pair != null ? ' <span class="chip dupchip pairchip" title="One side of a transfer between your accounts — left out of spending and income">⇄</span>' : '') + (DUPS.has(t.id) ? ' <span class="chip dupchip" title="Same amount and description as another transaction, on the same day or up to 2 days apart">dup?</span>' : '') + tagsOf(t).slice(0, 3).map(g => ` <span class="chip tagchip" data-tag="${esc(g)}" title="Show only ${esc(g)}">${esc(g)}</span>`).join('') + ((t.parts || []).length ? ` <span class="chip" title="Split into ${t.parts.length} line items">÷${t.parts.length}</span>` : ''), edit: t => `<input data-f="desc" value="${esc(t.desc)}" title="${esc(t.desc)}">` },
   cat: { h: 'Category', w: 170, read: t => catTag(t.cat), edit: txnSel(() => D.lists.categories, 'cat') },
   amt: { h: 'Amount', w: 120, num: true, read: t => `<span class="${t.amt < 0 ? 'neg' : 'pos'}">${money(t.amt)}</span>`, edit: t => `<input type="number" step="0.01" data-f="amt" class="num${t.amt < 0 ? ' neg' : ' pos'}" value="${t.amt ?? ''}">` },
   from: { h: 'From', w: 140, read: t => esc(t.from), edit: txnSel(() => D.lists.accounts, 'from') },
@@ -326,8 +357,8 @@ const txnCmp = () => { // empty values always sort last
 const setSetting = (k, v) => commit(d => { d.settings = { ...(d.settings || {}), [k]: v }; }, { undo: false }); // view preferences aren't part of undo
 const filtersOn = () => !!(F.q || F.month || F.cat || F.from || F.review || F.rec || F.split || F.dups || F.tag);
 const splitOk = t => { // the Transactions split filter
-  if (!F.split) return true; const os = [t, ...(t.parts || [])].filter(o => o.split);
-  return F.split === 'none' ? !os.length : F.split === 'any' ? os.length > 0 : os.some(o => 'p' + o.split.who === F.split);
+  const set = selOf(F.split); if (!set) return true; const os = [t, ...(t.parts || [])].filter(o => o.split);
+  if (set.has('any')) return os.length > 0; if (!os.length) return set.has('none'); return os.some(o => set.has('p' + o.split.who));
 };
 const tagsOf = t => { const m = String(t.notes ?? '').toLowerCase().match(/(?:^|[\s,;(])#[\p{L}\p{N}_-]{1,30}/gu) || []; return [...new Set(m.map(x => x.trim().replace(/^[,;(]/, '')).filter(x => !/^#\d+$/.test(x)))]; }; // a tag is a #word in the notes (so “Order #1234” isn't one)
 const tagCounts = () => { const n = {}; for (const t of D.transactions) for (const g of tagsOf(t)) n[g] = (n[g] || 0) + 1; return Object.entries(n).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)); };
@@ -344,7 +375,13 @@ function dupGroups() { // same amount and (same day: the same description) or (u
   for (const a of g.values()) if (a.length > 1) for (const t of a) out.set(t.id, a);
   return out;
 }
+const tagOk = t => { const s = selOf(F.tag); if (!s) return true; const g = tagsOf(t); return g.length ? g.some(x => s.has(x)) : s.has('__none'); };
+const futureOff = () => !!D.settings?.noFuture, skipFut = t => futureOff() && t.date > today(); // transactions dated after today count as expected, unless you switch that off
+const futN = () => D.transactions.filter(t => t.date > today()).length;
+const futHtml = () => (futN() || futureOff() ? `<label title="Transactions dated in the future (a scheduled bill, a prediction) are counted in the totals. Untick to leave them out."><input id="fut" type="checkbox"${futureOff() ? '' : ' checked'}> Include future-dated${futN() ? ` (${futN()})` : ''}</label>` : '');
+document.addEventListener('change', e => { if (e.target.id === 'fut') setSetting('noFuture', !e.target.checked); });
 const hasTag = t => !!t.rec || (t.parts || []).some(p => p.rec);
+const REVIEW_WHY = 'A transaction needs review when its category is “Unknown”, or it is a Subscription or Bills & Utilities charge that isn’t tied to a recurring item yet. Give it a category or a recurring item and it drops off the list.';
 const needsReview = t => t.cat === 'Unknown' || ((t.cat === 'Subscription' || t.cat === 'Bills & Utilities') && !hasTag(t));
 // what a transaction contributes to a recurring item: cost = everything tagged, kept = the part not excluded from the calculations
 const countedParts = (t, name) => {
@@ -370,6 +407,49 @@ const partsSum = t => round2((t.parts || []).reduce((a, p) => a + (p.amt || 0), 
 let showCols = false, cardId = null, cardIds = [], cardNew = null;
 let selMode = false, selLast = null; const sel = new Set(); // Transactions: pick several rows to change at once
 
+const msText = (all, n, picked) => (picked.length === n ? all : !picked.length ? 'None' : picked.length === 1 ? picked[0] : `${picked.length} of ${n}`);
+function msHtml(key, all, opts, cur, tip) { // a drop-down of tick boxes: everything ticked = no filter; untick a few, or Clear all and tick the ones you want
+  const sel = selOf(cur), list = opts.slice(); if (sel) for (const v of sel) if (!list.some(o => o.v === v)) list.push({ v, l: esc(v) });
+  const on = list.filter(o => !sel || sel.has(o.v));
+  return `<details class="ms${sel && on.length !== list.length ? ' on' : ''}" data-f="${key}" data-all="${esc(all)}"><summary${tip ? ` title="${esc(tip)}"` : ''}>${msText(esc(all), list.length, on.map(o => o.l))}</summary><div class="msp"><div class="msh"><button type="button" class="btn ghost sm" data-ms="all">Select all</button><button type="button" class="btn ghost sm" data-ms="none">Clear all</button></div>${list.map(o => `<label><input type="checkbox" value="${esc(o.v)}"${!sel || sel.has(o.v) ? ' checked' : ''}> <span>${o.l}</span></label>`).join('')}</div></details>`;
+}
+function msApply(ms, redraw) {
+  const ins = [...ms.querySelectorAll('input')], on = ins.filter(i => i.checked); F[ms.dataset.f] = on.length === ins.length ? '' : on.map(i => i.value);
+  ms.querySelector('summary').innerHTML = msText(esc(ms.dataset.all), ins.length, on.map(i => i.nextElementSibling.innerHTML)); ms.classList.toggle('on', on.length !== ins.length); redraw();
+}
+document.addEventListener('mousedown', e => { for (const d of document.querySelectorAll('details.ms[open]')) if (!d.contains(e.target)) d.open = false; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') for (const d of document.querySelectorAll('details.ms[open]')) { d.open = false; e.stopPropagation(); } }, true);
+const DPRE = [['today', 'Today'], ['yesterday', 'Yesterday'], ['7d', 'Last 7 days'], ['30d', 'Last 30 days'], ['90d', 'Last 90 days'], ['thismonth', 'This month'], ['lastmonth', 'Last month'], ['thisyear', 'This year'], ['lastyear', 'Last year']];
+const isRange = v => typeof v === 'string' && v.startsWith('r:');
+function rangeBounds(tok) { // a range token → [from, to] (inclusive; '' = open). Presets stay relative to today
+  const T = today(), y = +T.slice(0, 4), m = +T.slice(5, 7), pad = n => String(n).padStart(2, '0'), eom = (yy, mm) => toISO(new Date(yy, mm, 0));
+  switch (tok) {
+    case 'today': return [T, T]; case 'yesterday': { const d = shiftDay(T, -1, 'd'); return [d, d]; }
+    case '7d': return [shiftDay(T, -6, 'd'), T]; case '30d': return [shiftDay(T, -29, 'd'), T]; case '90d': return [shiftDay(T, -89, 'd'), T];
+    case 'thismonth': return [`${y}-${pad(m)}-01`, eom(y, m)]; case 'lastmonth': { const d = new Date(y, m - 2, 1); return [toISO(d), eom(d.getFullYear(), d.getMonth() + 1)]; }
+    case 'thisyear': return [`${y}-01-01`, `${y}-12-31`]; case 'lastyear': return [`${y - 1}-01-01`, `${y - 1}-12-31`];
+    default: { const [a, b] = tok.split('..'); return [a || '', b || '']; }
+  }
+}
+const monthOk = t => { if (isRange(F.month)) { const [a, b] = rangeBounds(F.month.slice(2)); return (!a || t.date >= a) && (!b || t.date <= b); } return inSel(F.month, t.date.slice(0, 7)); };
+function dflText() { // the filter's label
+  if (isRange(F.month)) { const k = F.month.slice(2), p = DPRE.find(x => x[0] === k); if (p) return p[1]; const [a, b] = rangeBounds(k); return a && b ? `${fmt(a)} – ${fmt(b)}` : a ? `From ${fmt(a)}` : b ? `Until ${fmt(b)}` : 'All dates'; }
+  const set = selOf(F.month); return !set ? 'All dates' : set.size === 1 ? [...set][0] : `${set.size} months`;
+}
+function dflHtml(months) {
+  const rg = isRange(F.month), tok = rg ? F.month.slice(2) : '', [a, b] = rg ? rangeBounds(tok) : ['', ''], set = rg ? null : selOf(F.month);
+  return `<details class="ms dfl${F.month && !(Array.isArray(F.month) && F.month.length === months.length) ? ' on' : ''}"><summary title="Dates to show: a quick range, exact or typed dates, or whole months">${esc(dflText())}</summary><div class="msp dpanel">
+    <div class="dpre"><button type="button" class="btn ghost sm${F.month ? '' : ' on'}" data-dpre="">Any time</button>${DPRE.map(([k, l]) => `<button type="button" class="btn ghost sm${tok === k ? ' on' : ''}" data-dpre="${k}">${l}</button>`).join('')}</div>
+    <div class="dcust"><span class="lbl">Or a range — pick the days, or type them (3 days ago, last fri, dec 5, 12/5)</span><div class="dpair"><label>From<input type="date" id="dfrom" value="${a}"></label><label>To<input type="date" id="dto" value="${b}"></label></div></div>
+    <details class="dmon"><summary>Pick months</summary><div class="dmons">${months.map(m => `<label><input type="checkbox" data-mon value="${m}"${!rg && (!set || set.has(m)) ? ' checked' : ''}> ${m}</label>`).join('')}</div></details></div></details>`;
+}
+function dflSync(el, months) { // keep the label and the boxes in step with the filter
+  el.querySelector('summary').textContent = dflText(); const rg = isRange(F.month), tok = rg ? F.month.slice(2) : '', [a, b] = rg ? rangeBounds(tok) : ['', ''], set = rg ? null : selOf(F.month);
+  el.classList.toggle('on', !!F.month && !(Array.isArray(F.month) && F.month.length === months.length));
+  for (const x of el.querySelectorAll('[data-dpre]')) x.classList.toggle('on', x.dataset.dpre === tok);
+  for (const [id, v] of [['dfrom', a], ['dto', b]]) { const i = el.querySelector('#' + id); if (i && document.activeElement !== i && i.value !== v) i.value = v; }
+  for (const x of el.querySelectorAll('[data-mon]')) x.checked = !rg && (!set || set.has(x.value));
+}
 function vTransactions() {
   if (F.rec && !D.recurring.some(r => r.name === F.rec)) F.rec = ''; // the item was renamed or deleted
   DUPS = dupGroups(); const XN = transferPairs().length, TAGS = tagCounts(), months = [...new Set(D.transactions.map(t => t.date.slice(0, 7)))].sort().reverse(), cols = txnCols();
@@ -378,12 +458,12 @@ function vTransactions() {
     <button class="btn" id="add" title="Add a transaction (press N)">+ Add</button>
     ${(D.settings?.templates || []).length ? `<select id="tpl" title="Add a transaction from a template"><option value="">From template…</option>${D.settings.templates.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>` : ''}
     <input id="q" type="search" placeholder="Search…" value="${esc(F.q)}">
-    <select id="fm"><option value="">All months</option>${months.map(m => `<option${m === F.month ? ' selected' : ''}>${m}</option>`).join('')}</select>
-    <select id="fc"><option value="">All categories</option><option value="__none"${F.cat === '__none' ? ' selected' : ''}>(No category)</option>${opts(D.lists.categories, F.cat === '__none' ? '' : F.cat, false)}</select>
-    <select id="ff" title="Show only transactions from one account, or the ones with no From"><option value="">From: any</option><option value="__none"${F.from === '__none' ? ' selected' : ''}>(Blank)</option>${opts(D.lists.accounts || [], F.from === '__none' ? '' : F.from, false)}</select>
-    <select id="fs" title="Show only charges split with someone, or with one person"><option value="">Split: all</option><option value="any"${F.split === 'any' ? ' selected' : ''}>Split with anyone</option><option value="none"${F.split === 'none' ? ' selected' : ''}>Not split</option>${peopleList().map(p => `<option value="p${p.id}"${F.split === 'p' + p.id ? ' selected' : ''}>With ${esc(p.name)}</option>`).join('')}</select>
-    <label><input id="fr" type="checkbox"${F.review ? ' checked' : ''}> Needs review</label>
-    ${TAGS.length || F.tag ? `<select id="ft" title="Show only transactions with this #tag (type #tags in a transaction's notes)"><option value="">All tags</option>${TAGS.map(([g, n]) => `<option value="${esc(g)}"${F.tag === g ? ' selected' : ''}>${esc(g)} (${n})</option>`).join('')}${F.tag && !TAGS.some(x => x[0] === F.tag) ? `<option value="${esc(F.tag)}" selected>${esc(F.tag)}</option>` : ''}</select>` : ''}
+    ${dflHtml(months)}
+    ${msHtml('cat', 'All categories', [{ v: '__none', l: '(No category)' }, ...[...new Set([...D.lists.categories, ...D.transactions.map(t => t.cat).filter(Boolean)])].map(c => ({ v: c, l: catTag(c) }))], F.cat, 'Categories to show')}
+    ${msHtml('from', 'From: any', [{ v: '__none', l: '(Blank)' }, ...[...new Set([...(D.lists.accounts || []), ...D.transactions.map(t => t.from).filter(Boolean)])].map(a => ({ v: a, l: esc(a) }))], F.from, 'Accounts the money came from')}
+    ${msHtml('split', 'Split: all', [{ v: 'none', l: 'Not split' }, ...peopleList().map(p => ({ v: 'p' + p.id, l: 'With ' + esc(p.name) }))], F.split === 'any' ? peopleList().map(p => 'p' + p.id) : F.split, 'Show charges split with certain people, or not split')}
+    <label title="${esc(REVIEW_WHY)}"><input id="fr" type="checkbox"${F.review ? ' checked' : ''}> Needs review</label>
+    ${TAGS.length || F.tag ? msHtml('tag', 'All tags', [{ v: '__none', l: '(No tag)' }, ...TAGS.map(([g, n]) => ({ v: g, l: `${esc(g)} (${n})` }))], F.tag, 'Show transactions with certain #tags (type #tags in a transaction\'s notes)') : ''}
     ${DUPS.size || F.dups ? `<label title="Transactions with the same amount and description as another, on the same day or up to 2 days apart"><input id="fd" type="checkbox"${F.dups ? ' checked' : ''}> Duplicates <span class="muted">(${DUPS.size})</span></label>` : ''}
     ${DUPS.size ? `<button class="btn ghost sm" id="dupbtn" title="Go through the possible duplicates one set at a time: keep one, or say they aren't duplicates">Review duplicates…</button>` : ''}
     <button class="btn ghost sm" id="clrall" title="Clear every filter"${filtersOn() ? '' : ' hidden'}>Clear filters</button>
@@ -400,8 +480,16 @@ function vTransactions() {
   ${showCols ? `<div class="panel pop" id="colpanel"><button class="x popx" data-act="popclose" title="Close (Esc)">✕</button><b>Show columns</b> <span class="muted">— saved with your data</span><div class="chks">${Object.keys(TXN_COLS).map(k => `<label class="chk"><input type="checkbox" data-col="${k}"${cols.includes(k) ? ' checked' : ''}${LOCKED.includes(k) ? ' disabled' : ''}> ${TXN_COLS[k].h}</label>`).join('')}</div></div>` : ''}
   ${tableHtml('txn', 'tb', [...(selMode ? [['sel', '<input type="checkbox" id="selall" title="Select everything shown">', 34]] : []), ...cols.map(k => [k, TXN_COLS[k].h, TXN_COLS[k].w]), ...(F.rec ? [['counted', 'Counted', 150]] : []), ['open', '', txnEdit() ? 64 : 44]], txnSort())}
   <p class="muted" id="more"></p>`;
-  const redraw = () => { F.q = $('#q').value; F.month = $('#fm').value; F.cat = $('#fc').value; F.from = $('#ff').value; F.review = $('#fr').checked; F.dups = !!$('#fd')?.checked; F.tag = $('#ft')?.value || ''; F.split = $('#fs').value; F.limit = 300; $('#clrall').hidden = !filtersOn(); try { sessionStorage.setItem('filters', JSON.stringify(F)); } catch {} body(); };
-  ['#q', '#fm', '#fc', '#ff', '#fr', '#fs', '#fd', '#ft'].forEach(s => $(s)?.addEventListener('input', redraw));
+  const redraw = () => { F.q = $('#q').value; F.review = $('#fr').checked; F.dups = !!$('#fd')?.checked; F.limit = 300; $('#clrall').hidden = !filtersOn(); try { sessionStorage.setItem('filters', JSON.stringify(F)); } catch {} body(); };
+  ['#q', '#fr', '#fd'].forEach(s => $(s)?.addEventListener('input', redraw));
+  { const bar = $('#view .bar'), dfl = $('.dfl'); enhanceDates(dfl);
+    dfl.addEventListener('click', e => { const p = e.target.closest('[data-dpre]'); if (!p) return; F.month = p.dataset.dpre ? 'r:' + p.dataset.dpre : ''; dflSync(dfl, months); if (p.dataset.dpre || true) dfl.open = false; redraw(); });
+    dfl.addEventListener('change', e => { const t = e.target;
+      if (t.id === 'dfrom' || t.id === 'dto') { const a = $('#dfrom').value, b = $('#dto').value; F.month = a || b ? `r:${a}..${b}` : ''; }
+      else if (t.matches('[data-mon]')) { const on = [...dfl.querySelectorAll('[data-mon]')].filter(i => i.checked).map(i => i.value); F.month = on.length === months.length ? '' : on; }
+      else return; dflSync(dfl, months); redraw(); });
+    bar.addEventListener('change', e => { const ms = e.target.closest('.ms'); if (ms && !ms.classList.contains('dfl')) msApply(ms, redraw); });
+    bar.addEventListener('click', e => { const b = e.target.closest('[data-ms]'); if (!b) return; const ms = b.closest('.ms'); ms.querySelectorAll('input').forEach(i => { i.checked = b.dataset.ms === 'all'; }); msApply(ms, redraw); }); }
   $('#tb').addEventListener('change', onEdit); cellKeys($('#tb'));
   $('#tb').addEventListener('click', e => { // a click on the row opens its card (in table-edit mode only the › button does, so cells can be edited)
     const sb = e.target.closest('[data-sel]'); if (sb) return pickRow(+sb.dataset.sel, e.shiftKey, sb.checked);
@@ -461,11 +549,11 @@ function wireBulk() {
 function body() {
   DUPS = dupGroups();
   const q = F.q.toLowerCase(), cols = txnCols(), edit = txnEdit();
-  const rows = D.transactions.filter(t => (!F.month || t.date.startsWith(F.month)) && (!F.cat || (F.cat === '__none' ? !(t.cat || '').trim() : t.cat === F.cat)) && (!F.from || (F.from === '__none' ? !(t.from || '').trim() : t.from === F.from)) && (!F.review || needsReview(t)) && (!F.dups || DUPS.has(t.id)) && (!F.tag || tagsOf(t).includes(F.tag)) && (!F.rec || counted(t, F.rec) != null) && splitOk(t) &&
+  const rows = D.transactions.filter(t => monthOk(t) && inSel(F.cat, (t.cat || '').trim() ? t.cat : '__none') && inSel(F.from, (t.from || '').trim() ? t.from : '__none') && (!F.review || needsReview(t)) && (!F.dups || DUPS.has(t.id)) && tagOk(t) && (!F.rec || counted(t, F.rec) != null) && splitOk(t) &&
     (!q || [t.desc, t.notes, t.cat, t.rec, t.from, t.to, ...(t.parts || []).flatMap(p => [p.desc, p.rec])].some(x => String(x ?? '').toLowerCase().includes(q)))).sort(txnCmp());
   cardIds = rows.map(t => t.id);
   if (selMode) { const vis = new Set(cardIds); for (const id of [...sel]) if (!vis.has(id)) sel.delete(id); } // only what you can see stays selected
-  $('#tb').innerHTML = rows.slice(0, F.limit).map(t => `<tr data-id="${t.id}" class="${edit ? '' : 'row'}${needsReview(t) ? ' review' : ''}${DUPS.has(t.id) ? ' dupr' : ''}${sel.has(t.id) ? ' sel' : ''}"${DUPS.has(t.id) ? ' title="Possible duplicate — open it to keep one, or say it isn\'t"' : ''}${edit ? '' : ' tabindex="0"'}>`
+  $('#tb').innerHTML = rows.slice(0, F.limit).map(t => `<tr data-id="${t.id}" class="${edit ? '' : 'row'}${needsReview(t) ? ' review' : ''}${DUPS.has(t.id) ? ' dupr' : ''}${t.date > today() ? ' fut' : ''}${sel.has(t.id) ? ' sel' : ''}"${DUPS.has(t.id) ? ' title="Possible duplicate — open it to keep one, or say it isn\'t"' : ''}${edit ? '' : ' tabindex="0"'}>`
     + (selMode ? `<td class="c"><input type="checkbox" data-sel="${t.id}"${sel.has(t.id) ? ' checked' : ''}></td>` : '')
     + cols.map(k => edit ? `<td>${TXN_COLS[k].edit(t)}</td>` : `<td class="t c-${k}${TXN_COLS[k].num ? ' num' : ''}">${TXN_COLS[k].read(t)}</td>`).join('')
     + (F.rec ? countedCell(t) : '')
@@ -568,6 +656,24 @@ function coverButtons(t, items) { // one button per request that still has somet
   for (const i of items.values()) if (i.requested && i.out > 0.004 && !mine.has(i.key)) (by[`${i.requested}|${i.who}`] || (by[`${i.requested}|${i.who}`] = [])).push(i); // one request = one person on one day
   return Object.keys(by).sort().map(k => { const [dt, who] = k.split('|'); return `<button class="btn sm" data-act="coverreq" data-date="${dt}" data-who="${who}" title="Add a line for each item still owed from that request">Cover ${many ? esc(whoName(D, +who)) + '’s request' : 'request'} of ${fmt(dt)} · ${money(sumOf(by[k].map(i => i.out)))}</button>`; }).join('');
 }
+function enhanceDates(root) { // (used only by the Transactions date filter) beside each date box: type it ("3 days ago", "last fri", "dec 5", "12/5/26"), or tap a shortcut; the calendar still works
+  if (!root) return;
+  for (const inp of root.querySelectorAll('input[type=date]:not([data-dqd])')) {
+    if (inp.disabled || inp.closest('td')) continue; inp.dataset.dqd = '1';
+    const box = document.createElement('div'); box.className = 'dq';
+    box.innerHTML = `<input class="dqin" type="text" placeholder="Type: today, 3 days ago, last fri, dec 5, 12/5" aria-label="Type a date" autocomplete="off"><span class="dqhint muted small"></span><div class="dchips">${[['Today', 't'], ['Yesterday', 'y'], ['−1 week', '-1w'], ['+1 week', '1w'], ['−1 month', '-1m'], ['+1 month', '1m']].map(([l, k]) => `<button type="button" class="chip" data-dq="${k}">${l}</button>`).join('')}</div>`;
+    inp.after(box);
+  }
+}
+const longDay = v => new Date(v + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+const putDay = (box, v) => { const inp = box.previousElementSibling; if (!inp || !v) return; inp.value = v; inp.dispatchEvent(new Event('change', { bubbles: true })); inp.dispatchEvent(new Event('input', { bubbles: true })); const q = box.querySelector('.dqin'); q.value = ''; q.classList.remove('bad'); box.querySelector('.dqhint').textContent = ''; };
+document.addEventListener('click', e => {
+  const b = e.target.closest('.dchips [data-dq]'); if (!b) return; e.preventDefault(); const box = b.closest('.dq'), inp = box.previousElementSibling, cur = inp.value || today(), k = b.dataset.dq;
+  putDay(box, k === 't' ? today() : k === 'y' ? shiftDay(today(), -1, 'd') : shiftDay(cur, parseInt(k, 10), k.slice(-1)));
+});
+document.addEventListener('input', e => { const q = e.target.closest?.('.dqin'); if (!q) return; const v = parseDay(q.value, today()); q.classList.toggle('bad', !!q.value.trim() && !v); q.parentElement.querySelector('.dqhint').textContent = v ? '→ ' + longDay(v) : ''; });
+document.addEventListener('keydown', e => { const q = e.target.closest?.('.dqin'); if (!q || e.key !== 'Enter') return; e.preventDefault(); e.stopPropagation(); const v = parseDay(q.value, today()); if (v) putDay(q.parentElement, v); else q.classList.add('bad'); }, true);
+document.addEventListener('change', e => { const q = e.target.closest?.('.dqin'); if (!q || !q.value.trim()) return; e.stopPropagation(); const v = parseDay(q.value, today()); if (v) putDay(q.parentElement, v); else q.classList.add('bad'); }, true);
 function renderCard() {
   const t = D.transactions.find(x => x.id === cardId); if (!t) return closeCard(); DUPS = dupGroups();
   queueMicrotask(() => { if (viewOnly) $('#drawer').querySelectorAll('input,select,textarea,[data-act]:not([data-act=close]):not([data-act=prev]):not([data-act=next]):not([data-act=view])').forEach(x => { x.disabled = true; }); });
@@ -588,6 +694,8 @@ function renderCard() {
     <label class="span3">Description${comboHtml('desc', 'desc', t.desc)}</label>
     ${sug ? `<div class="span3 sugg">Looks like <b>${esc(sug.from.desc)}</b>: ${sug.fill.map(([k, v]) => `${esc(v)}`).join(' · ')} <button class="btn sm" data-act="suggest" title="Fill the empty fields from that transaction">Fill these in</button></div>` : ''}
     ${t.pair != null ? (() => { const o = D.transactions.find(x => x.id === t.pair); return `<div class="span3 sugg">⇄ Transfer: the other side is <b>${o ? esc(o.desc || 'No description') : 'gone'}</b>${o ? ` (${fmt(o.date)}, ${money(o.amt)})` : ''} — left out of spending and income. <button class="btn ghost sm" data-act="unpair">Unpair</button></div>`; })() : ''}
+    ${t.pair == null && t.amt && !(t.parts || []).length && !t.split && (t.cat === 'Transfer' || catKind(t.cat) === 'skip') ? `<div class="span3 sugg">⇄ Moving money between your accounts? <button class="btn sm" data-act="mkpair" title="Adds the opposite transaction (${money(-t.amt)}, same date) and links the two">Create the other side</button> <span class="muted small">then fix its accounts if needed</span></div>` : ''}
+    ${t.noPay ? `<div class="span3 sugg">Ignored on the Owed to me page: it isn't treated as a payback. <button class="btn ghost sm" data-act="unnopay">Stop ignoring</button></div>` : ''}
     ${DUPS.has(t.id) ? `<div class="span3 sugg">Possible duplicate: ${money(t.amt)} also charged ${DUPS.get(t.id).filter(x => x.id !== t.id).map(x => `“${esc(x.desc)}” on ${fmt(x.date)}`).join(' and ')}. <button class="btn sm" data-act="notdup">Not a duplicate</button><button class="btn ghost sm" data-act="del">Delete this one</button></div>` : ''}
     <label>Amount<input type="number" step="0.01" data-f="amt" value="${t.amt ?? ''}"></label>
     <label>Date<input type="date" data-f="date" value="${t.date}"></label>
@@ -598,6 +706,7 @@ function renderCard() {
     ${t.rec && !ps.length ? `<label class="row span2"><input type="checkbox" data-f="excluded"${t.excluded ? ' checked' : ''}> Exclude from “${esc(t.rec)}” calculations <span class="muted">(stays in the history)</span></label>` : ''}
     ${!incoming && !ps.length ? `<div class="splitwrap span3"><span class="lbl">Split with someone</span>${splitCtl(t, null, items)}</div>` : ''}
     <label class="span3">Notes<textarea data-f="notes" rows="2">${esc(t.notes)}</textarea></label>
+    ${rcptHtml(t)}
     <div class="span3 tagrow">${(() => { const all = tagCounts().map(x => x[0]), mine = tagsOf(t); return all.length ? all.slice(0, 10).map(g => `<button class="chip tagchip${mine.includes(g) ? ' on' : ''}" data-act="addtag" data-tag="${esc(g)}" title="${mine.includes(g) ? 'Already on this transaction' : 'Add to the notes'}">${esc(g)}</button>`).join('') : '<span class="muted small">Tip: type #tags in the notes (like #vacation or #tax) to group transactions across categories.</span>'; })()}</div>
   </div>
   <div class="lines"><div class="lh"><b>${incoming ? 'Covers' : 'Line items'}</b><span class="lbtns">${incoming ? coverButtons(t, items) : ''}<button class="btn ghost sm" data-act="padd">+ Add line</button></span></div>
@@ -808,7 +917,15 @@ async function onCardClick(e) {
       for (const i of owedItems()) if (i.requested === date && String(i.who) === who && i.out > 0.004 && !mine.has(i.key)) x.parts.push({ id: ++pid, desc: i.desc, amt: i.out, rec: '', covers: { tx: i.tx, part: i.part || null } });
     });
   } else if (act === 'addtag') { const g = b.dataset.tag; if (!t || tagsOf(t).includes(g)) return; commit(d => { const x = d.transactions.find(q => q.id === id); if (x) x.notes = (String(x.notes ?? '').trim() + ' ' + g).trim(); });
+  } else if (act === 'unnopay') { commit(d => { const x = d.transactions.find(q => q.id === id); if (x) delete x.noPay; });
   } else if (act === 'unpair') { commit(d => unpairTx(d, id));
+  } else if (act === 'mkpair') { // add the opposite side of a transfer and link the two
+    let nid; await commit(d => {
+      const x = d.transactions.find(q => q.id === id); if (!x || !x.amt) throw new Error('That transaction no longer exists — reloaded.');
+      nid = d.transactions.reduce((m, q) => Math.max(m, q.id), 0) + 1;
+      d.transactions.push({ id: nid, date: x.date, desc: x.desc || 'Transfer', cat: x.cat || '', amt: round2(-x.amt), from: x.from || '', to: x.to || '', notes: '', work: '', rec: '', pair: id }); x.pair = nid;
+    });
+    cardNew = null; openCard(nid); setStatus('Saved · created the other side — check its accounts');
   } else if (act === 'notdup') { commit(d => { const x = d.transactions.find(q => q.id === id); if (x) x.dupOk = true; });
   } else if (act === 'dup') {
     let nid; await commit(d => {
@@ -826,7 +943,10 @@ async function onCardClick(e) {
       const tp = { id: L.reduce((m, q) => Math.max(m, q.id), 0) + 1, name, desc: x.desc || '', cat: x.cat || '', amt: x.amt ?? null, from: x.from || '', to: x.to || '', rec: x.rec || '', notes: x.notes || '', ...(x.split ? { split: { who: x.split.who } } : {}) };
       const i = L.findIndex(q => q.name === name); if (i >= 0) { tp.id = L[i].id; L[i] = tp; } else L.push(tp); // same name replaces
     }).then(() => setStatus('Template saved'));
-  } else if (act === 'del') {
+  } else if (act === 'rcptadd') rcptAdd(t);
+  else if (act === 'rcptopen') rcptOpen((t.receipts || [])[+b.dataset.i]);
+  else if (act === 'rcptdel') commit(d => { const x = d.transactions.find(q => q.id === id); if (x?.receipts) { x.receipts.splice(+b.dataset.i, 1); if (!x.receipts.length) delete x.receipts; } });
+  else if (act === 'del') {
     if (confirm(`Delete "${t.desc || 'this transaction'}"${(t.parts || []).length ? ' and its line items' : ''}?`)) { cardNew = null; closeCard(); commit(d => { d.transactions = d.transactions.filter(x => x.id !== id); for (const x of d.transactions) if (x.pair === id) delete x.pair; }); }
   }
 }
@@ -879,7 +999,7 @@ function vOwed() {
   const items = personFilter === 'all' ? all : all.filter(i => i.who === personFilter), shownIds = personFilter === 'all' ? ids : [personFilter];
   const open = items.filter(i => itemStatus(i) === 'open'), asked = items.filter(i => ['requested', 'partial'].includes(itemStatus(i)));
   const owed = sumOf(items.map(i => i.owes)), paid = sumOf(items.map(i => Math.min(i.paid, i.owes))), outstanding = round2(owed - paid);
-  const hints = sumOf(all.map(i => i.out)) > 0.004 ? D.transactions.filter(t => (t.amt || 0) > 0 && (PAY_APPS.test(t.from) || PAY_APPS.test(t.desc)) && !(t.parts || []).some(p => p.covers)).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 5) : [];
+  const hints = sumOf(all.map(i => i.out)) > 0.004 ? D.transactions.filter(t => (t.amt || 0) > 0 && !t.noPay && (PAY_APPS.test(t.from) || PAY_APPS.test(t.desc)) && !(t.parts || []).some(p => p.covers)).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 5) : [];
   const byKey = new Map(all.map(i => [i.key, i])), payers = t => [...new Set(t.parts.filter(p => p.covers).map(p => byKey.get(`${p.covers.tx}:${p.covers.part || 0}`)?.who).filter(w => w != null))];
   const allPays = D.transactions.filter(t => (t.parts || []).some(p => p.covers) && (personFilter === 'all' || payers(t).includes(personFilter))).sort((a, b) => (a.date < b.date ? 1 : -1)), pays = showSettled ? allPays : allPays.slice(0, 5);
   const row = i => `<tr data-key="${i.key}"><td class="t">${fmt(i.date)}</td><td class="t link" data-open="${i.tx}" title="${esc(i.parent)} — open">${esc(i.desc)}</td><td class="t num">${money(i.total)}</td><td class="t num"><b>${money(i.owes)}</b></td><td class="t">${statusHtml(i)}</td>
@@ -895,7 +1015,7 @@ function vOwed() {
     return { mine, live, un, out: sumOf(live.map(i => i.out)), np: sumOf(un.map(i => i.out)), aw: sumOf(mine.filter(i => ['requested', 'partial'].includes(itemStatus(i))).map(i => i.out)), p: sumOf(mine.map(i => Math.min(i.paid, i.owes))) }; };
   const block = id => { // one card per person: what they owe, where it stands, and the actions; "Show items" pops their items out
     const { live, un, out, np, aw, p } = stats(id);
-    return `<section class="pblock pcard" data-who="${id}">
+    return `<section class="pblock pcard${aw > 0.004 ? ' asked' : ''}" data-who="${id}">
       <div class="pc-top" data-act="pshow" title="Show the items"><div><h2>${esc(whoName(D, id))}</h2><span class="muted">${live.length ? `${live.length} item${live.length === 1 ? '' : 's'} owed` : 'All settled ✓'}</span></div><div class="pc-amt"><b class="${out > 0.004 ? '' : 'muted'}">${money(out)}</b><span>owes you</span></div></div>
       <div class="pc-st">${stLine(np, aw, p)}</div>
       <div class="pc-btns">${un.length ? `<button class="btn sm" data-act="reqperson">Request all (${un.length})</button>` : ''}${live.length ? '<button class="btn ghost sm" data-act="copyperson">Copy message</button>' : ''}<button class="btn ghost sm" data-act="pshow">Show items</button></div></section>`;
@@ -915,15 +1035,16 @@ function vOwed() {
   <div class="cards"><div><b>${money(outstanding)}</b><span>owed to you${personFilter === 'all' ? '' : ` by ${esc(whoName(D, personFilter))}`}</span></div><div><b>${money(sumOf(open.map(i => i.out)))}</b><span>not yet requested</span></div><div><b>${money(sumOf(asked.map(i => i.out)))}</b><span>requested, awaiting payment</span></div><div><b>${money(paid)}</b><span>paid back so far</span></div></div>
   <div class="bar"><label title="Also show items that are fully paid back"><input id="settled" type="checkbox"${showSettled ? ' checked' : ''}> Show settled</label><button class="btn ghost" id="people">${showPeople ? 'Hide people' : 'People'}</button></div>
   ${peoplePanel}
-  ${hints.length ? `<div class="panel hint"><b>Incoming payments that aren't matched to anything yet</b>${hints.map(t => `<div class="grow"><span>${fmt(t.date)} · ${esc(t.desc.slice(0, 40))} · <b>${money(t.amt)}</b></span><button class="btn ghost sm" data-open="${t.id}">Match it…</button></div>`).join('')}</div>` : ''}
+  ${hints.length ? `<div class="panel hint"><div class="hh"><b>Payments in that aren't matched to anything yet</b><span class="muted small">Venmo, Zelle and the like — they may be paybacks</span></div>${hints.map(t => `<div class="hrow"><span class="hd">${fmt(t.date)}</span><span class="hdesc" title="${esc(t.desc)}">${esc(t.desc)}</span><b class="num">${money(t.amt)}</b><span class="hbtns"><button class="btn ghost sm" data-open="${t.id}">Match it…</button><button class="btn ghost sm" data-nopay="${t.id}" title="This isn't a payback — stop showing it here">Ignore</button></span></div>`).join('')}</div>` : ''}
   ${blocks.length ? `<div class="pcards">${blocks.map(block).join('')}</div>` : shownIds.length ? '<p class="muted">Nothing outstanding — everyone has paid you back. Tick <b>Show settled</b> to see the history.</p>' : '<div class="card"><h2>Nothing split yet</h2><p>Open a transaction (or one of its line items) and choose <b>With someone new…</b> in the split menu. What each person owes you will collect here.</p></div>'}
-  ${pays.length ? `<h2>Payments received</h2><div class="wrap"><table class="plain pays"><thead><tr><th>Date</th><th>From</th><th>Payment</th><th class="r">Amount</th><th>Covers</th></tr></thead><tbody>${pays.map(t => `<tr><td class="t">${fmt(t.date)}</td><td class="t">${payers(t).map(w => esc(whoName(D, w))).join(', ')}</td><td class="t link" data-open="${t.id}">${esc(t.desc)}</td><td class="t num">${money(t.amt)}</td><td class="t cov">${t.parts.filter(p => p.covers).map(p => { const i = byKey.get(`${p.covers.tx}:${p.covers.part || 0}`); return `${esc(i ? i.desc : p.desc || 'an item')} ${money(p.amt)}`; }).join(' · ')}</td></tr>`).join('')}</tbody></table></div>${allPays.length > pays.length ? `<p class="muted small">${allPays.length - pays.length} earlier — tick <b>Show settled</b> to see them all.</p>` : ''}` : ''}${owedPop != null && ids.includes(owedPop) ? popup(owedPop) : ''}</div>`;
+  ${pays.length ? `<section class="dsec payrec"><h2>Payments received</h2><div class="wrap"><table class="plain pays"><thead><tr><th>Date</th><th>From</th><th>Payment</th><th class="r">Amount</th><th>Covers</th></tr></thead><tbody>${pays.map(t => `<tr><td class="t">${fmt(t.date)}</td><td class="t">${payers(t).map(w => esc(whoName(D, w))).join(', ')}</td><td class="t link" data-open="${t.id}">${esc(t.desc)}</td><td class="t num">${money(t.amt)}</td><td class="t cov">${t.parts.filter(p => p.covers).map(p => { const i = byKey.get(`${p.covers.tx}:${p.covers.part || 0}`); return `${esc(i ? i.desc : p.desc || 'an item')} ${money(p.amt)}`; }).join(' · ')}</td></tr>`).join('')}</tbody></table></div>${allPays.length > pays.length ? `<p class="muted small">${allPays.length - pays.length} earlier — tick <b>Show settled</b> to see them all.</p>` : ''}</section>` : ''}${owedPop != null && ids.includes(owedPop) ? popup(owedPop) : ''}</div>`;
 
   const v = $('#rm'); // a fresh element each draw, so handlers never pile up
   const setFilter = f => { personFilter = f; try { localStorage.setItem('owed-who', String(f)); } catch {} render(); };
   v.addEventListener('click', e => {
     if (e.target.id === 'opscrim') { owedPop = null; return render(); }
     const pf = e.target.closest('[data-pf]'); if (pf) return setFilter(pf.dataset.pf === 'all' ? 'all' : +pf.dataset.pf);
+    const np = e.target.closest('[data-nopay]'); if (np) { const id = +np.dataset.nopay; return commit(d => { const x = d.transactions.find(q => q.id === id); if (x) x.noPay = true; }).then(() => setStatus('Saved · ignored (open the transaction to undo that, or Ctrl+Z)')); }
     const op = e.target.closest('[data-open]'); if (op) return openCard(+op.dataset.open);
     const b = e.target.closest('[data-act]'); if (!b) return; const act = b.dataset.act, tr = b.closest('tr'), sec = b.closest('.rmsec'), blk = b.closest('.pblock'), who = blk ? +blk.dataset.who : null;
     const mineOf = () => all.filter(i => i.who === who);
@@ -953,7 +1074,7 @@ const nextCharge = day => { const T = today(), y = +T.slice(0, 4), m = +T.slice(
 const sumOf = a => round2(a.reduce((s, x) => s + (x || 0), 0));
 function chargesByItem() { // { itemName: [{ date, cost, owes, mine, excluded }, …] newest first }. cost = the full charge, owes = the other person's share of it, mine = cost − owes. A charge with line items counts through its lines only, so nothing is counted twice
   const out = {}, add = (name, date, cost, excluded, owes) => { if (name) (out[name] || (out[name] = [])).push({ date, cost, owes: owes || 0, mine: round2(cost - (owes || 0)), excluded: !!excluded }); };
-  for (const t of D.transactions) { if ((t.parts || []).length) for (const p of t.parts) add(p.rec, t.date, -(p.amt || 0), p.excluded, p.split?.owes); else add(t.rec, t.date, -(t.amt || 0), t.excluded, t.split?.owes); }
+  for (const t of D.transactions) { if (skipFut(t)) continue; if ((t.parts || []).length) for (const p of t.parts) add(p.rec, t.date, -(p.amt || 0), p.excluded, p.split?.owes); else add(t.rec, t.date, -(t.amt || 0), t.excluded, t.split?.owes); }
   for (const k in out) out[k].sort((a, b) => (a.date < b.date ? 1 : -1));
   return out;
 }
@@ -977,7 +1098,8 @@ function derive(r, ch, only) { // only = 'mine' | 'cost' to ignore the Show sett
 }
 let collapsed = {}; try { collapsed = JSON.parse(localStorage.getItem('rec-collapsed')) || {}; } catch {}
 const isCollapsed = key => collapsed[key] ?? (key === '#inactive'); // inactive items start folded away
-let showGroups = false;
+let showGroups = false, recF = { q: '', rep: '', focus: false }; // Recurring: the filter box and the Repeats filter
+const recSort = () => { const x = D.settings?.recSort; return x && TABLES.rec.some(c => c[0] === x.k) && (x.dir === 1 || x.dir === -1) ? x : null; };
 
 function showCharges(r) { // jump to Transactions, filtered to what's counted toward this item
   if (!r || !r.name) return;
@@ -990,9 +1112,9 @@ function recRow(r, i) {
     <td><input data-f="name" value="${esc(r.name)}" title="${esc(r.name)}"></td>
     <td>${comboHtml('group', 'group', r.group)}</td>
     <td><select data-f="period" title="How often it's charged"><option value=""${r.period ? '' : ' selected'}>Monthly</option><option value="year"${r.period === 'year' ? ' selected' : ''}>Yearly</option></select></td>
-    <td class="t num">${i.monthly == null ? `<span class="muted" title="Tag a transaction or line item with this item and its amount appears here">${i.excluded ? 'all charges excluded' : 'no charges linked'}</span>` : `${i.variable ? '<span title="Varies month to month — average of the last 3">~</span>' : ''}${money(i.monthly)}${i.isYearly ? ` <span class="shr" title="A yearly charge of ${money(i.yearly)}, counted here as a twelfth each month">/yr</span>` : ''}${i.shared ? ` <span class="shr" title="Your share of ${money(i.full)} — switch to Full amount to see the whole bill">÷</span>` : ''}`}</td>
+    <td class="t num">${i.monthly == null ? `<span class="muted" title="Tag a transaction or line item with this item and its amount appears here">${i.excluded ? 'all charges excluded' : 'no charges linked'}</span>` : `${i.variable ? '<span title="Varies month to month — average of the last 3">~</span>' : ''}${money(i.monthly)}${i.isYearly ? ` <span class="shr" title="A yearly charge of ${money(i.yearly)}, counted here as a twelfth each month">/mo</span>` : ''}${i.shared ? ` <span class="shr" title="Your share of ${money(i.full)} — switch to Full amount to see the whole bill">÷</span>` : ''}`}</td>
     <td class="t">${i.last ? `${fmt(i.last.date)} · ${money(i.last.cost)}` : ''}</td>
-    <td class="t">${r.active && nextOf(i) ? fmt(nextOf(i)) : ''}</td>
+    <td class="t">${r.active ? (nextOf(i) ? fmt(nextOf(i)) : '') : `<span class="muted" title="${r.inactiveSince ? 'Marked inactive on ' + fmt(r.inactiveSince) : 'Inactive (the date it was switched off wasn\'t recorded)'}">${r.inactiveSince ? 'off since ' + fmt(r.inactiveSince) : ''}</span>`}</td>
     <td><div class="linkcell"><input data-f="url" value="${esc(r.url || '')}" placeholder="Where you pay it…" title="A link to the page where you pay this">${safeUrl(r.url) ? `<a class="go" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener noreferrer" title="Open ${esc(r.url)}">↗</a>` : ''}</div></td>
     <td class="c"><input type="checkbox" data-f="active"${r.active ? ' checked' : ''}></td>
     <td class="c"><button class="btn ghost sm" data-act="view" title="Show the transactions counted toward this item">View ›</button></td>
@@ -1000,9 +1122,12 @@ function recRow(r, i) {
 }
 function vRecurring() {
   const items = D.recurring, ch = chargesByItem(), info = new Map(items.map(r => [r.id, derive(r, ch)])), active = items.filter(r => r.active);
-  if (!recOrder) recOrder = items.slice().sort((a, b) => ((info.get(a.id).day || 99) - (info.get(b.id).day || 99)) || a.name.localeCompare(b.name)).map(r => r.id); // by day of month; kept stable while you edit
+  const rs = recSort(), recVal = (r, k) => { const i = info.get(r.id); return k === 'dueDay' ? i.day : k === 'name' ? r.name.toLowerCase() : k === 'group' ? (r.group || '').toLowerCase() : k === 'repeats' ? (r.period ? 1 : 0) : k === 'monthly' ? i.monthly : k === 'last' ? i.last?.date : k === 'next' ? (r.active ? nextOf(i) : '') : k === 'url' ? (r.url || '').toLowerCase() : k === 'active' ? (r.active ? 1 : 0) : null; };
+  const byDay = (a, b) => ((info.get(a.id).day || 99) - (info.get(b.id).day || 99)) || a.name.localeCompare(b.name);
+  const bySort = (a, b) => { const x = recVal(a, rs.k), y = recVal(b, rs.k), xe = x == null || x === '', ye = y == null || y === ''; if (xe || ye) return xe === ye ? byDay(a, b) : xe ? 1 : -1; return (x < y ? -1 : x > y ? 1 : 0) * rs.dir || byDay(a, b); };
+  if (!recOrder) recOrder = items.slice().sort(rs ? bySort : byDay).map(r => r.id); // by day of month (or the column you clicked); kept stable while you edit
   for (const r of items) if (!recOrder.includes(r.id)) recOrder.push(r.id);
-  const byId = new Map(items.map(r => [r.id, r])), ordered = recOrder.filter(id => byId.has(id)).map(id => byId.get(id));
+  const byId = new Map(items.map(r => [r.id, r])), rq = recF.q.trim().toLowerCase(), filtering = !!(rq || recF.rep), recMatch = r => (!rq || [r.name, r.group, r.url].some(x => String(x ?? '').toLowerCase().includes(rq))) && (!recF.rep || (recF.rep === 'year') === (r.period === 'year')), ordered = recOrder.filter(id => byId.has(id)).map(id => byId.get(id)).filter(recMatch);
   const total = sumOf(active.map(r => info.get(r.id).monthly)), unlinked = active.filter(r => info.get(r.id).monthly == null).length;
   const up = active.filter(r => nextOf(info.get(r.id))).map(r => ({ r, i: info.get(r.id), date: nextOf(info.get(r.id)) })).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))[0];
 
@@ -1017,14 +1142,15 @@ function vRecurring() {
     <div><b>${up ? fmt(up.date) : '—'}</b><span>${up ? `next up: ${esc(up.r.name)} · ${money(up.i.yearly ?? up.i.monthly)}` : 'next charge'}</span></div></div>
   <div class="bar"><button class="btn" id="addrec">+ Add item</button><button class="btn ghost" id="grp">${showGroups ? 'Hide groups' : 'Edit groups'}</button>
     <button class="btn ghost" id="expall">Expand all</button><button class="btn ghost" id="colall">Collapse all</button>
-    <label title="Inactive items are hidden unless this is ticked"><input id="showoff" type="checkbox"${showOff ? ' checked' : ''}> Show inactive${offCount ? ` (${offCount})` : ''}</label>${rviewSel()} ${incomeSelHtml()}</div>
+    <input id="rq" type="search" placeholder="Filter…" value="${esc(recF.q)}" title="Show only items whose name, group or link contains this"><select id="rrep" title="Show only monthly or only yearly items"><option value="">Repeats: any</option><option value="month"${recF.rep === 'month' ? ' selected' : ''}>Monthly</option><option value="year"${recF.rep === 'year' ? ' selected' : ''}>Yearly</option></select>
+    <label title="Inactive items are hidden unless this is ticked"><input id="showoff" type="checkbox"${showOff ? ' checked' : ''}> Show inactive${offCount ? ` (${offCount})` : ''}</label>${rviewSel()} ${incomeSelHtml()} ${futHtml()}</div>
   ${showGroups ? `<div class="panel pop" id="gpanel"><button class="x popx" data-act="popclose" title="Close (Esc)">✕</button><b>Groups</b> <span class="muted">— the categories your items are sorted into</span>
     ${D.groups.map(g => `<div class="grow" data-g="${esc(g)}"><input data-gname value="${esc(g)}"><button class="btn ghost sm" data-act="gup" title="Move up">↑</button><button class="btn ghost sm" data-act="gdown" title="Move down">↓</button><button class="x" data-act="gdel" title="Delete group">✕</button></div>`).join('')}
     <form class="grow" id="gnew"><input name="g" placeholder="New group…" required><button class="btn sm">Add</button></form></div>` : ''}
-  ${tableHtml('rec', 'rb', TABLES.rec, null, true)}`;
+  ${tableHtml('rec', 'rb', TABLES.rec, rs || { k: '' }, true)}`;
 
-  $('#rb').innerHTML = sections.map(s => {
-    const n = s.items.length, col = isCollapsed(s.key), sub = s.inactive ? '' : `<span class="gt">${money(sumOf(s.items.map(r => info.get(r.id).monthly)))}</span>`;
+  $('#rb').innerHTML = sections.filter(s => !filtering || s.items.length).map(s => {
+    const n = s.items.length, col = filtering ? false : isCollapsed(s.key), sub = s.inactive ? '' : `<span class="gt">${money(sumOf(s.items.map(r => info.get(r.id).monthly)))}</span>`;
     return `<tr class="grp" data-key="${esc(s.key)}"><td colspan="11"><div class="gh"><button class="tog" data-act="tog" title="Show / hide">${col ? '▸' : '▾'}</button><b>${esc(s.name)}</b><span class="muted">${n} item${n === 1 ? '' : 's'}</span>${sub}${s.inactive ? '' : '<button class="btn ghost sm" data-act="addto">+ Add</button>'}</div></td></tr>` + (col ? '' : s.items.map(r => recRow(r, info.get(r.id))).join(''));
   }).join('') || '<tr><td colspan="11" class="t muted">No recurring items yet.</td></tr>';
   cellKeys($('#rb'));
@@ -1036,6 +1162,12 @@ function vRecurring() {
   $('#addrec').addEventListener('click', () => add(''));
   const foldAll = to => { for (const s of sections) collapsed[s.key] = to; try { localStorage.setItem('rec-collapsed', JSON.stringify(collapsed)); } catch {} render(); };
   $('#expall').addEventListener('click', () => foldAll(false)); $('#colall').addEventListener('click', () => foldAll(true));
+  const rqEl = $('#rq'); rqEl.addEventListener('input', () => { recF.q = rqEl.value; recF.focus = true; render(); }); $('#rrep').addEventListener('change', e => { recF.rep = e.target.value; render(); });
+  if (recF.focus) { recF.focus = false; rqEl.focus(); rqEl.setSelectionRange(rqEl.value.length, rqEl.value.length); }
+  $('table[data-key=rec] thead').addEventListener('click', e => { // click a column to sort; click again to flip; a third time puts it back to by-day order
+    if (e.target.closest('.rz')) return; const th = e.target.closest('th.sortable'); if (!th) return; const k = th.dataset.k, cur = recSort(), first = k === 'monthly' || k === 'last' ? -1 : 1;
+    recOrder = null; setSetting('recSort', !cur || cur.k !== k ? { k, dir: first } : cur.dir === first ? { k, dir: -first } : null);
+  });
   $('#showoff').addEventListener('change', e => setSetting('showInactive', e.target.checked));
   $('#rview').addEventListener('change', e => setSetting('recView', e.target.value));
   wireIncomeSel();
@@ -1051,6 +1183,7 @@ function vRecurring() {
       const r = d.recurring.find(x => x.id === id); if (!r) throw new Error('That item no longer exists — reloaded.');
       if (f === 'name' && v !== r.name) retag(d, r.name, v); // tagged transactions and line items follow the rename
       if (f === 'period' && !v) delete r.period; else r[f] = v;
+      if (f === 'active') { if (v) delete r.inactiveSince; else r.inactiveSince = today(); } // remembers when you switched it off
     }));
   });
   $('#rb').addEventListener('click', e => { // clicking an item's read-only cells (Monthly, Last charge, Next charge) also opens its charges
@@ -1172,7 +1305,7 @@ function palItems(q) {
   add(hiding ? 'Show dollar amounts' : 'Hide dollar amounts', 'Appearance', () => $('#hide').click(), 2);
   add('Take the tour', 'Help', () => startTour(), 2);
   add(demo ? 'Exit the sample data' : 'Look at the sample data', 'Sample data', () => (demo ? exitDemo() : enterDemo(false)), 2);
-  if (!demo) add('Export to Excel', 'Data', () => $('#export').click(), 2);
+  if (!demo) add('Export to Excel', 'Data', () => exportXlsx(), 2);
   add('Needs review', 'Filter', filt({ review: true })); add('Possible duplicates', 'Filter', filt({ dups: true })); add('Review duplicates', 'Tidy up', () => openDupes(), 2);
   for (const cn of D.lists.categories || []) add('Category: ' + cn, 'Filter', filt({ cat: cn }));
   for (const [g] of tagCounts()) add('Tag: ' + g, 'Filter', filt({ tag: g }));
@@ -1262,6 +1395,53 @@ function xferDraw() {
     : '<p class="idone">All matched ✓</p><div class="rrow"><button class="btn" data-xa="close">Done</button></div>'}</div>`;
 }
 document.addEventListener('keydown', e => { if (xfer && e.key === 'Escape' && cardId == null) { e.preventDefault(); closeXfer(); } }, true);
+
+/* ───────── receipts: saved in a folder you choose, with a sub-folder for each recurring group, named “yy-mm-dd reason” ───────── */
+let rcptDir = null;
+async function rcptRoot(ask) { // the receipts folder, if we may write to it (asking: pick one, or re-allow the remembered one)
+  if (!rcptDir) { try { rcptDir = await kv('readonly', st => st.get('receipts')) || null; } catch {} }
+  if (rcptDir) { try { let p = await rcptDir.queryPermission({ mode: 'readwrite' }); if (p !== 'granted' && ask) p = await rcptDir.requestPermission({ mode: 'readwrite' }); if (p === 'granted') return rcptDir; } catch {} if (!ask) return null; }
+  if (!ask) return null;
+  const h = await showDirectoryPicker({ id: 'receipts', mode: 'readwrite' }); rcptDir = h; await kv('readwrite', st => st.put(h, 'receipts')); return h;
+}
+const safeName = x => String(x ?? '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+const rcptGroup = t => { const name = t.rec || (t.parts || []).find(p => p.rec)?.rec, r = name && D.recurring.find(x => x.name === name); return safeName(r?.group) || 'Ungrouped'; };
+const rcptHtml = t => { if (viewOnly || demo || !('showDirectoryPicker' in window)) return ''; const L = t.receipts || [];
+  return `<div class="span3 rcpts"><span class="lbl">Receipts</span>${L.map((f, i) => `<span class="chip rchip"><button class="lnk" data-act="rcptopen" data-i="${i}" title="Open ${esc(f)}">📎 ${esc(f.split('/').pop())}</button><button class="x" data-act="rcptdel" data-i="${i}" title="Remove from this transaction (the file stays in your folder)">✕</button></span>`).join('')}<button class="btn ghost sm" data-act="rcptadd" title="Save a receipt in your receipts folder, in a folder for this item's group">+ Add receipt…</button></div>`; };
+function rcptAsk(t, file, n, total) { // the date and a short reason; the file is named from them
+  return new Promise(res => {
+    const el = document.createElement('div'); el.className = 'opscrim'; el.id = 'rcptq';
+    el.innerHTML = `<form class="oppop rform"><h3>Save receipt${total > 1 ? ` (${n} of ${total})` : ''}</h3><p class="muted small">${esc(file.name)} → the <b>${esc(rcptGroup(t))}</b> folder, named like <b>${esc('yy-mm-dd reason')}</b></p><label>Date<input type="date" name="d" value="${t.date}" required></label><label>Reason<input name="r" value="${esc(t.desc || '')}" placeholder="What was it for?" required></label><div class="rrow"><button class="btn">Save</button><button type="button" class="btn ghost" data-x>Skip</button></div></form>`;
+    document.body.append(el); const f = el.querySelector('form'); setTimeout(() => f.r.select(), 0);
+    const done = v => { el.remove(); res(v); };
+    f.addEventListener('submit', e => { e.preventDefault(); done({ date: f.d.value, reason: f.r.value.trim() }); });
+    el.addEventListener('click', e => { if (e.target.matches('[data-x]') || e.target === el) done(null); });
+    el.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); done(null); } });
+  });
+}
+async function rcptSave(t, file, date, reason) {
+  const root = await rcptRoot(false); if (!root) throw new Error('Choose the receipts folder first.');
+  const grp = rcptGroup(t), dir = await root.getDirectoryHandle(grp, { create: true }), ext = (file.name.match(/\.[A-Za-z0-9]{1,5}$/) || [''])[0].toLowerCase(), base = `${date.slice(2)} ${safeName(reason) || 'receipt'}`;
+  const has = async nm => { try { await dir.getFileHandle(nm); return true; } catch { return false; } };
+  let name = base + ext, n = 1; while (await has(name)) name = `${base} (${++n})${ext}`;
+  const w = await (await dir.getFileHandle(name, { create: true })).createWritable(); await w.write(file); await w.close(); return `${grp}/${name}`;
+}
+async function rcptAdd(t) {
+  if (!t) return; const id = t.id;
+  try {
+    if (!(await rcptRoot(false))) { await rcptRoot(true); setStatus('Receipts folder set — click Add receipt again'); return; }
+    const inp = document.createElement('input'); inp.type = 'file'; inp.multiple = true; inp.accept = 'image/*,.pdf,.heic';
+    inp.onchange = async () => { const files = [...inp.files]; let n = 0;
+      for (const f of files) { const cur = D.transactions.find(x => x.id === id); if (!cur) return; const a = await rcptAsk(cur, f, ++n, files.length); if (!a) continue;
+        try { const path = await rcptSave(cur, f, a.date, a.reason); await commit(d => { const x = d.transactions.find(q => q.id === id); if (x) (x.receipts ??= []).push(path); }); setStatus(`Saved · receipt in ${path}`); } catch (err) { setStatus(err.message, true); } } };
+    inp.click();
+  } catch (err) { if (err.name !== 'AbortError') setStatus(err.message, true); }
+}
+async function rcptOpen(path) {
+  try { const root = (await rcptRoot(false)) || (await rcptRoot(true)), parts = String(path).split('/'); let dir = root; for (const p of parts.slice(0, -1)) dir = await dir.getDirectoryHandle(p);
+    const f = await (await dir.getFileHandle(parts[parts.length - 1])).getFile(), url = URL.createObjectURL(f), a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (err) { if (err.name !== 'AbortError') setStatus(err.name === 'NotFoundError' ? 'That file isn\'t in the receipts folder any more' : err.message, true); }
+}
 
 /* ───────── duplicates: go through each set, keep one (or say they're all real) ───────── */
 let dupw = null; // the open "Duplicates" window
@@ -1456,13 +1636,14 @@ function vYear() {
   const years = [...new Set([thisYear, Y, ...D.transactions.map(t => t.date.slice(0, 4))])].sort().reverse(), at = years.indexOf(Y);
   const f = flows(Y, '', full), net = round2(f.income - f.spent), rate = f.income > 0 ? Math.round(net / f.income * 100) : null;
   const first = D.transactions.reduce((m, t) => (t.date < m ? t.date : m), '9999-99').slice(0, 7);
-  const mths = Array.from({ length: 12 }, (_, i) => `${Y}-${String(i + 1).padStart(2, '0')}`).filter(m => m <= thisMonth && m >= first);
+  const lastTx = D.transactions.reduce((m, t) => (t.date > m ? t.date : m), '').slice(0, 7), lastM = futureOff() || lastTx < thisMonth ? thisMonth : lastTx; // with future-dated transactions counted, the year runs to the last month that has one
+  const mths = Array.from({ length: 12 }, (_, i) => `${Y}-${String(i + 1).padStart(2, '0')}`).filter(m => m <= lastM && m >= first);
   const rows = mths.map(m => ({ m, ...flows(m, '', full) })), avg = mths.length ? round2(f.spent / mths.length) : 0;
   const cats = Object.entries(f.cats).filter(c => c[1] > 0).sort((a, b) => b[1] - a[1]), topC = Math.max(0, ...cats.map(c => c[1]));
-  const tagSum = {}; for (const t of D.transactions) { if (!t.date.startsWith(Y) || (t.parts || []).some(p => p.covers) || t.pair != null || catKind(t.cat) !== 'spend') continue; const v = mineOf(t, full); for (const g of tagsOf(t)) { const o = tagSum[g] ??= { v: 0, n: 0 }; o.v += v; o.n++; } }
+  const tagSum = {}; for (const t of D.transactions) { if (!t.date.startsWith(Y) || skipFut(t) || (t.parts || []).some(p => p.covers) || t.pair != null || catKind(t.cat) !== 'spend') continue; const v = mineOf(t, full); for (const g of tagsOf(t)) { const o = tagSum[g] ??= { v: 0, n: 0 }; o.v += v; o.n++; } }
   const spend = {}, inc = {}; // by description: where the money went and where it came from
   for (const t of D.transactions) {
-    if (!t.date.startsWith(Y) || (t.parts || []).some(p => p.covers) || t.pair != null) continue; const k = catKind(t.cat); if (k === 'skip') continue;
+    if (!t.date.startsWith(Y) || skipFut(t) || (t.parts || []).some(p => p.covers) || t.pair != null) continue; const k = catKind(t.cat); if (k === 'skip') continue;
     const name = (t.desc || '').trim() || 'No description', o = (k === 'income' ? inc : spend)[name] ??= { v: 0, n: 0 }; o.v += k === 'income' ? (t.amt || 0) : mineOf(t, full); o.n++;
   }
   const rank = (m, n) => Object.entries(m).map(([k, o]) => [k, round2(o.v), o.n]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, n);
@@ -1473,7 +1654,7 @@ function vYear() {
   <div class="bar"><button class="btn ghost sm" id="yprev" title="Earlier year"${at >= years.length - 1 ? ' disabled' : ''}>‹</button>
     <select id="yyear">${years.map(y => `<option${y === Y ? ' selected' : ''}>${y}</option>`).join('')}</select>
     <button class="btn ghost sm" id="ynext" title="Later year"${at <= 0 ? ' disabled' : ''}>›</button>
-    ${rviewSel()} <button class="btn ghost sm" id="ycopy" title="Copy a plain-text summary of this year">Copy summary</button></div>
+    ${rviewSel()} ${futHtml()} <button class="btn ghost sm" id="ycopy" title="Copy a plain-text summary of this year">Copy summary</button></div>
   <div class="cards kpi">
     <div><span class="k">Income${full ? '' : ''}</span><b>${money(f.income)}</b><span class="d">${mths.length} month${mths.length === 1 ? '' : 's'} of data</span></div>
     <div><span class="k">Spent${full ? ' · full amount' : ''}</span><b>${money(f.spent)}</b><span class="d">${money(avg)} a month</span></div>
@@ -1496,6 +1677,15 @@ function vYear() {
 }
 
 /* ───────── trends: what each recurring item actually cost, month by month ───────── */
+function lineChart(labels, series) { // series: [{ name, color, vals (null = none), bold }] → an SVG line graph
+  const W = 800, H = 240, L = 58, R = 30, T = 14, B = 30, all = series.flatMap(x => x.vals).filter(v => v != null), mx = Math.max(1, ...all);
+  const p = 10 ** Math.floor(Math.log10(mx)), n = mx / p, top = (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p, X = i => L + (labels.length === 1 ? (W - L - R) / 2 : i * (W - L - R) / (labels.length - 1)), Y = v => T + (H - T - B) * (1 - v / top), k = v => '$' + Math.round(v).toLocaleString('en-US');
+  const grid = [0, 1, 2, 3, 4].map(i => { const v = top * i / 4; return `<line class="g" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${k(v)}</text>`; }).join('');
+  const xs = labels.map((l, i) => `<text x="${X(i)}" y="${H - 9}" text-anchor="middle">${esc(l)}</text>`).join('');
+  const lines = series.map(x => { let d = '', pen = false; x.vals.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)} `; pen = true; });
+    return `<path d="${d}" fill="none" stroke="${x.color}" stroke-width="${x.bold ? 3 : 1.8}" stroke-linejoin="round" stroke-linecap="round"${x.bold ? '' : ' opacity=".85"'}/>` + x.vals.map((v, i) => v == null ? '' : `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${x.bold ? 4 : 3}" fill="${x.color}"><title>${esc(x.name)} · ${esc(labels[i])}: ${money(v)}</title></circle>`).join(''); }).join('');
+  return `<div class="lcwrap"><svg class="lc" viewBox="0 0 ${W} ${H}" role="img" aria-label="Spending by month">${grid}${xs}${lines}</svg><div class="lcleg">${series.map(x => `<span><i style="background:${x.color}"></i>${esc(x.name)}</span>`).join('')}</div></div>`;
+}
 const monthLabel = m => new Date(+m.slice(0, 4), +m.slice(5, 7) - 1, 1).toLocaleDateString('en-US', { month: 'short' }) + " ’" + m.slice(2, 4);
 function vTrends() {
   const N = D.settings?.trendMonths || 6, ch = chargesByItem(), field = viewField(), act = actualsByItem(ch, false, field), actK = actualsByItem(ch, true, field), T = today(), thisMonth = T.slice(0, 7);
@@ -1523,12 +1713,18 @@ function vTrends() {
     return `<tr class="${cls}"><td class="t"><b>${esc(label)}</b></td>` + vals.map(v => `<td class="r">${v == null ? '' : money(v)}</td>`).join('') + `<td class="r"><b>${avgOf(keptVals) == null ? '' : money(avgOf(keptVals))}</b></td></tr>`;
   };
   const body = sections.filter(s => s.items.length).map(s => sumRow(s.name, s.items, 'grp') + s.items.map(itemRow).join('')).join('');
+  const graph = D.settings?.trendMode === 'graph';
+  const totals = months.map(m => sum(items.map(r => val(r, m)))), seen = totals.filter(x => x != null), grand = round2(seen.reduce((a, b) => a + b, 0)), peakV = Math.max(0, ...seen), peakM = months[totals.indexOf(peakV)];
+  const GC = ['#3e63dd', '#30a46c', '#e5484d', '#8e4ec6', '#12a594', '#f76b15', '#d6409f', '#8b8d98'];
+  const series = [{ name: 'Total', color: getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#9a6400', bold: true, vals: totals }];
+  sections.filter(s => s.items.length).forEach((s, gi) => { const vals = months.map(m => sum(s.items.map(r => val(r, m)))); if (vals.some(x => x != null)) series.push({ name: s.name, color: GC[gi % GC.length], vals }); });
+  const trendTop = seen.length ? `<div class="cards"><div><b>${money(grand)}</b><span>total spent · ${months.length === 1 ? 'this month' : `last ${months.length} months`}</span></div><div><b>${money(round2(grand / seen.length))}</b><span>average per month</span></div><div><b>${money(peakV)}</b><span>highest month · ${esc(monthLabel(peakM))}</span></div></div>${graph ? lineChart(months.map(monthLabel), series) : ''}` : '';
   $('#view').innerHTML = `
-  <div class="bar"><label>Show <select id="tm">${[3, 6, 12].map(n => `<option value="${n}"${n === N ? ' selected' : ''}>last ${n} months</option>`).join('')}</select></label>${rviewSel()}<label title="Inactive items are hidden unless this is ticked (the same setting as on the Recurring page)"><input id="showoff" type="checkbox"${showOff ? ' checked' : ''}> Show inactive${offN ? ` (${offN})` : ''}</label>
+  <div class="bar"><label>Show <select id="tm">${[3, 6, 12].map(n => `<option value="${n}"${n === N ? ' selected' : ''}>last ${n} months</option>`).join('')}</select></label><label>View <select id="tmode"><option value="table"${graph ? '' : ' selected'}>Table</option><option value="graph"${graph ? ' selected' : ''}>Line graph</option></select></label>${rviewSel()}${futHtml()}<label title="Inactive items are hidden unless this is ticked (the same setting as on the Recurring page)"><input id="showoff" type="checkbox"${showOff ? ' checked' : ''}> Show inactive${offN ? ` (${offN})` : ''}</label>
     <span class="muted">What each item actually cost, from charges and line items tagged to it. Amber = well above its own average · red dash = no charge that month · struck through = includes a charge you excluded (shown in the history, left out of the average).</span></div>
-  ${firstData ? `<div class="wrap"><table class="trend"><thead><tr><th>Item</th>${months.map(m => `<th class="r">${monthLabel(m)}</th>`).join('')}<th class="r">Average</th></tr></thead>
-    <tbody>${body}${sumRow('All items', items, 'tot')}</tbody></table></div>` : '<div class="card"><h2>Nothing to show yet</h2><p>Tag transactions, or line items on a split charge, with a recurring item and their monthly amounts will appear here.</p></div>'}`;
-  $('#tm').addEventListener('change', e => setSetting('trendMonths', +e.target.value)); $('#showoff').addEventListener('change', e => setSetting('showInactive', e.target.checked));
+  ${firstData ? trendTop + (graph ? '' : `<div class="wrap"><table class="trend"><thead><tr><th>Item</th>${months.map(m => `<th class="r">${monthLabel(m)}</th>`).join('')}<th class="r">Average</th></tr></thead>
+    <tbody>${body}${sumRow('All items', items, 'tot')}</tbody></table></div>`) : '<div class="card"><h2>Nothing to show yet</h2><p>Tag transactions, or line items on a split charge, with a recurring item and their monthly amounts will appear here.</p></div>'}`;
+  $('#tmode').addEventListener('change', e => setSetting('trendMode', e.target.value)); $('#tm').addEventListener('change', e => setSetting('trendMonths', +e.target.value)); $('#showoff').addEventListener('change', e => setSetting('showInactive', e.target.checked));
   $('#rview').addEventListener('change', e => setSetting('recView', e.target.value));
 }
 
@@ -1555,6 +1751,14 @@ function setHide(on, redraw = true) {
 $('#tourbtn').addEventListener('click', () => startTour());
 $('#hide').addEventListener('click', () => { setHide(!hiding); if (view === 'settings') render(); });
 setHide(hiding, false);
+let autoHide = false; try { autoHide = localStorage.getItem('autohide') === '1'; } catch {} // opt-in: Settings → Appearance
+const leaving = () => { if (autoHide && !hiding && D) setHide(true, false); }; // amounts stay hidden until you show them (H, or the eye)
+addEventListener('blur', leaving); document.addEventListener('visibilitychange', () => { if (document.hidden) leaving(); });
+document.addEventListener('keydown', e => { // H shows or hides dollar amounts, on any page
+  if ((e.key !== 'h' && e.key !== 'H') || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented || !D) return;
+  const a = document.activeElement; if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return;
+  if (cb || tourAt >= 0) return; e.preventDefault(); setHide(!hiding); if (view === 'settings') render();
+});
 
 /* ───────── panels that pop out (Columns, People, Edit groups, Categories) ───────── */
 const popOpen = () => document.querySelector('.panel.pop');
@@ -1621,8 +1825,12 @@ function vSettings() {
   $('#view').innerHTML = `<div id="set">
   <div class="dgrid"><section class="dsec"><h2>Appearance</h2>
       <div class="rrow"><label>Theme <select id="sthe">${THEMES.map(([v, l]) => `<option value="${v}"${themeNow() === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>
-      <div class="rrow"><label title="Replaces every dollar amount with $••• so you can show someone the app"><input id="shide" type="checkbox"${hiding ? ' checked' : ''}> Hide dollar amounts</label></div></section>
-    <section class="dsec"><h2>Your data</h2><p class="muted small">${demo ? 'You are looking at the <b>sample data</b> (made up, not saved).' : `Saved in <b>${esc(handle?.name || 'your data file')}</b>.`} ${D.transactions.length} transactions · ${D.recurring.length} recurring items.</p><div class="rrow"><button class="btn ghost" id="simport">Import a bank file (CSV)…</button></div></section>
+      <div class="rrow"><label title="Replaces every dollar amount with $••• so you can show someone the app (press H)"><input id="shide" type="checkbox"${hiding ? ' checked' : ''}> Hide dollar amounts <span class="muted small">(press H)</span></label></div>
+      <div class="rrow"><label title="Transactions dated in the future (a scheduled bill, a prediction) are counted in the totals; untick to leave them out"><input id="fut" type="checkbox"${futureOff() ? '' : ' checked'}> Count future-dated transactions in totals</label></div>
+      <div class="rrow"><label title="When you switch to another tab or window, amounts are hidden until you show them again"><input id="sauto" type="checkbox"${autoHide ? ' checked' : ''}> Hide amounts automatically when I leave this page <span class="muted small">(off: they stay as you set them)</span></label></div></section>
+    <section class="dsec"><h2>Your data</h2><p class="muted small">${demo ? 'You are looking at the <b>sample data</b> (made up, not saved).' : `Saved in <b>${esc(handle?.name || 'your data file')}</b>.`} ${D.transactions.length} transactions · ${D.recurring.length} recurring items.</p><div class="rrow"><button class="btn ghost" id="simport">Import a bank file (CSV)…</button>${demo || viewOnly ? '' : '<button class="btn ghost" id="export" title="Write your transactions into an Excel workbook you pick">Export to Excel…</button>'}</div>
+      ${'showDirectoryPicker' in window && !demo && !viewOnly ? `<div class="rrow"><button class="btn ghost" id="rcptfolder" title="Receipts you add to a transaction are saved here, in a folder for each recurring group">Receipts folder…</button><span class="muted small">${rcptDir ? esc(rcptDir.name) : 'not chosen yet'}</span></div>` : ''}
+      <div class="rrow trunc"><label>Remove transactions <select id="trk"><option value="before">before</option><option value="after">after</option></select></label><input type="date" id="trd" aria-label="Date"><button class="btn ghost sm" id="trgo" disabled>Remove…</button></div><p class="muted small" id="trn">Pick a date to see how many that would remove. You can undo it until you close the app.</p></section>
     <section class="dsec"><h2>Sample data &amp; tour</h2><p class="muted small">Look around a made-up budget without touching your own data, for trying the app or showing it to someone. Nothing in it is saved. (The same sample is in <b>sample-data.json</b>, which you can also open like any data file.)</p>
       <div class="rrow">${demo ? '<button class="btn" id="sexit">Back to my data</button>' : '<button class="btn ghost" id="sdemo">Look at the sample data</button>'}<button class="btn ghost" id="stour">Take the tour</button></div></section>
     <section class="dsec"><h2>Templates</h2>${tpls.length ? tpls.map(x => `<div class="rrow" data-tid="${x.id}"><b>${esc(x.name)}</b><span class="muted small">${[x.cat, x.amt != null ? money(x.amt) : ''].filter(Boolean).map(esc).join(' · ')}</span><button class="x" data-tpldel title="Delete this template">✕</button></div>`).join('') : '<p class="muted small">None yet. Open a transaction and choose “Save as template” to reuse it from the Transactions page.</p>'}</section>
@@ -1634,6 +1842,15 @@ function vSettings() {
   $('#sthe').addEventListener('change', e => { setTheme(e.target.value); });
   $('#simport').addEventListener('click', openImport); $('#sdemo')?.addEventListener('click', () => enterDemo(false)); $('#sexit')?.addEventListener('click', () => exitDemo()); $('#stour').addEventListener('click', () => startTour());
   $('#shide').addEventListener('change', e => { setHide(e.target.checked); if (view === 'settings') render(); });
+  { const gone = () => { const k = $('#trk').value, d = $('#trd').value; return d ? D.transactions.filter(t => (k === 'before' ? t.date < d : t.date > d)) : []; };
+    const upd = () => { const g = gone(), d = $('#trd').value, k = $('#trk').value; $('#trgo').disabled = !g.length; $('#trgo').textContent = g.length ? `Remove ${g.length}…` : 'Remove…';
+      $('#trn').textContent = !d ? 'Pick a date to see how many that would remove. You can undo it until you close the app.' : g.length ? `${g.length} of ${D.transactions.length} transactions are dated ${k} ${fmt(d)} (${fmt(g.reduce((m, t) => (t.date < m ? t.date : m), '9999'))} to ${fmt(g.reduce((m, t) => (t.date > m ? t.date : m), ''))}).` : `Nothing is dated ${k} ${fmt(d)}.`; };
+    $('#trk').addEventListener('change', upd); $('#trd').addEventListener('input', upd);
+    $('#trgo').addEventListener('click', () => { const g = gone(), k = $('#trk').value, d = $('#trd').value; if (!g.length) return;
+      if (!confirm(`Remove ${g.length} transaction${g.length === 1 ? '' : 's'} dated ${k} ${fmt(d)}, with their line items?\n\nYou can undo this (Ctrl+Z) until you close the app — but make a copy of your data file first if you might want them back.`)) return;
+      const ids = new Set(g.map(t => t.id)); closeCard(); commit(d2 => { d2.transactions = d2.transactions.filter(t => !ids.has(t.id)); for (const x of d2.transactions) if (ids.has(x.pair)) delete x.pair; }).then(() => setStatus(`Saved · removed ${g.length} transaction${g.length === 1 ? '' : 's'} (Ctrl+Z undoes it)`)); });
+    $('#rcptfolder')?.addEventListener('click', async () => { try { const h = await showDirectoryPicker({ id: 'receipts', mode: 'readwrite' }); rcptDir = h; await kv('readwrite', st => st.put(h, 'receipts')); render(); } catch (err) { if (err.name !== 'AbortError') setStatus(err.message, true); } }); }
+  $('#sauto').addEventListener('change', e => { autoHide = e.target.checked; try { localStorage.setItem('autohide', autoHide ? '1' : '0'); } catch {} });
   const edit = (k, fn) => commit(d => { d.lists = d.lists || {}; d.lists[k] = d.lists[k] || []; fn(d.lists[k], d); });
   const rename = (d, k, from, to) => { // a renamed category/account follows through every transaction
     for (const t of d.transactions) { if (k === 'categories' && t.cat === from) t.cat = to; if (k === 'accounts') { if (t.from === from) t.from = to; if (t.to === from) t.to = to; } }
@@ -1700,7 +1917,7 @@ const mineOf = (t, full) => { // what a charge cost you: the whole amount, less 
 function flows(month, upTo, full) { // spent / income / spent-by-category for one month. Spending is your share unless `full`; payments someone made to pay you back are never income
   const out = { spent: 0, income: 0, cats: {} };
   for (const t of D.transactions) {
-    if (!t.date.startsWith(month) || (upTo && t.date.slice(8) > upTo)) continue;
+    if (!t.date.startsWith(month) || (upTo && t.date.slice(8) > upTo) || skipFut(t)) continue;
     if ((t.parts || []).some(p => p.covers) || t.pair != null) continue; // a payback for something you fronted · or one side of a transfer between your accounts
     const k = catKind(t.cat), amt = t.amt || 0; if (k === 'skip') continue;
     if (k === 'income') { out.income += amt; continue; }
@@ -1724,6 +1941,8 @@ function vDashboard() {
   const late = x => M < thisMonth || (M === thisMonth && x.date < T), coming = due.filter(x => !late(x)), toCome = sumOf(coming.map(x => x.i.yearly ?? x.i.monthly));
   const cats = Object.entries(cur.cats).sort((a, b) => b[1] - a[1]), top = Math.max(0, ...cats.map(c => c[1]));
   const owed = owedItems(), owedTotal = sumOf(owed.map(i => i.out)), byWho = {}; for (const i of owed) if (i.out > 0.004) byWho[i.who] = round2((byWho[i.who] || 0) + i.out);
+  const askedIt = owed.filter(i => i.out > 0.004 && i.requested), askedN = askedIt.length, askedBy = {}; for (const i of askedIt) askedBy[i.who] = round2((askedBy[i.who] || 0) + i.out);
+  const oldestReq = askedIt.map(i => i.requested).sort()[0], waited = oldestReq ? dayDiff(oldestReq, today()) : 0;
   const xN = transferPairs().length, unN = D.transactions.filter(uncat).length, dupN = dupGroups().size, review = D.transactions.filter(t => t.date.startsWith(M) && needsReview(t)).length, setUp = !D.settings?.catKinds;
   const kindSel = c => `<select data-ck="${esc(c)}">${KINDS.map(([v, l]) => `<option value="${v}"${catKind(c) === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
 
@@ -1731,7 +1950,7 @@ function vDashboard() {
   <div class="bar"><button class="btn ghost sm" id="dprev" title="Earlier month"${at >= months.length - 1 ? ' disabled' : ''}>‹</button>
     <select id="dmonth">${months.map(m => `<option value="${m}"${m === M ? ' selected' : ''}>${monthName(m)}</option>`).join('')}</select>
     <button class="btn ghost sm" id="dnext" title="Later month"${at <= 0 ? ' disabled' : ''}>›</button>
-    ${rviewSel()} ${incomeSelHtml()} <button class="btn ghost sm" id="dcats">${showCats ? 'Hide categories' : 'Categories'}</button></div>
+    ${rviewSel()} ${incomeSelHtml()} ${futHtml()} <button class="btn ghost sm" id="dcats">${showCats ? 'Hide categories' : 'Categories'}</button></div>
   ${setUp && !showCats ? `<div class="panel hint"><div class="grow"><span>Say which categories are <b>income</b> and which are <b>transfers between your accounts</b> (to leave out), or those will be counted as spending.</span> <button class="btn sm" id="dsetup">Set up</button></div></div>` : ''}
   ${showCats ? `<div class="panel pop" id="cpanel"><button class="x popx" data-act="popclose" title="Close (Esc)">✕</button><b>What each category means</b><p class="muted small">Spending is what you spent, income is money in, and “Ignore” leaves it out entirely (moving money between your own accounts, paying a card, and so on). Payments from people paying you back are never counted as income.</p>${catNames().map(c => `<div class="rrow"><span class="t">${esc(c)}</span>${kindSel(c)}</div>`).join('')}</div>` : ''}
   <div class="cards kpi">
@@ -1745,13 +1964,13 @@ function vDashboard() {
     <section class="dsec"><h2>Spending by category</h2>
       ${cats.length ? cats.map(([c, v]) => `<button class="brow" data-cat="${esc(c)}" title="See these transactions"><span class="t">${c ? catTag(c) : 'Uncategorized'}</span><span class="track"><i style="width:${top > 0 && v > 0 ? Math.max(2, Math.round(v / top * 100)) : 0}%"></i></span><span class="num">${money(v)}</span></button>`).join('') : '<p class="muted">Nothing spent in this month.</p>'}</section></div>
   <div class="dgrid">
-    <section class="dsec"><h2>Owed to me</h2>
-      ${owedTotal > 0.004 ? `<p><b>${money(owedTotal)}</b> <span class="muted">still owed to you</span></p>${Object.entries(byWho).map(([w, v]) => `<div class="drow"><span class="t">${esc(whoName(D, +w))}</span><span></span><span class="num">${money(v)}</span></div>`).join('')}` : '<p class="muted">Nobody owes you anything right now.</p>'}
+    <section class="dsec${askedN ? ' asked' : ''}"><h2>Owed to me</h2>
+      ${owedTotal > 0.004 ? `${Object.entries(byWho).map(([w, v]) => `<div class="drow"><span class="t">${esc(whoName(D, +w))}</span><span></span><span class="num">${money(v)}</span></div>`).join('')}<div class="drow totrow"><span class="t">Total owed to you</span><span></span><span class="num">${money(owedTotal)}</span></div>${askedN ? `<div class="drow reqrow" title="${esc('Asked for and not paid yet' + (waited > 0 ? ` — the oldest request is ${waited} day${waited === 1 ? '' : 's'} old` : ''))}"><span class="t">of which requested, unpaid</span><span></span><span class="num">${money(sumOf(askedIt.map(i => i.out)))}</span></div>` : ''}` : '<p class="muted">Nobody owes you anything right now.</p>'}
       <button class="btn ghost sm" data-go="owed">Open ›</button></section>
     ${xN ? `<section class="dsec"><h2>Possible transfers</h2><p><b>${xN}</b> pair${xN === 1 ? '' : 's'} of transactions look like money moved between your accounts, so they may be counted as both spending and income.</p><button class="btn ghost sm" data-go="xfer">Match them ›</button></section>` : ''}
     ${unN ? `<section class="dsec"><h2>No category yet</h2><p><b>${unN}</b> transaction${unN === 1 ? '' : 's'} ${unN === 1 ? 'has' : 'have'} no category.</p><button class="btn ghost sm" data-go="inbox">Sort them ›</button></section>` : ''}
     ${dupN ? `<section class="dsec"><h2>Possible duplicates</h2><p><b>${dupN}</b> transaction${dupN === 1 ? '' : 's'} look like another with the same amount and description, on the same day or up to 2 days apart.</p><button class="btn sm" data-go="dupreview">Review them ›</button> <button class="btn ghost sm" data-go="dups">Show in list</button></section>` : ''}
-    ${review ? `<section class="dsec"><h2>Needs a look</h2><p><b>${review}</b> transaction${review === 1 ? '' : 's'} in ${monthName(M)} ${review === 1 ? 'needs' : 'need'} review.</p><button class="btn ghost sm" data-go="review">Review them ›</button></section>` : ''}</div></div>`;
+    ${review ? `<section class="dsec"><h2>Needs a look</h2><p><b>${review}</b> transaction${review === 1 ? '' : 's'} in ${monthName(M)} ${review === 1 ? 'needs' : 'need'} review <span class="muted small" title="${esc(REVIEW_WHY)}">(an Unknown category, or a Subscription / Bills charge with no recurring item)</span></p><button class="btn ghost sm" data-go="review">Review them ›</button></section>` : ''}</div></div>`;
 
   const go = m => { dashMonth = m === thisMonth ? '' : m; render(); };
   $('#dmonth').addEventListener('change', e => go(e.target.value));
