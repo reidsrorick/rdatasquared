@@ -1,0 +1,4 @@
+# Your personal timesheet data never goes to GitHub
+timesheet*.json
+*.csv
+.claude/

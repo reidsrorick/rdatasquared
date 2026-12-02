@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timesheet | R Data Squared</title>
+  <meta name="description" content="A local-first timesheet: log project hours and PTO, add notes, and track utilization. Your data stays in your own JSON file.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffb300'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='20' font-weight='900' text-anchor='middle' fill='%23121211'%3ER%3C/text%3E%3C/svg%3E">
+  <script>
+    /* Apply saved theme before first paint to avoid a flash */
+    try { var t = localStorage.getItem('rds-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="blobs" aria-hidden="true"><i></i><i></i></div>
+
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="#dashboard" data-act="tab" data-tab="dashboard">
+        <span class="logo" aria-hidden="true">R</span>
+        <span class="brand-name">R Data Squared</span>
+        <span class="brand-sub">Timesheet</span>
+      </a>
+      <nav class="tabs" id="tabs" aria-label="Sections">
+        <button class="tab" data-act="tab" data-tab="dashboard">Dashboard</button>
+        <button class="tab" data-act="tab" data-tab="timesheet">Timesheet</button>
+        <button class="tab" data-act="tab" data-tab="log">Log</button>
+        <button class="tab" data-act="tab" data-tab="projects">Projects</button>
+        <button class="tab" data-act="tab" data-tab="timeoff">Time off</button>
+        <button class="tab" data-act="tab" data-tab="settings">Settings</button>
+      </nav>
+      <div class="top-actions">
+        <button class="chip status" id="fileStatus" data-act="filechip" title="Data file status"><i class="dot"></i><span>Not linked</span></button>
+        <button class="btn primary" data-act="add-entry">+ Log time</button>
+        <button class="icon-btn" id="themeBtn" data-act="theme" aria-label="Toggle light/dark theme" title="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="banner" class="wrap"></div>
+
+  <main class="wrap" id="app">
+    <section class="view" id="view-dashboard"></section>
+    <section class="view" id="view-timesheet"></section>
+    <section class="view" id="view-log"></section>
+    <section class="view" id="view-projects"></section>
+    <section class="view" id="view-timeoff"></section>
+    <section class="view" id="view-settings"></section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Local-first &middot; no accounts &middot; no servers. Your hours live in a JSON file you control.</p>
+  </footer>
+
+  <dialog id="dlg"></dialog>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+
+  <script src="app.js"></script>
+</body>
+</html>
