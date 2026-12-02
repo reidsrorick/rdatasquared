@@ -277,3 +277,35 @@ body.hide-amts .lc{filter:blur(7px)}
 .dpanel input[type=date],.dpanel .dqin{width:100%;padding:6px 8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;font:inherit;font-size:13px}.dpanel .dqin.bad{border-color:var(--bad)}
 .dmon{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.dmon>summary{cursor:pointer;font-size:13px;color:var(--mute)}.dmons{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6px;margin-top:6px}
 @media(max-width:700px){.dpanel{min-width:0}.dmons{grid-template-columns:repeat(2,1fr)}}
+/* v1.16 */
+.paidchip{color:var(--ok);font-size:12px;font-weight:700;white-space:nowrap}.btn.on{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
+.drow.lnk{cursor:pointer;border-radius:6px}.drow.lnk:hover{background:var(--hl)}
+.lbtns select{padding:4px 26px 4px 8px;font-size:12px}
+/* v1.16.1 */
+input.grp{width:150px;padding:4px 8px;font-size:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px}
+.seg{display:inline-flex;margin-left:auto}.seg .btn{border-radius:0;margin:0}.seg .btn:first-child{border-radius:6px 0 0 6px}.seg .btn:last-child{border-radius:0 6px 6px 0;border-left:0}.seg .btn.on{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
+/* v1.16.2 — settings */
+#set .sgrid{columns:2 360px;column-gap:16px;max-width:1100px}#set .dsec{break-inside:avoid;margin:0 0 16px;padding:14px 18px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--line);margin:0;cursor:default}.dsec h2+.srow,.dsec h2+p+.srow{border-top:0}
+.srow .st1{display:flex;flex-direction:column;gap:2px;min-width:0}.srow .st1 b{font-size:14px;font-weight:600;color:var(--ink)}.srow .st1 small{font-size:12px;color:var(--mute);line-height:1.35}
+.srow select,.srow>.btn{flex:none;margin:0}.srow select{padding:6px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:inherit;font-size:13px}
+.srow.stack{flex-direction:column;align-items:stretch;gap:8px}.srow .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.srow .ctl input{padding:5px 8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px}
+input.tgl{appearance:none;-webkit-appearance:none;flex:none;width:38px;height:22px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background .15s;border:0;margin:0}
+input.tgl::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px #0004;transition:transform .15s}
+input.tgl:checked{background:var(--acc)}input.tgl:checked::after{transform:translateX(16px)}input.tgl:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.chg{margin-top:8px}.chg summary{cursor:pointer;font-size:13px;color:var(--mute)}.chg .small{margin-top:6px}
+@media(max-width:700px){#set .sgrid{columns:1}.srow{gap:10px}}
+/* v1.17 — on this device, and the phone layout */
+#localbar.warn{background:var(--warn);border-bottom-color:var(--acc)}#localbar:not(.warn){background:var(--card)}
+.fab{display:none}
+@media(max-width:700px){
+  header{padding-top:calc(8px + env(safe-area-inset-top))}#tourbtn{display:none}
+  #nav{position:fixed;left:0;right:0;bottom:0;order:0;width:auto;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));gap:2px;display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}#nav[hidden]{display:none}
+  #nav button{padding:10px 4px;font-size:13px;border-radius:12px;white-space:nowrap}
+  main{padding-bottom:calc(200px + env(safe-area-inset-bottom))}
+  .fab{display:flex;position:fixed;right:16px;bottom:calc(108px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:var(--acc);color:var(--acc-fg);border:0;font-size:32px;line-height:1;align-items:center;justify-content:center;box-shadow:0 6px 18px #0006;z-index:4;cursor:pointer}
+  .fab[hidden]{display:none}
+  body:not(.ro) #add{display:none}
+  .demobar{padding:6px 10px}.demobar span{min-width:0}
+  .btn,.pill,select,button.x{min-height:36px}
+}
