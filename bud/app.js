@@ -33,13 +33,14 @@ function parseDay(txt, base) { // a date as you'd say it → YYYY-MM-DD, or '' i
 const mk = (y, m, d) => { const f = new Date(y, m - 1, 1), yy = f.getFullYear(), mm = f.getMonth() + 1; return toISO(new Date(yy, mm - 1, Math.min(d, dim(yy, mm)))); }; // month may overflow (13 = next January)
 const fmt = s => { const d = new Date(s + 'T00:00:00'); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(d.getFullYear() !== new Date().getFullYear() ? { year: 'numeric' } : {}) }); };
 
-const VERSION = '1.17.0', BUILT = '2026-12-02'; // bump these whenever the app changes: the number at the bottom of every page (and in Settings) shows whether the copy you host is behind
-const CHANGES = [['1.17.0', '2026-12-02', 'On a phone or any browser that cannot save to a file, your budget is kept on the device and you can add and edit as usual; export a backup to bring it to your computer. A phone layout with a bottom menu and an add button'], ['1.16.2', '2026-12-02', 'Settings tidied: one column of labelled sections, each setting a row with its explanation, switches instead of tick boxes'], ['1.16.1', '2026-12-02', 'Owed to me: name a group on a split (say, one expense report) and see a person’s items by date or by group'], ['1.16.0', '2026-12-02', 'Recurring shows what is paid this month and moves on the next charge; deleting a recurring item is its own mode; line items follow the parent recurring item; Split all lines; Net follows Compare with income; click a person on the Dashboard; dropdown scroll bars; same-size buttons'], ['1.15.1', '2026-12-01', 'The type-a-date options now live in the Transactions date filter (quick ranges, exact or typed dates, months); other date boxes are back to normal'], ['1.15.0', '2026-12-01', 'Export to Excel moved to Settings, a better date picker (type a date like “3 days ago” or “last fri”, quick buttons, calendar), more room between receipts and tags on a transaction'], ['1.14.2', '2026-12-01', 'Dashboard Owed to me: the total sits in the amount column with a subtle requested, unpaid line under it'], ['1.14.1', '2026-12-01', 'Owed to me: the requested total sits with the other amounts on the Dashboard, and unmatched incoming payments can be ignored'], ['1.14.0', '2026-11-30', 'Future-dated transactions are counted unless you switch that off, Trends toggles between table and line graph, tidier Owed to me panels, hiding amounts when you leave is a setting (off by default)'], ['1.13.0', '2026-11-30', 'Tick-box filters, receipts folders, Trends total and graph, sort and filter on Recurring, hide amounts when you switch away (H), remove old transactions, create the other side of a transfer, requested items stand out under Owed to me, a welcome for first-time visitors'], ['1.12.0', '2026-11-29', 'Duplicates: whole rows are tinted (also in table-edit mode) and a Review window lets you keep one of each set'], ['1.11.0', '2026-11-28', 'Filters for no category and blank From, inactive items hidden on Trends, one scrollbar on Transactions, duplicates found a day or two apart, read-only viewing and a phone layout'], ['1.10.0', '2026-11-27', 'Bank CSV import: map the columns once per account, skip what you already have, guess categories'], ['1.9.0', '2026-11-27', 'Transfer matching: pair the two sides of a transfer so neither counts as spending or income'], ['1.8.0', '2026-11-27', 'Bulk edit: select several transactions to set category, accounts, recurring item, add a tag, or delete'], ['1.7.0', '2026-11-27', 'Undo and redo for edits and deletes (this session)'], ['1.6.0', '2026-11-27', 'Command palette (Ctrl+K): pages, commands, filters and transactions'], ['1.5.0', '2026-11-27', 'Tags: #words in the notes, filter by tag, tag totals on the Year page'], ['1.4.0', '2026-11-27', 'Inbox: sort uncategorized transactions one at a time from the keyboard'], ['1.3.0', '2026-11-27', 'Duplicate detector: flags look-alike transactions, with “not a duplicate”'], ['1.2.0', '2026-11-27', 'Year page: income, spent, saved, top categories and places, month by month'], ['1.1.0', '2026-11-27', 'Version number, N to add a transaction, category colors and icons, duplicate and templates']];
+const VERSION = '1.18.0', BUILT = '2026-12-03'; // bump these whenever the app changes: the number at the bottom of every page (and in Settings) shows whether the copy you host is behind
+const CHANGES = [['1.18.0', '2026-12-03', 'Group the Transactions list by one or more columns (right-click a heading), an Income / Spending filter and a Clear filters button that stands out, recurring income and every-2-weeks items with income on the Dashboard, start a transaction from the Dashboard, Trends by category with choosable summary columns and red / green changes, click a hidden amount to show just it, Shift+H, a payback analysis, group all split lines'], ['1.17.0', '2026-12-02', 'On a phone or any browser that cannot save to a file, your budget is kept on the device and you can add and edit as usual; export a backup to bring it to your computer. A phone layout with a bottom menu and an add button'], ['1.16.2', '2026-12-02', 'Settings tidied: one column of labelled sections, each setting a row with its explanation, switches instead of tick boxes'], ['1.16.1', '2026-12-02', 'Owed to me: name a group on a split (say, one expense report) and see a person’s items by date or by group'], ['1.16.0', '2026-12-02', 'Recurring shows what is paid this month and moves on the next charge; deleting a recurring item is its own mode; line items follow the parent recurring item; Split all lines; Net follows Compare with income; click a person on the Dashboard; dropdown scroll bars; same-size buttons'], ['1.15.1', '2026-12-01', 'The type-a-date options now live in the Transactions date filter (quick ranges, exact or typed dates, months); other date boxes are back to normal'], ['1.15.0', '2026-12-01', 'Export to Excel moved to Settings, a better date picker (type a date like “3 days ago” or “last fri”, quick buttons, calendar), more room between receipts and tags on a transaction'], ['1.14.2', '2026-12-01', 'Dashboard Owed to me: the total sits in the amount column with a subtle requested, unpaid line under it'], ['1.14.1', '2026-12-01', 'Owed to me: the requested total sits with the other amounts on the Dashboard, and unmatched incoming payments can be ignored'], ['1.14.0', '2026-11-30', 'Future-dated transactions are counted unless you switch that off, Trends toggles between table and line graph, tidier Owed to me panels, hiding amounts when you leave is a setting (off by default)'], ['1.13.0', '2026-11-30', 'Tick-box filters, receipts folders, Trends total and graph, sort and filter on Recurring, hide amounts when you switch away (H), remove old transactions, create the other side of a transfer, requested items stand out under Owed to me, a welcome for first-time visitors'], ['1.12.0', '2026-11-29', 'Duplicates: whole rows are tinted (also in table-edit mode) and a Review window lets you keep one of each set'], ['1.11.0', '2026-11-28', 'Filters for no category and blank From, inactive items hidden on Trends, one scrollbar on Transactions, duplicates found a day or two apart, read-only viewing and a phone layout'], ['1.10.0', '2026-11-27', 'Bank CSV import: map the columns once per account, skip what you already have, guess categories'], ['1.9.0', '2026-11-27', 'Transfer matching: pair the two sides of a transfer so neither counts as spending or income'], ['1.8.0', '2026-11-27', 'Bulk edit: select several transactions to set category, accounts, recurring item, add a tag, or delete'], ['1.7.0', '2026-11-27', 'Undo and redo for edits and deletes (this session)'], ['1.6.0', '2026-11-27', 'Command palette (Ctrl+K): pages, commands, filters and transactions'], ['1.5.0', '2026-11-27', 'Tags: #words in the notes, filter by tag, tag totals on the Year page'], ['1.4.0', '2026-11-27', 'Inbox: sort uncategorized transactions one at a time from the keyboard'], ['1.3.0', '2026-11-27', 'Duplicate detector: flags look-alike transactions, with “not a duplicate”'], ['1.2.0', '2026-11-27', 'Year page: income, spent, saved, top categories and places, month by month'], ['1.1.0', '2026-11-27', 'Version number, N to add a transaction, category colors and icons, duplicate and templates']];
 { const v = document.getElementById('ver'); if (v) v.textContent = `Version ${VERSION} · ${BUILT}`; }
 function savedView() { try { const v = sessionStorage.getItem('view'); return v === 'roommate' ? 'owed' : ['dashboard', 'transactions', 'recurring', 'owed', 'trends', 'year', 'settings'].includes(v) ? v : 'dashboard'; } catch { return 'dashboard'; } } // opening the app lands on the dashboard; refreshing keeps the page you were on
 /* ───────── state ───────── */
 let local = false, viewOnly = false, demo = false, freshUser = false, handle = null, D = null, mtime = 0, pending = null, view = savedView(), recOrder = null, queue = Promise.resolve();
-const F = { q: '', month: '', cat: '', from: '', review: false, rec: '', split: '', dups: false, tag: '', limit: 300 }; // the Transactions filters; kept for a page refresh
+const F = { q: '', month: '', cat: '', from: '', kind: '', review: false, rec: '', split: '', dups: false, tag: '', limit: 300 }; // the Transactions filters; kept for a page refresh
+const FCLEAR = { ...F }; // every filter off
 const MFK = ['month', 'cat', 'from', 'tag', 'split']; // these filters hold '' (everything), one value, or the list of values that are ticked
 const selOf = v => (Array.isArray(v) ? new Set(v) : v ? new Set([v]) : null), inSel = (v, x) => { const set = selOf(v); return !set || set.has(x); };
 try { const f = JSON.parse(sessionStorage.getItem('filters')); if (f && typeof f === 'object') for (const k in F) if (typeof f[k] === typeof F[k] || (MFK.includes(k) && Array.isArray(f[k]))) F[k] = f[k]; } catch {}
@@ -54,7 +55,7 @@ const kv = async (mode, fn) => { const db = await idb(); return new Promise((res
                  excluded (optional, true) = a charge tagged to a recurring item that is kept in the history but left out of the item's calculations
                  dupOk (optional, true) = you said this isn't a duplicate of a look-alike transaction
                  pair (optional) = id of the transaction on the other side of a transfer between your accounts; paired transactions are left out of spending and income · noPair (optional) = ids you said are not its other side
-   recurring:    { id, name, group, dueDay (1-31, optional), active, url? (where you pay it), period? ('year' = charged once a year; absent = monthly), dueMonth? (1-12, yearly items) } — no amount: it's worked out from the charges tagged with the item
+   recurring:    { id, name, group, dueDay (1-31, optional), active, url? (where you pay it), period? ('year' = charged once a year, 'biweekly' = every 2 weeks, 'weekly'; absent = monthly), dueMonth? (1-12, yearly items), anchor? (a pay day, for every-2-weeks and weekly items), income? (true = money coming in, not a bill) } — no amount: it's worked out from the charges tagged with the item
    groups:       ['Home', 'Subscriptions', ...]  the list of groups items are sorted into (yours to define)
    people:       [{ id, name }]  whoever you split things with
    settings:     { importMaps: { account: { mode, neg, order, date, desc, amt, debit, credit } } (the CSV columns each account used last), txnColumns: ['date','desc',...], txnEdit: false, txnSort: { k: 'date', dir: -1 }, trendMonths: 6, showInactive: false, recView: 'mine'|'full', catKinds: { category: 'spend'|'income'|'skip' } }
@@ -137,11 +138,11 @@ function enterDemo(withTour, keep) {
   clearUndo();
   if (!window.SAMPLE_DATA) return setStatus('The sample data file (sample.js) is missing.', true);
   demo = true; viewOnly = false; local = false; try { sessionStorage.setItem('demo', '1'); } catch {}
-  if (!keep) { closeCard(); Object.assign(F, { q: '', month: '', cat: '', from: '', review: false, rec: '', split: '', limit: 300 , dups: false, tag: ''}); view = 'dashboard'; }
+  if (!keep) { closeCard(); Object.assign(F, FCLEAR); view = 'dashboard'; }
   D = migrate(sampleData()); $('#file').textContent = 'Sample data'; render();
   if (withTour) startTour();
 }
-async function exitDemo() { clearUndo(); demo = false; try { sessionStorage.removeItem('demo'); } catch {} D = null; closeCard(); Object.assign(F, { q: '', month: '', cat: '', from: '', review: false, rec: '', split: '', limit: 300 , dups: false, tag: ''}); view = 'dashboard'; $('#file').textContent = ''; setStatus(''); await boot(); }
+async function exitDemo() { clearUndo(); demo = false; try { sessionStorage.removeItem('demo'); } catch {} D = null; closeCard(); Object.assign(F, FCLEAR); view = 'dashboard'; $('#file').textContent = ''; setStatus(''); await boot(); }
 const roHtml = () => `<h2>View your data</h2><p>This browser can’t save to a file, but you can open your data file to look through it — the dashboard, transactions, recurring items and trends. It’s read on this device only; nothing is uploaded, and nothing can be changed here.</p>
   <label class="btn" for="rofile">Open data file (read-only)…</label><input type="file" id="rofile" accept=".json,application/json" hidden>
   <p class="muted small">To add or change things, use Chrome or Edge on a computer. Just looking? <a href="#" id="sample">Try it with sample data</a>.</p>`;
@@ -310,7 +311,7 @@ async function exportXlsx() {
 
 /* ───────── table helpers: fixed, draggable column widths + spreadsheet-style keys ───────── */
 const TABLES = { // [id, label, default width]
-  rec: [['dueDay', 'Due', 122], ['name', 'Name', 150], ['group', 'Group', 110], ['repeats', 'Repeats', 92], ['monthly', 'Monthly', 120], ['last', 'Last charge', 160], ['next', 'Next charge', 100], ['url', 'Pay link', 100], ['active', 'Active', 50], ['view', 'Charges', 76], ['del', '', 36]],
+  rec: [['dueDay', 'Due', 135], ['name', 'Name', 150], ['group', 'Group', 110], ['repeats', 'Repeats', 92], ['monthly', 'Monthly', 120], ['last', 'Last charge', 160], ['next', 'Next charge', 100], ['url', 'Pay link', 100], ['active', 'Active', 50], ['view', 'Charges', 76], ['del', '', 36]],
 };
 const savedWidths = key => { try { const m = JSON.parse(localStorage.getItem('cw:' + key)); return m && !Array.isArray(m) ? m : {}; } catch { return {}; } };
 function tableHtml(key, bodyId, cols, sort, fit) { // sort (optional) = { k, dir } makes the headers clickable · fit = the columns share the window's width instead of having a fixed one (so the page never scrolls sideways)
@@ -385,7 +386,7 @@ const TXN_COLS = { // what each optional column shows (read) and how it edits (e
   from: { h: 'From', w: 140, read: t => esc(t.from), edit: txnSel(() => D.lists.accounts, 'from') },
   to: { h: 'To', w: 140, read: t => esc(t.to), edit: txnSel(() => D.lists.accounts, 'to') },
   split: { h: 'Split with', w: 150, read: t => esc(splitNames(t)), edit: t => esc(splitNames(t)) },
-  rec: { h: 'Recurring', w: 190, read: t => esc(t.rec), edit: txnSel(() => D.recurring.map(r => r.name).filter(Boolean), 'rec') },
+  rec: { h: 'Recurring', w: 190, read: t => esc(t.rec), edit: txnSel(() => recNames(), 'rec') },
   notes: { h: 'Notes', w: 240, read: t => esc(String(t.notes ?? '').replace(/\s+/g, ' ')), edit: t => `<input data-f="notes" value="${esc(t.notes)}">` },
 };
 const CAT_COLORS = [['Red', '#e5484d'], ['Orange', '#f76b15'], ['Amber', '#ffb300'], ['Green', '#30a46c'], ['Teal', '#12a594'], ['Blue', '#3e63dd'], ['Purple', '#8e4ec6'], ['Pink', '#d6409f'], ['Gray', '#8b8d98']];
@@ -401,7 +402,8 @@ const txnCmp = () => { // empty values always sort last
   return (a, b) => { const x = val(a), y = val(b), xe = x == null || x === '', ye = y == null || y === ''; if (xe || ye) return xe === ye ? tie(a, b) : xe ? 1 : -1; const r = x < y ? -1 : x > y ? 1 : 0; return r ? r * dir : tie(a, b); };
 };
 const setSetting = (k, v) => commit(d => { d.settings = { ...(d.settings || {}), [k]: v }; }, { undo: false }); // view preferences aren't part of undo
-const filtersOn = () => !!(F.q || F.month || F.cat || F.from || F.review || F.rec || F.split || F.dups || F.tag);
+const filterCount = () => [F.q, F.month, F.cat, F.from, F.kind, F.review, F.rec, F.split, F.dups, F.tag].filter(Boolean).length;
+const filtersOn = () => filterCount() > 0, clrLabel = () => `✕ Clear filters (${filterCount()})`;
 const splitOk = t => { // the Transactions split filter
   const set = selOf(F.split); if (!set) return true; const os = [t, ...(t.parts || [])].filter(o => o.split);
   if (set.has('any')) return os.length > 0; if (!os.length) return set.has('none'); return os.some(o => set.has('p' + o.split.who));
@@ -421,6 +423,7 @@ function dupGroups() { // same amount and (same day: the same description) or (u
   for (const a of g.values()) if (a.length > 1) for (const t of a) out.set(t.id, a);
   return out;
 }
+const txKind = t => ((t.parts || []).some(p => p.covers) || t.pair != null ? 'skip' : D.settings?.catKinds ? catKind(t.cat) : (t.amt || 0) > 0 ? 'income' : 'spend'); // what the Dashboard counts a transaction as: income, spending, or left out (a payback, a transfer, an Ignore category)
 const tagOk = t => { const s = selOf(F.tag); if (!s) return true; const g = tagsOf(t); return g.length ? g.some(x => s.has(x)) : s.has('__none'); };
 const futureOff = () => !!D.settings?.noFuture, skipFut = t => futureOff() && t.date > today(); // transactions dated after today count as expected, unless you switch that off
 const futN = () => D.transactions.filter(t => t.date > today()).length;
@@ -496,6 +499,59 @@ function dflSync(el, months) { // keep the label and the boxes in step with the 
   for (const [id, v] of [['dfrom', a], ['dto', b]]) { const i = el.querySelector('#' + id); if (i && document.activeElement !== i && i.value !== v) i.value = v; }
   for (const x of el.querySelectorAll('[data-mon]')) x.checked = !rg && (!set || set.has(x.value));
 }
+/* ───────── group by: pick a column (or right-click its heading) and the list folds into groups you can open ───────── */
+const GROUPABLE = ['date', 'month', 'desc', 'cat', 'amt', 'from', 'to', 'split', 'rec', 'notes'];
+const GLABEL = k => (k === 'month' ? 'Month' : TXN_COLS[k]?.h || k);
+let TG = [], TGopen = new Set(), TGtree = null; // the columns grouped by, which groups are open, and the groups as last drawn
+try { const g = JSON.parse(sessionStorage.getItem('txngroup')); if (g && Array.isArray(g.by)) { TG = g.by.filter(k => GROUPABLE.includes(k)); TGopen = new Set((g.open || []).map(String)); } } catch {}
+const saveTG = () => { try { sessionStorage.setItem('txngroup', JSON.stringify({ by: TG, open: [...TGopen] })); } catch {} };
+const gRaw = (t, k) => (k === 'month' ? t.date.slice(0, 7) : k === 'amt' ? (t.amt == null ? '' : String(t.amt)) : k === 'split' ? splitNames(t) : String(t[k] ?? '').trim());
+const GNONE = { desc: '(No description)', from: '(Blank)', to: '(Blank)', split: 'Not split', rec: 'No recurring item', notes: '(No notes)', date: '(No date)', month: '(No date)', amt: '(No amount)', cat: '(No category)' };
+const gLabel = (k, raw) => (!raw ? GNONE[k] : k === 'month' ? monthName(raw) : k === 'date' ? fmt(raw) : k === 'amt' ? money(+raw) : k === 'cat' ? catTag(raw) : esc(raw));
+function groupRows(rows, keys, path = '') { // → [{ k, raw, id, rows, kids? }]: dates newest first, everything else A→Z, empty last; rows keep the list's order inside each group
+  const k = keys[0], by = new Map();
+  for (const t of rows) { const raw = gRaw(t, k), id = raw.toLowerCase(); if (!by.has(id)) by.set(id, { k, raw, id: path + '␞' + k + ':' + id, rows: [] }); by.get(id).rows.push(t); }
+  const list = [...by.values()], dir = k === 'date' || k === 'month' ? -1 : 1;
+  list.sort((a, b) => (!a.raw || !b.raw ? (a.raw ? -1 : b.raw ? 1 : 0) : (k === 'amt' ? +a.raw - +b.raw : a.raw.localeCompare(b.raw, undefined, { sensitivity: 'base', numeric: true })) * dir));
+  if (keys.length > 1) for (const g of list) g.kids = groupRows(g.rows, keys.slice(1), g.id);
+  return list;
+}
+const gFlat = list => list.flatMap(g => (g.kids ? gFlat(g.kids) : g.rows.map(t => t.id)));
+const gAll = list => (list || []).flatMap(g => [g.id, ...(g.kids ? gAll(g.kids) : [])]);
+const txnRow = (t, cols, edit, lv) => `<tr data-id="${t.id}" class="${edit ? '' : 'row'}${needsReview(t) ? ' review' : ''}${DUPS.has(t.id) ? ' dupr' : ''}${t.date > today() ? ' fut' : ''}${sel.has(t.id) ? ' sel' : ''}${lv != null ? ' ing' : ''}"${lv != null ? ` style="--lv:${lv}"` : ''}${DUPS.has(t.id) ? ' title="Possible duplicate — open it to keep one, or say it isn\'t"' : ''}${edit ? '' : ' tabindex="0"'}>`
+  + (selMode ? `<td class="c"><input type="checkbox" data-sel="${t.id}"${sel.has(t.id) ? ' checked' : ''}></td>` : '')
+  + cols.map(k => edit ? `<td>${TXN_COLS[k].edit(t)}</td>` : `<td class="t c-${k}${TXN_COLS[k].num ? ' num' : ''}">${TXN_COLS[k].read(t)}</td>`).join('')
+  + (F.rec ? countedCell(t) : '')
+  + `<td class="c">${edit && DUPS.has(t.id) ? '<span class="dupmark" title="Possible duplicate">dup?</span>' : ''}<button class="x" data-act="open" title="Open">›</button></td></tr>`;
+function groupHtml(list, lvl, ctx) { // ctx: { cols, edit, ai (the Amount column), left (rows still allowed), cut }
+  let h = '';
+  for (const g of list) {
+    const open = TGopen.has(g.id), n = g.rows.length, tot = round2(g.rows.reduce((a, t) => a + (t.amt || 0), 0));
+    h += `<tr class="tgrow${open ? ' open' : ''}" data-gk="${esc(g.id)}" tabindex="0" title="${open ? 'Click to fold' : 'Click to open'}"><td class="t c-desc" colspan="${ctx.ai + (selMode ? 1 : 0)}"><span class="gh" style="padding-left:${lvl * 20}px"><span class="caret">${open ? '▾' : '▸'}</span><b>${gLabel(g.k, g.raw)}</b><span class="muted">${n} transaction${n === 1 ? '' : 's'}</span></span></td><td class="t c-amt num"><b class="${tot < 0 ? 'neg' : 'pos'}">${money(tot)}</b></td><td class="t muted" colspan="${ctx.cols.length - ctx.ai - 1 + (F.rec ? 1 : 0) + 1}">${n > 1 ? `average ${money(round2(tot / n))}` : ''}</td></tr>`;
+    if (open) h += g.kids ? groupHtml(g.kids, lvl + 1, ctx) : g.rows.map(t => { if (ctx.left <= 0) { ctx.cut = true; return ''; } ctx.left--; return txnRow(t, ctx.cols, ctx.edit, lvl + 1); }).join('');
+  }
+  return h;
+}
+const gbarHtml = () => `<div class="bar gbar" id="gbar"><span class="muted">Grouped by</span>${TG.map(k => `<span class="chip filt">${GLABEL(k)} <button class="x" data-ungroup="${k}" title="Stop grouping by ${GLABEL(k)}">✕</button></span>`).join(' › ')}<button class="btn ghost sm" data-gx="open">Open all</button><button class="btn ghost sm" data-gx="fold">Fold all</button><button class="btn ghost sm" data-gx="clear">Ungroup</button></div>`;
+function toggleGroup(id) { if (TGopen.has(id)) TGopen.delete(id); else TGopen.add(id); saveTG(); body(); }
+function addGroup(k) { if (!k || !GROUPABLE.includes(k) || TG.includes(k)) return; TG.push(k); TGopen.clear(); saveTG(); closeThMenu(); render(); }
+function dropGroup(k) { TG = TG.filter(x => x !== k); TGopen.clear(); saveTG(); closeThMenu(); render(); }
+let thm = null; // the right-click menu on a column heading
+function closeThMenu() { thm?.remove(); thm = null; }
+document.addEventListener('contextmenu', e => {
+  const th = e.target.closest?.('table[data-key=txn] th'), k = th?.dataset.k; if (!k || !GROUPABLE.includes(k)) return closeThMenu();
+  e.preventDefault(); closeThMenu();
+  const ks = k === 'date' ? ['date', 'month'] : [k];
+  thm = document.createElement('div'); thm.className = 'ctxmenu'; thm.setAttribute('role', 'menu');
+  thm.innerHTML = ks.map(x => TG.includes(x) ? `<button data-gm="drop:${x}">Stop grouping by ${x === 'date' ? 'Date' : GLABEL(x)}</button>` : `<button data-gm="add:${x}">Group by ${x === 'date' ? 'Date (each day)' : GLABEL(x)}</button>`).join('') + (TG.length ? '<button data-gm="clear">Clear all grouping</button>' : '');
+  document.body.append(thm); thm.style.left = Math.max(6, Math.min(e.clientX, innerWidth - thm.offsetWidth - 6)) + 'px'; thm.style.top = Math.max(6, Math.min(e.clientY, innerHeight - thm.offsetHeight - 6)) + 'px';
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('.ctxmenu [data-gm]'); if (!b) return closeThMenu(); const [a, x] = b.dataset.gm.split(':');
+  if (a === 'add') addGroup(x); else if (a === 'drop') dropGroup(x); else { TG = []; TGopen.clear(); saveTG(); closeThMenu(); render(); }
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && thm) { closeThMenu(); e.stopPropagation(); } }, true);
+addEventListener('resize', closeThMenu);
 function vTransactions() {
   if (F.rec && !D.recurring.some(r => r.name === F.rec)) F.rec = ''; // the item was renamed or deleted
   DUPS = dupGroups(); const XN = transferPairs().length, TAGS = tagCounts(), months = [...new Set(D.transactions.map(t => t.date.slice(0, 7)))].sort().reverse(), cols = txnCols();
@@ -504,30 +560,33 @@ function vTransactions() {
     <button class="btn" id="add" title="Add a transaction (press N)">+ Add</button>
     ${(D.settings?.templates || []).length ? `<select id="tpl" title="Add a transaction from a template"><option value="">From template…</option>${D.settings.templates.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>` : ''}
     <input id="q" type="search" placeholder="Search…" value="${esc(F.q)}">
+    <button class="btn clr" id="clrall" title="Clear every filter and the search"${filtersOn() ? '' : ' hidden'}>${clrLabel()}</button>
     ${dflHtml(months)}
     ${msHtml('cat', 'All categories', [{ v: '__none', l: '(No category)' }, ...[...new Set([...D.lists.categories, ...D.transactions.map(t => t.cat).filter(Boolean)])].map(c => ({ v: c, l: catTag(c) }))], F.cat, 'Categories to show')}
     ${msHtml('from', 'From: any', [{ v: '__none', l: '(Blank)' }, ...[...new Set([...(D.lists.accounts || []), ...D.transactions.map(t => t.from).filter(Boolean)])].map(a => ({ v: a, l: esc(a) }))], F.from, 'Accounts the money came from')}
     ${msHtml('split', 'Split: all', [{ v: 'none', l: 'Not split' }, ...peopleList().map(p => ({ v: 'p' + p.id, l: 'With ' + esc(p.name) }))], F.split === 'any' ? peopleList().map(p => 'p' + p.id) : F.split, 'Show charges split with certain people, or not split')}
+    <select id="fkind" class="${F.kind ? 'on' : ''}" title="Income, spending, or what is left out of both (what each category means is set in Dashboard → Categories)"><option value="">Type: all</option><option value="income"${F.kind === 'income' ? ' selected' : ''}>Income</option><option value="spend"${F.kind === 'spend' ? ' selected' : ''}>Spending</option><option value="skip"${F.kind === 'skip' ? ' selected' : ''}>Ignored (transfers, paybacks)</option></select>
     <label title="${esc(REVIEW_WHY)}"><input id="fr" type="checkbox"${F.review ? ' checked' : ''}> Needs review</label>
     ${TAGS.length || F.tag ? msHtml('tag', 'All tags', [{ v: '__none', l: '(No tag)' }, ...TAGS.map(([g, n]) => ({ v: g, l: `${esc(g)} (${n})` }))], F.tag, 'Show transactions with certain #tags (type #tags in a transaction\'s notes)') : ''}
     ${DUPS.size || F.dups ? `<label title="Transactions with the same amount and description as another, on the same day or up to 2 days apart"><input id="fd" type="checkbox"${F.dups ? ' checked' : ''}> Duplicates <span class="muted">(${DUPS.size})</span></label>` : ''}
     ${DUPS.size ? `<button class="btn ghost" id="dupbtn" title="Go through the possible duplicates one set at a time: keep one, or say they aren't duplicates">Review duplicates…</button>` : ''}
-    <button class="btn ghost" id="clrall" title="Clear every filter"${filtersOn() ? '' : ' hidden'}>Clear filters</button>
     ${F.rec ? `<span class="chip filt" title="Showing only the charges counted toward this recurring item">Recurring: <b>${esc(F.rec)}</b> <button class="x" id="clrrec" title="Show all transactions">✕</button></span><button class="btn ghost" id="backrec">‹ Recurring</button>` : ''}
     ${XN ? `<button class="btn ghost" id="xferbtn" title="Match the two sides of transfers between your accounts">Transfers (${XN})</button>` : ''}
     ${D.transactions.some(uncat) ? `<button class="btn ghost" id="inboxbtn" title="Sort the transactions with no category, one at a time">Inbox (${D.transactions.filter(uncat).length})</button>` : ''}
     <button class="btn ghost" id="impbtn" title="Import transactions from a bank CSV file">Import…</button>
     <button class="btn ghost${selMode ? ' on' : ''}" id="selmode" title="Pick several transactions to change or delete at once">${selMode ? 'Done selecting' : 'Select'}</button>
     <button class="btn ghost" id="cols">Columns</button>
+    <select id="gby" title="Group the list by a column — or right-click a column heading"><option value="">Group by…</option>${GROUPABLE.filter(k => !TG.includes(k)).map(k => `<option value="${k}">${GLABEL(k)}</option>`).join('')}</select>
     <label title="Turn the list into editable cells"><input id="editmode" type="checkbox"${txnEdit() ? ' checked' : ''}> Edit in table</label>
     <span class="sum" id="sum"></span>
   </div>
+  ${TG.length ? gbarHtml() : ''}
   ${selMode ? bulkHtml() : ''}
   ${showCols ? `<div class="panel pop" id="colpanel"><button class="x popx" data-act="popclose" title="Close (Esc)">✕</button><b>Show columns</b> <span class="muted">— saved with your data</span><div class="chks">${Object.keys(TXN_COLS).map(k => `<label class="chk"><input type="checkbox" data-col="${k}"${cols.includes(k) ? ' checked' : ''}${LOCKED.includes(k) ? ' disabled' : ''}> ${TXN_COLS[k].h}</label>`).join('')}</div></div>` : ''}
   ${tableHtml('txn', 'tb', [...(selMode ? [['sel', '<input type="checkbox" id="selall" title="Select everything shown">', 34]] : []), ...cols.map(k => [k, TXN_COLS[k].h, TXN_COLS[k].w]), ...(F.rec ? [['counted', 'Counted', 150]] : []), ['open', '', txnEdit() ? 64 : 44]], txnSort())}
   <p class="muted" id="more"></p>`;
-  const redraw = () => { F.q = $('#q').value; F.review = $('#fr').checked; F.dups = !!$('#fd')?.checked; F.limit = 300; $('#clrall').hidden = !filtersOn(); try { sessionStorage.setItem('filters', JSON.stringify(F)); } catch {} body(); };
-  ['#q', '#fr', '#fd'].forEach(s => $(s)?.addEventListener('input', redraw));
+  const redraw = () => { F.q = $('#q').value; F.review = $('#fr').checked; F.dups = !!$('#fd')?.checked; F.kind = $('#fkind').value; $('#fkind').classList.toggle('on', !!F.kind); F.limit = 300; $('#clrall').hidden = !filtersOn(); $('#clrall').textContent = clrLabel(); try { sessionStorage.setItem('filters', JSON.stringify(F)); } catch {} body(); };
+  ['#q', '#fr', '#fd', '#fkind'].forEach(s => $(s)?.addEventListener('input', redraw));
   { const bar = $('#view .bar'), dfl = $('.dfl'); enhanceDates(dfl);
     dfl.addEventListener('click', e => { const p = e.target.closest('[data-dpre]'); if (!p) return; F.month = p.dataset.dpre ? 'r:' + p.dataset.dpre : ''; dflSync(dfl, months); if (p.dataset.dpre || true) dfl.open = false; redraw(); });
     dfl.addEventListener('change', e => { const t = e.target;
@@ -538,6 +597,7 @@ function vTransactions() {
     bar.addEventListener('click', e => { const b = e.target.closest('[data-ms]'); if (!b) return; const ms = b.closest('.ms'); ms.querySelectorAll('input').forEach(i => { i.checked = b.dataset.ms === 'all'; }); msApply(ms, redraw); }); }
   $('#tb').addEventListener('change', onEdit); cellKeys($('#tb'));
   $('#tb').addEventListener('click', e => { // a click on the row opens its card (in table-edit mode only the › button does, so cells can be edited)
+    const gh = e.target.closest('tr.tgrow'); if (gh) return toggleGroup(gh.dataset.gk);
     const sb = e.target.closest('[data-sel]'); if (sb) return pickRow(+sb.dataset.sel, e.shiftKey, sb.checked);
     if (e.target.closest('input,select,textarea')) return;
     const tg = e.target.closest('[data-tag]'); if (tg) { F.tag = tg.dataset.tag; render(); return; }
@@ -545,7 +605,9 @@ function vTransactions() {
     const tr = e.target.closest('tr[data-id]'); if (tr && selMode && !e.target.closest('[data-act=open]')) return pickRow(+tr.dataset.id, e.shiftKey, !sel.has(+tr.dataset.id));
     if (tr && (!txnEdit() || e.target.closest('[data-act=open]'))) openCard(+tr.dataset.id);
   });
-  $('#tb').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('tr[data-id]')) openCard(+e.target.dataset.id); });
+  $('#tb').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('tr[data-id]')) openCard(+e.target.dataset.id); else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr.tgrow')) { e.preventDefault(); toggleGroup(e.target.dataset.gk); } });
+  $('#gby').addEventListener('change', e => addGroup(e.target.value));
+  $('#gbar')?.addEventListener('click', e => { const u = e.target.closest('[data-ungroup]'); if (u) return dropGroup(u.dataset.ungroup); const x = e.target.closest('[data-gx]')?.dataset.gx; if (x === 'clear') { TG = []; TGopen.clear(); saveTG(); render(); } else if (x === 'open') { for (const i of gAll(TGtree)) TGopen.add(i); saveTG(); body(); } else if (x === 'fold') { TGopen.clear(); saveTG(); body(); } });
   $('#more').addEventListener('click', () => { F.limit += 300; body(); });
   $('table[data-key=txn] thead').addEventListener('click', e => { // click a header to sort by it; click again to flip
     if (e.target.closest('.rz')) return; const th = e.target.closest('th.sortable'); if (!th) return;
@@ -555,7 +617,7 @@ function vTransactions() {
   $('table[data-key=txn] thead').addEventListener('change', e => { if (e.target.id === 'selall') { for (const id of cardIds) e.target.checked ? sel.add(id) : sel.delete(id); syncSel(); } }); $('#inboxbtn')?.addEventListener('click', openInbox); $('#dupbtn')?.addEventListener('click', openDupes); $('#xferbtn')?.addEventListener('click', openXfer); $('#impbtn').addEventListener('click', openImport);
   $('#tpl')?.addEventListener('change', e => { if (e.target.value) addFromTemplate(+e.target.value); });
   $('#clrrec')?.addEventListener('click', () => { F.rec = ''; render(); });
-  $('#clrall').addEventListener('click', () => { Object.assign(F, { q: '', month: '', cat: '', from: '', review: false, rec: '', split: '', limit: 300 , dups: false, tag: ''}); render(); });
+  $('#clrall').addEventListener('click', () => { Object.assign(F, FCLEAR); render(); });
   $('#backrec')?.addEventListener('click', () => { closeCard(); view = 'recurring'; render(); });
   $('#cols').addEventListener('click', () => { showCols = !showCols; render(); });
   $('#editmode').addEventListener('change', e => setSetting('txnEdit', e.target.checked));
@@ -564,7 +626,7 @@ function vTransactions() {
 }
 const bulkHtml = () => {
   const L = D.lists, pick = (id, ph, list) => `<select id="${id}" title="${ph}"><option value="">${ph}</option><option value="__clear">(none)</option>${list.map(x => `<option>${esc(x)}</option>`).join('')}</select>`;
-  return `<div class="bar bulk" id="bulk"><b id="bn"></b>${pick('bcat', 'Set category…', L.categories || [])}${pick('bfrom', 'Set From…', L.accounts || [])}${pick('bto', 'Set To…', L.accounts || [])}${pick('brec', 'Set recurring item…', D.recurring.map(r => r.name).filter(Boolean))}<button class="btn ghost sm" id="btag">Add tag…</button><button class="btn ghost sm" id="bdel">Delete</button><span class="muted small">Shift-click selects a range · Ctrl+Z undoes</span></div>`;
+  return `<div class="bar bulk" id="bulk"><b id="bn"></b>${pick('bcat', 'Set category…', L.categories || [])}${pick('bfrom', 'Set From…', L.accounts || [])}${pick('bto', 'Set To…', L.accounts || [])}${pick('brec', 'Set recurring item…', recNames())}<button class="btn ghost sm" id="btag">Add tag…</button><button class="btn ghost sm" id="bdel">Delete</button><span class="muted small">Shift-click selects a range · Ctrl+Z undoes</span></div>`;
 };
 function updBulk() {
   const n = sel.size, b = $('#bn'); if (b) b.textContent = `${n} selected`;
@@ -595,17 +657,16 @@ function wireBulk() {
 function body() {
   DUPS = dupGroups();
   const q = F.q.toLowerCase(), cols = txnCols(), edit = txnEdit();
-  const rows = D.transactions.filter(t => monthOk(t) && inSel(F.cat, (t.cat || '').trim() ? t.cat : '__none') && inSel(F.from, (t.from || '').trim() ? t.from : '__none') && (!F.review || needsReview(t)) && (!F.dups || DUPS.has(t.id)) && tagOk(t) && (!F.rec || counted(t, F.rec) != null) && splitOk(t) &&
+  const rows = D.transactions.filter(t => monthOk(t) && inSel(F.cat, (t.cat || '').trim() ? t.cat : '__none') && inSel(F.from, (t.from || '').trim() ? t.from : '__none') && (!F.review || needsReview(t)) && (!F.kind || txKind(t) === F.kind) && (!F.dups || DUPS.has(t.id)) && tagOk(t) && (!F.rec || counted(t, F.rec) != null) && splitOk(t) &&
     (!q || [t.desc, t.notes, t.cat, t.rec, t.from, t.to, ...(t.parts || []).flatMap(p => [p.desc, p.rec])].some(x => String(x ?? '').toLowerCase().includes(q)))).sort(txnCmp());
-  cardIds = rows.map(t => t.id);
+  const tree = TG.length && rows.length ? groupRows(rows, TG) : null; TGtree = tree;
+  cardIds = tree ? gFlat(tree) : rows.map(t => t.id);
   if (selMode) { const vis = new Set(cardIds); for (const id of [...sel]) if (!vis.has(id)) sel.delete(id); } // only what you can see stays selected
-  $('#tb').innerHTML = rows.slice(0, F.limit).map(t => `<tr data-id="${t.id}" class="${edit ? '' : 'row'}${needsReview(t) ? ' review' : ''}${DUPS.has(t.id) ? ' dupr' : ''}${t.date > today() ? ' fut' : ''}${sel.has(t.id) ? ' sel' : ''}"${DUPS.has(t.id) ? ' title="Possible duplicate — open it to keep one, or say it isn\'t"' : ''}${edit ? '' : ' tabindex="0"'}>`
-    + (selMode ? `<td class="c"><input type="checkbox" data-sel="${t.id}"${sel.has(t.id) ? ' checked' : ''}></td>` : '')
-    + cols.map(k => edit ? `<td>${TXN_COLS[k].edit(t)}</td>` : `<td class="t c-${k}${TXN_COLS[k].num ? ' num' : ''}">${TXN_COLS[k].read(t)}</td>`).join('')
-    + (F.rec ? countedCell(t) : '')
-    + `<td class="c">${edit && DUPS.has(t.id) ? '<span class="dupmark" title="Possible duplicate">dup?</span>' : ''}<button class="x" data-act="open" title="Open">›</button></td></tr>`).join('') || `<tr><td colspan="${cols.length + 2 + (selMode ? 1 : 0)}" class="t muted">Nothing matches.</td></tr>`;
+  const ctx = { cols, edit, ai: Math.max(1, cols.indexOf('amt')), left: F.limit, cut: false };
+  $('#tb').innerHTML = (tree ? groupHtml(tree, 0, ctx) : rows.slice(0, F.limit).map(t => txnRow(t, cols, edit)).join('')) || `<tr><td colspan="${cols.length + 2 + (selMode ? 1 : 0)}" class="t muted">Nothing matches.</td></tr>`;
   $('#sum').textContent = F.rec ? (() => { const cps = rows.map(t => countedParts(t, F.rec)), kept = round2(cps.reduce((a, c) => a + c.kept, 0)), nEx = cps.filter(c => c.cost !== c.kept).length; return `${rows.length} charge${rows.length === 1 ? '' : 's'} · ${money(kept)} counted${nEx ? ` · ${nEx} excluded` : ''}`; })() : `${rows.length} rows · net ${money(round2(rows.reduce((a, t) => a + (t.amt || 0), 0)))}${F.tag ? ` · ${money(round2(rows.reduce((a, t) => a + (['spend'].includes(catKind(t.cat)) ? mineOf(t) : 0), 0)))} spent` : ''}`;
-  $('#more').textContent = rows.length > F.limit ? `Showing ${F.limit} of ${rows.length} — click to show more` : '';
+  if (tree && !F.rec) $('#sum').textContent += ` · ${tree.length} group${tree.length === 1 ? '' : 's'} by ${TG.map(GLABEL).join(' › ')}`;
+  $('#more').textContent = tree ? (ctx.cut ? `Showing the first ${F.limit} transactions of the open groups — click to show more` : '') : rows.length > F.limit ? `Showing ${F.limit} of ${rows.length} — click to show more` : '';
   if (cardId != null) updCardNav();
   fitTable();
 }
@@ -618,7 +679,7 @@ function onEdit(e) { // editing a cell in table-edit mode
 }
 async function addFromTemplate(tid) { // a new transaction filled in from a saved template (dated today)
   const tp = (D.settings?.templates || []).find(x => x.id === tid); if (!tp) return;
-  Object.assign(F, { q: '', month: '', cat: '', review: false, rec: '', split: '' , dups: false, tag: ''});
+  Object.assign(F, FCLEAR);
   let id; await commit(d => {
     id = d.transactions.reduce((m, t) => Math.max(m, t.id), 0) + 1;
     const t = { id, date: today(), desc: tp.desc || '', cat: tp.cat || '', amt: tp.amt ?? null, from: tp.from || '', to: tp.to || '', notes: tp.notes || '', work: '', rec: tp.rec || '' };
@@ -628,7 +689,7 @@ async function addFromTemplate(tid) { // a new transaction filled in from a save
   openCard(id);
 }
 async function addRow() {
-  Object.assign(F, { q: '', month: '', cat: '', review: false, rec: '', split: '' , dups: false, tag: ''});
+  Object.assign(F, FCLEAR);
   let id; await commit(d => { id = d.transactions.reduce((m, t) => Math.max(m, t.id), 0) + 1; d.transactions.push({ id, date: today(), desc: '', cat: '', amt: null, from: '', to: '', notes: '', work: '', rec: '' }); });
   cardNew = id; openCard(id); $('#drawer [data-f="desc"]')?.focus();
 }
@@ -676,10 +737,9 @@ function updCardNav() { const el = $('#cpos'); if (!el) return; const i = cardId
 function sumHtml(o, key, items) { // a split charge or line: both people's amounts (type either; a calculator beside each) and where the request stands
   const sp = o.split; if (!sp) return '';
   const base = Math.abs(o.amt || 0), its = items || new Map(owedItems().map(i => [i.key, i])), it = its.get(key), pid = +key.split(':')[1], pfx = pid ? 'p' : '';
-  const gl = [...new Set([...its.values()].filter(i => i.who === sp.who && i.group).map(i => i.group))].sort(), dl = `grp-${key.replace(':', '-')}`;
   const act = it && it.out > 0.004 ? `<button class="btn ${it.requested ? 'ghost ' : ''}sm" data-act="sreq" data-key="${key}">${it.requested ? 'Clear request' : 'Mark requested'}</button>` : '';
   const field = (f, who, v, label) => `<span class="amt"><span class="who" title="${label}">${label}</span><input type="number" step="0.01" min="0" max="${base}" data-f="${pfx}${f}" class="num" value="${v}"><button type="button" class="calcbtn" data-act="calc" data-who="${who}" data-pid="${pid}" title="Calculator">${CALC_ICON}</button></span>`;
-  return `<span class="manual">${field('share', 'them', sp.owes, esc(whoName(D, sp.who)))}${field('yours', 'you', round2(base - sp.owes), 'You')}</span> <input class="grp" data-f="${pfx}group" list="${dl}" value="${esc(sp.group || '')}" maxlength="60" placeholder="Group (optional)" title="Name a group — say, one expense report — to see what ${esc(whoName(D, sp.who))} owes for it together"><datalist id="${dl}">${gl.map(g => `<option value="${esc(g)}">`).join('')}</datalist> ${it ? statusHtml(it) : ''} ${act}`;
+  return `<span class="manual">${field('share', 'them', sp.owes, esc(whoName(D, sp.who)))}${field('yours', 'you', round2(base - sp.owes), 'You')}</span> <input class="grp" data-f="${pfx}group" data-combo="sgrp" data-who="${sp.who}" autocomplete="off" spellcheck="false" value="${esc(sp.group || '')}" maxlength="60" placeholder="Group (optional)" title="Name a group — say, one expense report — to see what ${esc(whoName(D, sp.who))} owes for it together. Pick one you already used, or type a new name."> ${it ? statusHtml(it) : ''} ${act}`;
 }
 const splitSel = (t, p) => { // No split, or split with one of your people (or someone new)
   const o = p || t, pfx = p ? 'p' : '', cur = o.split ? o.split.who : null, ppl = peopleList();
@@ -756,7 +816,7 @@ function renderCard() {
     ${rcptHtml(t)}
     <div class="span3 tagrow">${(() => { const all = tagCounts().map(x => x[0]), mine = tagsOf(t); return all.length ? all.slice(0, 10).map(g => `<button class="chip tagchip${mine.includes(g) ? ' on' : ''}" data-act="addtag" data-tag="${esc(g)}" title="${mine.includes(g) ? 'Already on this transaction' : 'Add to the notes'}">${esc(g)}</button>`).join('') : '<span class="muted small">Tip: type #tags in the notes (like #vacation or #tax) to group transactions across categories.</span>'; })()}</div>
   </div>
-  <div class="lines"><div class="lh"><b>${incoming ? 'Covers' : 'Line items'}</b><span class="lbtns">${incoming ? coverButtons(t, items) : (ps.length > 1 ? `<select data-f="splitall" title="Split every line item with the same person, or clear them all"><option value="">Split all lines…</option><option value="__none">No split</option>${peopleList().map(x => `<option value="p${x.id}">With ${esc(x.name)}</option>`).join('')}<option value="__new">With someone new…</option></select>` : '')}<button class="btn ghost sm" data-act="padd">+ Add line</button></span></div>
+  <div class="lines"><div class="lh"><b>${incoming ? 'Covers' : 'Line items'}</b><span class="lbtns">${incoming ? coverButtons(t, items) : (ps.length > 1 ? `<select data-f="splitall" title="Split every line item with the same person, or clear them all"><option value="">Split all lines…</option><option value="__none">No split</option>${peopleList().map(x => `<option value="p${x.id}">With ${esc(x.name)}</option>`).join('')}<option value="__new">With someone new…</option></select>${(() => { const sl = ps.filter(p => p.split); if (!sl.length) return ''; const gs = new Set(sl.map(p => p.split.group || '')); return `<input class="grp" data-f="groupall" data-combo="sgrp" data-who="all" autocomplete="off" spellcheck="false" maxlength="60" value="${esc(gs.size === 1 ? [...gs][0] : '')}" placeholder="${gs.size > 1 ? 'Mixed — group all lines…' : 'Group all lines…'}" title="Put every split line in the same group (say, one expense report). Clear it to take them all out of their group.">`; })()}` : '')}<button class="btn ghost sm" data-act="padd">+ Add line</button></span></div>
     ${table}
     <div class="rest" id="crest">${restHtml(t)}</div><p class="muted small">${incoming ? 'Each line settles one thing you are owed. Nothing unallocated means this payment is fully matched.' : "Line items use this charge's category. Press Enter in the last amount to add another line."}</p></div>
   <div class="dfoot"><button class="btn ghost" data-act="dup" title="A copy of this transaction, dated today">Duplicate</button><button class="btn ghost" data-act="tpl" title="Reuse this later from “From template…” on the Transactions page">Save as template</button><button class="btn ghost" data-act="del">Delete transaction</button></div>`;
@@ -768,12 +828,16 @@ function renderCard() {
    comboHtml() gives a field that shows a styled list: it narrows as you type, ↑ ↓ move, and Enter, Tab or a click takes the highlighted
    (top) match. Category / account / recurring item / group fields only accept something on the list (anything else goes back).
    A description is free text: its list holds earlier descriptions, and taking one also fills the empty details from that transaction. */
-const comboList = k => k === 'cat' ? D.lists?.categories || [] : k === 'from' || k === 'to' ? D.lists?.accounts || [] : k === 'rec' ? D.recurring.map(r => r.name).filter(Boolean) : k === 'group' ? D.groups || [] : k === 'desc' ? recentDescs() : [];
+const FREE = new Set(['desc', 'sgrp']); // lists that only suggest: you can type something new
+const INC_G = 'Income'; // in a recurring item's Group list: money coming in, not a bill
+const recNames = () => D.recurring.filter(r => r.name && r.active).map(r => r.name); // an inactive item is no longer offered
+const splitGroups = who => [...new Set(owedItems().filter(i => i.group && (who == null || who === 'all' || String(i.who) === String(who))).map(i => i.group))].sort((a, b) => a.localeCompare(b));
+const comboList = (k, inp) => k === 'cat' ? D.lists?.categories || [] : k === 'from' || k === 'to' ? D.lists?.accounts || [] : k === 'rec' ? recNames() : k === 'group' ? [INC_G, ...(D.groups || [])] : k === 'sgrp' ? splitGroups(inp?.dataset.who) : k === 'desc' ? recentDescs() : [];
 const comboHtml = (f, kind, val, extra = '') => `<input data-f="${f}" data-combo="${kind}" autocomplete="off" spellcheck="false" value="${esc(val)}"${kind === 'desc' ? '' : ' placeholder="Type to search…"'}${extra}>`;
 let cb = null; // the open list: { inp, items, at, typed, nav }
 function cbPop() { let p = $('#cbpop'); if (!p) { p = document.createElement('div'); p.id = 'cbpop'; p.className = 'cbpop'; p.hidden = true; document.body.appendChild(p); } return p; }
-function cbMatches(kind, q) { // starts-with first, then contains
-  q = q.trim().toLowerCase(); const all = comboList(kind); if (!q) return kind === 'desc' ? [] : all.slice(0, 60);
+function cbMatches(kind, q, inp) { // starts-with first, then contains
+  q = q.trim().toLowerCase(); const all = comboList(kind, inp); if (!q) return kind === 'desc' ? [] : all.slice(0, 60);
   const a = [], b = []; for (const x of all) { const l = x.toLowerCase(); if (l === q && kind === 'desc') continue; if (l.startsWith(q)) a.push(x); else if (l.includes(q)) b.push(x); } return [...a, ...b].slice(0, 60);
 }
 function cbDraw() {
@@ -785,7 +849,7 @@ function cbDraw() {
   p.style.left = Math.max(6, Math.min(r.left, innerWidth - p.offsetWidth - 6)) + 'px'; p.style.top = (below < h + 12 && r.top > h + 12 ? r.top - h - 4 : r.bottom + 3) + 'px';
   p.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
 }
-function cbOpen(inp, typed) { cb = { inp, typed, at: 0, nav: false, items: cbMatches(inp.dataset.combo, typed || inp.dataset.combo !== 'desc' ? (typed ? inp.value : '') : '') }; cbDraw(); }
+function cbOpen(inp, typed) { cb = { inp, typed, at: 0, nav: false, items: cbMatches(inp.dataset.combo, typed || inp.dataset.combo !== 'desc' ? (typed ? inp.value : '') : '', inp) }; cbDraw(); }
 function cbClose() { cb = null; const p = $('#cbpop'); if (p) p.hidden = true; }
 function cbResolve(kind, v) { // strict lists: what was typed becomes the best match on the list ('' clears), or null if nothing fits
   v = v.trim(); if (!v) return ''; const all = comboList(kind), lo = v.toLowerCase();
@@ -811,16 +875,16 @@ document.addEventListener('input', e => { const inp = e.target.closest?.('[data-
 document.addEventListener('focusout', e => { if (e.target.closest?.('[data-combo]')) setTimeout(() => { if (cb && document.activeElement !== cb.inp) cbClose(); }, 0); });
 document.addEventListener('mousedown', e => { const it = e.target.closest?.('.cbi'); if (it && cb) { e.preventDefault(); cbPick(cb.inp, cb.items[+it.dataset.i]); } else if (e.target.closest?.('#cbpop')) e.preventDefault(); /* the scroll bar */ else if (!e.target.closest?.('[data-combo]')) cbClose(); });
 document.addEventListener('keydown', e => {
-  const inp = e.target.closest?.('[data-combo]'); if (!inp) return; const kind = inp.dataset.combo, free = kind === 'desc';
+  const inp = e.target.closest?.('[data-combo]'); if (!inp) return; const kind = inp.dataset.combo, free = FREE.has(kind);
   if (!cb || cb.inp !== inp) { if (e.key === 'ArrowDown') { cbOpen(inp, false); e.preventDefault(); } return; }
   const n = cb.items.length;
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!n) return; cb.at = (cb.at + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; cb.nav = true; cbDraw(); e.preventDefault(); }
   else if (e.key === 'Escape') { cbClose(); e.preventDefault(); e.stopPropagation(); }
   else if (e.key === 'Enter') { if (n && (!free || cb.nav)) { cbPick(inp, cb.items[cb.at]); e.preventDefault(); e.stopPropagation(); } else cbClose(); }
-  else if (e.key === 'Tab' && !e.shiftKey && n && inp.value.trim() && (cb.typed || free)) { cbPick(inp, cb.items[cb.at]); } // Tab takes the top match, and moves on
+  else if (e.key === 'Tab' && !e.shiftKey && n && inp.value.trim() && (kind === 'sgrp' ? cb.nav : (cb.typed || free))) { cbPick(inp, cb.items[cb.at]); } // Tab takes the top match, and moves on
 }, true);
 document.addEventListener('change', e => { // before anything saves it: a list field only keeps something that's on its list
-  const inp = e.target.closest?.('[data-combo]'); if (!inp || inp.dataset.combo === 'desc') return;
+  const inp = e.target.closest?.('[data-combo]'); if (!inp || FREE.has(inp.dataset.combo)) return;
   const r = cbResolve(inp.dataset.combo, inp.value);
   if (r == null) { e.stopImmediatePropagation(); inp.value = inp.dataset.prev ?? ''; setStatus(inp.dataset.combo === 'group' ? 'Pick one of your groups (add more with “Edit groups”)' : inp.dataset.combo === 'rec' ? 'Pick a recurring item from the list' : 'Pick one from the list (add new ones in Settings)', true); }
   else inp.value = r;
@@ -895,7 +959,7 @@ function setShare(pid, who, value) { // one person's amount is set; the other be
     const t = d.transactions.find(x => x.id === cardId); if (!t) throw new Error('That transaction no longer exists — reloaded.');
     const o = pid ? (t.parts || []).find(p => p.id === pid) : t; if (!o || !o.split) return;
     const base = Math.abs(o.amt || 0), val = Math.min(base, Math.max(0, round2(value)));
-    o.split = { owes: who === 'them' ? val : round2(base - val), who: o.split.who, ...(o.split.requested ? { requested: o.split.requested } : {}) };
+    o.split = { owes: who === 'them' ? val : round2(base - val), who: o.split.who, ...(o.split.requested ? { requested: o.split.requested } : {}), ...(o.split.group ? { group: o.split.group } : {}) };
   });
 }
 function onSplitEdit(el, f) { // the split menu (who), either person's typed amount, and which owed item a payment line covers
@@ -903,6 +967,7 @@ function onSplitEdit(el, f) { // the split menu (who), either person's typed amo
   if ((f === 'split' || f === 'psplit' || f === 'splitall') && v === '__new') { newName = (prompt('Who are you splitting this with? (a name, e.g. Alex)') || '').trim(); if (!newName) return renderCard(); }
   commit(d => {
     const t = d.transactions.find(x => x.id === id); if (!t) throw new Error('That transaction no longer exists — reloaded.');
+    if (f === 'groupall') { const g = v.trim().replace(/\s+/g, ' ').slice(0, 60); for (const p of t.parts || []) if (p.split) { if (g) p.split.group = g; else delete p.split.group; } return; } // every split line into one group
     if (f === 'splitall') { // every spending line: the same person (a new split starts 50/50, an existing one keeps its amounts), or no split
       let who = null; if (v === '__new') { d.people = d.people || []; who = d.people.reduce((m, p) => Math.max(m, p.id), 0) + 1; d.people.push({ id: who, name: newName }); } else if (v !== '__none') who = +v.slice(1);
       for (const p of t.parts || []) { if ((p.amt || 0) >= 0) continue; if (who == null) delete p.split; else if (p.split) p.split = { ...p.split, who }; else p.split = newSplit(Math.abs(p.amt || 0), null, who); }
@@ -927,7 +992,7 @@ function onSplitEdit(el, f) { // the split menu (who), either person's typed amo
 }
 function onCardEdit(e) {
   const el = e.target, f = el.dataset.f; if (!f) return;
-  if (['split', 'psplit', 'splitall', 'share', 'pshare', 'yours', 'pyours', 'pcover', 'group', 'pgroup'].includes(f)) return onSplitEdit(el, f);
+  if (['split', 'psplit', 'splitall', 'groupall', 'share', 'pshare', 'yours', 'pyours', 'pcover', 'group', 'pgroup'].includes(f)) return onSplitEdit(el, f);
   const id = cardId, line = el.closest('.line'); let v = el.value, wasIncoming = (D.transactions.find(x => x.id === id)?.amt || 0) > 0;
   const refresh = () => { if ($('#tb')) body(); const t = D.transactions.find(x => x.id === id); if (t && $('#crest')) $('#crest').innerHTML = restHtml(t); updSums(); if (f === 'rec' || f === 'prec' || f === 'desc' || f === 'cat' || f === 'from' || f === 'to' || (f === 'amt' && t && ((t.amt || 0) > 0) !== wasIncoming)) renderCard(); }; // an amount that turns a charge into a payment (or back) changes the whole card // update the list behind, the remainder and the split summaries, but never rebuild the card mid-typing
   if (line) {
@@ -1045,7 +1110,7 @@ const markRequested = keys => commit(() => { for (const i of owedItems()) if (ke
 
 /* ───────── the "Owed to me" tab ───────── */
 const PAY_APPS = /venmo|zelle|cash ?app|paypal|apple cash/i; // common person-to-person payment apps, used only to suggest which incoming transactions might be a payback
-let owedBy = (() => { try { return localStorage.getItem('owed-by') === 'group' ? 'group' : 'date'; } catch { return 'date'; } })(), owedPop = null, showPeople = false, showSettled = (() => { try { return localStorage.getItem('owed-settled') === '1'; } catch { return false; } })(), personFilter = (() => { try { const v = localStorage.getItem('owed-who'); return v && v !== 'all' ? +v : 'all'; } catch { return 'all'; } })();
+let owedBy = (() => { try { return localStorage.getItem('owed-by') === 'group' ? 'group' : 'date'; } catch { return 'date'; } })(), owedPop = null, owedAn = false, showPeople = false, showSettled = (() => { try { return localStorage.getItem('owed-settled') === '1'; } catch { return false; } })(), personFilter = (() => { try { const v = localStorage.getItem('owed-who'); return v && v !== 'all' ? +v : 'all'; } catch { return 'all'; } })();
 function vOwed() {
   const all = owedItems(), ids = [...new Set([...peopleList().map(p => p.id), ...all.map(i => i.who)])];
   personFilter = 'all'; // (each person has their own card now)
@@ -1059,11 +1124,11 @@ function vOwed() {
     <td class="c">${i.out > 0.004 ? (i.requested ? '<button class="btn ghost sm" data-act="unreq">Clear request</button>' : '<button class="btn sm" data-act="req">Request</button>') : ''}</td></tr>`;
   const section = (m, mine, byG) => { // one block of a person's items: a month, or a group
     const whole = mine.filter(i => (byG ? (i.group || '') === m : i.date.startsWith(m))), its = showSettled ? whole : whole.filter(i => i.out > 0.004), o = sumOf(whole.map(i => i.owes)), p = sumOf(whole.map(i => Math.min(i.paid, i.owes))), un = whole.filter(i => itemStatus(i) === 'open'), out = whole.filter(i => i.out > 0.004);
-    return `<div class="rmsec" ${byG ? `data-g="${esc(m)}"` : `data-m="${m}"`}><div class="rmh"><h3>${byG ? (m ? esc(m) : 'No group') : monthName(m)}</h3><span class="muted">Owed <b>${money(o)}</b> · Paid <b>${money(p)}</b> · Outstanding <b>${money(round2(o - p))}</b></span>
+    return `<div class="rmsec" ${byG ? `data-g="${esc(m)}"` : `data-m="${m}"`}><div class="rmh"><h3>${byG ? (m ? esc(m) : 'No group') : monthName(m)}</h3><span class="muted">Owed <b>${money(o)}</b> · Outstanding <b>${money(round2(o - p))}</b></span>
       ${un.length ? `<button class="btn sm" data-act="reqmonth">Request ${byG ? 'this group' : 'this month'} (${un.length})</button>` : ''}${out.length ? '<button class="btn ghost sm" data-act="copymonth">Copy message</button>' : ''}</div>
       <div class="wrap"><table class="plain"><thead><tr><th>Date</th><th>Item</th><th class="r">Total</th><th class="r">Owes you</th><th>Status</th><th></th></tr></thead><tbody>${its.map(row).join('')}</tbody></table></div></div>`;
   };
-  const stLine = (np, aw, p) => `${np > 0.004 ? `<span class="st st-open">${money(np)} not requested</span>` : ''}${aw > 0.004 ? `<span class="st st-req">${money(aw)} awaiting payment</span>` : ''}${p > 0.004 ? `<span class="muted">${money(p)} paid back</span>` : ''}`;
+  const stLine = (np, aw, p) => `${np > 0.004 ? `<span class="st st-open">${money(np)} not requested</span>` : ''}${aw > 0.004 ? `<span class="st st-req">${money(aw)} awaiting payment</span>` : ''}`;
   const stats = id => { const mine = items.filter(i => i.who === id), live = mine.filter(i => i.out > 0.004), un = mine.filter(i => itemStatus(i) === 'open');
     return { mine, live, un, out: sumOf(live.map(i => i.out)), np: sumOf(un.map(i => i.out)), aw: sumOf(mine.filter(i => ['requested', 'partial'].includes(itemStatus(i))).map(i => i.out)), p: sumOf(mine.map(i => Math.min(i.paid, i.owes))) }; };
   const block = id => { // one card per person: what they owe, where it stands, and the actions; "Show items" pops their items out
@@ -1082,29 +1147,38 @@ function vOwed() {
       <div class="pc-btns">${un.length ? `<button class="btn sm" data-act="reqperson" title="Mark everything not yet requested as requested, and copy the message">Request all (${un.length})</button>` : ''}${live.length ? '<button class="btn ghost sm" data-act="copyperson" title="Copy the message for everything still owed — nothing gets marked as requested">Copy message</button>' : ''}${mine.some(i => i.group) || owedBy === 'group' ? `<span class="seg" title="How to list ${esc(whoName(D, id))}'s items"><button class="btn ghost sm${byG ? '' : ' on'}" data-act="by" data-by="date">By date</button><button class="btn ghost sm${byG ? ' on' : ''}" data-act="by" data-by="group">By group</button></span>` : ''}</div>
       ${months.map(m => section(m, mine, byG)).join('') || `<p class="muted">${mine.length ? 'Nothing outstanding. Tick “Show settled” to see what has been paid.' : 'Nothing split with them yet.'}</p>`}</div></div>`;
   };
+  const analysis = () => { // a pop-out: how much of everything split with others has come back, and how fast
+    const byW = new Map(); for (const i of all) { const o = byW.get(i.who) || { n: 0, owed: 0, paid: 0, done: 0 }; o.n++; o.owed += i.owes; o.paid += Math.min(i.paid, i.owes); if (i.out <= 0.004) o.done++; byW.set(i.who, o); }
+    const owedAll = sumOf(all.map(i => i.owes)), paidAll = sumOf(all.map(i => Math.min(i.paid, i.owes))), days = [];
+    for (const t of D.transactions) for (const p of t.parts || []) if (p.covers) { const i = byKey.get(`${p.covers.tx}:${p.covers.part || 0}`); if (i && i.requested) days.push(dayDiff(i.requested, t.date)); }
+    const avg = days.length ? Math.round(days.reduce((a, b) => a + b, 0) / days.length) : null, pct = owedAll > 0 ? Math.round(paidAll / owedAll * 100) : null;
+    return `<div class="opscrim" id="opscrim"><div class="oppop"><div class="oph"><div><h2>Payback analysis</h2><div class="pc-st muted">Everything you have split with someone, and how much of it has come back</div></div><button class="x" data-act="pclose" title="Close (Esc)">✕</button></div>
+      <div class="cards"><div><b>${money(owedAll)}</b><span>split with others, in all</span></div><div><b>${money(paidAll)}</b><span>paid back${pct != null ? ` · ${pct}%` : ''}</span></div><div><b>${money(round2(owedAll - paidAll))}</b><span>still owed</span></div><div><b>${avg == null ? '—' : `${avg} day${avg === 1 ? '' : 's'}`}</b><span>${avg == null ? 'no paid requests yet' : `from asking to being paid, on average (${days.length} payment${days.length === 1 ? '' : 's'})`}</span></div></div>
+      <div class="wrap"><table class="plain"><thead><tr><th>Person</th><th class="r">Items</th><th class="r">Settled</th><th class="r">Owed</th><th class="r">Paid back</th><th class="r">Outstanding</th></tr></thead><tbody>${[...byW].map(([w, o]) => `<tr><td class="t">${esc(whoName(D, w))}</td><td class="t num">${o.n}</td><td class="t num">${o.done}</td><td class="t num">${money(round2(o.owed))}</td><td class="t num">${money(round2(o.paid))}</td><td class="t num">${money(round2(o.owed - o.paid))}</td></tr>`).join('')}</tbody></table></div></div></div>`;
+  };
   const blocks = shownIds.filter(id => showSettled || items.some(i => i.who === id && i.out > 0.004));
   const peoplePanel = showPeople ? `<div class="panel pop" id="ppanel"><button class="x popx" data-act="popclose" title="Close (Esc)">✕</button><b>People</b> <span class="muted">— whoever you split things with</span>
     ${peopleList().map(p => `<div class="rrow" data-person="${p.id}"><input data-pn value="${esc(p.name)}" placeholder="Name"><button class="x" data-act="delperson" title="Remove this person">✕</button></div>`).join('')}
     <form class="rrow" id="pnew"><input name="n" placeholder="Add a person…" required><button class="btn sm">Add</button></form></div>` : '';
   $('#view').innerHTML = `<div id="rm">
-  <div class="cards"><div><b>${money(outstanding)}</b><span>owed to you${personFilter === 'all' ? '' : ` by ${esc(whoName(D, personFilter))}`}</span></div><div><b>${money(sumOf(open.map(i => i.out)))}</b><span>not yet requested</span></div><div><b>${money(sumOf(asked.map(i => i.out)))}</b><span>requested, awaiting payment</span></div><div><b>${money(paid)}</b><span>paid back so far</span></div></div>
-  <div class="bar"><label title="Also show items that are fully paid back"><input id="settled" type="checkbox"${showSettled ? ' checked' : ''}> Show settled</label><button class="btn ghost" id="people">${showPeople ? 'Hide people' : 'People'}</button></div>
+  <div class="cards"><div><b>${money(outstanding)}</b><span>owed to you${personFilter === 'all' ? '' : ` by ${esc(whoName(D, personFilter))}`}</span></div><div><b>${money(sumOf(open.map(i => i.out)))}</b><span>not yet requested</span></div><div><b>${money(sumOf(asked.map(i => i.out)))}</b><span>requested, awaiting payment</span></div></div>
+  <div class="bar"><label title="Also show items that are fully paid back"><input id="settled" type="checkbox"${showSettled ? ' checked' : ''}> Show settled</label><button class="btn ghost" id="people">${showPeople ? 'Hide people' : 'People'}</button><button class="btn ghost" id="oan" title="How much has been paid back, and how quickly">Payback analysis</button></div>
   ${peoplePanel}
   ${hints.length ? `<div class="panel hint"><div class="hh"><b>Payments in that aren't matched to anything yet</b><span class="muted small">Venmo, Zelle and the like — they may be paybacks</span></div>${hints.map(t => `<div class="hrow"><span class="hd">${fmt(t.date)}</span><span class="hdesc" title="${esc(t.desc)}">${esc(t.desc)}</span><b class="num">${money(t.amt)}</b><span class="hbtns"><button class="btn ghost sm" data-open="${t.id}">Match it…</button><button class="btn ghost sm" data-nopay="${t.id}" title="This isn't a payback — stop showing it here">Ignore</button></span></div>`).join('')}</div>` : ''}
   ${blocks.length ? `<div class="pcards">${blocks.map(block).join('')}</div>` : shownIds.length ? '<p class="muted">Nothing outstanding — everyone has paid you back. Tick <b>Show settled</b> to see the history.</p>' : '<div class="card"><h2>Nothing split yet</h2><p>Open a transaction (or one of its line items) and choose <b>With someone new…</b> in the split menu. What each person owes you will collect here.</p></div>'}
-  ${pays.length ? `<section class="dsec payrec"><h2>Payments received</h2><div class="wrap"><table class="plain pays"><thead><tr><th>Date</th><th>From</th><th>Payment</th><th class="r">Amount</th><th>Covers</th></tr></thead><tbody>${pays.map(t => `<tr><td class="t">${fmt(t.date)}</td><td class="t">${payers(t).map(w => esc(whoName(D, w))).join(', ')}</td><td class="t link" data-open="${t.id}">${esc(t.desc)}</td><td class="t num">${money(t.amt)}</td><td class="t cov">${t.parts.filter(p => p.covers).map(p => { const i = byKey.get(`${p.covers.tx}:${p.covers.part || 0}`); return `${esc(i ? i.desc : p.desc || 'an item')} ${money(p.amt)}`; }).join(' · ')}</td></tr>`).join('')}</tbody></table></div>${allPays.length > pays.length ? `<p class="muted small">${allPays.length - pays.length} earlier — tick <b>Show settled</b> to see them all.</p>` : ''}</section>` : ''}${owedPop != null && ids.includes(owedPop) ? popup(owedPop) : ''}</div>`;
+  ${pays.length ? `<section class="dsec payrec"><h2>Payments received</h2><div class="wrap"><table class="plain pays"><thead><tr><th>Date</th><th>From</th><th>Payment</th><th class="r">Amount</th><th>Covers</th></tr></thead><tbody>${pays.map(t => `<tr><td class="t">${fmt(t.date)}</td><td class="t">${payers(t).map(w => esc(whoName(D, w))).join(', ')}</td><td class="t link" data-open="${t.id}">${esc(t.desc)}</td><td class="t num">${money(t.amt)}</td><td class="t cov">${t.parts.filter(p => p.covers).map(p => { const i = byKey.get(`${p.covers.tx}:${p.covers.part || 0}`); return `${esc(i ? i.desc : p.desc || 'an item')} ${money(p.amt)}`; }).join(' · ')}</td></tr>`).join('')}</tbody></table></div>${allPays.length > pays.length ? `<p class="muted small">${allPays.length - pays.length} earlier — tick <b>Show settled</b> to see them all.</p>` : ''}</section>` : ''}${owedPop != null && ids.includes(owedPop) ? popup(owedPop) : ''}${owedAn ? analysis() : ''}</div>`;
 
   const v = $('#rm'); // a fresh element each draw, so handlers never pile up
   const setFilter = f => { personFilter = f; try { localStorage.setItem('owed-who', String(f)); } catch {} render(); };
   v.addEventListener('click', e => {
-    if (e.target.id === 'opscrim') { owedPop = null; return render(); }
+    if (e.target.id === 'opscrim') { owedPop = null; owedAn = false; return render(); }
     const pf = e.target.closest('[data-pf]'); if (pf) return setFilter(pf.dataset.pf === 'all' ? 'all' : +pf.dataset.pf);
     const np = e.target.closest('[data-nopay]'); if (np) { const id = +np.dataset.nopay; return commit(d => { const x = d.transactions.find(q => q.id === id); if (x) x.noPay = true; }).then(() => setStatus('Saved · ignored (open the transaction to undo that, or Ctrl+Z)')); }
     const op = e.target.closest('[data-open]'); if (op) return openCard(+op.dataset.open);
     const b = e.target.closest('[data-act]'); if (!b) return; const act = b.dataset.act, tr = b.closest('tr'), sec = b.closest('.rmsec'), blk = b.closest('.pblock'), who = blk ? +blk.dataset.who : null;
     const mineOf = () => all.filter(i => i.who === who), inSec = i => (sec.dataset.g != null ? (i.group || '') === sec.dataset.g : i.date.startsWith(sec.dataset.m)), gName = sec && sec.dataset.g ? sec.dataset.g : '';
     if (act === 'pshow') { owedPop = who; return render(); }
-    if (act === 'pclose') { owedPop = null; return render(); }
+    if (act === 'pclose') { owedPop = null; owedAn = false; return render(); }
     if (act === 'by') { owedBy = b.dataset.by === 'group' ? 'group' : 'date'; try { localStorage.setItem('owed-by', owedBy); } catch {} return render(); }
     if (act === 'req' || act === 'unreq') { const k = tr.dataset.key; if (act === 'req') markRequested([k]); else commit(() => { const i = owedItems().find(x => x.key === k); if (i) delete i.o.split.requested; }); }
     else if (act === 'reqmonth') { const its = mineOf().filter(i => inSec(i) && itemStatus(i) === 'open'); markRequested(its.map(i => i.key)).then(() => copyText(requestText(its, gName))); }
@@ -1113,7 +1187,7 @@ function vOwed() {
     else if (act === 'copyperson') copyText(requestText(mineOf().filter(i => i.out > 0.004)));
     else if (act === 'delperson') { const id = +b.closest('.rrow').dataset.person; if (all.some(i => i.who === id)) return setStatus('They still have splits — clear those first', true); if (confirm(`Remove ${whoName(D, id)}?`)) commit(d => { d.people = d.people.filter(p => p.id !== id); }); }
   });
-  $('#people').addEventListener('click', () => { showPeople = !showPeople; render(); });
+  $('#people').addEventListener('click', () => { showPeople = !showPeople; render(); }); $('#oan').addEventListener('click', () => { owedAn = true; render(); });
   $('#settled').addEventListener('change', e => { showSettled = e.target.checked; try { localStorage.setItem('owed-settled', showSettled ? '1' : '0'); } catch {} render(); });
   const pp = $('#ppanel');
   if (pp) {
@@ -1123,10 +1197,15 @@ function vOwed() {
 }
 
 /* ───────── recurring: what you pay each month, worked out from the charges linked to each item ───────── */
+const EVERY = { weekly: 7, biweekly: 14 }; // days between charges, for items that repeat every week or two
 const nextYearly = (month, day) => { const T = today(), y = +T.slice(0, 4), d = mk(y, month, day); return d >= T ? d : mk(y + 1, month, day); };
 const paidNow = i => { const L = i.last?.date, T = today(); if (!L) return false; return i.isYearly ? L.slice(0, 4) === T.slice(0, 4) && (!i.month || +L.slice(5, 7) === i.month) : L.slice(0, 7) >= T.slice(0, 7); }; // a charge for this month (this year, for a yearly item) is already recorded
 const nextOf = i => {
   const T = today(), y = +T.slice(0, 4), m = +T.slice(5, 7);
+  if (i.every) { // every 2 weeks / weekly: counted from a pay day you gave, or from the last charge; once this one is recorded, the one after it
+    if (!i.anchor) return ''; const k = Math.ceil((dayNo(T) - dayNo(i.anchor)) / i.every); let n = shiftDay(i.anchor, k * i.every, 'd');
+    if (i.last && dayNo(i.last.date) >= dayNo(n) - 3) n = shiftDay(n, i.every, 'd'); return n;
+  }
   if (i.isYearly) { if (!(i.month && i.day)) return ''; const n = nextYearly(i.month, i.day); return paidNow(i) && n.slice(0, 4) === T.slice(0, 4) ? mk(y + 1, i.month, i.day) : n; }
   if (!i.day) return ''; const n = nextCharge(i.day); return paidNow(i) && n.slice(0, 7) === T.slice(0, 7) ? mk(y, m + 1, i.day) : n;
 };
@@ -1134,7 +1213,7 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const nextCharge = day => { const T = today(), y = +T.slice(0, 4), m = +T.slice(5, 7), d = mk(y, m, day); return d >= T ? d : mk(y, m + 1, day); };
 const sumOf = a => round2(a.reduce((s, x) => s + (x || 0), 0));
 function chargesByItem() { // { itemName: [{ date, cost, owes, mine, excluded }, …] newest first }. cost = the full charge, owes = the other person's share of it, mine = cost − owes. A charge with line items counts through its lines only, so nothing is counted twice
-  const out = {}, add = (name, date, cost, excluded, owes) => { if (name) (out[name] || (out[name] = [])).push({ date, cost, owes: owes || 0, mine: round2(cost - (owes || 0)), excluded: !!excluded }); };
+  const inc = new Set(D.recurring.filter(r => r.income).map(r => r.name)), out = {}, add = (name, date, cost, excluded, owes) => { if (!name) return; if (inc.has(name)) { cost = -cost; owes = 0; } /* income: a deposit counts as a positive amount */ (out[name] || (out[name] = [])).push({ date, cost, owes: owes || 0, mine: round2(cost - (owes || 0)), excluded: !!excluded }); };
   for (const t of D.transactions) { if (skipFut(t)) continue; if ((t.parts || []).length) for (const p of t.parts) add(p.rec, t.date, -(p.amt || 0), p.excluded, p.split?.owes); else add(t.rec, t.date, -(t.amt || 0), t.excluded, t.split?.owes); }
   for (const k in out) out[k].sort((a, b) => (a.date < b.date ? 1 : -1));
   return out;
@@ -1150,12 +1229,27 @@ function actualsByItem(ch = chargesByItem(), keptOnly = false, field = 'cost') {
 function derive(r, ch, only) { // only = 'mine' | 'cost' to ignore the Show setting
   const all = ch[r.name] || [], list = all.filter(c => !c.excluded), excluded = all.length - list.length, field = only || viewField();
   const avg3 = f => { const m = {}; for (const c of list) { const k = c.date.slice(0, 7); m[k] = round2((m[k] || 0) + c[f]); } const v = Object.keys(m).sort().slice(-3).map(k => m[k]); return { avg: v.length ? round2(v.reduce((a, b) => a + b, 0) / v.length) : null, varies: v.length > 1 && v.some(x => Math.abs(x - v[0]) > 0.005), months: Object.keys(m).length }; };
-  const yearly = r.period === 'year', yr = f => { const d = list[0]?.date; return d ? round2(list.filter(c => c.date === d).reduce((x, c) => x + c[f], 0)) : null; }; // a yearly item: its latest charge, shown as a monthly share (÷ 12)
-  const mo12 = f => (yr(f) == null ? null : round2(yr(f) / 12));
-  const shown = yearly ? { avg: mo12(field), varies: false, months: list.length ? 1 : 0 } : avg3(field), full = yearly ? { avg: mo12('cost') } : avg3('cost'), lastDay = list[0]?.date;
+  const yearly = r.period === 'year', every = EVERY[r.period] || 0, yr = f => { const d = list[0]?.date; return d ? round2(list.filter(c => c.date === d).reduce((x, c) => x + c[f], 0)) : null; }; // a yearly item: its latest charge, shown as a monthly share (÷ 12)
+  const mo12 = f => (yr(f) == null ? null : round2(yr(f) * (every ? 365 / every : 1) / 12)); // a yearly item: a twelfth; an every-2-weeks one: its latest charge × 26 ÷ 12
+  const shown = yearly || every ? { avg: mo12(field), varies: false, months: list.length ? 1 : 0 } : avg3(field), full = yearly || every ? { avg: mo12('cost') } : avg3('cost'), lastDay = list[0]?.date;
   const last = lastDay ? { date: lastDay, cost: round2(list.filter(c => c.date === lastDay).reduce((x, c) => x + c[field], 0)) } : null; // everything charged on the newest day (a split charge's lines add up)
-  return { monthly: shown.avg, full: full.avg, shared: shown.avg != null && full.avg != null && Math.abs(full.avg - shown.avg) > 0.004, last, variable: shown.varies, day: r.dueDay || (lastDay ? +lastDay.slice(8, 10) : null), guessed: !r.dueDay && !!lastDay, months: shown.months, excluded,
-    isYearly: yearly, yearly: yearly ? yr(field) : null, yearlyFull: yearly ? yr('cost') : null, month: yearly ? r.dueMonth || (lastDay ? +lastDay.slice(5, 7) : null) : null, guessedMonth: yearly && !r.dueMonth && !!lastDay };
+  return { monthly: shown.avg, full: full.avg, shared: shown.avg != null && full.avg != null && Math.abs(full.avg - shown.avg) > 0.004, last, variable: shown.varies, day: every ? null : r.dueDay || (lastDay ? +lastDay.slice(8, 10) : null), guessed: !every && !r.dueDay && !!lastDay, months: shown.months, excluded,
+    every, per: every ? yr(field) : null, perFull: every ? yr('cost') : null, anchor: every ? r.anchor || lastDay || '' : '', isYearly: yearly, yearly: yearly ? yr(field) : null, yearlyFull: yearly ? yr('cost') : null, month: yearly ? r.dueMonth || (lastDay ? +lastDay.slice(5, 7) : null) : null, guessedMonth: yearly && !r.dueMonth && !!lastDay };
+}
+function dueIn(M, ch) { // what is expected in month M and hasn't been charged yet, for every active item: monthly ones on their due day, yearly ones in their month, every-2-weeks ones on each pay day → [{ r, i, date, amt }] by date
+  const y = +M.slice(0, 4), mo = +M.slice(5, 7), out = [], start = mk(y, mo, 1), end = mk(y, mo, 31);
+  for (const r of D.recurring) {
+    if (!r.active || !r.name) continue;
+    const i = derive(r, ch), all = ch[r.name] || [], list = all.filter(c => !c.excluded), amt = i.every ? i.per : (i.yearly ?? i.monthly);
+    if (i.every) { // each pay day in the month with no charge within 3 days of it (and after its first charge)
+      if (!i.anchor || !list.length) continue; const first = list[list.length - 1].date, used = new Set();
+      for (let k = Math.ceil((dayNo(start) - dayNo(i.anchor)) / i.every); ; k++) {
+        const date = shiftDay(i.anchor, k * i.every, 'd'); if (date > end) break; if (date <= first) continue;
+        const hit = list.findIndex((x, j) => !used.has(j) && Math.abs(dayNo(x.date) - dayNo(date)) <= 3); if (hit >= 0) used.add(hit); else out.push({ r, i, date, amt });
+      }
+    } else if (i.day && !list.some(x => x.date.startsWith(M)) && all.some(x => x.date.slice(0, 7) <= M) && (!i.isYearly || i.month === mo)) out.push({ r, i, date: mk(y, mo, i.day), amt }); // (not before its first charge)
+  }
+  return out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
 }
 let collapsed = {}; try { collapsed = JSON.parse(localStorage.getItem('rec-collapsed')) || {}; } catch {}
 const isCollapsed = key => collapsed[key] ?? (key === '#inactive'); // inactive items start folded away
@@ -1164,18 +1258,18 @@ const recSort = () => { const x = D.settings?.recSort; return x && TABLES.rec.so
 
 function showCharges(r) { // jump to Transactions, filtered to what's counted toward this item
   if (!r || !r.name) return;
-  Object.assign(F, { q: '', month: '', cat: '', review: false, rec: r.name, split: '', limit: 300 , dups: false, tag: ''}); closeCard(); view = 'transactions'; render(); scrollTo(0, 0);
+  Object.assign(F, FCLEAR, { rec: r.name }); closeCard(); view = 'transactions'; render(); scrollTo(0, 0);
 }
 const safeUrl = u => { u = String(u || '').trim(); if (!u) return ''; if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u; try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; } }; // only web links
 function recRow(r, i) {
   return `<tr data-id="${r.id}"${r.active ? '' : ' class="dim"'}>
-    <td>${i.isYearly ? `<div class="linkcell"><select data-f="dueMonth" title="The month it's charged each year (grey = guessed from the last charge)" class="${r.dueMonth ? '' : 'guess'}"><option value="">${i.guessedMonth ? MONTHS[i.month - 1] : ''}</option>${MONTHS.map((m, n) => `<option value="${n + 1}"${r.dueMonth === n + 1 ? ' selected' : ''}>${m}</option>`).join('')}</select><input type="number" min="1" max="31" data-f="dueDay" class="num" value="${r.dueDay ?? ''}" placeholder="${i.guessed ? i.day : ''}" title="Day of the month it's charged. Grey = guessed from the last charge."></div>` : `<input type="number" min="1" max="31" data-f="dueDay" class="num" value="${r.dueDay ?? ''}" placeholder="${i.guessed ? i.day : ''}" title="Day of the month it's charged. Grey = guessed from the last charge.">`}</td>
+    <td>${i.every ? `<input type="date" data-f="anchor" value="${esc(r.anchor || '')}" title="A day you are (or were) paid — it repeats every ${i.every === 14 ? '2 weeks' : 'week'}. Leave it blank to count from the last charge${i.anchor && !r.anchor ? ' (' + fmt(i.anchor) + ')' : ''}.">` : i.isYearly ? `<div class="linkcell"><select data-f="dueMonth" title="The month it's charged each year (grey = guessed from the last charge)" class="${r.dueMonth ? '' : 'guess'}"><option value="">${i.guessedMonth ? MONTHS[i.month - 1] : ''}</option>${MONTHS.map((m, n) => `<option value="${n + 1}"${r.dueMonth === n + 1 ? ' selected' : ''}>${m}</option>`).join('')}</select><input type="number" min="1" max="31" data-f="dueDay" class="num" value="${r.dueDay ?? ''}" placeholder="${i.guessed ? i.day : ''}" title="Day of the month it's charged. Grey = guessed from the last charge."></div>` : `<input type="number" min="1" max="31" data-f="dueDay" class="num" value="${r.dueDay ?? ''}" placeholder="${i.guessed ? i.day : ''}" title="Day of the month it's charged. Grey = guessed from the last charge.">`}</td>
     <td><input data-f="name" value="${esc(r.name)}" title="${esc(r.name)}"></td>
-    <td>${comboHtml('group', 'group', r.group)}</td>
-    <td><select data-f="period" title="How often it's charged"><option value=""${r.period ? '' : ' selected'}>Monthly</option><option value="year"${r.period === 'year' ? ' selected' : ''}>Yearly</option></select></td>
-    <td class="t num">${i.monthly == null ? `<span class="muted" title="Tag a transaction or line item with this item and its amount appears here">${i.excluded ? 'all charges excluded' : 'no charges linked'}</span>` : `${i.variable ? '<span title="Varies month to month — average of the last 3">~</span>' : ''}${money(i.monthly)}${i.isYearly ? ` <span class="shr" title="A yearly charge of ${money(i.yearly)}, counted here as a twelfth each month">/mo</span>` : ''}${i.shared ? ` <span class="shr" title="Your share of ${money(i.full)} — switch to Full amount to see the whole bill">÷</span>` : ''}`}</td>
-    <td class="t">${i.last ? `${fmt(i.last.date)} · ${money(i.last.cost)}` : ''}</td>
-    <td class="t">${r.active ? (paidNow(i) ? `<span class="paidchip" title="A charge was recorded ${i.isYearly ? 'this year' : 'this month'} (${fmt(i.last.date)}), so the next one is the following ${i.isYearly ? 'year' : 'month'}">✓ paid</span> ` : '') + (nextOf(i) ? fmt(nextOf(i)) : '') : `<span class="muted" title="${r.inactiveSince ? 'Marked inactive on ' + fmt(r.inactiveSince) : 'Inactive (the date it was switched off wasn\'t recorded)'}">${r.inactiveSince ? 'off since ' + fmt(r.inactiveSince) : ''}</span>`}</td>
+    <td>${comboHtml('group', 'group', r.income ? INC_G : r.group)}</td>
+    <td><select data-f="period" title="How often it's charged"><option value=""${r.period ? '' : ' selected'}>Monthly</option><option value="year"${r.period === 'year' ? ' selected' : ''}>Yearly</option><option value="biweekly"${r.period === 'biweekly' ? ' selected' : ''}>Every 2 weeks</option><option value="weekly"${r.period === 'weekly' ? ' selected' : ''}>Weekly</option></select></td>
+    <td class="t num">${i.monthly == null ? `<span class="muted" title="Tag a transaction or line item with this item and its amount appears here">${i.excluded ? 'all charges excluded' : 'no charges linked'}</span>` : `${i.variable ? '<span title="Varies month to month — average of the last 3">~</span>' : ''}${money(i.monthly)}${i.isYearly ? ` <span class="shr" title="A yearly charge of ${money(i.yearly)}, counted here as a twelfth each month">/mo</span>` : ''}${i.every ? ` <span class="shr" title="${money(i.per)} every ${i.every === 14 ? '2 weeks' : 'week'}, counted here as its monthly equivalent">/mo</span>` : ''}${i.shared ? ` <span class="shr" title="Your share of ${money(i.full)} — switch to Full amount to see the whole bill">÷</span>` : ''}`}</td>
+    <td class="t lastc"${i.last ? ' title="Show this item’s charges"' : ''}>${i.last ? `${fmt(i.last.date)} · ${money(i.last.cost)}` : ''}</td>
+    <td class="t">${r.active ? (nextOf(i) ? `<span${paidNow(i) && !i.every ? ` title="Already charged ${i.isYearly ? 'this year' : 'this month'} (${fmt(i.last.date)}), so this is the next one"` : ''}>${fmt(nextOf(i))}</span>` : '') : `<span class="muted" title="${r.inactiveSince ? 'Marked inactive on ' + fmt(r.inactiveSince) : 'Inactive (the date it was switched off wasn\'t recorded)'}">${r.inactiveSince ? 'off since ' + fmt(r.inactiveSince) : ''}</span>`}</td>
     <td><div class="linkcell"><input data-f="url" value="${esc(r.url || '')}" placeholder="Where you pay it…" title="A link to the page where you pay this">${safeUrl(r.url) ? `<a class="go" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener noreferrer" title="Open ${esc(r.url)}">↗</a>` : ''}</div></td>
     <td class="c"><input type="checkbox" data-f="active"${r.active ? ' checked' : ''}></td>
     <td class="c"><button class="btn ghost sm" data-act="view" title="Show the transactions counted toward this item">View ›</button></td>
@@ -1183,25 +1277,28 @@ function recRow(r, i) {
 }
 function vRecurring() {
   const items = D.recurring, ch = chargesByItem(), info = new Map(items.map(r => [r.id, derive(r, ch)])), active = items.filter(r => r.active);
-  const rs = recSort(), recVal = (r, k) => { const i = info.get(r.id); return k === 'dueDay' ? i.day : k === 'name' ? r.name.toLowerCase() : k === 'group' ? (r.group || '').toLowerCase() : k === 'repeats' ? (r.period ? 1 : 0) : k === 'monthly' ? i.monthly : k === 'last' ? i.last?.date : k === 'next' ? (r.active ? nextOf(i) : '') : k === 'url' ? (r.url || '').toLowerCase() : k === 'active' ? (r.active ? 1 : 0) : null; };
-  const byDay = (a, b) => ((info.get(a.id).day || 99) - (info.get(b.id).day || 99)) || a.name.localeCompare(b.name);
+  const rs = recSort(), recVal = (r, k) => { const i = info.get(r.id); return k === 'dueDay' ? (i.every ? dayOf(i) : i.day) : k === 'name' ? r.name.toLowerCase() : k === 'group' ? (r.group || '').toLowerCase() : k === 'repeats' ? (r.period ? 1 : 0) : k === 'monthly' ? i.monthly : k === 'last' ? i.last?.date : k === 'next' ? (r.active ? nextOf(i) : '') : k === 'url' ? (r.url || '').toLowerCase() : k === 'active' ? (r.active ? 1 : 0) : null; };
+  const dayOf = i => (i.every ? (nextOf(i) ? +nextOf(i).slice(8) : 99) : i.day || 99), byDay = (a, b) => (dayOf(info.get(a.id)) - dayOf(info.get(b.id))) || a.name.localeCompare(b.name);
   const bySort = (a, b) => { const x = recVal(a, rs.k), y = recVal(b, rs.k), xe = x == null || x === '', ye = y == null || y === ''; if (xe || ye) return xe === ye ? byDay(a, b) : xe ? 1 : -1; return (x < y ? -1 : x > y ? 1 : 0) * rs.dir || byDay(a, b); };
   if (!recOrder) recOrder = items.slice().sort(rs ? bySort : byDay).map(r => r.id); // by day of month (or the column you clicked); kept stable while you edit
   for (const r of items) if (!recOrder.includes(r.id)) recOrder.push(r.id);
-  const byId = new Map(items.map(r => [r.id, r])), rq = recF.q.trim().toLowerCase(), filtering = !!(rq || recF.rep), recMatch = r => (!rq || [r.name, r.group, r.url].some(x => String(x ?? '').toLowerCase().includes(rq))) && (!recF.rep || (recF.rep === 'year') === (r.period === 'year')), ordered = recOrder.filter(id => byId.has(id)).map(id => byId.get(id)).filter(recMatch);
-  const total = sumOf(active.map(r => info.get(r.id).monthly)), unlinked = active.filter(r => info.get(r.id).monthly == null).length;
-  const up = active.filter(r => nextOf(info.get(r.id))).map(r => ({ r, i: info.get(r.id), date: nextOf(info.get(r.id)) })).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))[0];
+  const byId = new Map(items.map(r => [r.id, r])), rq = recF.q.trim().toLowerCase(), filtering = !!(rq || recF.rep), recMatch = r => (!rq || [r.name, r.group, r.url].some(x => String(x ?? '').toLowerCase().includes(rq))) && (!recF.rep || (r.period || 'month') === recF.rep), ordered = recOrder.filter(id => byId.has(id)).map(id => byId.get(id)).filter(recMatch);
+  const spendAct = active.filter(r => !r.income), incA = active.filter(r => r.income), total = sumOf(spendAct.map(r => info.get(r.id).monthly)), unlinked = spendAct.filter(r => info.get(r.id).monthly == null).length;
+  const incTotal = sumOf(incA.map(r => info.get(r.id).monthly)), nextInc = incA.map(r => ({ r, date: nextOf(info.get(r.id)) })).filter(x => x.date).sort((a, b) => (a.date < b.date ? -1 : 1))[0];
+  const up = spendAct.filter(r => nextOf(info.get(r.id))).map(r => ({ r, i: info.get(r.id), date: nextOf(info.get(r.id)) })).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))[0];
 
   const names = D.groups.slice(); for (const r of ordered) if (r.active && r.group && !names.includes(r.group)) names.push(r.group); // a group named in the data but missing from the list still shows
-  const sections = names.map(g => ({ key: g, name: g, items: ordered.filter(r => r.active && r.group === g) }));
-  const loose = ordered.filter(r => r.active && !r.group); if (loose.length) sections.push({ key: '#none', name: 'Ungrouped', items: loose });
+  const sections = names.map(g => ({ key: g, name: g, items: ordered.filter(r => r.active && !r.income && r.group === g) }));
+  const loose = ordered.filter(r => r.active && !r.group && !r.income); if (loose.length) sections.push({ key: '#none', name: 'Ungrouped', items: loose });
+  const incItems = ordered.filter(r => r.active && r.income); if (!filtering || incItems.length) sections.unshift({ key: '#income', name: 'Income', items: incItems });
   const off = ordered.filter(r => !r.active), showOff = !!D.settings?.showInactive, offCount = off.length; if (off.length && showOff) sections.push({ key: '#inactive', name: 'Inactive', items: off, inactive: true });
 
   $('#view').innerHTML = `
   <div class="cards"><div><b>${money(total)}</b><span>per month · ${viewField() === 'cost' ? 'full amount' : 'your share'}${unlinked ? ` · ${unlinked} item${unlinked === 1 ? '' : 's'} with no charges linked yet` : ''}</span></div>
     ${incomeCardHtml(today().slice(0, 7))}
+    ${incA.length ? `<div><b>${money(incTotal)}</b><span>income per month${nextInc ? ` · next pay ${fmt(nextInc.date)}` : ''}</span></div>` : ''}
     <div><b>${up ? fmt(up.date) : '—'}</b><span>${up ? `next up: ${esc(up.r.name)} · ${money(up.i.yearly ?? up.i.monthly)}` : 'next charge'}</span></div></div>
-  <div class="bar"><button class="btn" id="addrec">+ Add item</button><button class="btn ghost" id="grp">${showGroups ? 'Hide groups' : 'Edit groups'}</button>
+  <div class="bar"><button class="btn" id="addrec">+ Add item</button><button class="btn ghost" id="addinc" title="Money that comes in on a schedule — a paycheck, rent you receive. Pick Every 2 weeks (or Weekly) under Repeats.">+ Add income</button><button class="btn ghost" id="grp">${showGroups ? 'Hide groups' : 'Edit groups'}</button>
     <button class="btn ghost" id="expall">Expand all</button><button class="btn ghost" id="colall">Collapse all</button><button class="btn ghost${recDel ? ' on' : ''}" id="recdel" title="Show a ✕ on each item so you can delete one">${recDel ? 'Done deleting' : 'Delete items…'}</button>
     <input id="rq" type="search" placeholder="Filter…" value="${esc(recF.q)}" title="Show only items whose name, group or link contains this"><select id="rrep" title="Show only monthly or only yearly items"><option value="">Repeats: any</option><option value="month"${recF.rep === 'month' ? ' selected' : ''}>Monthly</option><option value="year"${recF.rep === 'year' ? ' selected' : ''}>Yearly</option></select>
     <label title="Inactive items are hidden unless this is ticked"><input id="showoff" type="checkbox"${showOff ? ' checked' : ''}> Show inactive${offCount ? ` (${offCount})` : ''}</label>${rviewSel()} ${incomeSelHtml()} ${futHtml()}</div>
@@ -1216,11 +1313,11 @@ function vRecurring() {
   }).join('') || `<tr><td colspan="${recDel ? 11 : 10}" class="t muted">No recurring items yet.</td></tr>`;
   cellKeys($('#rb'));
 
-  const add = async group => {
-    let id; await commit(d => { id = d.recurring.reduce((m, r) => Math.max(m, r.id), 0) + 1; d.recurring.push({ id, name: '', group, dueDay: null, active: true }); });
+  const add = async (group, income) => {
+    let id; await commit(d => { id = d.recurring.reduce((m, r) => Math.max(m, r.id), 0) + 1; d.recurring.push({ id, name: '', group: income || group === '#none' ? '' : group, dueDay: null, active: true, ...(income ? { income: true, period: 'biweekly' } : {}) }); });
     $(`tr[data-id="${id}"] [data-f="name"]`)?.focus();
   };
-  $('#addrec').addEventListener('click', () => add(''));
+  $('#addrec').addEventListener('click', () => add('')); $('#addinc').addEventListener('click', () => add('', true));
   const foldAll = to => { for (const s of sections) collapsed[s.key] = to; try { localStorage.setItem('rec-collapsed', JSON.stringify(collapsed)); } catch {} render(); };
   $('#expall').addEventListener('click', () => foldAll(false)); $('#colall').addEventListener('click', () => foldAll(true));
   $('#recdel').addEventListener('click', () => { recDel = !recDel; render(); });
@@ -1244,17 +1341,18 @@ function vRecurring() {
     flash(el, commit(d => {
       const r = d.recurring.find(x => x.id === id); if (!r) throw new Error('That item no longer exists — reloaded.');
       if (f === 'name' && v !== r.name) retag(d, r.name, v); // tagged transactions and line items follow the rename
-      if (f === 'period' && !v) delete r.period; else r[f] = v;
+      if (f === 'group') { if (v.toLowerCase() === INC_G.toLowerCase()) { r.income = true; r.group = ''; } else { delete r.income; r.group = v; } } // “Income” in the Group list makes it money coming in
+      else if ((f === 'period' || f === 'anchor') && !v) delete r[f]; else r[f] = v;
       if (f === 'active') { if (v) delete r.inactiveSince; else r.inactiveSince = today(); } // remembers when you switched it off
     }));
   });
-  $('#rb').addEventListener('click', e => { // clicking an item's read-only cells (Monthly, Last charge, Next charge) also opens its charges
-    if (e.target.closest('input,select,button,a,td.c')) return; const tr = e.target.closest('tr[data-id]'); if (tr) showCharges(byId.get(+tr.dataset.id));
+  $('#rb').addEventListener('click', e => { // clicking an item's Last charge opens just that item's charges
+    if (e.target.closest('input,select,button,a,td.c')) return; const lc = e.target.closest('td.lastc'), tr = lc?.closest('tr[data-id]'); if (tr) showCharges(byId.get(+tr.dataset.id));
   });
   $('#rb').addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b) return; const act = b.dataset.act, tr = b.closest('tr');
     if (act === 'tog') { const k = tr.dataset.key; collapsed[k] = !isCollapsed(k); try { localStorage.setItem('rec-collapsed', JSON.stringify(collapsed)); } catch {} render(); }
-    else if (act === 'addto') add(tr.dataset.key);
+    else if (act === 'addto') add(tr.dataset.key === '#income' ? '' : tr.dataset.key, tr.dataset.key === '#income');
     else if (act === 'view') showCharges(byId.get(+tr.dataset.id));
     else if (act === 'del') {
       const id = +tr.dataset.id, r = byId.get(id), n = r.name ? tagCount(r.name) : 0;
@@ -1269,6 +1367,7 @@ function vRecurring() {
       if (!e.target.matches('[data-gname]')) return; const old = e.target.closest('.grow').dataset.g, nu = e.target.value.trim();
       if (!nu || nu === old) { e.target.value = old; return; }
       commit(d => {
+        if (nu.toLowerCase() === INC_G.toLowerCase()) throw new Error('“Income” is kept for money coming in — pick another name.');
         if (d.groups.some(g => g.toLowerCase() === nu.toLowerCase() && g !== old)) throw new Error(`There is already a group called "${nu}".`);
         d.groups = d.groups.map(g => (g === old ? nu : g)); for (const r of d.recurring) if (r.group === old) r.group = nu;
       });
@@ -1283,7 +1382,7 @@ function vRecurring() {
     });
     $('#gnew').addEventListener('submit', e => {
       e.preventDefault(); const g = e.target.g.value.trim(); if (!g) return;
-      commit(d => { if (d.groups.some(x => x.toLowerCase() === g.toLowerCase())) throw new Error(`There is already a group called "${g}".`); d.groups.push(g); });
+      commit(d => { if (g.toLowerCase() === INC_G.toLowerCase()) throw new Error('“Income” is kept for money coming in — pick another name.'); if (d.groups.some(x => x.toLowerCase() === g.toLowerCase())) throw new Error(`There is already a group called "${g}".`); d.groups.push(g); });
     });
   }
 }
@@ -1348,7 +1447,7 @@ document.addEventListener('keydown', e => {
 }, true);
 
 /* ───────── command palette: Ctrl+K (or the ⌕ button) — jump anywhere, run something, filter, or find a transaction ───────── */
-const CLEAR = { q: '', month: '', cat: '', review: false, rec: '', split: '', dups: false, tag: '', limit: 300 };
+const CLEAR = FCLEAR;
 let pal = null; // { q, at, list }
 function palItems(q) {
   const items = [], add = (label, hint, run, g = 1, pre = false) => items.push({ label, hint, run, g, pre }); // pre = already matched on more than its label (a transaction's notes or category)
@@ -1365,10 +1464,11 @@ function palItems(q) {
   add('Clear all filters', 'Transactions', filt({}), 2);
   add('Switch light / dark theme', 'Appearance', () => $('#theme').click(), 2);
   add(hiding ? 'Show dollar amounts' : 'Hide dollar amounts', 'Appearance', () => $('#hide').click(), 2);
+  add(autoHide ? 'Stop hiding amounts when I leave' : 'Hide amounts when I leave this tab', 'Shift+H', () => setAutoHide(!autoHide), 2);
   add('Take the tour', 'Help', () => startTour(), 2);
   add(demo ? 'Exit the sample data' : 'Look at the sample data', 'Sample data', () => (demo ? exitDemo() : enterDemo(false)), 2);
   if (!demo) add('Export to Excel', 'Data', () => exportXlsx(), 2);
-  add('Needs review', 'Filter', filt({ review: true })); add('Possible duplicates', 'Filter', filt({ dups: true })); add('Review duplicates', 'Tidy up', () => openDupes(), 2);
+  add('Income', 'Filter', filt({ kind: 'income' })); add('Spending only', 'Filter', filt({ kind: 'spend' })); add('Needs review', 'Filter', filt({ review: true })); add('Possible duplicates', 'Filter', filt({ dups: true })); add('Review duplicates', 'Tidy up', () => openDupes(), 2);
   for (const cn of D.lists.categories || []) add('Category: ' + cn, 'Filter', filt({ cat: cn }));
   for (const [g] of tagCounts()) add('Tag: ' + g, 'Filter', filt({ tag: g }));
   for (const p of peopleList()) add('Split with ' + p.name, 'Filter', filt({ split: 'p' + p.id }));
@@ -1749,44 +1849,69 @@ function lineChart(labels, series) { // series: [{ name, color, vals (null = non
   return `<div class="lcwrap"><svg class="lc" viewBox="0 0 ${W} ${H}" role="img" aria-label="Spending by month">${grid}${xs}${lines}</svg><div class="lcleg">${series.map(x => `<span><i style="background:${x.color}"></i>${esc(x.name)}</span>`).join('')}</div></div>`;
 }
 const monthLabel = m => new Date(+m.slice(0, 4), +m.slice(5, 7) - 1, 1).toLocaleDateString('en-US', { month: 'short' }) + " ’" + m.slice(2, 4);
+const TSTATS = [['avg', 'Average'], ['total', 'Total'], ['median', 'Median'], ['min', 'Lowest'], ['max', 'Highest']];
+function statOf(k, v) { // one summary of a row's months (months with nothing are left out)
+  const a = v.filter(x => x != null); if (!a.length) return null; const sum = a.reduce((x, y) => x + y, 0);
+  if (k === 'total') return round2(sum); if (k === 'min') return Math.min(...a); if (k === 'max') return Math.max(...a);
+  if (k === 'median') { const b = a.slice().sort((x, y) => x - y), m = b.length >> 1; return round2(b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2); }
+  return round2(sum / a.length);
+}
+let tsOpen = false; // keeps the Summary menu open while you tick several
 function vTrends() {
-  const N = D.settings?.trendMonths || 6, ch = chargesByItem(), field = viewField(), act = actualsByItem(ch, false, field), actK = actualsByItem(ch, true, field), T = today(), thisMonth = T.slice(0, 7);
+  const N = D.settings?.trendMonths || 6, byCat = D.settings?.trendBy === 'cats', ch = chargesByItem(), field = viewField(), act = actualsByItem(ch, false, field), actK = actualsByItem(ch, true, field), T = today(), thisMonth = T.slice(0, 7);
+  const stats = (Array.isArray(D.settings?.trendStats) ? D.settings.trendStats : ['avg']).filter(k => TSTATS.some(x => x[0] === k)), keepOpen = tsOpen; tsOpen = false;
   const window = []; for (let i = N - 1; i >= 0; i--) window.push(toISO(new Date(+T.slice(0, 4), +T.slice(5, 7) - 1 - i, 1)).slice(0, 7));
-  const firstData = Object.values(act).flatMap(o => Object.keys(o)).sort()[0];
+  const incN = new Set(D.recurring.filter(r => r.income).map(r => r.name));
+  const firstData = byCat ? (D.transactions.length ? D.transactions.reduce((m, t) => (t.date < m ? t.date : m), '9999-99-99').slice(0, 7) : '') : Object.entries(act).filter(([n]) => !incN.has(n)).flatMap(([, o]) => Object.keys(o)).sort()[0];
   const months = window.filter(m => !firstData || m >= firstData).length ? window.filter(m => !firstData || m >= firstData) : window.slice(-1); // no empty columns from before you had any data
-  const showOff = !!D.settings?.showInactive, offN = D.recurring.filter(r => r.name && !r.active && months.some(m => act[r.name]?.[m] != null)).length;
-  const items = D.recurring.filter(r => r.name && (r.active || (showOff && months.some(m => act[r.name]?.[m] != null))));
+  const showOff = !!D.settings?.showInactive, offN = D.recurring.filter(r => r.name && !r.income && !r.active && months.some(m => act[r.name]?.[m] != null)).length;
+  const items = byCat ? [] : D.recurring.filter(r => r.name && !r.income && (r.active || (showOff && months.some(m => act[r.name]?.[m] != null))));
   const names = [...D.groups]; for (const r of items) if (r.active && r.group && !names.includes(r.group)) names.push(r.group);
   const sections = names.map(g => ({ name: g, items: items.filter(r => r.active && r.group === g) }));
   const loose = items.filter(r => r.active && !r.group); if (loose.length) sections.push({ name: 'Ungrouped', items: loose });
   const off = items.filter(r => !r.active); if (off.length) sections.push({ name: 'Inactive', items: off });
 
   const val = (r, m) => act[r.name]?.[m] ?? null;
-  const avgOf = vals => { const v = vals.filter(x => x != null); return v.length ? round2(v.reduce((a, b) => a + b, 0) / v.length) : null; };
-  const sum = vals => { const v = vals.filter(x => x != null); return v.length ? round2(v.reduce((a, b) => a + b, 0)) : null; };
+  const avgOf = vals => statOf('avg', vals);
+  const sum = vals => statOf('total', vals);
   const kv = (r, m) => actK[r.name]?.[m] ?? null;
-  const cell = (v, k, avg, n, missing) => v == null ? `<td class="r ${missing ? 'miss' : 'none'}">${missing ? '–' : ''}</td>` : (k == null || Math.abs(k - v) > 0.004) ? `<td class="r ex" title="Includes ${money(round2(v - (k || 0)))} you excluded from the calculations">${money(v)}</td>` : `<td class="r${n > 1 && avg && k > avg * 1.25 ? ' hi' : ''}">${money(v)}</td>`;
+  const dirOf = (v, p) => (v == null || p == null ? '' : v > p + 0.004 ? ' up' : v < p - 0.004 ? ' dn' : ''); // against the month before: more = red, less = green
+  const cell = (v, k, avg, n, missing, prev) => v == null ? `<td class="r ${missing ? 'miss' : 'none'}">${missing ? '–' : ''}</td>` : (k == null || Math.abs(k - v) > 0.004) ? `<td class="r ex" title="Includes ${money(round2(v - (k || 0)))} you excluded from the calculations">${money(v)}</td>` : `<td class="r${n > 1 && avg && k > avg * 1.25 ? ' hi' : ''}${dirOf(v, prev)}">${money(v)}</td>`;
+  const statTds = vals => stats.map(k => { const x = statOf(k, vals); return `<td class="r">${x == null ? '' : k === 'avg' ? `<b>${money(x)}</b>` : money(x)}</td>`; }).join('');
   const itemRow = r => {
     const vals = months.map(m => val(r, m)), kept = months.map(m => kv(r, m)), avg = avgOf(kept), n = kept.filter(x => x != null).length, first = Object.keys(act[r.name] || {}).sort()[0];
-    return `<tr><td class="t">${esc(r.name)}</td>` + months.map((m, i) => cell(vals[i], kept[i], avg, n, vals[i] == null && first && m > first && m < thisMonth)).join('') + `<td class="r"><b>${avg == null ? '' : money(avg)}</b></td></tr>`;
+    return `<tr><td class="t">${esc(r.name)}</td>` + months.map((m, i) => cell(vals[i], kept[i], avg, n, vals[i] == null && first && m > first && m < thisMonth, vals[i - 1])).join('') + statTds(kept) + '</tr>';
   };
   const sumRow = (label, its, cls) => {
     const vals = months.map(m => sum(its.map(r => val(r, m)))), keptVals = months.map(m => sum(its.map(r => kv(r, m))));
-    return `<tr class="${cls}"><td class="t"><b>${esc(label)}</b></td>` + vals.map(v => `<td class="r">${v == null ? '' : money(v)}</td>`).join('') + `<td class="r"><b>${avgOf(keptVals) == null ? '' : money(avgOf(keptVals))}</b></td></tr>`;
+    return `<tr class="${cls}"><td class="t"><b>${esc(label)}</b></td>` + vals.map((v, i) => `<td class="r${dirOf(v, vals[i - 1])}">${v == null ? '' : money(v)}</td>`).join('') + statTds(keptVals) + '</tr>';
   };
-  const body = sections.filter(s => s.items.length).map(s => sumRow(s.name, s.items, 'grp') + s.items.map(itemRow).join('')).join('');
+  const fl = byCat ? Object.fromEntries(months.map(m => [m, flows(m, '', field === 'cost')])) : null; // what was spent in each category, from every transaction
+  const catTot = {}; if (byCat) for (const m of months) for (const [cn, v] of Object.entries(fl[m].cats)) catTot[cn] = round2((catTot[cn] || 0) + v);
+  const catList = Object.keys(catTot).filter(cn => Math.abs(catTot[cn]) > 0.004).sort((a, b) => catTot[b] - catTot[a]);
+  const cval = (cn, m) => (cn in fl[m].cats ? fl[m].cats[cn] : null);
+  const catRow = cn => { const vals = months.map(m => cval(cn, m)), avg = avgOf(vals), n = vals.filter(x => x != null).length, first = months.find(m => cval(cn, m) != null);
+    return `<tr><td class="t">${cn ? catTag(cn) : 'Uncategorized'}</td>` + months.map((m, i) => cell(vals[i], vals[i], avg, n, vals[i] == null && first && m > first && m < thisMonth, vals[i - 1])).join('') + statTds(vals) + '</tr>'; };
+  const totals = byCat ? months.map(m => fl[m].spent) : months.map(m => sum(items.map(r => val(r, m))));
+  const body = byCat ? catList.map(catRow).join('') : sections.filter(s => s.items.length).map(s => sumRow(s.name, s.items, 'grp') + s.items.map(itemRow).join('')).join('');
+  const foot = byCat ? `<tr class="tot"><td class="t"><b>All categories</b></td>` + totals.map((v, i) => `<td class="r${dirOf(v, totals[i - 1])}">${money(v)}</td>`).join('') + statTds(totals) + '</tr>' : sumRow('All items', items, 'tot');
   const graph = D.settings?.trendMode === 'graph';
-  const totals = months.map(m => sum(items.map(r => val(r, m)))), seen = totals.filter(x => x != null), grand = round2(seen.reduce((a, b) => a + b, 0)), peakV = Math.max(0, ...seen), peakM = months[totals.indexOf(peakV)];
+  const seen = totals.filter(x => x != null), grand = round2(seen.reduce((a, b) => a + b, 0)), peakV = Math.max(0, ...seen), peakM = months[totals.indexOf(peakV)];
   const GC = ['#3e63dd', '#30a46c', '#e5484d', '#8e4ec6', '#12a594', '#f76b15', '#d6409f', '#8b8d98'];
   const series = [{ name: 'Total', color: getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#9a6400', bold: true, vals: totals }];
-  sections.filter(s => s.items.length).forEach((s, gi) => { const vals = months.map(m => sum(s.items.map(r => val(r, m)))); if (vals.some(x => x != null)) series.push({ name: s.name, color: GC[gi % GC.length], vals }); });
+  if (byCat) catList.slice(0, 7).forEach((cn, gi) => series.push({ name: cn || 'Uncategorized', color: GC[gi % GC.length], vals: months.map(m => cval(cn, m)) }));
+  else sections.filter(s => s.items.length).forEach((s, gi) => { const vals = months.map(m => sum(s.items.map(r => val(r, m)))); if (vals.some(x => x != null)) series.push({ name: s.name, color: GC[gi % GC.length], vals }); });
   const trendTop = seen.length ? `<div class="cards"><div><b>${money(grand)}</b><span>total spent · ${months.length === 1 ? 'this month' : `last ${months.length} months`}</span></div><div><b>${money(round2(grand / seen.length))}</b><span>average per month</span></div><div><b>${money(peakV)}</b><span>highest month · ${esc(monthLabel(peakM))}</span></div></div>${graph ? lineChart(months.map(monthLabel), series) : ''}` : '';
   $('#view').innerHTML = `
-  <div class="bar"><label>Show <select id="tm">${[3, 6, 12].map(n => `<option value="${n}"${n === N ? ' selected' : ''}>last ${n} months</option>`).join('')}</select></label><label>View <select id="tmode"><option value="table"${graph ? '' : ' selected'}>Table</option><option value="graph"${graph ? ' selected' : ''}>Line graph</option></select></label>${rviewSel()}${futHtml()}<label title="Inactive items are hidden unless this is ticked (the same setting as on the Recurring page)"><input id="showoff" type="checkbox"${showOff ? ' checked' : ''}> Show inactive${offN ? ` (${offN})` : ''}</label>
-    <span class="muted">What each item actually cost, from charges and line items tagged to it. Amber = well above its own average · red dash = no charge that month · struck through = includes a charge you excluded (shown in the history, left out of the average).</span></div>
-  ${firstData ? trendTop + (graph ? '' : `<div class="wrap"><table class="trend"><thead><tr><th>Item</th>${months.map(m => `<th class="r">${monthLabel(m)}</th>`).join('')}<th class="r">Average</th></tr></thead>
-    <tbody>${body}${sumRow('All items', items, 'tot')}</tbody></table></div>`) : '<div class="card"><h2>Nothing to show yet</h2><p>Tag transactions, or line items on a split charge, with a recurring item and their monthly amounts will appear here.</p></div>'}`;
-  $('#tmode').addEventListener('change', e => setSetting('trendMode', e.target.value)); $('#tm').addEventListener('change', e => setSetting('trendMonths', +e.target.value)); $('#showoff').addEventListener('change', e => setSetting('showInactive', e.target.checked));
+  <div class="bar"><label>Show <select id="tm">${[3, 6, 12].map(n => `<option value="${n}"${n === N ? ' selected' : ''}>last ${n} months</option>`).join('')}</select></label><label>By <select id="tby"><option value="items"${byCat ? '' : ' selected'}>Recurring items</option><option value="cats"${byCat ? ' selected' : ''}>Categories</option></select></label><label>View <select id="tmode"><option value="table"${graph ? '' : ' selected'}>Table</option><option value="graph"${graph ? ' selected' : ''}>Line graph</option></select></label>
+    <details class="ms" id="tsd"${keepOpen ? ' open' : ''}><summary title="Which summary columns to show after the months">Summary: ${stats.length ? stats.map(k => TSTATS.find(x => x[0] === k)[1]).join(', ') : 'none'}</summary><div class="msp">${TSTATS.map(([k, l]) => `<label><input type="checkbox" data-ts="${k}"${stats.includes(k) ? ' checked' : ''}> ${l}</label>`).join('')}</div></details>
+    ${rviewSel()}${futHtml()}${byCat ? '' : `<label title="Inactive items are hidden unless this is ticked (the same setting as on the Recurring page)"><input id="showoff" type="checkbox"${showOff ? ' checked' : ''}> Show inactive${offN ? ` (${offN})` : ''}</label>`}
+    <span class="muted">${byCat ? 'What you spent in each category, from every transaction.' : 'What each item actually cost, from charges and line items tagged to it.'} Red = more than the month before · green = less · shaded = well above its own average · red dash = no charge that month${byCat ? '' : ' · struck through = includes a charge you excluded (shown in the history, left out of the average)'}.</span></div>
+  ${firstData ? trendTop + (graph ? '' : `<div class="wrap"><table class="trend"><thead><tr><th>${byCat ? 'Category' : 'Item'}</th>${months.map(m => `<th class="r">${monthLabel(m)}</th>`).join('')}${stats.map(k => `<th class="r">${TSTATS.find(x => x[0] === k)[1]}</th>`).join('')}</tr></thead>
+    <tbody>${body}${foot}</tbody></table></div>`) : `<div class="card"><h2>Nothing to show yet</h2><p>${byCat ? 'Add some transactions and what you spent in each category will appear here.' : 'Tag transactions, or line items on a split charge, with a recurring item and their monthly amounts will appear here.'}</p></div>`}`;
+  $('#tmode').addEventListener('change', e => setSetting('trendMode', e.target.value)); $('#tm').addEventListener('change', e => setSetting('trendMonths', +e.target.value)); $('#showoff')?.addEventListener('change', e => setSetting('showInactive', e.target.checked));
+  $('#tby').addEventListener('change', e => setSetting('trendBy', e.target.value));
+  $('#tsd').addEventListener('change', e => { tsOpen = true; setSetting('trendStats', [...$('#tsd').querySelectorAll('[data-ts]')].filter(x => x.checked).map(x => x.dataset.ts)); });
   $('#rview').addEventListener('change', e => setSetting('recView', e.target.value));
 }
 
@@ -1798,28 +1923,45 @@ $('#theme').addEventListener('click', () => { const dark = themeNow() ? themeNow
 let hiding = false; try { hiding = localStorage.getItem('hide') === '1'; } catch {}
 const AMT_G = /-?\$\d[\d,]*(?:\.\d+)?/g, AMT_1 = /-?\$\d[\d,]*(?:\.\d+)?/;
 const amtObserver = new MutationObserver(() => maskAmounts());
-function maskAmounts() { // replace every dollar amount on screen with $••• (text and tooltips); turning it off redraws the page
+function maskText(n) { // one piece of text: each dollar amount in it becomes a $••• you can click to show (and click again to hide) on its own
+  const txt = n.nodeValue, p = n.parentElement;
+  if (/^(OPTION|TEXTAREA|TITLE)$/.test(p.tagName) || p instanceof SVGElement) { n.nodeValue = txt.replace(AMT_G, () => '$•••'); return; }
+  const frag = document.createDocumentFragment(); let at = 0;
+  for (const m of txt.matchAll(AMT_G)) { if (m.index > at) frag.append(txt.slice(at, m.index)); const sp = document.createElement('span'); sp.className = 'amtm'; sp.dataset.v = m[0]; sp.textContent = '$•••'; frag.append(sp); at = m.index + m[0].length; }
+  if (at < txt.length) frag.append(txt.slice(at)); n.replaceWith(frag);
+}
+function maskAmounts() { // every dollar amount on screen becomes $••• (text and tooltips); turning it off redraws the page
   if (!hiding) return; amtObserver.disconnect();
-  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
-  while ((n = w.nextNode())) if (AMT_1.test(n.nodeValue) && n.parentElement && !/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)) n.nodeValue = n.nodeValue.replace(AMT_G, () => '$•••');
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), nodes = []; let n;
+  while ((n = w.nextNode())) { const p = n.parentElement; if (p && !p.closest('.amtm') && !/^(SCRIPT|STYLE)$/.test(p.tagName) && AMT_1.test(n.nodeValue)) nodes.push(n); }
+  nodes.forEach(maskText);
   for (const el of document.querySelectorAll('[title]')) if (AMT_1.test(el.title)) el.title = el.title.replace(AMT_G, () => '$•••');
   amtObserver.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title'] });
 }
+document.addEventListener('click', e => { // click a hidden amount to show just that one; click it again to hide it
+  const sp = hiding && e.target.closest?.('.amtm'); if (!sp) return; e.preventDefault(); e.stopPropagation();
+  const on = sp.classList.toggle('shown'); sp.textContent = on ? sp.dataset.v : '$•••';
+}, true);
 function setHide(on, redraw = true) {
   hiding = on; try { localStorage.setItem('hide', on ? '1' : '0'); } catch {}
-  document.body.classList.toggle('hide-amts', on); $('#hide').classList.toggle('on', on); $('#hide').title = on ? 'Amounts are hidden — click to show them' : 'Hide dollar amounts (for showing the app to someone)';
-  if (on) maskAmounts(); else { amtObserver.disconnect(); if (redraw && D) render(); }
+  document.body.classList.toggle('hide-amts', on); $('#hide').classList.toggle('on', on); $('#hide').title = on ? 'Amounts are hidden — click one to show just that amount, or this button (H) to show them all' : 'Hide dollar amounts (H) — Shift+H hides them whenever you leave this tab';
+  if (on) maskAmounts(); else { amtObserver.disconnect(); document.querySelectorAll('.amtm').forEach(x => x.replaceWith(x.dataset.v)); if (redraw && D) render(); }
 }
 $('#tourbtn').addEventListener('click', () => startTour());
 $('#hide').addEventListener('click', () => { setHide(!hiding); if (view === 'settings') render(); });
 setHide(hiding, false);
 let autoHide = false; try { autoHide = localStorage.getItem('autohide') === '1'; } catch {} // opt-in: Settings → Appearance
 const leaving = () => { if (autoHide && !hiding && D) setHide(true, false); }; // amounts stay hidden until you show them (H, or the eye)
+function setAutoHide(on, say = true) { // Shift+H, the Settings switch, or Ctrl+K
+  autoHide = on; try { localStorage.setItem('autohide', on ? '1' : '0'); } catch {} $('#hide').classList.toggle('auto', on);
+  if (say) { const m = on ? 'Amounts will hide when you leave this tab (Shift+H turns it off)' : 'Amounts stay as they are when you leave this tab'; setStatus(m); setTimeout(() => { if ($('#status').textContent === m) setStatus(''); }, 4000); if (view === 'settings') render(); }
+}
+$('#hide').classList.toggle('auto', autoHide);
 addEventListener('blur', leaving); document.addEventListener('visibilitychange', () => { if (document.hidden) leaving(); });
 document.addEventListener('keydown', e => { // H shows or hides dollar amounts, on any page
   if ((e.key !== 'h' && e.key !== 'H') || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented || !D) return;
   const a = document.activeElement; if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return;
-  if (cb || tourAt >= 0) return; e.preventDefault(); setHide(!hiding); if (view === 'settings') render();
+  if (cb || tourAt >= 0) return; e.preventDefault(); if (e.shiftKey) return setAutoHide(!autoHide); /* Shift+H: hide when I leave */ setHide(!hiding); if (view === 'settings') render();
 });
 
 /* ───────── panels that pop out (Columns, People, Edit groups, Categories) ───────── */
@@ -1872,7 +2014,7 @@ function tourStep(i) {
 }
 function startTour() { if (D) tourStep(0); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; if (b.dataset.t === 'skip') endTour(); else tourStep(tourAt + (b.dataset.t === 'back' ? -1 : 1)); });
-document.addEventListener('keydown', e => { if (tourAt >= 0 && e.key === 'Escape') endTour(); else if (e.key === 'Escape' && owedPop != null && view === 'owed' && cardId == null && !cb) { owedPop = null; render(); } });
+document.addEventListener('keydown', e => { if (tourAt >= 0 && e.key === 'Escape') endTour(); else if (e.key === 'Escape' && (owedPop != null || owedAn) && view === 'owed' && cardId == null && !cb) { owedPop = null; owedAn = false; render(); } });
 
 /* ───────── settings: appearance and your own lists ───────── */
 const LISTS = [['categories', 'Categories', 'What a transaction is for'], ['accounts', 'Accounts', 'Where money comes from and goes to']];
@@ -1888,8 +2030,8 @@ function vSettings() {
   $('#view').innerHTML = `<div id="set"><div class="sgrid">
     <section class="dsec"><h2>Appearance</h2>
       <label class="srow"><span class="st1"><b>Theme</b><small>Light, dark, or follow this device</small></span><select id="sthe">${THEMES.map(([v, l]) => `<option value="${v}"${themeNow() === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
-      ${opt('shide', 'Hide dollar amounts', 'Shows $••• instead, for showing someone the app. Press H to switch.', hiding)}
-      ${opt('sauto', 'Hide amounts when I leave', 'Hides them whenever you switch to another tab or window.', autoHide, 'When you switch to another tab or window, amounts are hidden until you show them again')}
+      ${opt('shide', 'Hide dollar amounts', 'Shows $••• instead, for showing someone the app. Click an amount to show just that one. Press H to switch.', hiding)}
+      ${opt('sauto', 'Hide amounts when I leave', 'Hides them whenever you switch to another tab or window. Press Shift+H to switch.', autoHide, 'When you switch to another tab or window, amounts are hidden until you show them again')}
       ${opt('fut', 'Count future-dated transactions', 'A scheduled bill or a prediction counts in the totals. Turn off to leave them out.', !futureOff())}</section>
     <section class="dsec"><h2>Your data</h2><p class="muted small">${demo ? 'You are looking at the <b>sample data</b> (made up, not saved).' : local ? 'Kept on <b>this device</b>, in this browser only.' : `Saved in <b>${esc(handle?.name || 'your data file')}</b>.`} ${D.transactions.length} transactions · ${D.recurring.length} recurring items.</p>
       <div class="srow"><span class="st1"><b>Bank file</b><small>Add transactions from a CSV your bank gives you</small></span><button class="btn ghost" id="simport">Import…</button></div>
@@ -1915,7 +2057,7 @@ function vSettings() {
       if (!confirm(`Remove ${g.length} transaction${g.length === 1 ? '' : 's'} dated ${k} ${fmt(d)}, with their line items?\n\nYou can undo this (Ctrl+Z) until you close the app — but make a copy of your data file first if you might want them back.`)) return;
       const ids = new Set(g.map(t => t.id)); closeCard(); commit(d2 => { d2.transactions = d2.transactions.filter(t => !ids.has(t.id)); for (const x of d2.transactions) if (ids.has(x.pair)) delete x.pair; }).then(() => setStatus(`Saved · removed ${g.length} transaction${g.length === 1 ? '' : 's'} (Ctrl+Z undoes it)`)); });
     $('#rcptfolder')?.addEventListener('click', async () => { try { const h = await showDirectoryPicker({ id: 'receipts', mode: 'readwrite' }); rcptDir = h; await kv('readwrite', st => st.put(h, 'receipts')); render(); } catch (err) { if (err.name !== 'AbortError') setStatus(err.message, true); } }); }
-  $('#sauto').addEventListener('change', e => { autoHide = e.target.checked; try { localStorage.setItem('autohide', autoHide ? '1' : '0'); } catch {} });
+  $('#sauto').addEventListener('change', e => setAutoHide(e.target.checked, false));
   const edit = (k, fn) => commit(d => { d.lists = d.lists || {}; d.lists[k] = d.lists[k] || []; fn(d.lists[k], d); });
   const rename = (d, k, from, to) => { // a renamed category/account follows through every transaction
     for (const t of d.transactions) { if (k === 'categories' && t.cat === from) t.cat = to; if (k === 'accounts') { if (t.from === from) t.from = to; if (t.to === from) t.to = to; } }
@@ -1945,25 +2087,26 @@ function vSettings() {
 }
 
 /* ───────── recurring vs income ───────── */
-const INCOME_BASES = [['this', 'This month'], ['last', 'Last month'], ['avg3', '3-month average'], ['fixed', 'A fixed amount']];
+const INCOME_BASES = [['this', 'This month'], ['last', 'Last month'], ['avg3', '3-month average'], ['recurring', 'Recurring income'], ['fixed', 'A fixed amount']];
 const incomeBasis = () => (INCOME_BASES.some(b => b[0] === D.settings?.incomeBasis) ? D.settings.incomeBasis : 'this');
 const monthAdd = (m, n) => toISO(new Date(+m.slice(0, 4), +m.slice(5, 7) - 1 + n, 1)).slice(0, 7);
 const covered = m => { const first = D.transactions.reduce((a, t) => (t.date < a ? t.date : a), '9999'); return first <= m + '-07'; }; // a month your data covers from near its start
 function incomeFor(M) { // { amt, label } — the income to compare recurring against, from the categories you marked as Income (or a fixed amount you enter)
   const b = incomeBasis(), isNow = M === today().slice(0, 7), inc = m => flows(m, '', false).income;
   if (b === 'fixed') { const v = +D.settings?.incomeFixed || 0; return { amt: v > 0 ? v : null, label: 'expected amount' }; }
+  if (b === 'recurring') { const ch = chargesByItem(), v = sumOf(D.recurring.filter(r => r.active && r.income).map(r => derive(r, ch, 'cost').monthly)); return { amt: v > 0 ? v : null, label: 'recurring' }; } // the income items on the Recurring page, per month
   if (!D.settings?.catKinds) return { amt: null, label: '', unset: true };
   if (b === 'this') return { amt: inc(M) > 0 ? inc(M) : null, label: isNow ? 'this month' : monthName(M) };
   if (b === 'last') { const m = monthAdd(M, -1); return { amt: covered(m) && inc(m) > 0 ? inc(m) : null, label: monthName(m).split(' ')[0] }; }
   const ms = [1, 2, 3].map(n => monthAdd(M, -n)).filter(covered), v = ms.map(inc).filter(x => x > 0);
   return { amt: v.length ? round2(v.reduce((a, x) => a + x, 0) / v.length) : null, label: v.length === 1 ? '1 month with income' : `${v.length}-month average` };
 }
-const commitments = ch => { ch = ch || chargesByItem(); return sumOf(D.recurring.filter(r => r.active).map(r => derive(r, ch, 'mine').monthly)); }; // your share of every active item
+const commitments = ch => { ch = ch || chargesByItem(); return sumOf(D.recurring.filter(r => r.active && !r.income).map(r => derive(r, ch, 'mine').monthly)); }; // your share of every active item (not income)
 function incomeCardHtml(M, link) { // recurring (your share) as a share of income: the % and a small bar; the amounts are in the tooltip
   const c = commitments(), inc = incomeFor(M), pct = inc.amt ? Math.round(c / inc.amt * 100) : null;
   const tip = pct == null ? '' : `${money(c)} of ${money(inc.amt)} (${inc.label})`;
   const body = inc.unset ? '<b>—</b><span>Mark your income categories to compare</span>'
-    : pct == null ? `<b>—</b><span>${inc.label === 'expected amount' ? 'Enter your monthly income' : /average$/.test(inc.label) ? 'No earlier month with income' : `No income in ${esc(inc.label)}`}</span>`
+    : pct == null ? `<b>—</b><span>${inc.label === 'expected amount' ? 'Enter your monthly income' : inc.label === 'recurring' ? 'Add recurring income on the Recurring page' : /average$/.test(inc.label) ? 'No earlier month with income' : `No income in ${esc(inc.label)}`}</span>`
     : `<b${pct > 100 ? ' class="neg"' : ''}>${pct}%</b><span class="k">of income · ${esc(inc.label)}</span><i class="meter"><u style="width:${Math.min(100, pct)}%"></u></i><span>${money(round2(inc.amt - c))} left over</span>`;
   return `<div class="inc${link ? ' lnk' : ''}"${link ? ' data-go="recurring"' : ''} title="${esc(link ? (tip ? tip + ' — ' : '') + 'Change what it is compared with on the Recurring page' : tip)}">${body}</div>`;
 }
@@ -1992,6 +2135,13 @@ function flows(month, upTo, full) { // spent / income / spent-by-category for on
   out.spent = round2(out.spent); out.income = round2(out.income); for (const c in out.cats) out.cats[c] = round2(out.cats[c]);
   return out;
 }
+async function startFromItem(rid) { // a new transaction for a recurring item, filled in from its latest charge (dated today; change anything)
+  const r = D.recurring.find(x => x.id === rid); if (!r) return; if (viewOnly) return setStatus('Read-only here — open the file in Chrome or Edge on a computer to change it.', true);
+  const i = derive(r, chargesByItem(), 'cost'), last = D.transactions.filter(t => t.rec === r.name || (t.parts || []).some(p => p.rec === r.name)).sort((a, b) => (a.date < b.date ? 1 : -1))[0], amt = i.last ? i.last.cost : i.monthly;
+  closeCard(); Object.assign(F, FCLEAR); view = 'transactions'; let id;
+  await commit(d => { id = d.transactions.reduce((m, t) => Math.max(m, t.id), 0) + 1; d.transactions.push({ id, date: today(), desc: last?.desc || r.name, cat: last?.cat || '', amt: amt == null ? null : round2(r.income ? amt : -amt), from: last?.from || '', to: last?.to || '', notes: '', work: '', rec: r.name }); });
+  cardNew = id; openCard(id); setStatus(`Started “${r.name}” — fill in what is different, or delete it`);
+}
 function vDashboard() {
   const T = today(), thisMonth = T.slice(0, 7), M = dashMonth || thisMonth, full = viewField() === 'cost';
   const months = [...new Set([thisMonth, M, ...D.transactions.map(t => t.date.slice(0, 7))])].sort().reverse(), at = months.indexOf(M);
@@ -2000,10 +2150,9 @@ function vDashboard() {
   const incB = incomeFor(M), netBase = incB.amt != null && incomeBasis() !== 'this' ? incB.amt : cur.income, netV = round2(netBase - cur.spent), pctSp = incB.amt ? Math.round(cur.spent / incB.amt * 100) : null;
   const first = D.transactions.reduce((m, t) => (t.date < m ? t.date : m), '9999'), hasPrev = first <= prev + '-07'; // only compare with a month your data covers from near its start
   // recurring items that haven't been charged in this month yet
-  const ch = chargesByItem(), y = +M.slice(0, 4), mo = +M.slice(5, 7);
-  const due = D.recurring.filter(r => r.active && r.name).map(r => ({ r, i: derive(r, ch) })).filter(x => x.i.day && !(ch[x.r.name] || []).some(c => !c.excluded && c.date.startsWith(M)) && (ch[x.r.name] || []).some(c => c.date.slice(0, 7) <= M)) // not before its first charge
-    .filter(x => !x.i.isYearly || x.i.month === mo).map(x => ({ ...x, date: mk(y, mo, x.i.day) })).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
-  const late = x => M < thisMonth || (M === thisMonth && x.date < T), coming = due.filter(x => !late(x)), toCome = sumOf(coming.map(x => x.i.yearly ?? x.i.monthly));
+  const ch = chargesByItem(), dueAll = dueIn(M, ch), due = dueAll.filter(x => !x.r.income), dueInc = dueAll.filter(x => x.r.income), hasInc = D.recurring.some(r => r.active && r.income); // recurring items not charged yet in this month (income apart from bills)
+  const late = x => M < thisMonth || (M === thisMonth && x.date < T), coming = due.filter(x => !late(x)), toCome = sumOf(coming.map(x => x.amt)), incComing = dueInc.filter(x => !late(x)), incToCome = sumOf(incComing.map(x => x.amt));
+  const dueRow = x => `<div class="drow lnk${late(x) ? ' late' : ''}" data-start="${x.r.id}" title="Start a transaction for this"><span class="t">${fmt(x.date)}</span><span class="t">${esc(x.r.name)}${safeUrl(x.r.url) ? ` <a class="go sm" href="${esc(safeUrl(x.r.url))}" target="_blank" rel="noopener noreferrer" title="Open ${esc(x.r.url)}">↗</a>` : ''}${late(x) ? ` <span class="muted">${M < thisMonth ? 'no charge found' : 'not seen yet'}</span>` : ''}</span><span class="num">${x.amt == null ? '' : money(x.amt)}</span></div>`;
   const cats = Object.entries(cur.cats).sort((a, b) => b[1] - a[1]), top = Math.max(0, ...cats.map(c => c[1]));
   const owed = owedItems(), owedTotal = sumOf(owed.map(i => i.out)), byWho = {}; for (const i of owed) if (i.out > 0.004) byWho[i.who] = round2((byWho[i.who] || 0) + i.out);
   const askedIt = owed.filter(i => i.out > 0.004 && i.requested), askedN = askedIt.length, askedBy = {}; for (const i of askedIt) askedBy[i.who] = round2((askedBy[i.who] || 0) + i.out);
@@ -2019,13 +2168,15 @@ function vDashboard() {
   ${setUp && !showCats ? `<div class="panel hint"><div class="grow"><span>Say which categories are <b>income</b> and which are <b>transfers between your accounts</b> (to leave out), or those will be counted as spending.</span> <button class="btn sm" id="dsetup">Set up</button></div></div>` : ''}
   ${showCats ? `<div class="panel pop" id="cpanel"><button class="x popx" data-act="popclose" title="Close (Esc)">✕</button><b>What each category means</b><p class="muted small">Spending is what you spent, income is money in, and “Ignore” leaves it out entirely (moving money between your own accounts, paying a card, and so on). Payments from people paying you back are never counted as income.</p>${catNames().map(c => `<div class="rrow"><span class="t">${esc(c)}</span>${kindSel(c)}</div>`).join('')}</div>` : ''}
   <div class="cards kpi">
-    <div class="inc"><span class="k">Spent of income${incB.amt ? ' · ' + esc(incB.label) : ''}${full ? ' · full amount' : ''}</span>${pctSp != null ? `<b${pctSp > 100 ? ' class="neg"' : ''}>${pctSp}%</b><i class="meter"><u style="width:${Math.max(0, Math.min(100, pctSp))}%"></u></i><span class="d">${money(cur.spent)} of ${money(incB.amt)}</span>` : `<b>${money(cur.spent)}</b><span class="d">${incB.unset ? 'Mark your income categories to compare' : incB.label === 'expected amount' ? 'Enter your monthly income to compare' : 'No income for that choice. Try another below.'}</span>`}${hasPrev && (cur.spent || was.spent) ? `<span class="d ${diff > 0 ? 'bad' : diff < 0 ? 'good' : ''}">${diff === 0 ? 'Same as' : `${money(Math.abs(diff))} ${diff > 0 ? 'more' : 'less'} than`} ${monthName(prev).split(' ')[0]}${upTo ? ' so far' : ''}</span>` : ''}</div>
+    <div class="inc"><span class="k">Spent of income${incB.amt ? ' · ' + esc(incB.label) : ''}${full ? ' · full amount' : ''}</span>${pctSp != null ? `<b${pctSp > 100 ? ' class="neg"' : ''}>${pctSp}%</b><i class="meter"><u style="width:${Math.max(0, Math.min(100, pctSp))}%"></u></i><span class="d">${money(cur.spent)} of ${money(incB.amt)}</span>` : `<b>${money(cur.spent)}</b><span class="d">${incB.unset ? 'Mark your income categories to compare' : incB.label === 'expected amount' ? 'Enter your monthly income to compare' : incB.label === 'recurring' ? 'Add recurring income on the Recurring page' : 'No income for that choice. Try another below.'}</span>`}${hasPrev && (cur.spent || was.spent) ? `<span class="d ${diff > 0 ? 'bad' : diff < 0 ? 'good' : ''}">${diff === 0 ? 'Same as' : `${money(Math.abs(diff))} ${diff > 0 ? 'more' : 'less'} than`} ${monthName(prev).split(' ')[0]}${upTo ? ' so far' : ''}</span>` : ''}</div>
+    <div><span class="k">Income</span>${setUp && !cur.income ? '<b>—</b><span class="d">Mark your income categories to see it</span>' : `<b>${money(cur.income)}</b><span class="d">${incToCome > 0.004 ? `+ ${money(incToCome)} still to come` : 'received'}</span>${incToCome > 0.004 ? `<span class="d">${money(round2(cur.income + incToCome))} expected in all · ${incComing.length} payment${incComing.length === 1 ? '' : 's'}</span>` : ''}`}</div>
     <div><span class="k">Net</span><b class="${netV < 0 ? 'neg' : ''}">${money(netV)}</b><span class="d">${netBase !== cur.income ? esc(incB.label) + ' income' : 'Money in'} minus spent</span></div>
     <div><span class="k">Still to come</span><b>${money(toCome)}</b><span class="d">${coming.length} recurring charge${coming.length === 1 ? '' : 's'}</span></div>
     ${incomeCardHtml(M, true)}</div>
   <div class="dgrid">
     <section class="dsec"><h2>Recurring not yet charged</h2>
-      ${due.length ? due.map(x => `<div class="drow${late(x) ? ' late' : ''}"><span class="t">${fmt(x.date)}</span><span class="t">${esc(x.r.name)}${safeUrl(x.r.url) ? ` <a class="go sm" href="${esc(safeUrl(x.r.url))}" target="_blank" rel="noopener noreferrer" title="Open ${esc(x.r.url)}">↗</a>` : ''}${late(x) ? ` <span class="muted">${M < thisMonth ? 'no charge found' : 'not seen yet'}</span>` : ''}</span><span class="num">${(x.i.yearly ?? x.i.monthly) == null ? '' : money(x.i.yearly ?? x.i.monthly)}</span></div>`).join('') : '<p class="muted">Every recurring item with a due day has been charged this month.</p>'}</section>
+      ${due.length ? due.map(dueRow).join('') : '<p class="muted">Every recurring item with a due day has been charged this month.</p>'}</section>
+    ${hasInc ? `<section class="dsec"><h2>Income still to come</h2>${dueInc.length ? dueInc.map(dueRow).join('') : '<p class="muted">Nothing else expected this month.</p>'}</section>` : ''}
     <section class="dsec"><h2>Spending by category</h2>
       ${cats.length ? cats.map(([c, v]) => `<button class="brow" data-cat="${esc(c)}" title="See these transactions"><span class="t">${c ? catTag(c) : 'Uncategorized'}</span><span class="track"><i style="width:${top > 0 && v > 0 ? Math.max(2, Math.round(v / top * 100)) : 0}%"></i></span><span class="num">${money(v)}</span></button>`).join('') : '<p class="muted">Nothing spent in this month.</p>'}</section></div>
   <div class="dgrid">
@@ -2047,10 +2198,11 @@ function vDashboard() {
   $('#dsetup')?.addEventListener('click', () => { showCats = true; render(); });
   $('#dash').addEventListener('change', e => { const s = e.target.closest('[data-ck]'); if (!s) return; const m = {}; for (const c of catNames()) m[c] = catKind(c); m[s.dataset.ck] = s.value; setSetting('catKinds', m); });
   $('#dash').addEventListener('click', e => {
+    const st = e.target.closest('[data-start]'); if (st && !e.target.closest('a')) return startFromItem(+st.dataset.start);
     const ow = e.target.closest('[data-owed]'); if (ow) { closeCard(); owedPop = +ow.dataset.owed; view = 'owed'; render(); scrollTo(0, 0); return; }
     const b = e.target.closest('[data-cat]'), g = e.target.closest('[data-go]');
-    if (b) { Object.assign(F, { q: '', month: M, cat: b.dataset.cat, review: false, rec: '', split: '', limit: 300 , dups: false, tag: ''}); view = 'transactions'; render(); scrollTo(0, 0); }
-    else if (g) { if (g.dataset.go === 'inbox') return openInbox(); if (g.dataset.go === 'xfer') return openXfer(); if (g.dataset.go === 'dupreview') return openDupes(); if (g.dataset.go === 'dups') { Object.assign(F, { q: '', month: '', cat: '', review: false, rec: '', split: '', dups: true, limit: 300 , tag: ''}); view = 'transactions'; } else if (g.dataset.go === 'review') { Object.assign(F, { q: '', month: M, cat: '', review: true, rec: '', split: '', limit: 300 , dups: false, tag: ''}); view = 'transactions'; } else view = g.dataset.go; render(); scrollTo(0, 0); }
+    if (b) { Object.assign(F, FCLEAR, { month: M, cat: b.dataset.cat }); view = 'transactions'; render(); scrollTo(0, 0); }
+    else if (g) { if (g.dataset.go === 'inbox') return openInbox(); if (g.dataset.go === 'xfer') return openXfer(); if (g.dataset.go === 'dupreview') return openDupes(); if (g.dataset.go === 'dups') { Object.assign(F, FCLEAR, { dups: true }); view = 'transactions'; } else if (g.dataset.go === 'review') { Object.assign(F, FCLEAR, { month: M, review: true }); view = 'transactions'; } else view = g.dataset.go; render(); scrollTo(0, 0); }
   });
 }
 
