@@ -591,7 +591,7 @@ body.mobile .stkbtn,body.mobile .stkmenu{display:none}
 .shgrid td.shm{display:none}.shgrid td.shmg{vertical-align:middle}          /* a merged cell: the covered cells stay in the table but are not drawn */
 .shgrid td.sfh{outline:2px solid #e0b100;outline-offset:-2px}
 .shgrid td.sfc{outline:2px solid var(--accent);outline-offset:-2px}
-.shgrid td.scm{background-image:linear-gradient(225deg,#e0514b 0 6px,transparent 6px)}
+.shgrid td.scm{background-image:linear-gradient(225deg,#e0514b 0 6px,transparent 6px)} .shgrid td.slk{color:var(--accent);text-decoration:underline} .shgrid td.slk::after{content:"↗";float:right;padding-left:6px;font-size:11px;text-decoration:none;cursor:pointer}
 .shdvbtn{position:absolute;z-index:4;width:18px;height:20px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--text);font-size:10px;padding:0;cursor:pointer}
 .shdvbtn[hidden],.shdvmenu[hidden],.shstat[hidden]{display:none}
 .shdvmenu{position:absolute;z-index:9;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 16px #0004;font-size:13px;max-height:240px;overflow:auto}
@@ -919,7 +919,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
   <nav class="rail">
     <div class="railtop"><h3>My Notebook</h3><span class="railbtns"><button class="sb" data-act="togglerail">«</button></span></div>
     <div id="filters"></div>
-    <div class="lbl">RAID log</div>
+    <div class="lbl">Tracker</div>
     <div id="raid"></div>
     <div class="lbl">Categories <a data-act="editcats">Edit</a></div>
     <div id="cats"></div>
@@ -972,11 +972,11 @@ body.mobile #mobwelcome .bad{color:var(--red)}
       <button data-cmd="hilitelast" title="Highlight with your last color. Click it again on the highlighted text to take it off">🖍</button>
       <select id="fmthl" title="Highlight color"><option value="">Highlight…</option><option value="#ffe58a" style="background:#ffe58a;color:#222">Yellow</option><option value="#bff0c8" style="background:#bff0c8;color:#222">Green</option><option value="#bfe0ff" style="background:#bfe0ff;color:#222">Blue</option><option value="#ffc9de" style="background:#ffc9de;color:#222">Pink</option><option value="#ffd6aa" style="background:#ffd6aa;color:#222">Orange</option><option value="none">Remove highlight</option></select>
       <select id="fmtfc" title="Font color"><option value="">Font color…</option><option value="#e0514b" style="color:#e0514b">Red</option><option value="#e08a1e" style="color:#e08a1e">Orange</option><option value="#3f9b5b" style="color:#3f9b5b">Green</option><option value="#4b8fd9" style="color:#4b8fd9">Blue</option><option value="#9b6bd3" style="color:#9b6bd3">Purple</option><option value="#8a8a8a" style="color:#8a8a8a">Gray</option><option value="default">Default color</option></select>
-      <select id="fmtsize" title="Text size"><option value="">Size…</option><option value="2">Small</option><option value="3">Normal</option><option value="5">Large</option><option value="6">Huge</option></select>
+      <select id="fmtsize" title="Font size (select the text first)"><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11" selected>11</option><option value="12">12</option><option value="14">14</option><option value="16">16</option><option value="18">18</option><option value="20">20</option><option value="24">24</option><option value="28">28</option><option value="32">32</option><option value="36">36</option><option value="48">48</option><option value="72">72</option></select>
       <span class="sep"></span>
       <select id="fmtblock" title="Text style"><option value="div">Normal text</option><option value="h1">Heading</option><option value="h2">Subheading</option><option value="h3">Small heading</option></select>
       <span class="sep"></span>
-      <select id="fmttag" title="Tag a line. Tagged lines become action items and RAID entries"><option value="">＋ Tag…</option><option value="ACTION">ACTION</option><option value="RISK">RISK</option><option value="ISSUE">ISSUE</option><option value="DECISION">DECISION</option></select>
+      <select id="fmttag" title="Tag a line. Tagged lines become action items and tracker entries"><option value="">＋ Tag…</option><option value="ACTION">ACTION</option><option value="RISK">RISK</option><option value="ISSUE">ISSUE</option><option value="DECISION">DECISION</option></select>
       <button data-cmd="checkbox" title="Checkbox line (or type [] at the start of a line)">☐ Checkbox</button>
       <span class="sep"></span>
       <button data-cmd="removeFormat" title="Clear formatting">✕ Clear</button>
@@ -1018,7 +1018,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
   <h3 id="nbexpt">Export</h3>
   <p id="nbexpn"></p>
   <div class="expopt">
-    <label><input type="radio" name="nbfmt" value="json" checked> <span><b>Notebook file (.json)</b><small>To load into another copy of the app with Import. Keeps everything: pages, formatting, action items and RAID entries.</small></span></label>
+    <label><input type="radio" name="nbfmt" value="json" checked> <span><b>Notebook file (.json)</b><small>To load into another copy of the app with Import. Keeps everything: pages, formatting, action items and tracker entries.</small></span></label>
     <label><input type="radio" name="nbfmt" value="md"> <span><b>One Markdown file (.md)</b><small>Every page in one document, to read or paste into another notes app.</small></span></label>
     <label><input type="radio" name="nbfmt" value="pdf"> <span><b>Print / save as PDF</b><small>Clean pages, one after another.</small></span></label>
   </div>
@@ -1113,7 +1113,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 </dialog>
 <dialog id="setdlg">
   <h3>⚙ Settings</h3>
-  <div class="setwrap"><nav class="setnav" role="tablist" aria-label="Settings"><button role="tab" data-stab="notes" aria-selected="true" class="on">Your notes</button><button role="tab" data-stab="look" aria-selected="false" class="">Appearance</button><button role="tab" data-stab="raid" aria-selected="false" class="">RAID types</button><button role="tab" data-stab="alerts" aria-selected="false" class="">Alerts</button><button role="tab" data-stab="keys" aria-selected="false" class="">Shortcuts</button><button role="tab" data-stab="team" aria-selected="false" class="">Team</button><button role="tab" data-stab="setup" aria-selected="false" class="">Set up</button><button role="tab" data-stab="help" aria-selected="false" class="">Help</button></nav><div class="setbody">
+  <div class="setwrap"><nav class="setnav" role="tablist" aria-label="Settings"><button role="tab" data-stab="notes" aria-selected="true" class="on">Your notes</button><button role="tab" data-stab="look" aria-selected="false" class="">Appearance</button><button role="tab" data-stab="raid" aria-selected="false" class="">Tracker types</button><button role="tab" data-stab="alerts" aria-selected="false" class="">Alerts</button><button role="tab" data-stab="keys" aria-selected="false" class="">Shortcuts</button><button role="tab" data-stab="team" aria-selected="false" class="">Team</button><button role="tab" data-stab="setup" aria-selected="false" class="">Set up</button><button role="tab" data-stab="help" aria-selected="false" class="">Help</button></nav><div class="setbody">
 <div class="setpane" role="tabpanel" data-spane="notes">
   <div class="setsec"><h4>Save file</h4><div id="setfile"></div></div>
   <div class="setsec"><h4>Backup copy</h4><div id="setbackup"></div></div>
@@ -1133,7 +1133,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
   <div class="setsec"><h4>Help</h4><div class="setbtns"><button data-act="tour">▶ Take the tour</button><button data-act="setupguide">✔ Set-up guide</button><button data-act="shortcuts">⌨ Keyboard shortcuts</button><button data-act="about">What's new and updates</button></div></div>
 </div>
 <div class="setpane" role="tabpanel" data-spane="raid" hidden>
-  <div class="setsec"><h4>RAID types</h4><div class="setline" style="font-size:13px;color:var(--mute);display:block">Choose the types this notebook uses, what you call them, and add your own or delete the ones you do not need (at least one stays). It is saved in this notebook’s file, so your work and home notebooks can differ. Switching one off hides its page, menus and shortcuts; the items you already have stay in your notes.</div><div id="setraid"></div></div>
+  <div class="setsec"><h4>Tracker types</h4><div class="setline" style="font-size:13px;color:var(--mute);display:block">Choose the types this notebook uses, what you call them, and add your own or delete the ones you do not need (at least one stays). It is saved in this notebook’s file, so your work and home notebooks can differ. Switching one off hides its page, menus and shortcuts; the items you already have stay in your notes.</div><div id="setraid"></div></div>
 </div>
 <div class="setpane" role="tabpanel" data-spane="alerts" hidden>
 <div class="setsec"><h4>Notifications</h4><div id="setalerts"></div></div>
@@ -1193,7 +1193,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 </dialog>
 <dialog id="qadlg">
   <h3>⚡ Quick add</h3>
-  <p>Type it the way you'd say it, e.g. “call Sam Friday 3pm” or “timecards every other Friday”. Start with <b>note:</b> to make a note instead, or <b>risk:</b>, <b>issue:</b> or <b>decision:</b> for the RAID log.</p>
+  <p>Type it the way you'd say it, e.g. “call Sam Friday 3pm” or “timecards every other Friday”. Start with <b>note:</b> to make a note instead, or <b>risk:</b>, <b>issue:</b> or <b>decision:</b> for the tracker.</p>
   <textarea class="qawrap" rows="1" id="qai" placeholder="What needs doing, and when?" autocomplete="off" spellcheck="true"></textarea>
   <div class="qapv" id="qapv2" style="margin:0 0 4px"></div>
   <div class="dfoot"><span></span><span><button data-act="qacancel">Cancel</button> <button class="pri" data-act="qasave">Add</button></span></div>
@@ -1208,8 +1208,22 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 const MOBILE = /[?&]mobile=1\b/.test(location.search) || (!(typeof window.showOpenFilePicker === 'function' && typeof window.showSaveFilePicker === 'function') && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform))));
 if(MOBILE) document.body.classList.add('mobile');
 const SHEETS_APART = !MOBILE;                              // spreadsheets have their own section (the phone copy has no such section, so there they stay in Notes)
-const APP_VERSION = '1.75.0';
+const APP_VERSION = '1.76.0';
+const SZ_LIST = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 72];          // text sizes in points (the Size menu); a size is saved as the class sz-<n>
+const SZ_CSS = SZ_LIST.map(n => `.sz-${n}{font-size:${n}pt${n >= 18 ? ';line-height:1.3' : ''}}`).join('');
+try { const st = document.createElement('style'); st.id = 'szcss'; st.textContent = SZ_CSS; document.head.appendChild(st); } catch {}
 const CHANGELOG = /*CL*/[
+ {
+  "v": "1.76.0",
+  "title": "Font sizes, math in notes, snooze a whole group, cell links, Tracker",
+  "items": [
+   "Notes: the Size menu now has the usual font sizes (8 to 72) instead of Small / Normal / Large / Huge. Select the text, pick a number. Older sizes in your notes still show as they were.",
+   "Notes: do math as you write. Type a sum and an equals sign, then press Enter or Space: 12*1.07= gives 12*1.07= 12.84. It understands + - * / ^ % brackets, commas and $, and functions like sqrt(16)=. Type sum= (or avg=) under a column of numbers to add up the lines above.",
+   "To confirm: new Snooze all on each person's group (and a Snooze all (n) link at the top) puts a whole group of answers off in one go, with Undo.",
+   "Spreadsheet: new 🔗 Link… (Data > Names, notes and links) makes a cell open a web address, or another note or spreadsheet. Click the little arrow at the right of the cell, or Alt+click it.",
+   "The RAID log section is now called Tracker (Settings > Tracker types). If you had already named it yourself, your name stays."
+  ]
+ },
  {
   "v": "1.75.0",
   "title": "Select several blocks in a spreadsheet, wider focus mode, find actions by created date",
@@ -2366,7 +2380,7 @@ function cleanHtml(html, opt){          // opt.fromOutside: text copied from ano
     if(tag === 'SPAN'){
       const cl = n.getAttribute('class') || '', tg = /\bt-([a-z][a-z0-9]*)\b/.exec(cl), rid = n.getAttribute('data-rid') || '';
       if(/\brtag\b/.test(cl)) return tg && /^[\w-]{3,40}$/.test(rid) ? `<span class="rtag t-${tg[1] === 'action' || isRaidKind(tg[1]) ? tg[1] : 'action'}" data-rid="${rid}">${inner}</span>` : inner;       // ACTION: / RISK: / ISSUE: / DECISION: markers
-      const sz = /\bsz-(s|l|xl)\b/.exec(cl); if(sz) return `<span class="sz-${sz[1]}">${inner}</span>`;
+      const sz = /\bsz-(s|l|xl|\d{1,2})\b/.exec(cl); if(sz && (isNaN(+sz[1]) || SZ_LIST.includes(+sz[1]))) return `<span class="sz-${sz[1]}">${inner}</span>`;
       const fcc = /\bfc-(red|orange|green|blue|purple|gray)\b/.exec(cl); if(fcc) return `<span class="fc-${fcc[1]}">${inner}</span>`;
     }
     if(tag === 'TABLE') return `<table>${inner}</table>`;                    // simple tables only: rows and cells (no merged cells, widths or colours)
@@ -2687,7 +2701,7 @@ const cleanRaidCfg = c => {
 const raidCfgIsDefault = c => !c || (!c.title && RAID_BUILTIN.every(k => !c[k] || (c[k].on !== false && !c[k].name && !c[k].icon && !c[k].del)) && !Object.keys(c).some(k => RAID_ID_RE.test(k)));
 const raidC = k => { const c = raidCfgNow()[k]; return c && typeof c === 'object' ? c : {on:true, name:'', was:[]}; };
 const raidOn = k => { const c = raidCfgNow()[k]; return !!c && typeof c === 'object' && c.on !== false && !c.del; };
-const raidTitle = () => raidCfgNow().title || 'RAID log';
+const raidTitle = () => raidCfgNow().title || 'Tracker';
 const raidShort = () => raidTitle().replace(/\s+log$/i, '');
 const raidWire = k => !k ? '' : RAID_BUILTIN.includes(k) ? k : (raidOne(k) || k).toLowerCase();          // the name used in files for other people
 const raidOne = k => raidC(k).name || RAID_DEFAULT[k];
@@ -2907,7 +2921,7 @@ const catDot = id => { const c = catById(id); return c ? `<i class="cdot" style=
 const catOptions = (sel, blank) => `<option value="">${esc(blank)}</option>` + db.categories.map(c => `<option value="${esc(c.id)}" ${c.id === sel ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
 function welcomeNote(){
   return {id:uid(), type:'note', title:'Welcome to your notebook', tags:[], category:'', due:'', date:'', time:'', attendees:'', repeat:null, done:false, checklist:[],
-    body:plainToHtml('Everything here saves automatically to the JSON file you choose.\nIf saving ever stops, a red bar appears at the top telling you why.\n\n• Use the + button to add an action or a note. A note can have a date and attendees too, which makes it a good place for meeting minutes.\n• Type ACTION:, RISK:, ISSUE: or DECISION: at the start of a line in a note and it becomes its own entry (with a due date and @person if you write them). Risks, issues and decisions get their own pages under RAID log.\n• Notes can have action items, each with its own due date, category and notes.\n• An action is anything you need to do. It can stand on its own, or sit inside a note or meeting as an action item. The Actions tab collects all of them in one list.\n• The Timeline tab is a planning calendar: drag across days to make a block, stretch it over weeks, and drag actions in from “Not planned yet”. Blocks are separate from due dates.\n• Type things like “send SOW by Friday 3pm” or “weekly report every Monday” and the date fills itself in (with Undo). Recurring actions roll to their next date when you tick them off.\n• Format notes with the toolbar above them: bold, underline, bullets, numbered lists, headings. Tab indents, and typing “- ” or “1. ” starts a list.\n• The « buttons hide the sidebars (Ctrl+\\ hides the left one).\n• Categories (Edit in the sidebar) group things; tags are free-form, e.g. acme, q4-planning.\n\nDelete this note whenever you like.'),
+    body:plainToHtml('Everything here saves automatically to the JSON file you choose.\nIf saving ever stops, a red bar appears at the top telling you why.\n\n• Use the + button to add an action or a note. A note can have a date and attendees too, which makes it a good place for meeting minutes.\n• Type ACTION:, RISK:, ISSUE: or DECISION: at the start of a line in a note and it becomes its own entry (with a due date and @person if you write them). Risks, issues and decisions get their own pages under Tracker.\n• Notes can have action items, each with its own due date, category and notes.\n• An action is anything you need to do. It can stand on its own, or sit inside a note or meeting as an action item. The Actions tab collects all of them in one list.\n• The Timeline tab is a planning calendar: drag across days to make a block, stretch it over weeks, and drag actions in from “Not planned yet”. Blocks are separate from due dates.\n• Type things like “send SOW by Friday 3pm” or “weekly report every Monday” and the date fills itself in (with Undo). Recurring actions roll to their next date when you tick them off.\n• Format notes with the toolbar above them: bold, underline, bullets, numbered lists, headings. Tab indents, and typing “- ” or “1. ” starts a list.\n• The « buttons hide the sidebars (Ctrl+\\ hides the left one).\n• Categories (Edit in the sidebar) group things; tags are free-form, e.g. acme, q4-planning.\n\nDelete this note whenever you like.'),
     created:now(), updated:now()};
 }
 const byId = id => db.items.find(i => i.id === id);
@@ -3401,7 +3415,7 @@ function renderRaidSettings(){
   const all = allRaid(), cfg = raidCfgNow(), live = raidLive(cfg), dead = RAID_BUILTIN.filter(k => cfg[k] && cfg[k].del);
   const rows = live.map(k => { const on = raidOn(k), n = all.filter(x => x.raid === k).length, c = raidC(k), base = RAID_BASE_RAW[k];
     return `<div class="feedrow raidrow"><label><input type="checkbox" data-raidon="${k}" ${on ? 'checked' : ''}> <b>${esc(raidOne(k))}</b></label> <label class="feedt">Icon <input type="text" data-raidicon="${k}" value="${esc(c.icon || '')}" placeholder="${esc(base ? base.icon : '◆')}" maxlength="4" autocomplete="off" style="width:48px;text-align:center"></label> <label class="feedt">Called <input type="text" data-raidname="${k}" value="${esc(c.name || '')}" placeholder="${esc(RAID_DEFAULT[k])}" maxlength="20" autocomplete="off" style="width:130px"></label> <button class="x" data-act="raiddel" data-k="${k}" title="${live.length < 2 ? 'At least one type has to stay' : 'Delete this type'}" ${live.length < 2 ? 'disabled' : ''}>×</button>${on ? '' : `<small>${n ? `${n} existing stay in your notes, hidden from the pages` : 'switched off'}</small>`}</div>`; }).join('');
-  $('#setraid').innerHTML = `<div class="feedrow"><label class="feedt" style="margin:0">Section name <input type="text" id="raidtitle" value="${esc(cfg.title || '')}" placeholder="RAID log" maxlength="30" autocomplete="off" style="width:170px"></label> <small>shown in the sidebar and on the pages</small></div>`
+  $('#setraid').innerHTML = `<div class="feedrow"><label class="feedt" style="margin:0">Section name <input type="text" id="raidtitle" value="${esc(cfg.title || '')}" placeholder="Tracker" maxlength="30" autocomplete="off" style="width:170px"></label> <small>shown in the sidebar and on the pages</small></div>`
     + rows
     + `<div class="feedrow teamadd"><input type="text" id="raidnew" placeholder="Add your own type, e.g. Idea…" maxlength="20" autocomplete="off"><button data-act="raidadd">Add type</button></div>`
     + (dead.length ? `<div class="feedrow"><small>Removed starting types:</small> ${dead.map(k => `<button data-act="raidrestore" data-k="${k}">Restore ${esc(RAID_DEFAULT[k])}</button>`).join(' ')}</div>` : '')
@@ -3795,9 +3809,9 @@ function renderWaiting(){
   all.forEach(x => { const p = proposalOf(x.kind === 'task' ? x.item : x.ck); (groups[p.by] = groups[p.by] || []).push(x); });
   $('#detail').innerHTML = `<div class="type">Waiting</div><h1 class="ptitle">Waiting for your OK</h1>
     <p class="psub">Actions that the person they are assigned to says are done, and notes from them. Nothing changes until you confirm.</p>
-    ${(() => { const n = waitingEntries(true).length - waitingEntries().length; return n || waitSnz ? `<div class="afilters" style="margin-bottom:6px"><label title="Answers you snoozed are hidden until their time comes"><input type="checkbox" id="wsnz" ${waitSnz ? 'checked' : ''}> Show snoozed${n ? ' (' + n + ')' : ''}</label></div>` : ''; })()}
+    ${(() => { const n = waitingEntries(true).length - waitingEntries().length; const left = waitingEntries().length; return n || waitSnz || left > 1 ? `<div class="afilters" style="margin-bottom:6px">${n || waitSnz ? `<label title="Answers you snoozed are hidden until their time comes"><input type="checkbox" id="wsnz" ${waitSnz ? 'checked' : ''}> Show snoozed${n ? ' (' + n + ')' : ''}</label>` : ''}${left > 1 ? `<a class="nlink" data-act="propsnzgroup" data-by="" title="Put every answer waiting for you off until later">⏰ Snooze all (${left})</a>` : ''}</div>` : ''; })()}
     ${waitingSuggestions().length ? `<h4 class="gh">Suggested actions <small>${waitingSuggestions().length}</small></h4>${waitingSuggestions().map(sugRow).join('')}` : ''}
-    ${Object.keys(groups).sort((a, b) => a.localeCompare(b)).map(by => `<h4 class="gh">${esc(by)} <small>${groups[by].length}</small></h4>${groups[by].map(actRow).join('')}`).join('') || (waitingSuggestions().length ? '' : '<div class="empty">Nothing is waiting for you. 🎉</div>')}`;
+    ${Object.keys(groups).sort((a, b) => a.localeCompare(b)).map(by => `<h4 class="gh">${esc(by)} <small>${groups[by].length}</small>${groups[by].some(x => !psnoozed(oOf(x))) ? ` <a class="nlink" data-act="propsnzgroup" data-by="${esc(by)}" title="Put every answer from ${esc(by)} off until later">⏰ Snooze all</a>` : ''}</h4>${groups[by].map(actRow).join('')}`).join('') || (waitingSuggestions().length ? '' : '<div class="empty">Nothing is waiting for you. 🎉</div>')}`;
 }
 const trailOf = key => (db.proposals || []).filter(e => e.item === key && e.kind !== 'new').sort((a, b) => (a.at || '').localeCompare(b.at || ''));
 const trailWhen = iso => { try { return new Date(iso).toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}); } catch { return ''; } };
@@ -3837,7 +3851,7 @@ function renderActions(){
   $('#detail').innerHTML = `
     <div class="type">Actions</div>
     <h1 class="ptitle">Everything to do</h1>
-    <p class="psub">Every action: the standalone ones, plus the action items inside your notes. ${raidKinds().length ? `${esc(capFirst(listAnd(raidKinds().map(k => raidMany(k).toLowerCase()))))} ${raidKinds().length === 1 ? 'has its' : 'have their'} own page${raidKinds().length === 1 ? '' : 's'} under RAID log. ` : ''}${open} open.</p>
+    <p class="psub">Every action: the standalone ones, plus the action items inside your notes. ${raidKinds().length ? `${esc(capFirst(listAnd(raidKinds().map(k => raidMany(k).toLowerCase()))))} ${raidKinds().length === 1 ? 'has its' : 'have their'} own page${raidKinds().length === 1 ? '' : 's'} under ${esc(raidTitle())}. ` : ''}${open} open.</p>
     ${pageSearchBox('Filter actions by text, person, category or note…', true)}
     <div class="addrow"><textarea class="qawrap" rows="1" id="anew" placeholder="Add an action…" spellcheck="true"></textarea><input type="date" id="adue" title="Due date"><select id="acat">${catOptions('', 'No category')}</select><button class="plain" data-act="addnotetoggle" title="Write a note on this action while you create it">📝 Note</button><button data-act="addaction">Add</button></div>
     <textarea id="anotefld" class="addnote" rows="3" hidden placeholder="Note for this action (optional)…"></textarea>
@@ -4780,7 +4794,7 @@ function openNbExport(ids){
   expIds = ids.filter(id => nbById(id)); if(!expIds.length) return;
   const n = expIds.reduce((t, id) => t + notebookPages(id).length, 0);
   $('#nbexpt').textContent = expIds.length === 1 ? `Export “${nbById(expIds[0]).name}”` : `Export all ${expIds.length} notebooks`;
-  $('#nbexpn').textContent = `${n} page${n === 1 ? '' : 's'}. Action items and RAID entries inside those pages come along with them.`;
+  $('#nbexpn').textContent = `${n} page${n === 1 ? '' : 's'}. Action items and tracker entries inside those pages come along with them.`;
   if($('#nbdlg').open) $('#nbdlg').close();
   $('#nbexp').showModal();
 }
@@ -5823,7 +5837,7 @@ const PRINT_CSS = `
     h2{font-size:13pt;margin:1.4em 0 .3em;border-bottom:1px solid #ccc}ul,ol{margin:.3em 0 .3em 1.5em;padding:0}blockquote{margin:0 0 0 2em}
     table{border-collapse:collapse;width:100%;margin:.6em 0}td,th{border:1px solid #999;padding:4px 8px;vertical-align:top}th{background:#eee;text-align:left}
     mark{background:#ffe58a}mark.h-green{background:#bff0c8}mark.h-blue{background:#bfe0ff}mark.h-pink{background:#ffc9de}mark.h-orange{background:#ffd6aa}
-    .fc-red{color:#c0392b}.fc-orange{color:#c46a00}.fc-green{color:#2d7d46}.fc-blue{color:#2a6fb8}.fc-purple{color:#7b4bb5}.fc-gray{color:#777}.sz-l{font-size:1.3em}.sz-xl{font-size:1.75em}.sz-s{font-size:.82em}
+    .fc-red{color:#c0392b}.fc-orange{color:#c46a00}.fc-green{color:#2d7d46}.fc-blue{color:#2a6fb8}.fc-purple{color:#7b4bb5}.fc-gray{color:#777}.sz-l{font-size:1.3em}.sz-xl{font-size:1.75em}.sz-s{font-size:.82em}${SZ_CSS}
     a{color:#222}.ck{list-style:none;margin-left:0}.ck li::before{content:"☐ "}.ck li.d::before{content:"☑ "}.ck li.d{color:#666}
     [data-cb]{position:relative;padding-left:1.5em}[data-cb]::before{content:"☐";position:absolute;left:0}[data-cb="1"]::before{content:"☑"}[data-done="1"]{color:#666;text-decoration:line-through}[data-cb="1"]{color:#666;text-decoration:line-through}[data-cb="1"][data-at]::after{content:"  (done " attr(data-at) ")";font-size:.8em}hr{border:0;height:3px;background:#999}
     .nbcover{text-align:center;margin:30vh 0 0}.nbcover h1{font-size:34pt}section{page-break-before:always}`;
@@ -6614,7 +6628,7 @@ function renderRqat(){
   bar.hidden = !q.on; bar.textContent = '';
   const lab = document.createElement('span'); lab.className = 'rqlabel'; lab.textContent = 'Quick access'; bar.appendChild(lab);
   for(const p of items){
-    if(p.el.tagName === 'SELECT'){ const c = p.el.cloneNode(true); c.removeAttribute('id'); c.dataset.qsel = p.el.id; c.value = p.el.id === 'fmtblock' ? ($('#fmtblock') || {}).value || 'div' : ''; bar.appendChild(c); }
+    if(p.el.tagName === 'SELECT'){ const c = p.el.cloneNode(true); c.removeAttribute('id'); c.dataset.qsel = p.el.id; c.value = p.el.id === 'fmtblock' ? ($('#fmtblock') || {}).value || 'div' : p.el.id === 'fmtsize' ? ($('#fmtsize') || {}).value || '11' : ''; bar.appendChild(c); }
     else { const b = document.createElement('button'); b.dataset.cmd = p.id; b.title = p.el.title; b.innerHTML = p.el.innerHTML; bar.appendChild(b); }
   }
   if(!items.length){ const h = document.createElement('span'); h.className = 'rqhint'; h.textContent = 'Right-click any button below and choose Add to Quick Access Toolbar'; bar.appendChild(h); }
@@ -6629,7 +6643,7 @@ function rqatSet(id, on){
 document.getElementById('rqat').addEventListener('click', e => { if(e.target.closest('[data-rqat=edit]')) openSettings('keys'); });
 document.getElementById('rqat').addEventListener('change', e => {          // a pinned menu does what the original does
   const t = e.target, id = t.dataset && t.dataset.qsel; if(!id) return; const v = t.value, cmd = ED_SELS[id];
-  if(cmd === 'formatBlock') runCmd('formatBlock', v); else { t.value = ''; if(v) runCmd(cmd, cmd === 'hilite' && v === 'none' ? '' : v); }
+  if(cmd === 'formatBlock') runCmd('formatBlock', v); else { if(cmd !== 'size') t.value = ''; if(v) runCmd(cmd, cmd === 'hilite' && v === 'none' ? '' : v); }
 });
 document.getElementById('fmtbar').addEventListener('contextmenu', e => {
   const el = e.target.closest('[data-cmd], select'); if(!el || el.closest('.rtabs')) return;
@@ -7060,10 +7074,10 @@ const shColNum = s => { let n = 0; for(const ch of s) n = n * 26 + ch.charCodeAt
 const shKey = (r, c) => shColName(c) + (r + 1);                                                                                                     // zero-based row and column -> "B3"
 const shPos = k => { const m = SH_KEY_RE.exec(k); return m ? {r: +m[2] - 1, c: shColNum(m[1])} : null; };
 const SH_FMT_OK = /^(n|i|p|p0|c|c0|d[2-7w]?|t[1-4]|u[1-3]|dt2?|x:[^\u0000-\u001f]{1,60})$/;                 // number and date formats a cell can have (General has none)
-const shNew = () => ({r:30, c:26, cells:{}, f:{}, w:{}, wr:{}, st:{}, cm:{}, cf:[], dv:[], nm:{}, ln:{}});
+const shNew = () => ({r:30, c:26, cells:{}, f:{}, w:{}, wr:{}, st:{}, cm:{}, lk:{}, cf:[], dv:[], nm:{}, ln:{}});
 function cleanSheet(s){                                  // a sheet as read from a file: only valid cells, formats and widths, inside the size limit
   if(!s || typeof s !== 'object' || Array.isArray(s)) return null;
-  const out = {r:30, c:26, cells:{}, f:{}, w:{}, wr:{}, st:{}, cm:{}, cf:[], dv:[], nm:{}, ln:{}}; let mr = 0, mc = 0;
+  const out = {r:30, c:26, cells:{}, f:{}, w:{}, wr:{}, st:{}, cm:{}, lk:{}, cf:[], dv:[], nm:{}, ln:{}}; let mr = 0, mc = 0;
   if(s.cells && typeof s.cells === 'object') for(const [k, v] of Object.entries(s.cells)){
     const p = shPos(k); if(!p || p.r >= SH_MAX_R || p.c >= SH_MAX_C) continue;
     const t = typeof v === 'number' && isFinite(v) ? String(v) : typeof v === 'string' ? v.slice(0, 2000) : ''; if(t === '') continue;
@@ -7077,6 +7091,9 @@ function cleanSheet(s){                                  // a sheet as read from
     const o = {}; if(v && typeof v === 'object'){ if(v.b) o.b = 1; if(v.i) o.i = 1; if(v.u) o.u = 1; if(SH_INK[v.c]) o.c = v.c; if(SH_FILL[v.bg]) o.bg = v.bg; if(v.al === 'l' || v.al === 'c' || v.al === 'r') o.al = v.al; } return o; };
   if(s.st && typeof s.st === 'object') for(const k of Object.keys(s.st)){ if(!inBox(k)) continue; const o = cleanSt(s.st[k]); if(Object.keys(o).length) out.st[k] = o; }
   if(s.cm && typeof s.cm === 'object') for(const k of Object.keys(s.cm)){ if(inBox(k) && typeof s.cm[k] === 'string' && s.cm[k].trim()) out.cm[k] = s.cm[k].slice(0, 600); }
+  if(s.lk && typeof s.lk === 'object') for(const k of Object.keys(s.lk)){          // cells that open a web address or another page
+    const l = s.lk[k]; if(!inBox(k) || !l || typeof l !== 'object') continue;
+    if(l.t === 'url' && typeof l.v === 'string' && /^(?:https?:|mailto:)/i.test(l.v) && l.v.length <= 500) out.lk[k] = {t:'url', v:l.v}; else if(l.t === 'note' && typeof l.v === 'string' && /^[\w-]{3,40}$/.test(l.v)) out.lk[k] = {t:'note', v:l.v}; }
   const okRng = x => typeof x === 'string' && SH_RNG_RE.test(x);
   if(Array.isArray(s.cf)) for(const x of s.cf.slice(0, 30)){ if(!x || !okRng(x.rng) || !SH_CF_OPS.includes(x.op)) continue; const st = cleanSt(x.st); if(!Object.keys(st).length) continue; out.cf.push({rng: x.rng, op: x.op, v: typeof x.v === 'string' || typeof x.v === 'number' ? String(x.v).slice(0, 200) : '', v2: typeof x.v2 === 'string' || typeof x.v2 === 'number' ? String(x.v2).slice(0, 200) : '', st}); }
   if(Array.isArray(s.dv)) for(const x of s.dv.slice(0, 30)){ if(!x || !okRng(x.rng)) continue; if(Array.isArray(x.list)){ const list = x.list.filter(v => typeof v === 'string' && v.trim()).map(v => v.slice(0, 200)).slice(0, 200); if(list.length) out.dv.push({rng: x.rng, list}); } else if(okRng(x.src)) out.dv.push({rng: x.rng, src: x.src}); }
@@ -7724,7 +7741,7 @@ function shRelocate(s, axis, at, n, del){
   const cells = {};
   for(const [k, v] of Object.entries(s.cells)){ const p = shPos(k); if(del && p[axis] >= at && p[axis] < at + n) continue; if(p[axis] >= at + (del ? n : 0)) p[axis] += del ? -n : n; cells[shKey(p.r, p.c)] = shAdjust(v, axis, at, n, del); }
   s.cells = cells;
-  for(const m of ['f', 'wr', 'st', 'cm']) s[m] = shShiftMap(s[m], axis, at, n, del);
+  s.lk = s.lk || {}; for(const m of ['f', 'wr', 'st', 'cm', 'lk']) s[m] = shShiftMap(s[m], axis, at, n, del);
   if(axis === 'c'){ const w = {}; for(const [k, v] of Object.entries(s.w)){ const c = +k; if(del){ if(c >= at && c < at + n) continue; w[c >= at + n ? c - n : c] = v; } else w[c >= at ? c + n : c] = v; } s.w = w; }
   if(axis === 'r' && s.rh){ const h = {}; for(const [k, v] of Object.entries(s.rh)){ const r = +k; if(del){ if(r >= at && r < at + n) continue; h[r >= at + n ? r - n : r] = v; } else h[r >= at ? r + n : r] = v; } if(Object.keys(h).length) s.rh = h; else delete s.rh; }
   const hk = axis === 'r' ? 'hr' : 'hc'; if(s[hk]){ const l = s[hk].map(x => del ? (x >= at && x < at + n ? -1 : x >= at + n ? x - n : x) : (x >= at ? x + n : x)).filter(x => x >= 0); if(l.length) s[hk] = l; else delete s[hk]; }
@@ -7757,9 +7774,9 @@ function shSortRows(s, vals, r1, r2, c1, c2, col, dir){  // rows r1..r2 (columns
   const blank = v => v === null || v === undefined || v === '';
   rows.sort((a, b) => { const x = vals.get(shKey(a, col)), y = vals.get(shKey(b, col)), bx = blank(x), by = blank(y); if(bx || by) return bx === by ? a - b : bx ? 1 : -1; const c = shCmp(x, y); return c ? c * dir : a - b; });
   if(rows.every((r, k) => r === r1 + k)) return false;
-  const old = {}; for(const m of ['cells', 'f', 'wr', 'st', 'cm']) old[m] = Object.assign({}, s[m]);
-  for(let r = r1; r <= r2; r++) for(let c = c1; c <= c2; c++){ const k = shKey(r, c); for(const m of ['cells', 'f', 'wr', 'st', 'cm']) delete s[m][k]; }
-  rows.forEach((from, k) => { const to = r1 + k; for(let c = c1; c <= c2; c++){ const a = shKey(from, c), b = shKey(to, c); for(const m of ['cells', 'f', 'wr', 'st', 'cm']){ if(old[m][a] !== undefined) s[m][b] = m === 'cells' ? shMoveRefs(old[m][a], to - from, 0) : old[m][a]; } } });
+  s.lk = s.lk || {}; const old = {}; for(const m of ['cells', 'f', 'wr', 'st', 'cm', 'lk']) old[m] = Object.assign({}, s[m]);
+  for(let r = r1; r <= r2; r++) for(let c = c1; c <= c2; c++){ const k = shKey(r, c); for(const m of ['cells', 'f', 'wr', 'st', 'cm', 'lk']) delete s[m][k]; }
+  rows.forEach((from, k) => { const to = r1 + k; for(let c = c1; c <= c2; c++){ const a = shKey(from, c), b = shKey(to, c); for(const m of ['cells', 'f', 'wr', 'st', 'cm', 'lk']){ if(old[m][a] !== undefined) s[m][b] = m === 'cells' ? shMoveRefs(old[m][a], to - from, 0) : old[m][a]; } } });
   return true;
 }
 
@@ -7816,14 +7833,14 @@ function shRowHtml(s, r, vals, ctx){
   ctx = ctx || shCtx(s, vals);
   let h = `<tr${ctx.hidR.has(r) ? ' class="shh"' : ''}${s.rh && s.rh[r] ? ` style="height:${s.rh[r]}px"` : ''}><th class="shrh" data-rh="${r}">${r + 1}<i class="shrzr" data-rzr="${r}" title="Drag to change the height. Double-click to fit the text."></i></th>`;
   for(let c = 0; c < s.c; c++){
-    const k = shKey(r, c), raw = s.cells[k], v = vals.get(k), cm = s.cm[k]; let hid = ctx.hidC.has(c) ? ' shh' : '', mat = '';
+    const k = shKey(r, c), raw = s.cells[k], v = vals.get(k), cm = s.cm[k], lk = s.lk && s.lk[k]; let hid = ctx.hidC.has(c) ? ' shh' : '', mat = '';
     const m = ctx.mg.of.get(k);
     if(m){ if(m.r1 !== r || m.c1 !== c){ h += `<td data-k="${k}" class="shm"></td>`; continue; }          // covered by a merged cell: there, but not drawn
       let cs = 0, rs = 0; for(let x = m.c1; x <= m.c2; x++) if(!ctx.hidC.has(x)) cs++; for(let y = m.r1; y <= m.r2; y++) if(!ctx.hidR.has(y)) rs++;
       hid += ' shmg'; mat = (cs > 1 ? ` colspan="${cs}"` : '') + (rs > 1 ? ` rowspan="${rs}"` : ''); }
-    const css = shCssText(shMergedStyle(s, k, r, c, v, ctx.rules)), attrs = (css ? ` style="${css}"` : '') + (cm ? ` title="${esc(cm)}"` : '') + mat;
-    if(raw === undefined && (v === undefined || v === null)){ const cl = ((s.wr[k] ? 'sw' : '') + (cm ? ' scm' : '') + hid).trim(); h += `<td data-k="${k}"${cl ? ` class="${cl}"` : ''}${attrs}></td>`; continue; }
-    const t = shShow(v, shFmtOf(s, k, raw)), cl = (shCls(v, s.wr[k]) + (cm ? ' scm' : '') + hid).trim(); shShown.set(k, t);
+    const css = shCssText(shMergedStyle(s, k, r, c, v, ctx.rules)), attrs = (css ? ` style="${css}"` : '') + ((cm || lk) ? ` title="${esc([cm, lk ? 'Link: ' + (lk.t === 'url' ? lk.v : byId(lk.v) ? (byId(lk.v).title || 'Untitled') : 'that page is gone') + ' (click the arrow, or Alt+click)' : ''].filter(Boolean).join('\n'))}"` : '') + mat;
+    if(raw === undefined && (v === undefined || v === null)){ const cl = ((s.wr[k] ? 'sw' : '') + (cm ? ' scm' : '') + (lk ? ' slk' : '') + hid).trim(); h += `<td data-k="${k}"${cl ? ` class="${cl}"` : ''}${attrs}></td>`; continue; }
+    const t = shShow(v, shFmtOf(s, k, raw)), cl = (shCls(v, s.wr[k]) + (cm ? ' scm' : '') + (lk ? ' slk' : '') + hid).trim(); shShown.set(k, t);
     h += `<td data-k="${k}"${cl ? ` class="${cl}"` : ''}${attrs}>${esc(t)}</td>`;
   }
   return h + '</tr>';
@@ -7863,7 +7880,7 @@ function shHtml(i){
       <div class="shpane" data-shpane="data" hidden>
         <div class="shgrp"><div class="shgb"><button data-sh="sorta" title="Sort the rows by this column, A to Z or smallest first">Sort A→Z</button><button data-sh="sortz" title="Sort the rows by this column, Z to A or biggest first">Sort Z→A</button><button data-sh="filter" title="Show only some of the values in this column">Filter</button></div><div class="shgl">Sort and filter</div></div>
         <div class="shgrp"><div class="shgb"><button data-sh="cf" title="Colour cells automatically by what they hold">Highlight rules…</button><button data-sh="dv" title="Give cells a dropdown list to pick from">Dropdown lists…</button></div><div class="shgl">Rules</div></div>
-        <div class="shgrp"><div class="shgb"><button data-sh="names" title="Name some cells, or link another spreadsheet">Names…</button><button data-sh="cm" title="A note on the selected cell (it shows when you hover)">💬 Note</button></div><div class="shgl">Names and notes</div></div>
+        <div class="shgrp"><div class="shgb"><button data-sh="names" title="Name some cells, or link another spreadsheet">Names…</button><button data-sh="cm" title="A note on the selected cell (it shows when you hover)">💬 Note</button><button data-sh="link" title="Make the selected cell open a web address, or another note or spreadsheet">🔗 Link…</button></div><div class="shgl">Names, notes and links</div></div>
       </div>
       <div class="shpane" data-shpane="file" hidden>
         <div class="shgrp"><div class="shgb"><button data-sh="import" title="Put the cells of a CSV file in, starting at the selected cell">⬆ Import CSV</button><button data-sh="xlsx" title="Download as an Excel file: formulas, colours, widths and formats come along">⬇ Export Excel</button><button data-sh="export" title="Download the values you see as a CSV file">⬇ Export CSV</button><button data-sh="print" title="Print this sheet, or save it as a PDF">🖨 Print</button><input type="file" id="shfile" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden></div><div class="shgl">Move data in and out</div></div>
@@ -8263,7 +8280,7 @@ function shMergeSel(i){
   shDo(i, s2 => {
     s2.mg = (s2.mg || []).filter(t => { const g = shRectOf(t); return !(g && g.r1 >= R1 && g.r2 <= R2 && g.c1 >= C1 && g.c2 <= C2); });
     s2.mg.push(shKey(R1, C1) + ':' + shKey(R2, C2));
-    for(const m of ['cells', 'cm']) for(const k of Object.keys(s2[m] || {})){ const p = shPos(k); if(p.r >= R1 && p.r <= R2 && p.c >= C1 && p.c <= C2 && !(p.r === R1 && p.c === C1)) delete s2[m][k]; }
+    for(const m of ['cells', 'cm', 'lk']) for(const k of Object.keys(s2[m] || {})){ const p = shPos(k); if(p.r >= R1 && p.r <= R2 && p.c >= C1 && p.c <= C2 && !(p.r === R1 && p.c === C1)) delete s2[m][k]; }
   }, {redraw: true});
   shSetSel(i, R1, C1, R2, C2); shFocus();
 }
@@ -8290,7 +8307,7 @@ function shOp(i, op){
   if(op === 'alignl') return shAlign(i, 'l'); if(op === 'alignc') return shAlign(i, 'c'); if(op === 'alignr') return shAlign(i, 'r');
   if(op === 'hiderow') return shHide(i, 'r'); if(op === 'hidecol') return shHide(i, 'c'); if(op === 'showall') return shShowAll(i);
   if(op === 'sorta') return shSortCmd(i, 1); if(op === 'sortz') return shSortCmd(i, -1); if(op === 'filter') return shFilterDialog(i);
-  if(op === 'cf') return shCfDialog(i); if(op === 'dv') return shDvDialog(i); if(op === 'names') return shNamesDialog(i); if(op === 'cm') return shCommentDialog(i);
+  if(op === 'cf') return shCfDialog(i); if(op === 'dv') return shDvDialog(i); if(op === 'names') return shNamesDialog(i); if(op === 'cm') return shCommentDialog(i); if(op === 'link') return shLinkDialog(i);
   if(op === 'print') return shPrintNow(i);
   if(op === 'filld') return shFill(i, 'd');
   if(op === 'fillr') return shFill(i, 'r');
@@ -8310,6 +8327,7 @@ $('#detail').addEventListener('mousedown', e => {
   if(ac){ e.preventDefault(); if(shAcFor) shAcAccept(shAcFor, ac.dataset.fn); return; }
   const g = e.target.closest && e.target.closest('.shgrid'); if(!g || e.button !== 0 || e.target.closest('.shin')) return;
   const i = shItem(); if(!i) return;
+  { const lt = e.target.closest('td.slk'); if(lt && !shEdit && (e.altKey || e.clientX >= lt.getBoundingClientRect().right - 22 * shZoomV)){ e.preventDefault(); shOpenLink(i, lt.dataset.k); return; } }          // a cell that opens something: the little arrow, or Alt+click
   const rz = e.target.closest('[data-rz]');
   const rzr = e.target.closest('[data-rzr]');
   if(rzr){ e.preventDefault(); const r = +rzr.dataset.rzr, tr = rzr.closest('tr'); shResizeR = {id:i.id, r, y:e.clientY, h:tr.offsetHeight, now:tr.offsetHeight, tr}; return; }
@@ -8524,7 +8542,7 @@ function shAlign(i, a){ const ks = shEachSel(i, 20000); if(!ks) return; const on
 function shToolbarState(i){
   const s = i.sheet, sel = shSelOf(i), k = shKey(sel.ar, sel.ac), st = s.st[k] || {};
   const on = (a, v) => { const b = document.querySelector('#detail [data-sh=' + a + ']'); if(b) b.classList.toggle('on', !!v); };
-  on('bold', st.b); on('italic', st.i); on('underline', st.u); on('alignl', st.al === 'l'); on('alignc', st.al === 'c'); on('alignr', st.al === 'r'); on('cm', s.cm[k]); on('filter', s.fl); on('merge', shMgAt(s, sel.ar, sel.ac));
+  on('bold', st.b); on('italic', st.i); on('underline', st.u); on('alignl', st.al === 'l'); on('alignc', st.al === 'c'); on('alignr', st.al === 'r'); on('cm', s.cm[k]); on('link', (s.lk || {})[k]); on('filter', s.fl); on('merge', shMgAt(s, sel.ar, sel.ac));
   const sa = document.querySelector('#detail [data-sh=showall]'); if(sa) sa.hidden = !((s.hr && s.hr.length) || (s.hc && s.hc.length) || s.fl);
   shFhPlace(i);
   const btn = document.querySelector('#detail .shdvbtn'), rule = shDvRule(s, sel.ar, sel.ac), td = shTd(sel.ar, sel.ac);
@@ -8657,6 +8675,33 @@ function shNamesDialog(i){
   });
 }
 
+function shOpenLink(i, k){
+  const l = (i.sheet.lk || {})[k]; if(!l) return;
+  if(l.t === 'url') window.open(l.v, '_blank', 'noopener,noreferrer');
+  else if(byId(l.v)) openItemById(l.v); else toast('That page is no longer there.');
+}
+function shLinkDialog(i){
+  const id = i.id, sel = shSelOf(i), k = shKey(sel.ar, sel.ac), cur = (i.sheet.lk || {})[k]; let pick = cur && cur.t === 'note' ? cur.v : '';
+  const d = shDialog('Link on ' + k, `<p style="margin:0 0 8px;color:var(--mute);font-size:13px">Make this cell open a web address, or another note or spreadsheet. Click the little arrow at the right of the cell (or Alt+click it) to open it.</p>
+    <label>Web address <input type="text" id="lkurl" style="width:100%" placeholder="https://example.com" value="${esc(cur && cur.t === 'url' ? cur.v : '')}" autocomplete="off"></label>
+    <p style="margin:12px 0 4px">…or a note or spreadsheet:</p><input type="text" id="lkq" style="width:100%" placeholder="Search by title" autocomplete="off"><div id="lklist" style="display:flex;flex-direction:column;gap:3px;margin-top:6px;max-height:170px;overflow:auto"></div><p id="lkpick" style="margin:6px 0 0;font-size:13px"></p>`, {ok: 'Save'});
+  const title = x => x.title || 'Untitled', list = d.querySelector('#lklist'), pk = d.querySelector('#lkpick');
+  const showPick = () => { const x = pick && byId(pick); pk.innerHTML = x ? 'Opens: <b>' + esc(title(x)) + '</b>' : pick ? 'That page is no longer there.' : ''; };
+  const draw = () => { const q = d.querySelector('#lkq').value.trim().toLowerCase(); list.innerHTML = q ? db.items.filter(x => x.type === 'note' && !x.hidden && title(x).toLowerCase().includes(q)).slice(0, 8).map(x => `<button type="button" data-pk="${esc(x.id)}" style="text-align:left">${x.sheet ? '▦' : '✎'} ${esc(title(x))}</button>`).join('') || '<small>No match.</small>' : ''; };
+  showPick(); d.querySelector('#lkq').addEventListener('input', draw);
+  d.addEventListener('click', e => { const b = e.target.closest('[data-pk]'); if(b){ pick = b.dataset.pk; d.querySelector('#lkurl').value = ''; showPick(); } });
+  d.querySelector('#lkurl').addEventListener('input', () => { if(d.querySelector('#lkurl').value.trim()){ pick = ''; showPick(); } });
+  const ok = d.querySelector('[data-d=ok]'), prev = ok.cloneNode(true);
+  ok.replaceWith(prev); prev.addEventListener('click', e => { e.stopImmediatePropagation();
+    let url = d.querySelector('#lkurl').value.trim(), l = null;
+    if(pick && byId(pick)) l = {t:'note', v:pick};
+    else if(url){ if(!/^(?:https?:|mailto:)/i.test(url)) url = 'https://' + url; if(url.length > 500) return shMsg(d, 'That address is too long.'); l = {t:'url', v:url}; }
+    const j = shCur(id); if(j) shDo(j, s => { s.lk = s.lk || {}; if(l) s.lk[k] = l; else delete s.lk[k]; }, {redraw:true}); d.close(); });
+  if(cur){
+    const op = document.createElement('button'); op.textContent = 'Open it'; op.addEventListener('click', e => { e.stopPropagation(); const j = shCur(id); if(j) shOpenLink(j, k); }); d.querySelector('.dfoot span').appendChild(op);
+    const rm = document.createElement('button'); rm.textContent = 'Remove link'; rm.addEventListener('click', e => { e.stopPropagation(); const j = shCur(id); if(j) shDo(j, s => { if(s.lk) delete s.lk[k]; }, {redraw:true}); d.close(); }); d.querySelector('.dfoot span').appendChild(rm);
+  }
+}
 function shCommentDialog(i){
   const id = i.id, sel = shSelOf(i), k = shKey(sel.ar, sel.ac), cur = i.sheet.cm[k] || '';
   const d = shDialog('Note on ' + k, `<textarea id="cmtext" rows="5" style="width:100%" placeholder="Write a note for this cell">${esc(cur)}</textarea>`, {ok: 'Save'});
@@ -9723,7 +9768,7 @@ function shExportXlsx(i){
   if(!shHas(i.sheet)){ toast('This sheet is empty.'); return; }
   const bytes = xlsxBuild(i), name = fileSlug(i) + '.xlsx', s = i.sheet;
   downloadBytes(name, bytes, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-  const left = [Object.keys(s.cm || {}).length ? 'cell notes' : '', Object.keys(s.ln || {}).length ? 'formulas that use other spreadsheets (their values are kept)' : '', /(TEXTSPLIT|SEQUENCE|FILTER|SORT)\s*\(/i.test(Object.values(s.cells).join(' ')) ? 'filled-in results of TEXTSPLIT, SEQUENCE, FILTER and SORT (their values are kept)' : ''].filter(Boolean);
+  const left = [Object.keys(s.cm || {}).length ? 'cell notes' : '', Object.keys(s.lk || {}).length ? 'cell links' : '', Object.keys(s.ln || {}).length ? 'formulas that use other spreadsheets (their values are kept)' : '', /(TEXTSPLIT|SEQUENCE|FILTER|SORT)\s*\(/i.test(Object.values(s.cells).join(' ')) ? 'filled-in results of TEXTSPLIT, SEQUENCE, FILTER and SORT (their values are kept)' : ''].filter(Boolean);
   toast(`Saved ${name} with your formulas, colours, widths and formats.${left.length ? ' Not carried over as live parts: ' + left.join('; ') + '.' : ''}`);
 }
 
@@ -9887,16 +9932,23 @@ document.addEventListener('change', e => { if(e.target && e.target.id === 'start
 /* ---- snooze (any action): hidden from Today, the Actions page and the floating list until the time comes ---- */
 function snoozeLabel(o, fld = 'snz'){ const d = new Date(o[fld]); return d.toLocaleDateString([], {weekday: 'short', month: 'short', day: 'numeric'}) + ' ' + d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}); }
 function snoozeSet(o, item, iso, fld = 'snz'){ o[fld] = iso || ''; edited(item); refreshViews(); renderRail(); }
-function snoozeDialog(o, item, fld = 'snz'){
-  const P = fld === 'psnz', on = P ? psnoozed(o) : snoozed(o);
+function snoozeMany(many, iso, fld = 'snz'){                  // one choice for a whole group of answers
+  const was = many.map(m => m.o[fld] || '');
+  many.forEach(m => { m.o[fld] = iso || ''; edited(m.item); }); refreshViews(); renderRail();
+  toast(`Snoozed ${many.length} answer${many.length === 1 ? '' : 's'} until ${snoozeLabel(many[0].o, fld)}.`, () => { many.forEach((m, k) => { m.o[fld] = was[k]; edited(m.item); }); refreshViews(); renderRail(); });
+}
+function snoozeDialog(o, item, fld = 'snz', many){            // many = [{o, item}]: snooze all of them at once
+  if(many) o = many[0].o;
+  const P = fld === 'psnz', on = !many && (P ? psnoozed(o) : snoozed(o));
+  const go = iso => many ? snoozeMany(many, iso, fld) : snoozeSet(o, item, iso, fld);
   const hrs = n => new Date(Date.now() + n * 3600e3).toISOString(), wk = () => { const d = new Date(); d.setDate(d.getDate() + 7); d.setHours(8, 0, 0, 0); return d.toISOString(); };
   const opts = [['1 hour', hrs(1)], ['3 hours', hrs(3)], ['Tomorrow morning', snoozeUntil('tom')], ['Monday morning', snoozeUntil('mon')], ['Next week', wk()]];
-  const d = shDialog(P ? 'Snooze this answer' : 'Snooze this action', `<p>${P ? 'Hides it from To confirm and the alerts until the time you pick, for when you need to test it first or check it later. The action itself is not changed and stays where it is everywhere else.' : 'Hides it from Today, the Actions page, the floating window and the start screen until the time you pick. The action itself, its due date and the note it lives in are not changed.'}${on ? '<br><b>Snoozed until ' + esc(snoozeLabel(o, fld)) + '.</b>' : ''}</p>
+  const d = shDialog(many ? 'Snooze ' + many.length + ' answers' : P ? 'Snooze this answer' : 'Snooze this action', `<p>${many ? '<b>All ' + many.length + ' answers in this group</b> are put off together. ' : ''}${P ? 'Hides it from To confirm and the alerts until the time you pick, for when you need to test it first or check it later. The action itself is not changed and stays where it is everywhere else.' : 'Hides it from Today, the Actions page, the floating window and the start screen until the time you pick. The action itself, its due date and the note it lives in are not changed.'}${on ? '<br><b>Snoozed until ' + esc(snoozeLabel(o, fld)) + '.</b>' : ''}</p>
     <div class="shform">${opts.map(([l, v], k) => `<button data-sz="${k}">${l}</button>`).join('')}</div>
     <div class="shform">Until <input type="date" id="szdate" min="${todayStr()}"> <input type="time" id="sztime" value="08:00"> <button class="pri" id="szgo">Snooze until then</button></div>`, {});
   d.addEventListener('click', e => {
-    const b = e.target.closest('[data-sz]'); if(b){ snoozeSet(o, item, opts[+b.dataset.sz][1], fld); d.close(); return; }
-    if(e.target.id === 'szgo'){ const dv = d.querySelector('#szdate').value, tv = d.querySelector('#sztime').value || '08:00'; if(!dv) return shMsg(d, 'Pick a day.'); const t = new Date(dv + 'T' + tv); if(!(t > new Date())) return shMsg(d, 'Pick a time in the future.'); snoozeSet(o, item, t.toISOString(), fld); d.close(); }
+    const b = e.target.closest('[data-sz]'); if(b){ go(opts[+b.dataset.sz][1]); d.close(); return; }
+    if(e.target.id === 'szgo'){ const dv = d.querySelector('#szdate').value, tv = d.querySelector('#sztime').value || '08:00'; if(!dv) return shMsg(d, 'Pick a day.'); const t = new Date(dv + 'T' + tv); if(!(t > new Date())) return shMsg(d, 'Pick a time in the future.'); go(t.toISOString()); d.close(); }
   });
   if(on){ const w = document.createElement('button'); w.textContent = 'Wake it now'; w.addEventListener('click', e => { e.stopPropagation(); snoozeSet(o, item, '', fld); d.close(); }); d.querySelector('.dfoot span').appendChild(w); }
 }
@@ -10241,6 +10293,7 @@ document.addEventListener('click', e => {
     else if(act === 'flpin') pinToggle(a.dataset.key);
     else if(act === 'trail'){ const k = a.dataset.key; if(openTrail.has(k)) openTrail.delete(k); else openTrail.add(k); renderDetail(); }
     else if(act === 'propsnz'){ const x = findEntry(a.dataset.key); if(x) snoozeDialog(oOf(x), x.item, 'psnz'); }
+    else if(act === 'propsnzgroup'){ const by = a.dataset.by || '', many = waitingEntries().filter(x => !by || proposalOf(oOf(x)).by === by).map(x => ({o: oOf(x), item: x.item})); if(many.length) snoozeDialog(null, null, 'psnz', many); else toast('Nothing to snooze here.'); }
     else if(act === 'snzopen'){ const x = findEntry(a.dataset.key); if(x) snoozeDialog(oOf(x), x.item); }
     else if(act === 'floatopen') openFloat({note: stickyId || ''});
     else if(act === 'startnow') startScreen(true);
@@ -10372,6 +10425,8 @@ function fmtState(){
   let blk = ''; try { blk = String(document.queryCommandValue('formatBlock')).toLowerCase().replace(/[<>]/g, ''); } catch {}
   $('#fmtblock').value = ['h1', 'h2', 'h3'].includes(blk) ? blk : 'div';
   document.querySelectorAll('#rqat [data-qsel=fmtblock]').forEach(x => { x.value = $('#fmtblock').value; });
+  { let sz = '11'; const an = sel.anchorNode, el = an && (an.nodeType === 1 ? an : an.parentElement), c = el && el.closest ? el.closest('[class*="sz-"]') : null, m = c && /\bsz-(\d{1,2})\b/.exec(c.className || '');
+    if(m && SZ_LIST.includes(+m[1])) sz = m[1]; $('#fmtsize').value = sz; document.querySelectorAll('#rqat [data-qsel=fmtsize]').forEach(x => { x.value = sz; }); }          // unsized text counts as 11, the normal size
 }
 document.addEventListener('selectionchange', () => {
   const s = getSelection(); if(!s.rangeCount) return;
@@ -10471,6 +10526,21 @@ function toggleCheckbox(ed){
   if(!blk){ toast('Click in a line first, then add the checkbox.'); return; }
   if(blk.hasAttribute('data-cb')){ blk.removeAttribute('data-cb'); blk.removeAttribute('data-at'); } else blk.setAttribute('data-cb', '0');
 }
+function applySize(ed, arg){                                  // the Size menu: a size in points for the selected text
+  const n = +arg; if(!SZ_LIST.includes(n)) return;
+  const sel = getSelection();
+  if(!sel.rangeCount || sel.isCollapsed){ toast('Select the text first, then choose a size.'); return; }
+  document.execCommand('fontSize', false, '7');                 // the browser marks the text; we turn the mark into our own class
+  const made = [];
+  ed.querySelectorAll('font[size="7"]').forEach(f => {
+    f.querySelectorAll('[class*="sz-"], font[size]').forEach(x => { while(x.firstChild) x.parentNode.insertBefore(x.firstChild, x); x.remove(); });          // an older size inside it goes
+    const sp = document.createElement('span'); sp.className = 'sz-' + n; while(f.firstChild) sp.appendChild(f.firstChild); f.replaceWith(sp); made.push(sp);
+    const par = sp.parentElement; if(par && par !== ed && /\bsz-/.test(par.className || '') && par.textContent === sp.textContent) par.replaceWith(sp);          // the old size span was only this text: it goes
+  });
+  if(made.length){ const r = document.createRange(); r.setStartBefore(made[0]); r.setEndAfter(made[made.length - 1]); sel.removeAllRanges(); sel.addRange(r); }
+  ed.dispatchEvent(new Event('input', {bubbles:true}));
+  fmtState();
+}
 function runCmd(cmd, arg){
   const ed = editorForCommand(); if(!ed) return;
   if(cmd === 'link'){
@@ -10482,7 +10552,7 @@ function runCmd(cmd, arg){
   } else if(cmd === 'hilitelast'){ applyHighlight(ed, lastHl);
   } else if(cmd === 'hilite'){ if(arg) lastHl = arg; applyHighlight(ed, arg);
   } else if(cmd === 'fcolor'){ applyFontColor(ed, arg);
-  } else if(cmd === 'size'){ document.execCommand('fontSize', false, arg);
+  } else if(cmd === 'size'){ applySize(ed, arg);
   } else if(cmd === 'tag'){ document.execCommand('insertText', false, arg + ': ');
   } else if(cmd === 'fold' || cmd === 'unfoldall'){
     if(cmd === 'unfoldall') ed.querySelectorAll('li[data-fold]').forEach(li => li.removeAttribute('data-fold'));
@@ -10516,7 +10586,7 @@ $('#fmtbar').addEventListener('click', e => {
 $('#fmtbar').addEventListener('dblclick', e => { const tb = e.target.closest('[data-rtab]'); if(!tb) return; e.preventDefault(); rtabOff = !rtabWas; rtabSet(tb.dataset.rtab, true); });          // double-click a tab: hide the tools, or bring them back if they were hidden
 rtabSet(rtab);
 $('#fmtblock').addEventListener('change', e => runCmd('formatBlock', e.target.value));
-for(const [id, cmd] of [['fmthl', 'hilite'], ['fmtfc', 'fcolor'], ['fmtsize', 'size'], ['fmttag', 'tag']]) $('#' + id).addEventListener('change', e => { const v = e.target.value; e.target.value = ''; if(v) runCmd(cmd, cmd === 'hilite' && v === 'none' ? '' : v); });
+for(const [id, cmd] of [['fmthl', 'hilite'], ['fmtfc', 'fcolor'], ['fmtsize', 'size'], ['fmttag', 'tag']]) $('#' + id).addEventListener('change', e => { const v = e.target.value; if(cmd !== 'size') e.target.value = ''; if(v) runCmd(cmd, cmd === 'hilite' && v === 'none' ? '' : v); });
 document.addEventListener('click', e => {                                           // click a bullet that has sub-points to fold / unfold it
   const li = e.target.closest && e.target.closest('.rt li'); if(!li || !li.querySelector(':scope > ul, :scope > ol')) return;
   if(e.clientX < li.getBoundingClientRect().left - 1){ if(li.hasAttribute('data-fold')) li.removeAttribute('data-fold'); else li.setAttribute('data-fold', '1'); li.closest('.rt').dispatchEvent(new Event('input', {bubbles:true})); }
@@ -10530,8 +10600,49 @@ if(!(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'))){   
   window.addEventListener('resize', fitAll);
 }
 document.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.classList && e.target.classList.contains('whyin')){ e.preventDefault(); const b = e.target.parentNode.querySelector('[data-act=propsend], [data-act=sugsend]'); if(b) b.click(); } });
+/* ---- math in notes: write a sum, type =, press Enter or Space, and the answer follows ("12*1.07=" -> "12*1.07= 12.84"; "sum=" adds the numbers on the lines above) ---- */
+function noteMathLine(ed){                                      // the text before the cursor on this line, and the text after it
+  const sel = getSelection(); if(!sel.rangeCount || !sel.isCollapsed) return null;
+  const r = sel.getRangeAt(0); if(!ed.contains(r.startContainer)) return null;
+  let blk = r.startContainer.nodeType === 3 ? r.startContainer.parentNode : r.startContainer; while(blk && blk !== ed && !/^(DIV|P|LI|H[1-6]|TD|TH|BLOCKQUOTE)$/.test(blk.tagName)) blk = blk.parentNode;
+  if(!blk) return null;
+  const b = document.createRange(), a = document.createRange();
+  if(blk === ed){ b.selectNodeContents(ed); b.setEnd(r.startContainer, r.startOffset); const n = r.startContainer; return {blk: null, ed, before: b.toString(), after: n.nodeType === 3 ? n.data.slice(r.startOffset) : ''}; }          // loose text on the first line
+  b.selectNodeContents(blk); b.setEnd(r.startContainer, r.startOffset); a.selectNodeContents(blk); a.setStart(r.startContainer, r.startOffset);
+  return {blk, ed, before: b.toString(), after: a.toString()};
+}
+function noteMathExpr(t){                                       // "rent is 1,200*12 =" -> "1,200*12"
+  let x = t.replace(/\u00a0/g, ' ').replace(/\s+$/, ''); if(!/=$/.test(x)) return '';
+  x = x.slice(0, -1); { const w = /(?:^|[^A-Za-z])(sum|total|avg|average)\s*$/i.exec(x); if(w) return w[1]; }          // sum= and avg= add up the lines above
+  const m = /[0-9a-zA-Z_ +\-*\/^%().,$]*$/.exec(x); x = (m ? m[0] : '').replace(/^\s+/, '');
+  for(let k = 0; k < 8 && x && !/^(?:[\d$(.+\-]|[A-Za-z]{2,10}\s*\()/.test(x); k++) x = x.replace(/^\S+\s*/, '');          // drop the words in front of the sum
+  return x.trim();
+}
+function noteMathValue(expr, line){
+  if(/^(sum|total|avg|average)$/i.test(expr)){
+    if(!line.blk) return null; const vals = [], numRe = /-?\$?\s?\d[\d,]*(?:\.\d+)?/g, lastNum = tx => { const m = tx.replace(/\u00a0/g, ' ').match(numRe); return m ? parseFloat(m[m.length - 1].replace(/[$,\s]/g, '')) : null; };
+    let p = line.blk.previousElementSibling, top = true;
+    while(p && vals.length < 500){ const tx = p.textContent || '', v = lastNum(tx); if(!tx.trim() || v === null){ top = false; break; } vals.push(v); p = p.previousElementSibling; }          // the last number on each line above, until a line without one
+    if(top && !p && line.blk.parentNode === line.ed){ let t = ''; for(const n of line.ed.childNodes){ if(n.nodeType === 1 && /^(DIV|P|UL|OL|H[1-6]|TABLE|BLOCKQUOTE|HR)$/.test(n.tagName)) break; t += n.textContent; } const v = t.trim() ? lastNum(t) : null; if(v !== null) vals.push(v); }          // a first line typed straight into the note
+    if(!vals.length) return null; const tot = vals.reduce((x, y) => x + y, 0); return shShow(+(/^(avg|average)$/i.test(expr) ? tot / vals.length : tot).toPrecision(12), '');
+  }
+  const e0 = expr.replace(/\$/g, '').replace(/(\d),(?=\d{3}(?!\d))/g, '$1');
+  if(!/\d/.test(e0) || /[A-Za-z]/.test(e0.replace(/\b[A-Za-z]{2,10}\s*\(/g, ''))) return null;
+  if(!/[+*\/^%]|\w\s*[-]|\w\s*\(/.test(e0.replace(/^[-+]/, ''))) return null;          // a lone number is not a sum
+  try { const sh = shNew(); sh.cells.A1 = '=' + e0; const v = shValues(sh).get('A1'); return typeof v === 'number' && isFinite(v) ? shShow(+v.toPrecision(12), '') : null; } catch { return null; }
+}
+function noteMathKey(e, ed){                                    // Enter or Space right after "="
+  if(e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || ed.closest('.shgrid')) return false;
+  const line = noteMathLine(ed); if(!line || line.after.trim() || !/=\s*$/.test(line.before)) return false;
+  const expr = noteMathExpr(line.before); if(!expr) return false;
+  const res = noteMathValue(expr, line); if(res === null) return false;
+  const lead = /\s$/.test(line.before) ? '' : ' ';
+  if(e.key === ' '){ e.preventDefault(); document.execCommand('insertText', false, lead + res + ' '); return true; }
+  document.execCommand('insertText', false, lead + res); return false;          // Enter goes on to start the next line
+}
 document.addEventListener('keydown', e => {
   const ed = e.target.closest && e.target.closest('.rt'); if(!ed) return;
+  if((e.key === 'Enter' || e.key === ' ') && noteMathKey(e, ed)) return;
   if(e.key === 'Tab'){
     const cell = cellOf(getSelection().anchorNode);
     if(cell){                                                                       // in a table, Tab moves between cells (and adds a row after the last one)
@@ -10682,7 +10793,7 @@ if(MOBILE){          // these run on window (capture), so they get every event b
 }
 (MOBILE ? mobInit : init)();
 </script>
-<script>window.NB_BUILD = '20261201152611';</script>
+<script>window.NB_BUILD = '20261203154344';</script>
 <script>if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>

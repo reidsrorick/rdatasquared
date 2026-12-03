@@ -1,4 +1,15 @@
-{"version":"1.75.0","build":"20261201152611","changelog":[
+{"version":"1.76.0","build":"20261203154344","changelog":[
+ {
+  "v": "1.76.0",
+  "title": "Font sizes, math in notes, snooze a whole group, cell links, Tracker",
+  "items": [
+   "Notes: the Size menu now has the usual font sizes (8 to 72) instead of Small / Normal / Large / Huge. Select the text, pick a number. Older sizes in your notes still show as they were.",
+   "Notes: do math as you write. Type a sum and an equals sign, then press Enter or Space: 12*1.07= gives 12*1.07= 12.84. It understands + - * / ^ % brackets, commas and $, and functions like sqrt(16)=. Type sum= (or avg=) under a column of numbers to add up the lines above.",
+   "To confirm: new Snooze all on each person's group (and a Snooze all (n) link at the top) puts a whole group of answers off in one go, with Undo.",
+   "Spreadsheet: new 🔗 Link… (Data > Names, notes and links) makes a cell open a web address, or another note or spreadsheet. Click the little arrow at the right of the cell, or Alt+click it.",
+   "The RAID log section is now called Tracker (Settings > Tracker types). If you had already named it yourself, your name stays."
+  ]
+ },
  {
   "v": "1.75.0",
   "title": "Select several blocks in a spreadsheet, wider focus mode, find actions by created date",
