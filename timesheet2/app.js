@@ -50,6 +50,7 @@ function defaults() {
     app: 'rds-timesheet', version: 1, updated: null,
     settings: { userName: '', hoursPerDay: 8, workDays: [1, 2, 3, 4, 5], weekStart: 1, targetUtilization: 80, ptoAllowance: 120, overtimeThreshold: 40 },
     weekStatus: {},     // { "YYYY-MM-DD" (week start): "Submitted" | "Posted" }  (absent = Open)
+    weekRows: {},       // { "YYYY-MM-DD" (week start): [projectId, …] }  project rows added to that week
     pto: {},            // { "2026": { allowance: 120, carryover: 8 } }
     projects: [],       // { id, name, client, color, billable, budgetHours, active }
     entries: [],        // { date: "YYYY-MM-DD", project: <id | "pto">, hours, notes }
@@ -85,6 +86,8 @@ function normalize(raw) {
   d.entries = [...seen.values()];
   d.holidays = (Array.isArray(raw.holidays) ? raw.holidays : []).filter(h => h && isDate(h.date)).map(h => ({ date: h.date, name: String(h.name || 'Holiday') }));
   d.weekNotes = raw.weekNotes && typeof raw.weekNotes === 'object' ? raw.weekNotes : {};
+  d.weekRows = {};
+  for (const [k, v] of Object.entries(raw.weekRows || {})) if (isDate(k) && Array.isArray(v)) d.weekRows[k] = v.map(String);
   d.weekStatus = {};
   for (const [k, v] of Object.entries(raw.weekStatus || {})) if (isDate(k) && (v === 'Submitted' || v === 'Posted')) d.weekStatus[k] = v;
   d.updated = raw.updated || null;
@@ -679,10 +682,46 @@ function weekNumber(ws) {
   while (dow(f) !== data.settings.weekStart) f = addDays(f, 1);
   return Math.floor(diffDays(f, ws) / 7) + 1;
 }
-function weekProjects(ws) {
-  const end = addDays(ws, 6);
-  const used = new Set(data.entries.filter(e => e.date >= ws && e.date <= end && !isLeave(e.project) && e.hours > 0).map(e => e.project));
-  return data.projects.filter(p => p.active || used.has(p.id));
+/** A week shows only Holiday / FLT HOL / PTO plus project rows you added (or that already have entries that week). */
+function weekProjectIds(ws) {
+  const ids = new Set(data.weekRows[ws] || []);
+  for (let i = 0; i < 7; i++) for (const e of idx.byDate.get(addDays(ws, i)) || []) if (!isLeave(e.project)) ids.add(e.project);
+  return ids;
+}
+const weekProjects = ws => { const ids = weekProjectIds(ws); return data.projects.filter(p => ids.has(p.id)); };
+const days7 = ws => [...Array(7)].map((_, i) => addDays(ws, i));
+function addWeekRow(ws, id) {
+  const rows = data.weekRows[ws] || (data.weekRows[ws] = []);
+  if (!rows.includes(id)) rows.push(id);
+}
+function copyPrevDialog() {
+  const ws = ui.week, prev = addDays(ws, -7), ids = [...weekProjectIds(prev)].filter(id => projOf(id));
+  if (!ids.length) { toast('The previous week has no project rows to copy'); return; }
+  showDialog(`<form id="cpForm"><h2>Copy previous week</h2>
+    <p class="muted">Adds the ${ids.length} project row${ids.length > 1 ? 's' : ''} from ${fmtMDY(prev)} – ${fmtMDY(addDays(prev, 6))} to this week:</p>
+    <ul style="margin:0;padding-left:18px">${ids.map(id => `<li>${esc(projOf(id).name)}</li>`).join('')}</ul>
+    <label class="check"><input type="checkbox" name="hours" checked> Also copy hours</label>
+    <label class="check"><input type="checkbox" name="notes"> Also copy notes</label>
+    <p class="hint">Existing hours in this week are never overwritten. Holidays are skipped, and PTO / FLT HOL are not copied.</p>
+    <div class="dlg-actions"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn primary" type="submit">Copy</button></div></form>`);
+  $('#cpForm').onsubmit = ev => {
+    ev.preventDefault();
+    const f = ev.target; let n = 0;
+    ids.forEach(id => addWeekRow(ws, id));
+    if (f.hours.checked) {
+      for (let i = 0; i < 7; i++) {
+        const src = addDays(prev, i), dst = addDays(ws, i);
+        if (idx.hol.has(dst)) continue;
+        for (const id of ids) {
+          const e = entryOf(src, id), ex = entryOf(dst, id);
+          if (!e || (ex && (ex.hours > 0 || ex.notes))) continue;
+          setEntry(dst, id, e.hours, f.notes.checked ? e.notes : ''); n++;
+        }
+      }
+    }
+    commit(); closeDialog(); render();
+    toast(`Copied ${ids.length} row${ids.length > 1 ? 's' : ''}${f.hours.checked ? ` and ${n} entr${n === 1 ? 'y' : 'ies'}` : ''}`);
+  };
 }
 const LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Locked"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function renderTimesheet() {
@@ -700,8 +739,8 @@ function renderTimesheet() {
       <button class="note-btn ${e?.notes ? 'has' : ''}" data-act="cell-note" data-date="${d}" data-proj="${esc(pid)}" title="${e?.notes ? esc(e.notes) : 'Add a note'}" aria-label="Note" ${locked ? 'disabled' : ''}>✎</button></td>`;
   };
   const holCell = d => `<td class="${cls(d)} ro num" title="${esc(idx.hol.get(d) || '')}">${holHours(d) ? fmt2(holHours(d)) : ''}</td>`;
-  const row = (pid, code, name, client, phase, phaseName, color, cells) =>
-    `<tr data-row="${esc(pid)}"><td class="ic" style="box-shadow:inset 3px 0 0 ${color || 'transparent'}">${esc(code)}</td><td>${esc(name)}</td><td>${esc(client)}</td><td>${esc(phase)}</td><td>${esc(phaseName)}</td>
+  const row = (pid, code, name, client, phase, phaseName, color, cells, removable) =>
+    `<tr data-row="${esc(pid)}"><td class="ic" style="box-shadow:inset 3px 0 0 ${color || 'transparent'}">${removable ? `<button class="rm" data-act="rm-row" data-id="${esc(pid)}" title="Remove this row" aria-label="Remove row">✕</button>` : ''}${esc(code)}</td><td>${esc(name)}</td><td>${esc(client)}</td><td>${esc(phase)}</td><td>${esc(phaseName)}</td>
     ${days.map(cells).join('')}<td class="rt num" data-rowtotal="${esc(pid)}"></td><td class="rt num"></td></tr>`;
   const head = days.map(d => `<th class="dh ${wk(d) ? 'wknd' : ''} ${d === t ? 'today' : ''}"><span>${DAYS[dow(d)]}</span><span>${parse(d).getMonth() + 1}/${parse(d).getDate()}</span></th>`).join('');
   const name = data.settings.userName || 'My timesheet';
@@ -716,6 +755,7 @@ function renderTimesheet() {
         <button class="icon-btn" data-act="wstep" data-d="-1" aria-label="Previous week">‹</button><button class="btn sm" data-act="wnow">This week</button><button class="icon-btn" data-act="wstep" data-d="1" aria-label="Next week">›</button>
         <details class="menu"><summary class="btn">Other Actions <span aria-hidden="true">▾</span></summary>
           <div class="menu-list">
+            ${locked ? '' : '<button data-act="copy-prev">Copy previous week</button>'}
             ${status !== 'Submitted' ? '<button data-act="wstatus" data-s="Submitted">Mark as Submitted</button>' : ''}
             ${status !== 'Posted' ? '<button data-act="wstatus" data-s="Posted">Mark as Posted (lock week)</button>' : ''}
             ${status !== 'Open' ? '<button data-act="wstatus" data-s="Open">Reopen timesheet</button>' : ''}
@@ -724,19 +764,23 @@ function renderTimesheet() {
           </div></details>
       </div>
     </div>
-    ${!projs.length && !orphan.length ? `<div class="note" style="margin-bottom:14px"><div class="msg"><b>No projects yet.</b> Add one to start entering hours — Holiday, FLT HOL and PTO rows are always available.</div><div class="acts"><button class="btn primary" data-act="add-project">New project</button></div></div>` : ''}
+    ${!data.projects.length ? `<div class="note" style="margin-bottom:14px"><div class="msg"><b>No projects yet.</b> Create one, then add it to a week with “Add project row”.</div><div class="acts"><button class="btn primary" data-act="add-project">New project</button></div></div>` : ''}
     <div class="card ts-card"><div class="table-wrap"><table class="ts ${locked ? 'locked' : ''}">
       <thead><tr><th>Project</th><th>Project Name</th><th>Client Name</th><th>Phase</th><th>Phase Name</th>${head}<th class="rt">Regular</th><th class="rt">Overtime</th></tr></thead>
       <tbody>
         ${row(HOL, 'Holiday', 'Holiday', '', '', '', '', holCell)}
         ${row(FLT, 'FLT HOL', 'FLT HOL', '', '', '', '', cell(FLT))}
         ${row(PTO, 'PTO', 'PTO', '', '', '', '', cell(PTO))}
-        ${projs.map(p => row(p.id, p.code, p.name, p.client, p.phase, p.phaseName, p.color, cell(p.id))).join('')}
+        ${projs.map(p => row(p.id, p.code, p.name, p.client, p.phase, p.phaseName, p.color, cell(p.id), !locked && !days.some(d => entryOf(d, p.id)))).join('')}
         ${orphan.map(id => row(id, '', '(deleted project)', '', '', '', '', cell(id))).join('')}
       </tbody>
       <tfoot><tr class="tot"><td colspan="5">Total hours</td>${days.map(d => `<td class="dcell num" data-daytotal="${d}"></td>`).join('')}<td class="rt num" data-reg></td><td class="rt num" data-ot></td></tr>
         <tr class="sub"><td colspan="5">Available (after holidays &amp; leave)</td>${days.map(d => `<td class="dcell num" data-daycap="${d}"></td>`).join('')}<td class="rt num" colspan="2" data-weekcap></td></tr></tfoot>
     </table></div></div>
+    <div class="ts-tools">
+      <select data-addrow aria-label="Add a project row" ${locked ? 'disabled' : ''}><option value="">+ Add project row…</option>${data.projects.filter(p => p.active && !projs.includes(p)).map(p => `<option value="${esc(p.id)}">${esc(p.code ? p.code + ' · ' : '')}${esc(p.name)}</option>`).join('')}</select>
+      <button class="btn sm" data-act="copy-prev" ${locked ? 'disabled' : ''}>Copy previous week</button>
+    </div>
     ${locked ? '<p class="hint" style="margin-top:8px">This week is posted and locked. Use Other Actions → Reopen timesheet to edit it.</p>' : ''}
     <div class="week-sum" id="weekSummary"></div>
     <label class="field" style="margin-top:18px">Week notes<textarea id="weekNote" placeholder="Summary, blockers, things to mention at submission…">${esc(data.weekNotes[ws] || '')}</textarea></label>`;
@@ -1019,6 +1063,13 @@ document.addEventListener('click', async e => {
     case 'log-more': ui.log.limit += 200; renderLogTable(); break;
     case 'export-csv': exportCsv(); break;
     case 'export-week': exportCsv(ui.week, addDays(ui.week, 6)); break;
+    case 'copy-prev': copyPrevDialog(); break;
+    case 'rm-row': {
+      if (days7(ui.week).some(d => entryOf(d, D.id))) { toast('Clear the hours on that row first', true); break; }
+      data.weekRows[ui.week] = (data.weekRows[ui.week] || []).filter(id => id !== D.id);
+      if (!data.weekRows[ui.week].length) delete data.weekRows[ui.week];
+      commit(); render(); break;
+    }
     case 'print': window.print(); break;
     case 'wstatus':
       if (D.s === 'Open') delete data.weekStatus[ui.week]; else data.weekStatus[ui.week] = D.s;
@@ -1055,6 +1106,8 @@ document.addEventListener('change', e => {
     setEntry(t.dataset.date, t.dataset.proj, h, e0?.notes || '');
     t.value = h ? fmt2(h) : '';
     refreshWeekDerived();
+  } else if (t.matches('[data-addrow]')) {
+    if (t.value) { addWeekRow(ui.week, t.value); commit(); render(); }
   } else if (t.matches('[data-set="userName"]')) {
     data.settings.userName = t.value.trim(); commit();
   } else if (t.matches('[data-set]')) {

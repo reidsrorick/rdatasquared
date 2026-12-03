@@ -383,3 +383,8 @@ table.ts tbody td:nth-child(2) { min-width: 180px; max-width: 230px; }
 table.ts tbody td:nth-child(3) { min-width: 90px; max-width: 120px; }
 table.ts tbody td:nth-child(5) { min-width: 120px; max-width: 160px; }
 table.ts { min-width: 1040px; }
+.ts-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.ts-tools select { width: auto; min-width: 260px; max-width: 100%; border-radius: 999px; font-weight: 700; font-size: .85rem; min-height: 32px; padding: 4px 14px; }
+table.ts .rm { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: .7rem; padding: 0 6px 0 0; opacity: 0; }
+table.ts tr:hover .rm, table.ts .rm:focus-visible { opacity: 1; }
+table.ts .rm:hover { color: var(--bad); }

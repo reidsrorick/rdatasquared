@@ -36,6 +36,10 @@ Week / Timesheet Status*, then Project, Project Name, Client Name, Phase and Pha
 one column per day plus Regular and Overtime. Holiday (auto-filled from your holiday list), FLT HOL
 and PTO rows are always at the top.
 
+* Each week starts with just the Holiday, FLT HOL and PTO rows. Use **+ Add project row…** under the
+  grid to add a project to that week, or **Copy previous week** (also in Other Actions) to bring over
+  last week's project rows — optionally with their hours and notes. Existing hours are never
+  overwritten, holidays are skipped, and PTO / FLT HOL aren't copied. Empty rows show a ✕ on hover.
 * **Other Actions** → mark the week *Submitted* or *Posted* (Posted locks the grid and shows a lock
   icon; Period Status becomes *Closed*), reopen it, export the week to CSV, or print.
 * Week numbers count from the first week (by your week-start day) that begins on or after Jan 1.
