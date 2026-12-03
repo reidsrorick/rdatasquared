@@ -25,7 +25,8 @@ const fmtH = n => String(Math.round((+n || 0) * 100) / 100);
 const fmtPct = n => n == null ? '—' : Math.round(n * 1000) / 10 + '%';
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const uid = () => 'p_' + Math.random().toString(36).slice(2, 9);
-const PTO = 'pto';
+const PTO = 'pto', FLT = 'flt';          // built-in leave "projects"; leave hours never count as worked
+const isLeave = id => id === PTO || id === FLT;
 const PALETTE = ['#ffb300', '#4cc9f0', '#f72585', '#7bd88f', '#b388ff', '#ff7a45', '#2ec4b6', '#e9c46a', '#8ecae6', '#ef476f'];
 
 const weekStartOf = s => addDays(s, -((dow(s) - data.settings.weekStart + 7) % 7));
@@ -47,7 +48,8 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch { /* ignore 
 function defaults() {
   return {
     app: 'rds-timesheet', version: 1, updated: null,
-    settings: { hoursPerDay: 8, workDays: [1, 2, 3, 4, 5], weekStart: 1, targetUtilization: 80, ptoAllowance: 120 },
+    settings: { userName: '', hoursPerDay: 8, workDays: [1, 2, 3, 4, 5], weekStart: 1, targetUtilization: 80, ptoAllowance: 120, overtimeThreshold: 40 },
+    weekStatus: {},     // { "YYYY-MM-DD" (week start): "Submitted" | "Posted" }  (absent = Open)
     pto: {},            // { "2026": { allowance: 120, carryover: 8 } }
     projects: [],       // { id, name, client, color, billable, budgetHours, active }
     entries: [],        // { date: "YYYY-MM-DD", project: <id | "pto">, hours, notes }
@@ -59,6 +61,8 @@ function normalize(raw) {
   const d = defaults();
   raw = raw && typeof raw === 'object' ? raw : {};
   const s = raw.settings || {};
+  d.settings.userName = String(s.userName || '');
+  d.settings.overtimeThreshold = num(s.overtimeThreshold, 40, 0, 168);
   d.settings.hoursPerDay = num(s.hoursPerDay, 8, 0.5, 24);
   d.settings.workDays = Array.isArray(s.workDays) ? s.workDays.map(Number).filter(n => n >= 0 && n <= 6) : [1, 2, 3, 4, 5];
   d.settings.weekStart = s.weekStart === 0 ? 0 : 1;
@@ -67,6 +71,7 @@ function normalize(raw) {
   d.pto = raw.pto && typeof raw.pto === 'object' ? raw.pto : {};
   d.projects = (Array.isArray(raw.projects) ? raw.projects : []).filter(p => p && p.id).map((p, i) => ({
     id: String(p.id), name: String(p.name || 'Untitled'), client: String(p.client || ''),
+    code: String(p.code || ''), phase: String(p.phase || ''), phaseName: String(p.phaseName || ''),
     color: /^#[0-9a-f]{6}$/i.test(p.color) ? p.color : PALETTE[i % PALETTE.length],
     billable: p.billable !== false, budgetHours: p.budgetHours > 0 ? +p.budgetHours : null, active: p.active !== false
   }));
@@ -80,6 +85,8 @@ function normalize(raw) {
   d.entries = [...seen.values()];
   d.holidays = (Array.isArray(raw.holidays) ? raw.holidays : []).filter(h => h && isDate(h.date)).map(h => ({ date: h.date, name: String(h.name || 'Holiday') }));
   d.weekNotes = raw.weekNotes && typeof raw.weekNotes === 'object' ? raw.weekNotes : {};
+  d.weekStatus = {};
+  for (const [k, v] of Object.entries(raw.weekStatus || {})) if (isDate(k) && (v === 'Submitted' || v === 'Posted')) d.weekStatus[k] = v;
   d.updated = raw.updated || null;
   return d;
 }
@@ -98,11 +105,11 @@ function reindex() {
   idx.proj = new Map(data.projects.map(p => [p.id, p]));
 }
 const projOf = id => idx.proj.get(id);
-const projName = id => id === PTO ? 'PTO' : (projOf(id)?.name ?? '(deleted project)');
-const projColor = id => id === PTO ? 'var(--muted)' : (projOf(id)?.color ?? '#888');
+const projName = id => id === PTO ? 'PTO' : id === FLT ? 'FLT HOL' : (projOf(id)?.name ?? '(deleted project)');
+const projColor = id => isLeave(id) ? 'var(--muted)' : (projOf(id)?.color ?? '#888');
 const entryOf = (date, proj) => idx.byKey.get(date + '|' + proj);
 const hoursOf = (date, proj) => entryOf(date, proj)?.hours || 0;
-const ptoOn = date => hoursOf(date, PTO);
+const ptoOn = date => hoursOf(date, PTO) + hoursOf(date, FLT);   // all leave hours that day
 
 /* ---------- UI state ---------- */
 const ui = {
@@ -141,10 +148,10 @@ function dayCapacity(s) {
 /** Aggregate a date range. Capacity counts through today only ("to date"); fullCap is the whole range. */
 function stats(from, to) {
   const today = todayISO();
-  const r = { from, to, worked: 0, billable: 0, pto: 0, capacity: 0, fullCap: 0, holidays: 0, byProject: new Map() };
+  const r = { from, to, worked: 0, billable: 0, pto: 0, ptoOnly: 0, capacity: 0, fullCap: 0, holidays: 0, byProject: new Map() };
   for (let d = from; d <= to; d = addDays(d, 1)) {
     for (const e of idx.byDate.get(d) || []) {
-      if (e.project === PTO) { r.pto += e.hours; continue; }
+      if (isLeave(e.project)) { r.pto += e.hours; if (e.project === PTO) r.ptoOnly += e.hours; continue; }
       r.worked += e.hours;
       if (projOf(e.project)?.billable) r.billable += e.hours;
       r.byProject.set(e.project, (r.byProject.get(e.project) || 0) + e.hours);
@@ -413,7 +420,8 @@ function projectOptions(selected) {
   const act = data.projects.filter(p => p.active || p.id === selected);
   return act.map(p => `<option value="${esc(p.id)}" ${p.id === selected ? 'selected' : ''}>${esc(p.name)}${p.client ? ' — ' + esc(p.client) : ''}</option>`).join('')
     + `<option value="${PTO}" ${selected === PTO ? 'selected' : ''}>PTO / time off</option>`
-    + (selected && selected !== PTO && !projOf(selected) ? `<option value="${esc(selected)}" selected>(deleted project)</option>` : '');
+    + `<option value="${FLT}" ${selected === FLT ? 'selected' : ''}>FLT HOL (floating holiday)</option>`
+    + (selected && !isLeave(selected) && !projOf(selected) ? `<option value="${esc(selected)}" selected>(deleted project)</option>` : '');
 }
 function entryDialog({ date = todayISO(), project = '', edit = false } = {}) {
   if (!data.projects.length && project !== PTO) {
@@ -444,7 +452,7 @@ function entryDialog({ date = todayISO(), project = '', edit = false } = {}) {
     $('#entryHint').className = 'hint' + (e && !same ? ' warn' : '');
     $('#entryHint').textContent = e && !same
       ? `There is already ${fmtH(e.hours)}h logged for this project on this day — your hours will be ${edit ? 'merged into' : 'added to'} it.`
-      : (p === PTO ? 'PTO reduces your available hours for that day.' : '');
+      : (isLeave(p) ? 'PTO and floating holidays reduce your available hours for that day.' : '');
   };
   f.addEventListener('input', hint); hint();
   f.hours.focus();
@@ -467,9 +475,16 @@ function projectDialog(id) {
   const p = id ? projOf(id) : { name: '', client: '', color: PALETTE[data.projects.length % PALETTE.length], billable: true, budgetHours: '', active: true };
   showDialog(`<form id="projForm" autocomplete="off">
     <h2>${id ? 'Edit project' : 'New project'}</h2>
-    <label class="field">Project name<input type="text" name="name" value="${esc(p.name)}" required placeholder="e.g. ERP rollout"></label>
     <div class="two">
-      <label class="field">Client / category<input type="text" name="client" value="${esc(p.client)}" placeholder="optional"></label>
+      <label class="field">Project code<input type="text" name="code" value="${esc(p.code)}" placeholder="e.g. 1.11658.02"></label>
+      <label class="field">Project name<input type="text" name="name" value="${esc(p.name)}" required placeholder="e.g. ERP rollout"></label>
+    </div>
+    <div class="two">
+      <label class="field">Phase<input type="text" name="phase" value="${esc(p.phase)}" placeholder="e.g. 002"></label>
+      <label class="field">Phase name<input type="text" name="phaseName" value="${esc(p.phaseName)}" placeholder="optional"></label>
+    </div>
+    <div class="two">
+      <label class="field">Client name<input type="text" name="client" value="${esc(p.client)}" placeholder="optional"></label>
       <label class="field">Budget (hours)<input type="number" name="budget" min="0" step="0.5" value="${p.budgetHours || ''}" placeholder="optional"></label>
     </div>
     <div class="two">
@@ -485,7 +500,7 @@ function projectDialog(id) {
   const f = $('#projForm'); f.name.focus();
   f.onsubmit = ev => {
     ev.preventDefault();
-    const rec = { name: f.name.value.trim() || 'Untitled', client: f.client.value.trim(), color: f.color.value, billable: f.billable.checked, active: f.active.checked, budgetHours: parseFloat(f.budget.value) > 0 ? parseFloat(f.budget.value) : null };
+    const rec = { name: f.name.value.trim() || 'Untitled', client: f.client.value.trim(), code: f.code.value.trim(), phase: f.phase.value.trim(), phaseName: f.phaseName.value.trim(), color: f.color.value, billable: f.billable.checked, active: f.active.checked, budgetHours: parseFloat(f.budget.value) > 0 ? parseFloat(f.budget.value) : null };
     if (id) Object.assign(projOf(id), rec); else data.projects.push({ id: uid(), ...rec });
     commit(); closeDialog(); render(); toast('Project saved');
   };
@@ -634,7 +649,7 @@ function renderDashboard() {
       </div>
       <div class="card kpi"><div class="label">Billable hours</div><div class="value num">${fmtH(s.billable)}<small>h</small></div><div class="sub">${s.worked ? Math.round(s.billable / s.worked * 100) : 0}% of hours worked</div></div>
       <div class="card kpi"><div class="label">Hours worked</div><div class="value num">${fmtH(s.worked)}<small>h</small></div><div class="sub">${s.totalUtil == null ? 'No capacity yet' : `${fmtPct(s.totalUtil)} of ${fmtH(s.capacity)}h available`}</div></div>
-      <div class="card kpi"><div class="label">PTO taken</div><div class="value num">${fmtH(s.pto)}<small>h</small></div><div class="sub">${fmtH(pto.remaining)}h left in ${y}${s.holidays ? ` · ${s.holidays} holiday${s.holidays > 1 ? 's' : ''} in period` : ''}</div></div>
+      <div class="card kpi"><div class="label">PTO taken</div><div class="value num">${fmtH(s.ptoOnly)}<small>h</small></div><div class="sub">${fmtH(pto.remaining)}h left in ${y}${s.holidays ? ` · ${s.holidays} holiday${s.holidays > 1 ? 's' : ''} in period` : ''}</div></div>
     </div>
 
     <div class="grid cols-2">
@@ -652,55 +667,98 @@ function renderDashboard() {
 }
 
 /* ---------- Weekly timesheet ---------- */
+const HOL = '__hol';                                   // virtual read-only "Holiday" row
+const fmt2 = n => (+n || 0).toFixed(2);
+const fmtMDY = s => { const d = parse(s); return `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}`; };
+const holHours = d => (idx.hol.has(d) && data.settings.workDays.includes(dow(d))) ? data.settings.hoursPerDay : 0;
+const rowHours = (pid, d) => pid === HOL ? holHours(d) : hoursOf(d, pid);
+const weekStatusOf = ws => data.weekStatus[ws] || 'Open';
+/** Week 1 = the first week (by your week-start day) that begins on/after Jan 1 of the week's year. */
+function weekNumber(ws) {
+  let f = `${ws.slice(0, 4)}-01-01`;
+  while (dow(f) !== data.settings.weekStart) f = addDays(f, 1);
+  return Math.floor(diffDays(f, ws) / 7) + 1;
+}
 function weekProjects(ws) {
-  const days = [...Array(7)].map((_, i) => addDays(ws, i));
-  const used = new Set(data.entries.filter(e => e.date >= ws && e.date <= days[6] && e.project !== PTO && e.hours > 0).map(e => e.project));
+  const end = addDays(ws, 6);
+  const used = new Set(data.entries.filter(e => e.date >= ws && e.date <= end && !isLeave(e.project) && e.hours > 0).map(e => e.project));
   return data.projects.filter(p => p.active || used.has(p.id));
 }
+const LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Locked"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function renderTimesheet() {
   const el = $('#view-timesheet'), t = todayISO();
-  if (!ui.week) ui.week = weekStartOf(t);
+  if (!ui.week || dow(ui.week) !== data.settings.weekStart) ui.week = weekStartOf(ui.week || t);   // re-snap if week-start setting/data changed
   const ws = ui.week, days = [...Array(7)].map((_, i) => addDays(ws, i)), projs = weekProjects(ws);
-  const orphan = [...new Set(data.entries.filter(e => e.date >= ws && e.date <= days[6] && e.project !== PTO && !projOf(e.project)).map(e => e.project))];
-  const cell = (date, pid, wk) => {
-    const e = entryOf(date, pid), h = e?.hours || 0;
-    return `<td class="c ${wk ? 'wknd' : ''} ${idx.hol.has(date) ? 'holiday' : ''}"><div class="cellwrap">
-      <input type="number" step="0.25" min="0" max="24" inputmode="decimal" data-cell data-date="${date}" data-proj="${esc(pid)}" value="${h ? h : ''}" class="${h ? 'filled' : ''}" aria-label="${esc(projName(pid))} on ${fmtDate(date)}">
-      <button class="note-btn ${e?.notes ? 'has' : ''}" data-act="cell-note" data-date="${date}" data-proj="${esc(pid)}" title="${e?.notes ? esc(e.notes) : 'Add a note'}" aria-label="Note">✎</button></div></td>`;
+  const orphan = [...new Set(data.entries.filter(e => e.date >= ws && e.date <= days[6] && !isLeave(e.project) && !projOf(e.project)).map(e => e.project))];
+  const status = weekStatusOf(ws), locked = status === 'Posted';
+  const wk = d => !data.settings.workDays.includes(dow(d));
+  const cls = d => `dcell ${wk(d) ? 'wknd' : ''} ${d === t ? 'today' : ''}`;
+
+  const cell = (pid) => d => {
+    const e = entryOf(d, pid), h = e?.hours || 0;
+    return `<td class="${cls(d)}"><input type="text" inputmode="decimal" autocomplete="off" data-cell data-date="${d}" data-proj="${esc(pid)}" value="${h ? fmt2(h) : ''}" ${locked ? 'disabled' : ''} aria-label="${esc(projName(pid))}, ${fmtDate(d)}">
+      <button class="note-btn ${e?.notes ? 'has' : ''}" data-act="cell-note" data-date="${d}" data-proj="${esc(pid)}" title="${e?.notes ? esc(e.notes) : 'Add a note'}" aria-label="Note" ${locked ? 'disabled' : ''}>✎</button></td>`;
   };
-  const row = (pid, name, client) => `<tr data-row="${esc(pid)}"><td class="proj"><span style="display:inline-flex;align-items:center;gap:8px"><i class="dotc" style="background:${projColor(pid)}"></i>${esc(name)}</span>${client ? `<span class="cl">${esc(client)}</span>` : ''}</td>
-    ${days.map(d => cell(d, pid, !data.settings.workDays.includes(dow(d)))).join('')}<td class="r num"><b data-rowtotal="${esc(pid)}"></b></td></tr>`;
-  const head = days.map(d => `<th class="day c ${d === t ? 'today' : ''} ${data.settings.workDays.includes(dow(d)) ? '' : 'wknd'}"><span class="dn">${DAYS[dow(d)]} ${parse(d).getDate()}</span>${idx.hol.has(d) ? `<span class="hol" title="${esc(idx.hol.get(d))}">★ ${esc(idx.hol.get(d))}</span>` : ''}</th>`).join('');
-  const endLabel = `${fmtDate(ws, { month: 'short', day: 'numeric' })} – ${fmtDate(days[6])}`;
+  const holCell = d => `<td class="${cls(d)} ro num" title="${esc(idx.hol.get(d) || '')}">${holHours(d) ? fmt2(holHours(d)) : ''}</td>`;
+  const row = (pid, code, name, client, phase, phaseName, color, cells) =>
+    `<tr data-row="${esc(pid)}"><td class="ic" style="box-shadow:inset 3px 0 0 ${color || 'transparent'}">${esc(code)}</td><td>${esc(name)}</td><td>${esc(client)}</td><td>${esc(phase)}</td><td>${esc(phaseName)}</td>
+    ${days.map(cells).join('')}<td class="rt num" data-rowtotal="${esc(pid)}"></td><td class="rt num"></td></tr>`;
+  const head = days.map(d => `<th class="dh ${wk(d) ? 'wknd' : ''} ${d === t ? 'today' : ''}"><span>${DAYS[dow(d)]}</span><span>${parse(d).getMonth() + 1}/${parse(d).getDate()}</span></th>`).join('');
+  const name = data.settings.userName || 'My timesheet';
 
   el.innerHTML = `
-    <div class="view-head"><div><p class="eyebrow">Weekly timesheet</p><h1>${esc(endLabel)}</h1></div>
-      <div class="head-actions"><button class="icon-btn" data-act="wstep" data-d="-1" aria-label="Previous week">‹</button><button class="btn sm" data-act="wnow">This week</button><button class="icon-btn" data-act="wstep" data-d="1" aria-label="Next week">›</button></div></div>
-    <div class="card">
-      ${!projs.length && !orphan.length ? `<div class="empty"><h3>No projects yet</h3><p>Add a project to start filling in hours. You can still log PTO from the grid below.</p><div class="head-actions"><button class="btn primary" data-act="add-project">New project</button></div></div>` : ''}
-      <div class="table-wrap"><table class="t grid-ts"><thead><tr><th>Project</th>${head}<th class="r">Total</th></tr></thead>
-        <tbody>${projs.map(p => row(p.id, p.name, p.client)).join('')}${orphan.map(id => row(id, '(deleted project)', '')).join('')}${row(PTO, 'PTO / time off', 'Reduces available hours')}</tbody>
-        <tfoot><tr><td>Worked</td>${days.map(d => `<td class="c num" data-daytotal="${d}"></td>`).join('')}<td class="r num" data-weektotal></td></tr>
-        <tr class="sub"><td>Available</td>${days.map(d => `<td class="c num" data-daycap="${d}"></td>`).join('')}<td class="r num" data-weekcap></td></tr></tfoot></table></div>
-      <div class="week-sum" id="weekSummary"></div>
-      <label class="field" style="margin-top:18px">Week notes<textarea id="weekNote" placeholder="Summary, blockers, things to mention at submission…">${esc(data.weekNotes[ws] || '')}</textarea></label>
-    </div>`;
+    <div class="ts-head">
+      <div>
+        <h1 class="ts-title">${locked ? LOCK_SVG : ''}<span class="ts-name">${esc(name)}</span><span class="ts-range">${fmtMDY(ws)} - ${fmtMDY(days[6])}</span></h1>
+        <div class="ts-status"><span><b>Period Status:</b> ${locked ? 'Closed' : 'Open'}</span><span><b>Week:</b> ${weekNumber(ws)}</span><span><b>Timesheet Status:</b> <span class="st st-${status.toLowerCase()}">${status === 'Posted' ? 'Posted' : status}</span></span></div>
+      </div>
+      <div class="head-actions">
+        <button class="icon-btn" data-act="wstep" data-d="-1" aria-label="Previous week">‹</button><button class="btn sm" data-act="wnow">This week</button><button class="icon-btn" data-act="wstep" data-d="1" aria-label="Next week">›</button>
+        <details class="menu"><summary class="btn">Other Actions <span aria-hidden="true">▾</span></summary>
+          <div class="menu-list">
+            ${status !== 'Submitted' ? '<button data-act="wstatus" data-s="Submitted">Mark as Submitted</button>' : ''}
+            ${status !== 'Posted' ? '<button data-act="wstatus" data-s="Posted">Mark as Posted (lock week)</button>' : ''}
+            ${status !== 'Open' ? '<button data-act="wstatus" data-s="Open">Reopen timesheet</button>' : ''}
+            <button data-act="export-week">Export this week (CSV)</button>
+            <button data-act="print">Print</button>
+          </div></details>
+      </div>
+    </div>
+    ${!projs.length && !orphan.length ? `<div class="note" style="margin-bottom:14px"><div class="msg"><b>No projects yet.</b> Add one to start entering hours — Holiday, FLT HOL and PTO rows are always available.</div><div class="acts"><button class="btn primary" data-act="add-project">New project</button></div></div>` : ''}
+    <div class="card ts-card"><div class="table-wrap"><table class="ts ${locked ? 'locked' : ''}">
+      <thead><tr><th>Project</th><th>Project Name</th><th>Client Name</th><th>Phase</th><th>Phase Name</th>${head}<th class="rt">Regular</th><th class="rt">Overtime</th></tr></thead>
+      <tbody>
+        ${row(HOL, 'Holiday', 'Holiday', '', '', '', '', holCell)}
+        ${row(FLT, 'FLT HOL', 'FLT HOL', '', '', '', '', cell(FLT))}
+        ${row(PTO, 'PTO', 'PTO', '', '', '', '', cell(PTO))}
+        ${projs.map(p => row(p.id, p.code, p.name, p.client, p.phase, p.phaseName, p.color, cell(p.id))).join('')}
+        ${orphan.map(id => row(id, '', '(deleted project)', '', '', '', '', cell(id))).join('')}
+      </tbody>
+      <tfoot><tr class="tot"><td colspan="5">Total hours</td>${days.map(d => `<td class="dcell num" data-daytotal="${d}"></td>`).join('')}<td class="rt num" data-reg></td><td class="rt num" data-ot></td></tr>
+        <tr class="sub"><td colspan="5">Available (after holidays &amp; leave)</td>${days.map(d => `<td class="dcell num" data-daycap="${d}"></td>`).join('')}<td class="rt num" colspan="2" data-weekcap></td></tr></tfoot>
+    </table></div></div>
+    ${locked ? '<p class="hint" style="margin-top:8px">This week is posted and locked. Use Other Actions → Reopen timesheet to edit it.</p>' : ''}
+    <div class="week-sum" id="weekSummary"></div>
+    <label class="field" style="margin-top:18px">Week notes<textarea id="weekNote" placeholder="Summary, blockers, things to mention at submission…">${esc(data.weekNotes[ws] || '')}</textarea></label>`;
   refreshWeekDerived();
 }
 function refreshWeekDerived() {
   const ws = ui.week; if (!ws || ui.tab !== 'timesheet') return;
   const days = [...Array(7)].map((_, i) => addDays(ws, i)), s = stats(ws, days[6]), el = $('#view-timesheet');
-  $$('[data-rowtotal]', el).forEach(b => { const pid = b.dataset.rowtotal; b.textContent = fmtH(days.reduce((a, d) => a + hoursOf(d, pid), 0)) || '0'; });
+  $$('[data-rowtotal]', el).forEach(td => { const sum = days.reduce((a, d) => a + rowHours(td.dataset.rowtotal, d), 0); td.textContent = sum ? fmt2(sum) : ''; });
+  let total = 0;
   days.forEach(d => {
-    const w = (idx.byDate.get(d) || []).filter(e => e.project !== PTO).reduce((a, e) => a + e.hours, 0), cap = dayCapacity(d);
-    const t = $(`[data-daytotal="${d}"]`, el), c = $(`[data-daycap="${d}"]`, el);
-    t.textContent = w ? fmtH(w) : '–'; t.className = 'c num ' + (w > cap + .001 ? 'over' : w >= cap && cap > 0 ? 'meets' : '');
-    c.textContent = cap ? fmtH(cap) : '–';
+    const w = (idx.byDate.get(d) || []).reduce((a, e) => a + e.hours, 0) + holHours(d), cap = dayCapacity(d);
+    total += w;
+    const tt = $(`[data-daytotal="${d}"]`, el), c = $(`[data-daycap="${d}"]`, el);
+    tt.textContent = w ? fmt2(w) : ''; tt.classList.toggle('over', w > data.settings.hoursPerDay + .001 && data.settings.workDays.includes(dow(d)));
+    c.textContent = cap ? fmt2(cap) : '';
   });
-  $('[data-weektotal]', el).textContent = fmtH(s.worked);
-  $('[data-weekcap]', el).textContent = fmtH(s.fullCap);
-  const ws2 = $('#weekSummary', el);
-  ws2.innerHTML = [['Worked', fmtH(s.worked) + 'h'], ['Billable', fmtH(s.billable) + 'h'], ['PTO', fmtH(s.pto) + 'h'], ['Available', fmtH(s.fullCap) + 'h'],
+  const ot = Math.max(0, s.worked - data.settings.overtimeThreshold);
+  $('[data-reg]', el).textContent = fmt2(total - ot);
+  $('[data-ot]', el).textContent = ot ? fmt2(ot) : '';
+  $('[data-weekcap]', el).textContent = fmt2(s.fullCap);
+  $('#weekSummary', el).innerHTML = [['Worked', fmtH(s.worked) + 'h'], ['Billable', fmtH(s.billable) + 'h'], ['PTO / FLT', fmtH(s.pto) + 'h'], ['Available', fmtH(s.fullCap) + 'h'],
     ['Utilization (to date)', fmtPct(s.util)]].map(([l, v]) => `<div class="mini"><div class="l">${l}</div><div class="v num">${v}</div></div>`).join('');
 }
 function cellNoteDialog(date, proj) {
@@ -727,7 +785,7 @@ function renderLog() {
       <div class="head-actions"><button class="btn" data-act="export-csv">Export CSV</button><button class="btn primary" data-act="add-entry">+ Log time</button></div></div>
     <div class="card"><div class="filters">
       <label class="field grow">Search notes / project<input type="search" data-logf="q" value="${esc(f.q)}" placeholder="Search…"></label>
-      <label class="field">Project<select data-logf="project"><option value="">All</option>${data.projects.map(p => `<option value="${esc(p.id)}" ${f.project === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}<option value="${PTO}" ${f.project === PTO ? 'selected' : ''}>PTO</option></select></label>
+      <label class="field">Project<select data-logf="project"><option value="">All</option>${data.projects.map(p => `<option value="${esc(p.id)}" ${f.project === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}<option value="${PTO}" ${f.project === PTO ? 'selected' : ''}>PTO</option><option value="${FLT}" ${f.project === FLT ? 'selected' : ''}>FLT HOL</option></select></label>
       <label class="field">From<input type="date" data-logf="from" value="${f.from}"></label>
       <label class="field">To<input type="date" data-logf="to" value="${f.to}"></label>
       <button class="btn sm" data-act="log-clear">Clear</button></div>
@@ -736,7 +794,7 @@ function renderLog() {
 }
 function renderLogTable() {
   const rows = filteredEntries(), f = ui.log, shown = rows.slice(0, f.limit);
-  const total = rows.filter(e => e.project !== PTO).reduce((a, e) => a + e.hours, 0), pto = rows.filter(e => e.project === PTO).reduce((a, e) => a + e.hours, 0);
+  const total = rows.filter(e => !isLeave(e.project)).reduce((a, e) => a + e.hours, 0), pto = rows.filter(e => isLeave(e.project)).reduce((a, e) => a + e.hours, 0);
   $('#logTable').innerHTML = rows.length ? `<table class="t"><thead><tr><th>Date</th><th>Project</th><th class="r">Hours</th><th>Notes</th><th></th></tr></thead><tbody>
     ${shown.map(e => `<tr><td class="num" style="white-space:nowrap">${fmtDate(e.date, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}</td>
       <td><span style="display:inline-flex;align-items:center;gap:8px"><i class="dotc" style="background:${projColor(e.project)}"></i>${esc(projName(e.project))}</span></td>
@@ -758,7 +816,7 @@ function renderProjects() {
     ${list.length ? `<div class="proj-list">${list.map(p => {
       const h = used.get(p.id) || 0, pct = p.budgetHours ? h / p.budgetHours : 0;
       return `<div class="proj ${p.active ? '' : 'inactive'}"><div><div class="ttl"><i class="dotc" style="background:${p.color}"></i>${esc(p.name)} ${projectBadges(p)}</div>
-        <div class="meta">${p.client ? esc(p.client) + ' · ' : ''}${fmtH(h)}h logged all-time${p.budgetHours ? ` of ${fmtH(p.budgetHours)}h budget (${Math.round(pct * 100)}%)` : ''}</div></div>
+        <div class="meta">${[p.code, p.client, p.phase && `Phase ${p.phase}${p.phaseName ? ' – ' + p.phaseName : ''}`].filter(Boolean).map(esc).join(' · ')}${p.code || p.client || p.phase ? ' · ' : ''}${fmtH(h)}h logged all-time${p.budgetHours ? ` of ${fmtH(p.budgetHours)}h budget (${Math.round(pct * 100)}%)` : ''}</div></div>
         <div class="row-actions"><button class="btn sm" data-act="edit-project" data-id="${esc(p.id)}">Edit</button><button class="btn sm danger" data-act="del-project" data-id="${esc(p.id)}">${h ? 'Archive' : 'Delete'}</button></div>
         ${p.budgetHours ? `<div class="full progress"><i class="${pct > 1 ? 'over-b' : ''}" style="width:${Math.min(100, pct * 100)}%"></i></div>` : ''}</div>`;
     }).join('')}</div>` : `<div class="card empty"><h3>No projects yet</h3><p>Add the clients or workstreams you bill time to.</p><div class="head-actions"><button class="btn primary" data-act="add-project">New project</button></div></div>`}`;
@@ -832,6 +890,8 @@ function renderSettings() {
       <p class="hint" style="margin-top:12px">${data.entries.length} entries · ${data.projects.length} projects · ${data.holidays.length} holidays${data.updated ? ' · last change ' + new Date(data.updated).toLocaleString() : ''}</p></div>
     <div class="card"><div class="card-head"><h3>Work schedule</h3></div>
       <div class="form-grid">
+        <label class="field">Your name (shown on timesheet)<input type="text" data-set="userName" value="${esc(s.userName)}" placeholder="e.g. Reid Rorick"></label>
+        <label class="field">Overtime threshold (hours / week)<input type="number" min="0" max="168" step="1" data-set="overtimeThreshold" value="${s.overtimeThreshold}"></label>
         <label class="field">Hours per workday<input type="number" min="0.5" max="24" step="0.25" data-set="hoursPerDay" value="${s.hoursPerDay}"></label>
         <label class="field">Target utilization (%)<input type="number" min="0" max="100" step="1" data-set="targetUtilization" value="${s.targetUtilization}"></label>
         <label class="field">Default PTO allowance (hours / yr)<input type="number" min="0" step="1" data-set="ptoAllowance" value="${s.ptoAllowance}"></label>
@@ -875,14 +935,14 @@ function go(tab) {
 /* =====================================================================
  * CSV / import
  * ===================================================================== */
-function exportCsv() {
+function exportCsv(from = '0000-00-00', to = '9999-12-31') {
   const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
   const rows = [['Date', 'Project', 'Client', 'Billable', 'Hours', 'Notes']];
-  [...data.entries].sort((a, b) => a.date.localeCompare(b.date)).forEach(e => {
+  data.entries.filter(e => e.date >= from && e.date <= to).sort((a, b) => a.date.localeCompare(b.date)).forEach(e => {
     const p = projOf(e.project);
-    rows.push([e.date, projName(e.project), p?.client || '', e.project === PTO ? 'PTO' : p?.billable ? 'Yes' : 'No', e.hours, e.notes]);
+    rows.push([e.date, projName(e.project), p?.client || '', isLeave(e.project) ? projName(e.project) : p?.billable ? 'Yes' : 'No', e.hours, e.notes]);
   });
-  download(`timesheet-${todayISO()}.csv`, rows.map(r => r.map(q).join(',')).join('\r\n'), 'text/csv');
+  download(`timesheet-${from === '0000-00-00' ? todayISO() : from}.csv`, rows.map(r => r.map(q).join(',')).join('\r\n'), 'text/csv');
 }
 async function importFile(file) {
   try {
@@ -919,8 +979,10 @@ function loadSample() {
  * Events
  * ===================================================================== */
 document.addEventListener('click', async e => {
+  if (!e.target.closest('details.menu')) $$('details.menu[open]').forEach(m => m.open = false);
   const t = e.target.closest('[data-act]'); if (!t) return;
   const a = t.dataset.act, D = t.dataset;
+  const menu = t.closest('details.menu'); if (menu) menu.open = false;
   if (t.tagName === 'A') e.preventDefault();
   switch (a) {
     case 'tab': go(D.tab); break;
@@ -956,6 +1018,11 @@ document.addEventListener('click', async e => {
     case 'log-clear': ui.log = { project: '', q: '', from: '', to: '', limit: 100 }; render(); break;
     case 'log-more': ui.log.limit += 200; renderLogTable(); break;
     case 'export-csv': exportCsv(); break;
+    case 'export-week': exportCsv(ui.week, addDays(ui.week, 6)); break;
+    case 'print': window.print(); break;
+    case 'wstatus':
+      if (D.s === 'Open') delete data.weekStatus[ui.week]; else data.weekStatus[ui.week] = D.s;
+      commit(); render(); toast(D.s === 'Open' ? 'Timesheet reopened' : `Week marked ${D.s}`); break;
     case 'add-holiday': holidayDialog(); break;
     case 'us-holidays': {
       const have = new Set(data.holidays.map(h => h.date));
@@ -984,12 +1051,14 @@ $('#importFile').addEventListener('change', e => { const f = e.target.files[0]; 
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.matches('[data-cell]')) {
-    const h = Math.min(24, Math.max(0, parseFloat(t.value) || 0)), e0 = entryOf(t.dataset.date, t.dataset.proj);
+    const h = Math.min(24, Math.max(0, parseFloat(t.value.replace(',', '.')) || 0)), e0 = entryOf(t.dataset.date, t.dataset.proj);
     setEntry(t.dataset.date, t.dataset.proj, h, e0?.notes || '');
-    t.value = h || ''; t.classList.toggle('filled', h > 0);
+    t.value = h ? fmt2(h) : '';
     refreshWeekDerived();
+  } else if (t.matches('[data-set="userName"]')) {
+    data.settings.userName = t.value.trim(); commit();
   } else if (t.matches('[data-set]')) {
-    const k = t.dataset.set, v = k === 'weekStart' ? +t.value : num(t.value, data.settings[k], 0, k === 'ptoAllowance' ? 2000 : k === 'hoursPerDay' ? 24 : 100);
+    const k = t.dataset.set, v = k === 'weekStart' ? +t.value : num(t.value, data.settings[k], 0, k === 'ptoAllowance' ? 2000 : k === 'hoursPerDay' ? 24 : k === 'overtimeThreshold' ? 168 : 100);
     data.settings[k] = k === 'hoursPerDay' ? Math.max(.5, v) : v; if (k === 'weekStart') ui.week = null;
     commit(); t.value = data.settings[k];
   } else if (t.matches('[data-wd]')) {

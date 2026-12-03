@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Timesheet | R Data Squared</title>
+  <title>Timekeeper | Hours, PTO &amp; Utilization</title>
   <meta name="description" content="A local-first timesheet: log project hours and PTO, add notes, and track utilization. Your data stays in your own JSON file.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffb300'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='20' font-weight='900' text-anchor='middle' fill='%23121211'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffb300'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='20' font-weight='900' text-anchor='middle' fill='%23121211'%3T%3C/text%3E%3C/svg%3E">
   <script>
     /* Apply saved theme before first paint to avoid a flash */
     try { var t = localStorage.getItem('rds-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
@@ -18,9 +18,8 @@
   <header class="topbar">
     <div class="topbar-in">
       <a class="brand" href="#dashboard" data-act="tab" data-tab="dashboard">
-        <span class="logo" aria-hidden="true">R</span>
-        <span class="brand-name">R Data Squared</span>
-        <span class="brand-sub">Timesheet</span>
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span>
+        <span class="brand-name">Timekeeper</span>
       </a>
       <nav class="tabs" id="tabs" aria-label="Sections">
         <button class="tab" data-act="tab" data-tab="dashboard">Dashboard</button>

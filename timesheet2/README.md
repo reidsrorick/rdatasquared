@@ -1,4 +1,4 @@
-# Timesheet — R Data Squared
+# Timekeeper
 
 A local-first timesheet in plain HTML, CSS and JavaScript (no build step, no accounts, no server).
 Log project hours and PTO, add notes, and see your utilization. Styled to match rdatasquared.com
@@ -29,6 +29,20 @@ reloads it when you come back to the tab; if you also have unsaved edits it asks
 Firefox / Safari can't write to files directly: data stays in the browser, and Settings has
 **Download JSON** / **Import JSON** for moving it around.
 
+## The weekly timesheet
+
+The **Timesheet** tab mirrors a corporate timesheet grid: your name and week range, *Period Status /
+Week / Timesheet Status*, then Project, Project Name, Client Name, Phase and Phase Name columns with
+one column per day plus Regular and Overtime. Holiday (auto-filled from your holiday list), FLT HOL
+and PTO rows are always at the top.
+
+* **Other Actions** → mark the week *Submitted* or *Posted* (Posted locks the grid and shows a lock
+  icon; Period Status becomes *Closed*), reopen it, export the week to CSV, or print.
+* Week numbers count from the first week (by your week-start day) that begins on or after Jan 1.
+* Overtime = hours worked beyond your weekly threshold (Settings, default 40); leave and holidays
+  don't count as worked.
+* Project code, phase and client are set per project on the **Projects** tab.
+
 ## How the numbers work
 
 * **Available hours** = working days × hours per day − holidays − PTO.
@@ -43,10 +57,11 @@ Firefox / Safari can't write to files directly: data stays in the browser, and S
 ```jsonc
 {
   "app": "rds-timesheet", "version": 1,
-  "settings": { "hoursPerDay": 8, "workDays": [1,2,3,4,5], "weekStart": 1, "targetUtilization": 80, "ptoAllowance": 120 },
-  "pto":       { "2026": { "allowance": 120, "carryover": 8 } },
-  "projects":  [{ "id": "p_x", "name": "ERP Rollout", "client": "Acme", "color": "#ffb300", "billable": true, "budgetHours": 400, "active": true }],
-  "entries":   [{ "date": "2026-12-01", "project": "p_x", "hours": 6, "notes": "Config workshops" }],  // project "pto" = time off
+  "settings": { "userName": "Reid Rorick", "hoursPerDay": 8, "workDays": [1,2,3,4,5], "weekStart": 0, "targetUtilization": 75, "ptoAllowance": 160, "overtimeThreshold": 40 },
+  "pto":       { "2026": { "allowance": 160, "carryover": 0 } },
+  "projects":  [{ "id": "p_x", "code": "1.11658.02", "name": "ERP Rollout", "client": "Acme", "phase": "002", "phaseName": "PMO Support", "color": "#ffb300", "billable": true, "budgetHours": 400, "active": true }],
+  "entries":   [{ "date": "2026-12-01", "project": "p_x", "hours": 6, "notes": "Config workshops" }],  // project "pto" / "flt" = time off
+  "weekStatus": { "2026-11-01": "Posted" },   // week start -> "Submitted" | "Posted" (absent = Open)
   "holidays":  [{ "date": "2026-12-25", "name": "Christmas Day" }],
   "weekNotes": { "2026-11-30": "Week summary…" }
 }

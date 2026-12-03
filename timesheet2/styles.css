@@ -41,7 +41,7 @@ h3 { font-size: 1.05rem; font-weight: 800; letter-spacing: -.01em; }
 p { margin: 0; }
 a { color: inherit; font-weight: 800; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
-.wrap { width: min(1180px, 100% - 32px); margin-inline: auto; position: relative; z-index: 1; }
+.wrap { width: min(1280px, 100% - 32px); margin-inline: auto; position: relative; z-index: 1; }
 .muted { color: var(--muted); }
 .small { font-size: .85rem; }
 .num { font-variant-numeric: tabular-nums; }
@@ -65,7 +65,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--border);
 }
-.topbar-in { width: min(1180px, 100% - 32px); margin-inline: auto; display: flex; align-items: center; gap: 16px; padding: 10px 0; flex-wrap: wrap; }
+.topbar-in { width: min(1280px, 100% - 32px); margin-inline: auto; display: flex; align-items: center; gap: 16px; padding: 10px 0; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .logo {
   width: 30px; height: 30px; border-radius: 9px; background: var(--accent); color: var(--accent-text);
@@ -331,3 +331,55 @@ dialog h2 { margin-bottom: 2px; }
   .card { box-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ---------- Corporate-style weekly timesheet ---------- */
+.ts-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.ts-title { display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap; font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 900; }
+.ts-title svg { width: 20px; height: 20px; color: var(--muted); flex: none; }
+.ts-name { color: var(--accent-ink); }
+.ts-range { font-weight: 800; }
+.ts-status { display: flex; gap: 8px 34px; flex-wrap: wrap; margin-top: 12px; font-size: .9rem; color: var(--muted); }
+.ts-status b { color: var(--text); font-weight: 800; }
+.st { font-weight: 800; }
+.st-posted { color: var(--ok); }
+.st-submitted { color: var(--accent-ink); }
+.ts-card { padding: 0; overflow: hidden; }
+table.ts { width: 100%; border-collapse: collapse; font-size: .84rem; min-width: 1080px; }
+table.ts th, table.ts td { border: 1px solid var(--border); padding: 6px 9px; text-align: left; white-space: nowrap; }
+table.ts tr > :first-child { border-left: 0; } table.ts tr > :last-child { border-right: 0; }
+table.ts thead th { background: var(--chip); font-weight: 800; font-size: .78rem; }
+table.ts thead { box-shadow: 0 1px 0 var(--border); }
+table.ts tbody tr:first-child td { border-top: 0; }
+table.ts th.dh, table.ts td.dcell { text-align: center; width: 68px; min-width: 68px; padding-inline: 2px; }
+table.ts th.dh span { display: block; line-height: 1.25; }
+table.ts th.dh.today { box-shadow: inset 0 -3px 0 var(--accent); }
+table.ts th.wknd, table.ts td.wknd { background: color-mix(in srgb, var(--text) 7%, var(--surface)); }
+table.ts thead th.wknd { background: color-mix(in srgb, var(--text) 10%, var(--chip)); }
+table.ts td.dcell { padding: 0; position: relative; font-variant-numeric: tabular-nums; }
+table.ts td.dcell.ro { padding: 6px 2px; color: var(--muted); }
+table.ts td.dcell input {
+  width: 100%; min-height: 32px; border: 0; border-radius: 0; background: transparent; text-align: center; padding: 5px 2px;
+  font-variant-numeric: tabular-nums; font-weight: 600;
+}
+table.ts td.dcell input:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+table.ts td.dcell input:focus { outline: 2px solid var(--accent); outline-offset: -2px; background: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
+table.ts td.dcell input:disabled { color: var(--text); opacity: 1; cursor: default; }
+table.ts td.dcell .note-btn { right: 2px; top: 2px; width: 14px; height: 14px; font-size: .5rem; }
+table.ts .rt { text-align: right; width: 76px; }
+table.ts td.ic { font-weight: 700; }
+table.ts tfoot td { border-top: 2px solid var(--border); font-weight: 800; background: color-mix(in srgb, var(--chip) 60%, transparent); }
+table.ts tfoot tr.sub td { border-top: 1px solid var(--border); font-weight: 600; color: var(--muted); font-size: .8rem; }
+table.ts tfoot td.over { color: var(--bad); }
+.menu { position: relative; }
+.menu > summary { list-style: none; cursor: pointer; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu-list { position: absolute; right: 0; top: calc(100% + 6px); min-width: 250px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 6px; z-index: 15; display: grid; }
+.menu-list button { text-align: left; background: none; border: 0; padding: 9px 12px; border-radius: 9px; cursor: pointer; font-weight: 700; font-size: .88rem; }
+.menu-list button:hover { background: var(--chip); }
+.week-sum { margin-top: 18px; }
+
+table.ts tbody td:nth-child(2), table.ts tbody td:nth-child(3), table.ts tbody td:nth-child(5) { white-space: normal; line-height: 1.3; }
+table.ts tbody td:nth-child(2) { min-width: 180px; max-width: 230px; }
+table.ts tbody td:nth-child(3) { min-width: 90px; max-width: 120px; }
+table.ts tbody td:nth-child(5) { min-width: 120px; max-width: 160px; }
+table.ts { min-width: 1040px; }
