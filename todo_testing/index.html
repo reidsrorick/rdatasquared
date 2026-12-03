@@ -468,7 +468,12 @@ details.outline{margin:0 0 8px;border:1px solid var(--line);border-radius:8px;pa
 .stale{border-bottom:1px solid var(--line);padding:4px 0}.stbtns{display:flex;gap:6px;align-items:center;padding:2px 0 8px 34px}.stbtns small{color:var(--mute);margin-right:6px}
 .proc{max-width:760px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--panel)}.proc h2{margin:0 0 2px;font:600 20px Georgia,serif}.procbody{max-height:300px;overflow:auto;margin:10px 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
 .procrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.procrow>span{color:var(--mute);min-width:56px}
-body.focus .rail,body.focus .list,body.focus #banner,body.focus #status,body.focus #narrowbar,body.focus #fmtbar,body.focus #scrim{display:none !important}
+body.focus .rail,body.focus .list,body.focus #banner,body.focus #status,body.focus #narrowbar,body.focus #scrim{display:none !important}
+body.focus #fmtbar{display:flex !important;justify-content:center;flex-wrap:wrap;align-items:center;gap:2px;padding:3px 10px;background:transparent;border-bottom:0}
+body.focus #fmtbar .rtabs,body.focus #fmtbar .rqat,body.focus #fmtbar .rpane[data-pane="table"]{display:none !important}
+body.focus #fmtbar .rpane{display:contents !important}
+body.focus #fmtbar .rpane>*:not([data-cmd="bold"]):not([data-cmd="italic"]):not([data-cmd="underline"]):not([data-cmd="hilitelast"]):not(#fmtblock):not(#fmtsize):not([data-cmd="checkbox"]):not([data-cmd="insertUnorderedList"]):not([data-cmd="insertOrderedList"]):not([data-cmd="link"]){display:none !important}
+body.focus.focus-sheet #fmtbar{display:none !important}
 body.focus .app{grid-template-columns:1fr !important}
 body.focus #detail>:not(.title):not(.rt):not(#sheet):not(.shfx):not(.mtgbar):not(.shhead){display:none !important}
 body.focus .shhead>:not(.title){display:none !important}
@@ -598,6 +603,15 @@ body.mobile .stkbtn,body.mobile .stkmenu{display:none}
 .shdvi{padding:5px 12px;cursor:pointer;white-space:nowrap}.shdvi:hover{background:var(--soft)}.shdvi.on{font-weight:700}.shdvi.clr{color:var(--mute);border-top:1px solid var(--line)}
 .shstat{display:flex;flex-wrap:wrap;gap:16px;margin-top:6px;padding:4px 10px;background:var(--hover);border-radius:8px;font-size:12.5px;color:var(--mute)}.shstat b{color:var(--text)}
 .shdlg{min-width:440px;max-width:620px}.shdbody{max-height:60vh;overflow:auto}.shdbody h4{margin:14px 0 6px;font-size:13px}.shdbody code{background:var(--hover2);border-radius:4px;padding:0 4px}
+.trkname{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.trkname label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}.trkname input,.trkfields input,.trkadd input{border:1px solid var(--line);border-radius:7px;padding:5px 9px;background:var(--field);color:var(--text);font-size:13px}.trkname small,.trkblurb,.trkoff,.trkideas small{color:var(--mute);font-size:12px}
+.trkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.trkcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);display:flex;flex-direction:column;gap:7px}.trkcard.off{opacity:.65}
+.trkhead{display:flex;align-items:center;gap:8px}.trkbadge{color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:6px}.trkcount{font-size:12px;color:var(--mute);flex:1}.trkon{font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer}.trkhead .x{border:0;background:none;cursor:pointer;font-size:14px;padding:2px 4px;border-radius:5px}.trkhead .x:hover:not(:disabled){background:var(--hover)}.trkhead .x:disabled{opacity:.3;cursor:default}
+.trkfields{display:flex;gap:10px;align-items:flex-end}.trkfields label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:600;color:var(--mute)}.trkfields label:first-child{flex:1}.trkfields label:first-child input{width:100%;box-sizing:border-box}.trkicon{width:56px;text-align:center}
+.trkadd{margin:12px 0 8px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}.trkadd .teamadd{margin:0}.trkideas{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.trkideas button{border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}.trkideas button:hover{background:var(--hover)}
+.lkd{display:flex;flex-direction:column;gap:12px;min-width:min(480px,80vw)}.lkseg{display:flex;gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;align-self:flex-start}.lkseg button{border:0;background:var(--field);color:var(--text);padding:7px 16px;font-size:13px;cursor:pointer}.lkseg button+button{border-left:1px solid var(--line)}.lkseg button.on{background:var(--accent);color:#fff;font-weight:600}
+.lkpane[hidden]{display:none}.lkpane label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}.lkpane input{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--field);color:var(--text);font-size:14px;font-weight:400;width:100%;box-sizing:border-box}.lkpane input:focus{outline:2px solid var(--accent);outline-offset:-1px}.lkpane>small,.lkhow{color:var(--mute);font-size:12px;line-height:1.4}.lkpane>small{display:block;margin-top:6px}
+.lklist{display:flex;flex-direction:column;gap:2px;margin-top:8px;max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:3px;background:var(--panel)}.lklist button{display:flex;align-items:center;gap:8px;text-align:left;border:0;background:none;color:var(--text);padding:6px 8px;border-radius:6px;font-size:13px;cursor:pointer}.lklist button:hover{background:var(--hover)}.lklist button.on{background:var(--soft);color:var(--accent);font-weight:600}.lklist button i{font-style:normal;width:18px;text-align:center}.lklist button span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lklist button small{color:var(--mute);font-weight:400}.lklist>small{padding:8px}
+.lkpick{background:var(--soft);border-radius:8px;padding:7px 10px;font-size:13px}.lkbad{color:var(--red)}
 .shform{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.shform input,.shform select,.shdlg textarea{border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--field);color:var(--text);font-size:13px}
 .shrule{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}
 .shsw{display:inline-block;min-width:34px;text-align:center;border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin-right:8px}
@@ -1208,11 +1222,23 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 const MOBILE = /[?&]mobile=1\b/.test(location.search) || (!(typeof window.showOpenFilePicker === 'function' && typeof window.showSaveFilePicker === 'function') && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform))));
 if(MOBILE) document.body.classList.add('mobile');
 const SHEETS_APART = !MOBILE;                              // spreadsheets have their own section (the phone copy has no such section, so there they stay in Notes)
-const APP_VERSION = '1.76.0';
+const APP_VERSION = '1.77.0';
 const SZ_LIST = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 72];          // text sizes in points (the Size menu); a size is saved as the class sz-<n>
 const SZ_CSS = SZ_LIST.map(n => `.sz-${n}{font-size:${n}pt${n >= 18 ? ';line-height:1.3' : ''}}`).join('');
 try { const st = document.createElement('style'); st.id = 'szcss'; st.textContent = SZ_CSS; document.head.appendChild(st); } catch {}
 const CHANGELOG = /*CL*/[
+ {
+  "v": "1.77.0",
+  "title": "Answers filter on people, simple bar in focus mode, hidden notes from the right-click menu",
+  "items": [
+   "On a person's or Claude project's page there is a new Answers filter: All items, Responded to (they sent a done, a note or a hand-back on it, waiting or already decided), or Not responded to",
+   "Focus mode now has a simple formatting bar at the top: bold, italic, underline, highlight, text style, size, checkbox, bullets, numbers and a link. The full tools come back when you leave focus mode",
+   "Hidden notes: the Show hidden link at the top of Notes and Spreadsheets is gone. Right-click in the list (a note, a notebook, a folder or the empty space) and choose Show hidden to see them, or Hide the hidden ones again",
+   "Spreadsheet cell links: press Ctrl+K on a cell to add or change its link. The link window is redesigned: choose Web address or Note or spreadsheet, see the latest pages straight away, pick one from the list, and press Enter to save",
+   "Settings > Tracker types is redesigned: each type is a card showing how it looks, how many are open, a Shown switch, its name and icon, and a delete button. Quick picks (Idea, Question, Dependency and more) add a type in one click",
+   "The reason you type when you press Not yet is now kept up to 1,000 characters (it was cut off at 200)"
+  ]
+ },
  {
   "v": "1.76.0",
   "title": "Font sizes, math in notes, snooze a whole group, cell links, Tracker",
@@ -2639,7 +2665,7 @@ function setRepeat(o, key){
 /* tick/untick. A recurring action doesn't stay done: it rolls to its next date (with Undo). Returns true if it rolled. */
 const proposalOf = o => o && o.proposed && o.proposed.by && (o.assignee || '').toLowerCase() === o.proposed.by.toLowerCase() && !(o.proposed.kind === 'done' && o.done) ? o.proposed : null;
 function logProposal(entry){ db.proposals = db.proposals.filter(x => x.id !== entry.id); db.proposals.unshift(entry); if(db.proposals.length > 300) db.proposals.length = 300; }
-function settleProposal(id, status, why){ const e = db.proposals.find(x => x.id === id); if(e){ e.status = status; e.decidedAt = now(); e.decidedBy = db.me || 'You'; if(why !== undefined) e.why = clipS(why, 200); } }
+function settleProposal(id, status, why){ const e = db.proposals.find(x => x.id === id); if(e){ e.status = status; e.decidedAt = now(); e.decidedBy = db.me || 'You'; if(why !== undefined) e.why = clipS(why, 1000); } }
 function completeToggle(o, item, checked, by){
   item.updated = now();
   if(checked && o.repeat){
@@ -2754,7 +2780,7 @@ function cleanProposed(p){
   return {id:String(p.id), kind:p.kind, by:clipS(p.by, 40).trim(), at:okIso(p.at) || now(), note:clipS(p.note, 500)};
 }
 function cleanFeeds(a){ const seen = new Set(); return (Array.isArray(a) ? a : []).filter(f => f && typeof f.person === 'string' && f.person.trim() && !seen.has(f.person.trim().toLowerCase()) && seen.add(f.person.trim().toLowerCase())).map(f => ({person:clipS(f.person, 40).trim(), on:!!f.on, titles:!!f.titles, folder:clipS(f.folder, 80), file:clipS(f.file, 80), claude:!!f.claude, was:cleanPeople(f.was).slice(0, 5)})).slice(0, 50); }
-function cleanProposalLog(a){ const seen = new Set(); return (Array.isArray(a) ? a : []).filter(x => x && /^[\w\-.:]{1,80}$/.test(String(x.id || '')) && !seen.has(x.id) && seen.add(x.id)).map(x => ({id:String(x.id), item:clipS(x.item, 80), text:clipS(x.text, 160), by:clipS(x.by, 40), kind:x.kind === 'note' ? 'note' : x.kind === 'new' ? 'new' : x.kind === 'back' ? 'back' : 'done', due:okDate(x.due), note:clipS(x.note, 500), at:okIso(x.at) || now(), status:['pending', 'confirmed', 'declined', 'dismissed', 'ignored'].includes(x.status) ? x.status : 'pending', decidedAt:okIso(x.decidedAt), decidedBy:clipS(x.decidedBy, 40), why:clipS(x.why, 200)})).slice(0, 300); }
+function cleanProposalLog(a){ const seen = new Set(); return (Array.isArray(a) ? a : []).filter(x => x && /^[\w\-.:]{1,80}$/.test(String(x.id || '')) && !seen.has(x.id) && seen.add(x.id)).map(x => ({id:String(x.id), item:clipS(x.item, 80), text:clipS(x.text, 160), by:clipS(x.by, 40), kind:x.kind === 'note' ? 'note' : x.kind === 'new' ? 'new' : x.kind === 'back' ? 'back' : 'done', due:okDate(x.due), note:clipS(x.note, 500), at:okIso(x.at) || now(), status:['pending', 'confirmed', 'declined', 'dismissed', 'ignored'].includes(x.status) ? x.status : 'pending', decidedAt:okIso(x.decidedAt), decidedBy:clipS(x.decidedBy, 40), why:clipS(x.why, 1000)})).slice(0, 300); }
 /* Every action item (checklist entry) must have an id that no other note uses: lists such as Actions and Today find an entry by that id alone. */
 function renewChecklistIds(it){                           // give a copied note its own action items; its tagged lines are re-pointed at the new ids
   const map = {}; it.checklist.forEach(c => { const o = c.id; c.id = uid(); map[o] = c.id; });
@@ -2934,7 +2960,7 @@ const curNb = () => nbById(nbView) ? nbView : (nbById(lastNb) ? lastNb : db.note
 /* ================= UI state ================= */
 let selCk = '';                    // when you open an action item from the list, which one (so it can be highlighted in its note)
 let selId = null, filter = 'today', search = '', sortMode = 'updated', hideDone = false;
-let actGroup = 'due', actCat = '', actCreated = '', actDone = false, actTimer = null, autoDates = true, railOff = false, listOff = false;
+let actGroup = 'due', actCat = '', actCreated = '', actResp = '', actDone = false, actTimer = null, autoDates = true, railOff = false, listOff = false;
 const sheetFold = new Set();
 const pgFold = new Set(); let pgIdle = false;          // sidebar People: which groups are folded, and whether people with nothing open are hidden (kept per computer)
 try { (JSON.parse(localStorage.getItem('notebook-pgfold') || '[]') || []).forEach(k => pgFold.add(k)); pgIdle = localStorage.getItem('notebook-pgidle') === '1'; } catch {}
@@ -3307,9 +3333,7 @@ function renderFilterBar(){
   const bar = $('#nbbar'); bar.style.display = filter === 'note' || filter === 'sheet' ? '' : 'none';
   if(filter === 'sheet') bar.innerHTML = `<a data-act="newsf" title="Make a folder to group spreadsheets">＋ Folder</a>`;
   if(filter === 'sheet') bar.style.display = sfShown() && !search.trim() ? 'none' : '';
-  if(filter === 'sheet'){ const nh = db.items.filter(i => i.hidden).length; if(nh || showHidden) bar.insertAdjacentHTML('beforeend', `<a data-act="showhidden" title="Hidden notes are left out of every list until you ask to see them">${showHidden ? '🙈 Hide the hidden again' : '👁 Show hidden (' + nh + ')'}</a>`); }
   if(filter === 'note') bar.innerHTML = `<a data-act="newnbtab">＋ Notebook</a><a data-act="editnb" title="Rename, recolour or delete notebooks">⚙ Manage (${db.notebooks.length})</a><a data-act="nbimport" title="Add notes or notebooks from a file, or from text copied on another device">⤒ Import</a>`;
-  if(filter === 'note'){ const nh = db.items.filter(i => i.hidden).length; if(nh || showHidden) bar.insertAdjacentHTML('beforeend', `<a data-act="showhidden" title="Hidden notes are left out of every list until you ask to see them">${showHidden ? '🙈 Hide the hidden again' : '👁 Show hidden (' + nh + ')'}</a>`); }
   const opts = document.querySelector('.list .opts'); if(opts) opts.classList.toggle('nblist', filter === 'note' && !nbView && !search.trim());
   $('#datewrap').style.display = filter === 'note' ? '' : 'none'; $('#dfield').value = dateField; $('#dpreset').value = datePreset; $('#dcustom').style.display = datePreset === 'custom' ? '' : 'none'; $('#dfrom').value = dateFrom; $('#dto').value = dateTo;
   $('#datedwrap').style.display = sortMode === 'date' ? '' : 'none';
@@ -3411,15 +3435,28 @@ function renderSettings(){
     + guestRowsHtml()
     + `<h5 class="tmh">Options</h5><div class="tmcard"><label class="tmrow">Label my files as <input type="text" id="srclabel" value="${esc(db.label || '')}" placeholder="${esc(db.me || 'e.g. Reid')}" maxlength="40" autocomplete="off" style="width:150px"></label><small>${sl ? `Feeds are written as <b>assigned.${esc(sl)}.json</b>${db.label ? '' : ' (from your “I am” name)'}` : 'No label, so the files are named assigned.json'}. The label shows people where actions came from, and lets two notebooks share one folder without overwriting each other.</small><label class="tmrow"><input type="checkbox" id="teamstrict" ${db.strict ? 'checked' : ''}> Only assign to people on the team (ask me before adding a new name)</label></div>`;
 }
+const RAID_IDEAS = [['Idea', 'Something to try later'], ['Question', 'Needs an answer from someone'], ['Dependency', 'Waiting on another team or thing'], ['Assumption', 'Something you are taking for granted'], ['Change', 'A change request'], ['Lesson', 'Something learned']];
 function renderRaidSettings(){
   const all = allRaid(), cfg = raidCfgNow(), live = raidLive(cfg), dead = RAID_BUILTIN.filter(k => cfg[k] && cfg[k].del);
-  const rows = live.map(k => { const on = raidOn(k), n = all.filter(x => x.raid === k).length, c = raidC(k), base = RAID_BASE_RAW[k];
-    return `<div class="feedrow raidrow"><label><input type="checkbox" data-raidon="${k}" ${on ? 'checked' : ''}> <b>${esc(raidOne(k))}</b></label> <label class="feedt">Icon <input type="text" data-raidicon="${k}" value="${esc(c.icon || '')}" placeholder="${esc(base ? base.icon : '◆')}" maxlength="4" autocomplete="off" style="width:48px;text-align:center"></label> <label class="feedt">Called <input type="text" data-raidname="${k}" value="${esc(c.name || '')}" placeholder="${esc(RAID_DEFAULT[k])}" maxlength="20" autocomplete="off" style="width:130px"></label> <button class="x" data-act="raiddel" data-k="${k}" title="${live.length < 2 ? 'At least one type has to stay' : 'Delete this type'}" ${live.length < 2 ? 'disabled' : ''}>×</button>${on ? '' : `<small>${n ? `${n} existing stay in your notes, hidden from the pages` : 'switched off'}</small>`}</div>`; }).join('');
-  $('#setraid').innerHTML = `<div class="feedrow"><label class="feedt" style="margin:0">Section name <input type="text" id="raidtitle" value="${esc(cfg.title || '')}" placeholder="Tracker" maxlength="30" autocomplete="off" style="width:170px"></label> <small>shown in the sidebar and on the pages</small></div>`
-    + rows
-    + `<div class="feedrow teamadd"><input type="text" id="raidnew" placeholder="Add your own type, e.g. Idea…" maxlength="20" autocomplete="off"><button data-act="raidadd">Add type</button></div>`
+  const colorOf = k => { const c = raidC(k); return c.custom && c.color ? c.color : ({risk:'#b8860b', issue:'#c0392b', decision:'#2f7d5b'})[k] || '#6b5b95'; };
+  const cards = live.map(k => {
+    const on = raidOn(k), mine = all.filter(x => x.raid === k), open = mine.filter(x => !x.done).length, c = raidC(k), base = RAID_BASE_RAW[k], icon = c.icon || (base ? base.icon : '◆');
+    const blurb = base ? base.blurb : 'A type you added.';
+    return `<div class="trkcard ${on ? '' : 'off'}">
+      <div class="trkhead"><span class="trkbadge" style="background:${esc(colorOf(k))}">${esc(icon)} ${esc(raidOne(k))}</span><span class="trkcount">${open} open${mine.length - open ? ` · ${mine.length - open} done` : ''}</span>
+        <label class="trkon" title="${on ? 'Shown in the sidebar, menus and the editor tag list' : 'Hidden. What you already have stays in your notes'}"><input type="checkbox" data-raidon="${k}" ${on ? 'checked' : ''}> ${on ? 'Shown' : 'Hidden'}</label>
+        <button class="x" data-act="raiddel" data-k="${k}" title="${live.length < 2 ? 'At least one type has to stay' : 'Delete this type'}" ${live.length < 2 ? 'disabled' : ''}>🗑</button></div>
+      <div class="trkblurb">${esc(blurb)} Tag a line with <b>${esc(raidOne(k).toUpperCase())}:</b></div>
+      <div class="trkfields"><label>Name <input type="text" data-raidname="${k}" value="${esc(c.name || '')}" placeholder="${esc(RAID_DEFAULT[k])}" maxlength="20" autocomplete="off"></label><label>Icon <input type="text" data-raidicon="${k}" value="${esc(c.icon || '')}" placeholder="${esc(base ? base.icon : '◆')}" maxlength="4" autocomplete="off" class="trkicon"></label></div>
+      ${on ? '' : `<small class="trkoff">${mine.length ? `${mine.length} existing stay in your notes, left out of the pages.` : 'Switched off.'}</small>`}
+    </div>`; }).join('');
+  const taken = w => raidWordTaken(w, '');
+  const ideas = RAID_IDEAS.filter(([w]) => !taken(w)).map(([w, t]) => `<button type="button" data-act="raidsuggest" data-w="${w}" title="${esc(t)}">＋ ${w}</button>`).join('');
+  $('#setraid').innerHTML = `<div class="trkname"><label>Section name <input type="text" id="raidtitle" value="${esc(cfg.title || '')}" placeholder="Tracker" maxlength="30" autocomplete="off"></label><small>Shown in the sidebar and on the pages.</small></div>`
+    + `<div class="trkgrid">${cards}</div>`
+    + `<div class="trkadd"><b>Add your own type</b><div class="feedrow teamadd"><input type="text" id="raidnew" placeholder="One word, e.g. Idea" maxlength="20" autocomplete="off"><button data-act="raidadd">Add type</button></div>${ideas ? `<div class="trkideas"><small>Quick picks:</small> ${ideas}</div>` : ''}</div>`
     + (dead.length ? `<div class="feedrow"><small>Removed starting types:</small> ${dead.map(k => `<button data-act="raidrestore" data-k="${k}">Restore ${esc(RAID_DEFAULT[k])}</button>`).join(' ')}</div>` : '')
-    + `<div class="setline" style="font-size:12px;color:var(--mute);display:block">One word, letters, numbers, - or _. Lines you already wrote keep the word they were written with. To tag a line, type the name in capitals (for example <b>${esc(tagListText())}</b>) or use ＋ Tag… in the editor. Deleting a type turns its items into plain actions (Undo is offered); at least one type stays.</div>`;
+    + `<div class="setline" style="font-size:12px;color:var(--mute);display:block">A name is one word (letters, numbers, - or _). Lines you already wrote keep the word they were written with. Use ＋ Tag… in the editor, or type the name in capitals at the start of a line. Deleting a type turns its items into plain actions (Undo is offered); at least one type stays. Saved in this notebook’s file, so your work and home notebooks can differ.</div>`;
 }
 const raidWordTaken = (w, except) => w.toUpperCase() === 'ACTION' || raidLive(raidCfgNow()).some(o => o !== except && [RAID_DEFAULT[o], raidC(o).name].some(x => x && x.toLowerCase() === w.toLowerCase()));
 function syncRaidCss(){                                            // colours for the types you add (the starting three have theirs in the stylesheet)
@@ -3901,11 +3938,14 @@ function renderRaid(kind){
   $('#detail').querySelectorAll('.anote').forEach(grow);
 }
 /* ---- a person's page: everything assigned to them, actions and RAID together ---- */
+/* has the assignee answered this item (a done, note or hand-back, pending or already decided)? */
+const hasResponse = x => { const o = x.kind === 'task' ? x.item : x.ck; return !!(o && (o.proposed || trailOf(o.id).length)); };
+const respPass = x => !actResp || (actResp === 'yes') === hasResponse(x);
 function renderPerson(){
   const name = actPerson;
   if(!name){ $('#detail').innerHTML = `<div class="type">People</div><h1 class="ptitle">Who?</h1><p class="psub">Pick someone under People in the sidebar.</p>`; return; }
   const mine = allEntries().filter(x => x.text.trim() && (x.assignee || '').toLowerCase() === name.toLowerCase());
-  const open = mine.filter(x => !x.done).length, list = (actDone ? mine : mine.filter(x => !x.done)).filter(matchQ).filter(matchD);
+  const open = mine.filter(x => !x.done).length, list = (actDone ? mine : mine.filter(x => !x.done)).filter(matchQ).filter(matchD).filter(respPass);
   const dk = x => (x.due || '9999') + sortTime(x.time, x.text);
   const sec = (key, label) => { const rows = list.filter(x => (x.raid || '') === key).sort((a, b) => dk(a) < dk(b) ? -1 : dk(a) > dk(b) ? 1 : a.text.localeCompare(b.text)); return rows.length ? `<h4 class="gh ${rows.some(x => !x.done && x.due && x.due < todayStr()) ? 'late' : ''}">${label} <small>${rows.length}</small></h4>${rows.map(actRow).join('')}` : ''; };
   const counts = [['', 'action', 'actions'], ...RAID_KINDS.map(k => [k, raidOne(k).toLowerCase(), raidMany(k).toLowerCase()])].map(([k, w, ws]) => { const n = mine.filter(x => !x.done && (x.raid || '') === k).length; return n ? `<span>${n} ${n === 1 ? w : ws}</span>` : ''; }).join('');
@@ -3916,7 +3956,7 @@ function renderPerson(){
     <div class="addrow"><textarea class="qawrap" rows="1" id="pqa" placeholder="Add for ${esc(name)}: “call the vendor Friday 3pm”${raidKinds().length ? `, “${esc(raidOne(raidKinds()[0]).toLowerCase())}: vendor may slip”` : ''}" autocomplete="off" spellcheck="true"></textarea><button data-act="padd">Add</button></div>
     <div class="qapv" id="pqapv"></div>
     ${pageSearchBox('Filter this person’s items…', true)}
-    <div class="afilters" style="margin-bottom:6px"><label><input type="checkbox" id="adone" ${actDone ? 'checked' : ''}> Show completed</label></div>
+    <div class="afilters" style="margin-bottom:6px"><label><input type="checkbox" id="adone" ${actDone ? 'checked' : ''}> Show completed</label><label>Answers <select id="aresp" title="Whether ${esc(name)} has sent an answer (done, note, hand back) on the item"><option value="" ${actResp === '' ? 'selected' : ''}>All items</option><option value="yes" ${actResp === 'yes' ? 'selected' : ''}>Responded to</option><option value="no" ${actResp === 'no' ? 'selected' : ''}>Not responded to</option></select></label></div>
     ${sec('', 'Actions')}${RAID_KINDS.map(k => sec(k, esc(raidMany(k)))).join('')}
     ${list.length ? '' : `<div class="empty">Nothing ${actDone ? '' : 'open '}assigned to ${esc(name)}.</div>`}`;
   $('#detail').querySelectorAll('.anote').forEach(grow);
@@ -5740,6 +5780,12 @@ function openMenu(x, y, items, row){
   });
   el.querySelector('button').focus();
 }
+/* Hidden notes are only ever shown from a right-click in the list (no link at the top, so a hidden note leaves no trace there). */
+function hiddenMenuItems(){
+  if(filter !== 'note' && filter !== 'sheet') return [];
+  const nh = db.items.filter(i => i.hidden).length; if(!nh && !showHidden) return [];
+  return [{sep:1}, {l: showHidden ? 'Hide the hidden ones again' : 'Show hidden (' + nh + ')', ic: showHidden ? '🙈' : '👁', fn: () => { showHidden = !showHidden; fixSelection(); renderAll(); }}];
+}
 $('#items').addEventListener('contextmenu', e => {
   const gh = e.target.closest('[data-nbmenu]'), nb = gh && nbById(gh.dataset.nbmenu);          // right-click a notebook
   if(nb){
@@ -5751,7 +5797,7 @@ $('#items').addEventListener('contextmenu', e => {
       {l:'Export notebook…', ic:'⤓', fn: () => openNbExport([nb.id])},
       {l: nb.shared && nb.shared.on ? 'Sharing options…' : 'Share notebook to a folder…', ic:'⇪', fn: () => nbShareAction(nb, e.clientX, e.clientY)},
       {hd:'Colour'}, ...NB_COLORS.map((c, k) => ({l:['Blue', 'Green', 'Amber', 'Purple', 'Orange', 'Teal'][k], ic: nb.color === c ? '✓' : '', dot:c, fn: () => { nb.color = c; touch(); renderList(); }})),
-      {sep:1}, {l:'Delete notebook…', ic:'🗑', cls:'danger', fn: () => removeNotebook(nb.id)}], gh);
+      {sep:1}, {l:'Delete notebook…', ic:'🗑', cls:'danger', fn: () => removeNotebook(nb.id)}, ...hiddenMenuItems()], gh);
     return;
   }
   const sfh = e.target.closest('[data-sfmenu]'), sfo = sfh && sfById(sfh.dataset.sfmenu);          // right-click a spreadsheet folder
@@ -5761,12 +5807,13 @@ $('#items').addEventListener('contextmenu', e => {
       {l:'New spreadsheet here', ic:'＋', fn: () => { sfView = sfo.id; filter = 'sheet'; newItem('sheet'); }},
       {l:'Rename…', ic:'✎', fn: () => sfRename(sfo.id)},
       {l:'Move up', ic:'▲', fn: () => sfMoveBy(sfo.id, -1)}, {l:'Move down', ic:'▼', fn: () => sfMoveBy(sfo.id, 1)},
-      {sep:1}, {l:'Delete folder…', ic:'🗑', cls:'danger', fn: () => sfDelete(sfo.id)}], sfh);
+      {sep:1}, {l:'Delete folder…', ic:'🗑', cls:'danger', fn: () => sfDelete(sfo.id)}, ...hiddenMenuItems()], sfh);
     return;
   }
-  const row = e.target.closest('.it'); if(!row) return;
+  const row = e.target.closest('.it');
+  if(!row){ const hm = hiddenMenuItems().filter(x => !x.sep); if(hm.length){ e.preventDefault(); openMenu(e.clientX, e.clientY, hm, null); } return; }
   const m = menuFor(row); if(!m) return;
-  e.preventDefault(); openMenu(e.clientX, e.clientY, m, row);
+  e.preventDefault(); openMenu(e.clientX, e.clientY, [...m, ...hiddenMenuItems()], row);
 });
 $('#detail').addEventListener('contextmenu', e => {               // the same menus on the Actions page, Today, and the Timeline (note boxes and fields keep the normal browser menu)
   const t = e.target; if(t.closest('.rt, input, select, button')) return;
@@ -8446,6 +8493,7 @@ function shGridKey(e, i){
   else if(k === 'Enter' || k === 'F2') shStartEdit(i, sel.ar, sel.ac);
   else if(k === 'Delete' || k === 'Backspace') shClearSel(i);
   else if(mod && lk === 'a') shSetSel(i, 0, 0, s.r - 1, s.c - 1);
+  else if(mod && lk === 'k') shLinkDialog(i);
   else if(mod && lk === 'b') shToggle(i, 'b');
   else if(mod && lk === 'i') shToggle(i, 'i');
   else if(mod && lk === 'u') shToggle(i, 'u');
@@ -8681,26 +8729,40 @@ function shOpenLink(i, k){
   else if(byId(l.v)) openItemById(l.v); else toast('That page is no longer there.');
 }
 function shLinkDialog(i){
-  const id = i.id, sel = shSelOf(i), k = shKey(sel.ar, sel.ac), cur = (i.sheet.lk || {})[k]; let pick = cur && cur.t === 'note' ? cur.v : '';
-  const d = shDialog('Link on ' + k, `<p style="margin:0 0 8px;color:var(--mute);font-size:13px">Make this cell open a web address, or another note or spreadsheet. Click the little arrow at the right of the cell (or Alt+click it) to open it.</p>
-    <label>Web address <input type="text" id="lkurl" style="width:100%" placeholder="https://example.com" value="${esc(cur && cur.t === 'url' ? cur.v : '')}" autocomplete="off"></label>
-    <p style="margin:12px 0 4px">…or a note or spreadsheet:</p><input type="text" id="lkq" style="width:100%" placeholder="Search by title" autocomplete="off"><div id="lklist" style="display:flex;flex-direction:column;gap:3px;margin-top:6px;max-height:170px;overflow:auto"></div><p id="lkpick" style="margin:6px 0 0;font-size:13px"></p>`, {ok: 'Save'});
-  const title = x => x.title || 'Untitled', list = d.querySelector('#lklist'), pk = d.querySelector('#lkpick');
-  const showPick = () => { const x = pick && byId(pick); pk.innerHTML = x ? 'Opens: <b>' + esc(title(x)) + '</b>' : pick ? 'That page is no longer there.' : ''; };
-  const draw = () => { const q = d.querySelector('#lkq').value.trim().toLowerCase(); list.innerHTML = q ? db.items.filter(x => x.type === 'note' && !x.hidden && title(x).toLowerCase().includes(q)).slice(0, 8).map(x => `<button type="button" data-pk="${esc(x.id)}" style="text-align:left">${x.sheet ? '▦' : '✎'} ${esc(title(x))}</button>`).join('') || '<small>No match.</small>' : ''; };
-  showPick(); d.querySelector('#lkq').addEventListener('input', draw);
-  d.addEventListener('click', e => { const b = e.target.closest('[data-pk]'); if(b){ pick = b.dataset.pk; d.querySelector('#lkurl').value = ''; showPick(); } });
-  d.querySelector('#lkurl').addEventListener('input', () => { if(d.querySelector('#lkurl').value.trim()){ pick = ''; showPick(); } });
+  const id = i.id, sel = shSelOf(i), k = shKey(sel.ar, sel.ac), cur = (i.sheet.lk || {})[k];
+  let mode = cur && cur.t === 'note' ? 'note' : 'url', pick = cur && cur.t === 'note' ? cur.v : '';
+  const title = x => x.title || 'Untitled';
+  const d = shDialog('Link for cell ' + k, `<div class="lkd">
+    <div class="lkseg" role="tablist"><button type="button" data-lm="url">🌐 Web address</button><button type="button" data-lm="note">📄 Note or spreadsheet</button></div>
+    <div class="lkpane" data-lp="url"><label>Address<input type="text" id="lkurl" placeholder="https://example.com" value="${esc(cur && cur.t === 'url' ? cur.v : '')}" autocomplete="off" spellcheck="false"></label><small>Also works with mailto: addresses. If you leave out https://, it is added for you.</small></div>
+    <div class="lkpane" data-lp="note"><label>Find a page<input type="text" id="lkq" placeholder="Start typing a title (or leave empty for the latest)" autocomplete="off"></label><div id="lklist" class="lklist"></div></div>
+    <div class="lkpick" id="lkpick"></div>
+    <small class="lkhow">Afterwards, click the small arrow at the right of the cell, or hold Alt and click the cell, to open it. Ctrl+K on a cell brings this window back.</small></div>`, {ok: 'Save link'});
+  const list = d.querySelector('#lklist'), pk = d.querySelector('#lkpick');
+  const setMode = m => { mode = m; d.querySelectorAll('[data-lm]').forEach(b => b.classList.toggle('on', b.dataset.lm === m)); d.querySelectorAll('[data-lp]').forEach(p => { p.hidden = p.dataset.lp !== m; }); showPick(); (d.querySelector(m === 'url' ? '#lkurl' : '#lkq')).focus(); };
+  const showPick = () => { const x = pick && byId(pick); pk.innerHTML = mode === 'note' ? (x ? 'This cell will open: <b>' + esc((x.sheet ? '▦ ' : '✎ ') + title(x)) + '</b>' : pick ? '<span class="lkbad">That page is no longer there.</span>' : '') : ''; pk.hidden = !pk.innerHTML; };
+  const draw = () => {
+    const q = d.querySelector('#lkq').value.trim().toLowerCase();
+    const rows = db.items.filter(x => x.type === 'note' && !x.hidden && !x.enc && x.id !== id && (!q || title(x).toLowerCase().includes(q))).sort((a, b) => (b.updated || '').localeCompare(a.updated || '')).slice(0, 10);
+    list.innerHTML = rows.map(x => `<button type="button" data-pk="${esc(x.id)}" class="${x.id === pick ? 'on' : ''}"><i>${x.sheet ? '▦' : '✎'}</i><span>${esc(title(x))}</span><small>${esc(fmtDay(dstr(new Date(x.updated || x.created || Date.now()))))}</small></button>`).join('') || '<small>No page matches.</small>';
+  };
+  d.querySelectorAll('[data-lm]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); setMode(b.dataset.lm); }));
+  d.querySelector('#lkq').addEventListener('input', draw);
+  list.addEventListener('click', e => { const b = e.target.closest('[data-pk]'); if(!b) return; e.stopPropagation(); pick = b.dataset.pk; draw(); showPick(); });
   const ok = d.querySelector('[data-d=ok]'), prev = ok.cloneNode(true);
-  ok.replaceWith(prev); prev.addEventListener('click', e => { e.stopImmediatePropagation();
-    let url = d.querySelector('#lkurl').value.trim(), l = null;
-    if(pick && byId(pick)) l = {t:'note', v:pick};
-    else if(url){ if(!/^(?:https?:|mailto:)/i.test(url)) url = 'https://' + url; if(url.length > 500) return shMsg(d, 'That address is too long.'); l = {t:'url', v:url}; }
-    const j = shCur(id); if(j) shDo(j, s => { s.lk = s.lk || {}; if(l) s.lk[k] = l; else delete s.lk[k]; }, {redraw:true}); d.close(); });
+  const save = () => {
+    let l = null;
+    if(mode === 'note'){ if(!pick || !byId(pick)) return shMsg(d, 'Choose a page from the list first.'); l = {t:'note', v:pick}; }
+    else { let url = d.querySelector('#lkurl').value.trim(); if(!url) return shMsg(d, 'Type a web address, or switch to Note or spreadsheet.'); if(!/^(?:https?:|mailto:)/i.test(url)) url = 'https://' + url; if(url.length > 500) return shMsg(d, 'That address is too long.'); l = {t:'url', v:url}; }
+    const j = shCur(id); if(j) shDo(j, s => { s.lk = s.lk || {}; s.lk[k] = l; }, {redraw:true}); d.close();
+  };
+  ok.replaceWith(prev); prev.addEventListener('click', e => { e.stopImmediatePropagation(); save(); });
+  d.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); save(); } });
   if(cur){
-    const op = document.createElement('button'); op.textContent = 'Open it'; op.addEventListener('click', e => { e.stopPropagation(); const j = shCur(id); if(j) shOpenLink(j, k); }); d.querySelector('.dfoot span').appendChild(op);
-    const rm = document.createElement('button'); rm.textContent = 'Remove link'; rm.addEventListener('click', e => { e.stopPropagation(); const j = shCur(id); if(j) shDo(j, s => { if(s.lk) delete s.lk[k]; }, {redraw:true}); d.close(); }); d.querySelector('.dfoot span').appendChild(rm);
+    const op = document.createElement('button'); op.textContent = 'Open it'; op.addEventListener('click', e => { e.stopPropagation(); const j = shCur(id); if(j) shOpenLink(j, k); }); d.querySelector('.dfoot span').prepend(op, ' ');
+    const rm = document.createElement('button'); rm.textContent = 'Remove link'; rm.className = 'danger'; rm.addEventListener('click', e => { e.stopPropagation(); const j = shCur(id); if(j) shDo(j, s => { if(s.lk) delete s.lk[k]; }, {redraw:true}); d.close(); }); d.querySelector('.dfoot span').prepend(rm, ' ');
   }
+  draw(); setMode(mode);
 }
 function shCommentDialog(i){
   const id = i.id, sel = shSelOf(i), k = shKey(sel.ar, sel.ac), cur = i.sheet.cm[k] || '';
@@ -10113,6 +10175,7 @@ $('#detail').addEventListener('change', e => {            // Actions tab control
   else if(t.id === 'acatf'){ actCat = t.value; saveUi(); renderDetail(); }
   else if(t.id === 'acreated'){ actCreated = t.value; saveUi(); renderDetail(); }
   else if(t.id === 'adone'){ actDone = t.checked; saveUi(); renderDetail(); }
+  else if(t.id === 'aresp'){ actResp = t.value; saveUi(); renderDetail(); }
   else if(t.id === 'aauto'){ autoDates = t.checked; saveUi(); }
   else if(t.dataset.ax === 'due' || t.dataset.ax === 'cat' || t.dataset.ax === 'repeat') renderDetail();
   else if(t.dataset.ax === 'text'){                       // finished typing an action: look for a date in it
@@ -10200,7 +10263,7 @@ document.addEventListener('click', e => {
     else if(act === 'snaps') openSnaps(); else if(act === 'snapclose') $('#snapdlg').close();
     else if(act === 'snappick'){ snapSel = +a.dataset.i; renderSnaps(); }
     else if(act === 'snaprestore') restoreSnapItem(+a.dataset.i, a.dataset.id); else if(act === 'snapdl') downloadSnap(+a.dataset.i);
-    else if(act === 'clearafilters'){ actCat = ''; actPerson = ''; actNb = ''; actCreated = ''; actDone = false; pageQ = ''; pageDate = ''; pageDF = ''; pageDT = ''; saveUi(); renderDetail(); }
+    else if(act === 'clearafilters'){ actCat = ''; actPerson = ''; actNb = ''; actCreated = ''; actResp = ''; actDone = false; pageQ = ''; pageDate = ''; pageDF = ''; pageDT = ''; saveUi(); renderDetail(); }
     else if(act === 'addnotetoggle'){ const nf = $('#anotefld'); if(nf){ nf.hidden = !nf.hidden; a.classList.toggle('on', !nf.hidden); if(!nf.hidden) nf.focus(); } }
     else if(act === 'qanodate' || act === 'qadateon'){ qaNoDate = act === 'qanodate'; const pv = a.closest('.qapv'), bx = pv && document.getElementById(QA_BOXES[pv.id] || ''); qaPvRefresh(bx); if(bx) bx.focus(); }
     else if(act === 'autoon'){ autoDates = true; saveUi(); const an = $('#anew'); renderDetail(); const n2 = $('#anew'); if(n2 && an){ n2.value = an.value; n2.dispatchEvent(new Event('input', {bubbles:true})); n2.focus(); } }
@@ -10234,6 +10297,7 @@ document.addEventListener('click', e => {
     else if(act === 'nameclose'){ nameChosen(undefined); }
     else if(act === 'cpadd') addClaudeProject();
     else if(act === 'raidadd') addRaidType();
+    else if(act === 'raidsuggest'){ const inp = $('#raidnew'); if(inp){ inp.value = a.dataset.w || ''; addRaidType(); } }
     else if(act === 'raiddel') deleteRaidType(a.dataset.k);
     else if(act === 'raidrestore'){ const k = a.dataset.k, nm = RAID_DEFAULT[k]; if(raidWordTaken(nm, k)){ toast(`“${nm}” is used by another type now. Rename that one first.`); } else { db.raidCfg[k].del = false; db.raidCfg[k].on = true; touch(); renderAll(); renderRaidSettings(); toast(`Brought back ${nm}.`); } }
     else if(act === 'feedrename') renameFromSettings(a.dataset.p);
@@ -10793,7 +10857,7 @@ if(MOBILE){          // these run on window (capture), so they get every event b
 }
 (MOBILE ? mobInit : init)();
 </script>
-<script>window.NB_BUILD = '20261203154344';</script>
+<script>window.NB_BUILD = '20261203155524';</script>
 <script>if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>

@@ -1,4 +1,16 @@
-{"version":"1.76.0","build":"20261203154344","changelog":[
+{"version":"1.77.0","build":"20261203155524","changelog":[
+ {
+  "v": "1.77.0",
+  "title": "Answers filter on people, simple bar in focus mode, hidden notes from the right-click menu",
+  "items": [
+   "On a person's or Claude project's page there is a new Answers filter: All items, Responded to (they sent a done, a note or a hand-back on it, waiting or already decided), or Not responded to",
+   "Focus mode now has a simple formatting bar at the top: bold, italic, underline, highlight, text style, size, checkbox, bullets, numbers and a link. The full tools come back when you leave focus mode",
+   "Hidden notes: the Show hidden link at the top of Notes and Spreadsheets is gone. Right-click in the list (a note, a notebook, a folder or the empty space) and choose Show hidden to see them, or Hide the hidden ones again",
+   "Spreadsheet cell links: press Ctrl+K on a cell to add or change its link. The link window is redesigned: choose Web address or Note or spreadsheet, see the latest pages straight away, pick one from the list, and press Enter to save",
+   "Settings > Tracker types is redesigned: each type is a card showing how it looks, how many are open, a Shown switch, its name and icon, and a delete button. Quick picks (Idea, Question, Dependency and more) add a type in one click",
+   "The reason you type when you press Not yet is now kept up to 1,000 characters (it was cut off at 200)"
+  ]
+ },
  {
   "v": "1.76.0",
   "title": "Font sizes, math in notes, snooze a whole group, cell links, Tracker",
