@@ -333,3 +333,13 @@ tr.tgrow>td:first-child,#tb tr.ing>td:first-child,tbody tr.tgrow:hover>td:first-
 tr.tgrow[data-lv="0"]>td{border-top:2px solid var(--line);font-size:14px}
 tr.tgrow:not([data-lv="0"])>td{background-color:color-mix(in srgb,var(--hl) 40%,transparent)}tbody tr.tgrow:not([data-lv="0"]):hover>td{background-color:var(--glow)}
 tr.tgrow:not([data-lv="0"]) .gh b{font-weight:600}
+/* v1.19 — settings: sections down the left, one shown at a time */
+#set .slay{display:grid;grid-template-columns:200px minmax(0,680px);gap:28px;align-items:start;max-width:960px}
+#set .snav{display:flex;flex-direction:column;gap:2px;position:sticky;top:12px}
+#set .snavb{text-align:left;background:none;border:0;border-left:3px solid transparent;border-radius:0 10px 10px 0;padding:9px 12px;font:inherit;font-size:14px;color:var(--mute);cursor:pointer}
+#set .snavb:hover{background:var(--hl);color:var(--ink)}#set .snavb.on{background:var(--glow);border-left-color:var(--acc);color:var(--ink);font-weight:600}#set .snavb:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+#set .dsec{display:none;margin:0}#set .dsec.cur{display:block}
+@media(max-width:700px){#set .slay{grid-template-columns:1fr;gap:12px}#set .snav{flex-direction:row;overflow-x:auto;position:static;gap:6px;padding-bottom:4px}#set .snavb{flex:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap}#set .snavb.on{border-color:var(--acc)}}
+/* v1.20 — accounts left out of the totals */
+.rrow .aoff{display:flex;align-items:center;gap:6px;flex:none;font-size:12px;color:var(--mute);white-space:nowrap;cursor:pointer}
+.aoff input.tgl{width:30px;height:18px}.aoff input.tgl::after{top:3px;left:3px;width:12px;height:12px}.aoff input.tgl:checked::after{transform:translateX(12px)}
