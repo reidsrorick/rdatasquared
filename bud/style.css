@@ -327,3 +327,9 @@ table.trend td.up{color:var(--bad)}table.trend td.dn{color:var(--ok)}table.trend
 tr.grp .gh{display:grid;grid-template-columns:24px minmax(110px,240px) 84px 120px auto;gap:10px;align-items:center;justify-content:start}
 tr.grp .gh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}tr.grp .gh .gt{margin:0;text-align:right}tr.grp .gh .btn{justify-self:start}
 @media(max-width:700px){tr.grp .gh{grid-template-columns:22px minmax(70px,1fr) auto auto auto;gap:8px}}
+/* v1.18.2 — nested groups */
+:root{--g0:var(--acc);--g1:#4f9fd8;--g2:#a37fd6}
+tr.tgrow>td:first-child,#tb tr.ing>td:first-child,tbody tr.tgrow:hover>td:first-child{background-image:var(--rails);background-position:var(--rpos);background-size:var(--rsz);background-repeat:no-repeat}
+tr.tgrow[data-lv="0"]>td{border-top:2px solid var(--line);font-size:14px}
+tr.tgrow:not([data-lv="0"])>td{background-color:color-mix(in srgb,var(--hl) 40%,transparent)}tbody tr.tgrow:not([data-lv="0"]):hover>td{background-color:var(--glow)}
+tr.tgrow:not([data-lv="0"]) .gh b{font-weight:600}
