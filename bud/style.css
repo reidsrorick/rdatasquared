@@ -323,3 +323,7 @@ body.hide-amts input[type=number]:focus{filter:none}
 #hide.auto{box-shadow:inset 0 -3px 0 var(--acc)}
 table.trend td.up{color:var(--bad)}table.trend td.dn{color:var(--ok)}table.trend td.hi{background:var(--warn)}
 @media(max-width:700px){table[data-key=txn] tr.tgrow td:last-child{display:none}table[data-key=txn] tr.tgrow{background:var(--hl)}}
+/* v1.18.1 */
+tr.grp .gh{display:grid;grid-template-columns:24px minmax(110px,240px) 84px 120px auto;gap:10px;align-items:center;justify-content:start}
+tr.grp .gh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}tr.grp .gh .gt{margin:0;text-align:right}tr.grp .gh .btn{justify-self:start}
+@media(max-width:700px){tr.grp .gh{grid-template-columns:22px minmax(70px,1fr) auto auto auto;gap:8px}}
