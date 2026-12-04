@@ -33,12 +33,12 @@ function parseDay(txt, base) { // a date as you'd say it → YYYY-MM-DD, or '' i
 const mk = (y, m, d) => { const f = new Date(y, m - 1, 1), yy = f.getFullYear(), mm = f.getMonth() + 1; return toISO(new Date(yy, mm - 1, Math.min(d, dim(yy, mm)))); }; // month may overflow (13 = next January)
 const fmt = s => { const d = new Date(s + 'T00:00:00'); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(d.getFullYear() !== new Date().getFullYear() ? { year: 'numeric' } : {}) }); };
 
-const VERSION = '1.20.0', BUILT = '2026-12-04'; // bump these whenever the app changes: the number at the bottom of every page (and in Settings) shows whether the copy you host is behind
-const CHANGES = [['1.20.0', '2026-12-04', 'An account can be marked “Not in totals” (Settings › Accounts): its transactions stay in the list but aren’t counted as spending or income'], ['1.19.0', '2026-12-04', 'Settings: a list of sections down the left (Appearance, Your data, Categories, Accounts, Templates, Sample data, About), one shown at a time'], ['1.18.2', '2026-12-04', 'Grouping by more than one column: each level has its own colour bar down the left edge, so you can see where a group and its sub-groups start and end'], ['1.18.1', '2026-12-04', 'Picking from a dropdown with the mouse now leaves the field; the Dashboard card is “Bills still due” and says what it counts; the Recurring group rows line up in columns'], ['1.18.0', '2026-12-03', 'Group the Transactions list by one or more columns (right-click a heading), an Income / Spending filter and a Clear filters button that stands out, recurring income and every-2-weeks items with income on the Dashboard, start a transaction from the Dashboard, Trends by category with choosable summary columns and red / green changes, click a hidden amount to show just it, Shift+H, a payback analysis, group all split lines'], ['1.17.0', '2026-12-02', 'On a phone or any browser that cannot save to a file, your budget is kept on the device and you can add and edit as usual; export a backup to bring it to your computer. A phone layout with a bottom menu and an add button'], ['1.16.2', '2026-12-02', 'Settings tidied: one column of labelled sections, each setting a row with its explanation, switches instead of tick boxes'], ['1.16.1', '2026-12-02', 'Owed to me: name a group on a split (say, one expense report) and see a person’s items by date or by group'], ['1.16.0', '2026-12-02', 'Recurring shows what is paid this month and moves on the next charge; deleting a recurring item is its own mode; line items follow the parent recurring item; Split all lines; Net follows Compare with income; click a person on the Dashboard; dropdown scroll bars; same-size buttons'], ['1.15.1', '2026-12-01', 'The type-a-date options now live in the Transactions date filter (quick ranges, exact or typed dates, months); other date boxes are back to normal'], ['1.15.0', '2026-12-01', 'Export to Excel moved to Settings, a better date picker (type a date like “3 days ago” or “last fri”, quick buttons, calendar), more room between receipts and tags on a transaction'], ['1.14.2', '2026-12-01', 'Dashboard Owed to me: the total sits in the amount column with a subtle requested, unpaid line under it'], ['1.14.1', '2026-12-01', 'Owed to me: the requested total sits with the other amounts on the Dashboard, and unmatched incoming payments can be ignored'], ['1.14.0', '2026-11-30', 'Future-dated transactions are counted unless you switch that off, Trends toggles between table and line graph, tidier Owed to me panels, hiding amounts when you leave is a setting (off by default)'], ['1.13.0', '2026-11-30', 'Tick-box filters, receipts folders, Trends total and graph, sort and filter on Recurring, hide amounts when you switch away (H), remove old transactions, create the other side of a transfer, requested items stand out under Owed to me, a welcome for first-time visitors'], ['1.12.0', '2026-11-29', 'Duplicates: whole rows are tinted (also in table-edit mode) and a Review window lets you keep one of each set'], ['1.11.0', '2026-11-28', 'Filters for no category and blank From, inactive items hidden on Trends, one scrollbar on Transactions, duplicates found a day or two apart, read-only viewing and a phone layout'], ['1.10.0', '2026-11-27', 'Bank CSV import: map the columns once per account, skip what you already have, guess categories'], ['1.9.0', '2026-11-27', 'Transfer matching: pair the two sides of a transfer so neither counts as spending or income'], ['1.8.0', '2026-11-27', 'Bulk edit: select several transactions to set category, accounts, recurring item, add a tag, or delete'], ['1.7.0', '2026-11-27', 'Undo and redo for edits and deletes (this session)'], ['1.6.0', '2026-11-27', 'Command palette (Ctrl+K): pages, commands, filters and transactions'], ['1.5.0', '2026-11-27', 'Tags: #words in the notes, filter by tag, tag totals on the Year page'], ['1.4.0', '2026-11-27', 'Inbox: sort uncategorized transactions one at a time from the keyboard'], ['1.3.0', '2026-11-27', 'Duplicate detector: flags look-alike transactions, with “not a duplicate”'], ['1.2.0', '2026-11-27', 'Year page: income, spent, saved, top categories and places, month by month'], ['1.1.0', '2026-11-27', 'Version number, N to add a transaction, category colors and icons, duplicate and templates']];
+const VERSION = '1.21.0', BUILT = '2026-12-04'; // bump these whenever the app changes: the number at the bottom of every page (and in Settings) shows whether the copy you host is behind
+const CHANGES = [['1.21.0', '2026-12-04', 'Experiment: try changes on a copy (Settings › Your data, or Ctrl+K); nothing is saved until you choose Keep changes, or Discard to go back to exactly how it was'], ['1.20.1', '2026-12-04', 'Accounts marked “Not in totals” are now left out of the net and group totals on the Transactions page too, with a note of how many rows that is'], ['1.20.0', '2026-12-04', 'An account can be marked “Not in totals” (Settings › Accounts): its transactions stay in the list but aren’t counted as spending or income'], ['1.19.0', '2026-12-04', 'Settings: a list of sections down the left (Appearance, Your data, Categories, Accounts, Templates, Sample data, About), one shown at a time'], ['1.18.2', '2026-12-04', 'Grouping by more than one column: each level has its own colour bar down the left edge, so you can see where a group and its sub-groups start and end'], ['1.18.1', '2026-12-04', 'Picking from a dropdown with the mouse now leaves the field; the Dashboard card is “Bills still due” and says what it counts; the Recurring group rows line up in columns'], ['1.18.0', '2026-12-03', 'Group the Transactions list by one or more columns (right-click a heading), an Income / Spending filter and a Clear filters button that stands out, recurring income and every-2-weeks items with income on the Dashboard, start a transaction from the Dashboard, Trends by category with choosable summary columns and red / green changes, click a hidden amount to show just it, Shift+H, a payback analysis, group all split lines'], ['1.17.0', '2026-12-02', 'On a phone or any browser that cannot save to a file, your budget is kept on the device and you can add and edit as usual; export a backup to bring it to your computer. A phone layout with a bottom menu and an add button'], ['1.16.2', '2026-12-02', 'Settings tidied: one column of labelled sections, each setting a row with its explanation, switches instead of tick boxes'], ['1.16.1', '2026-12-02', 'Owed to me: name a group on a split (say, one expense report) and see a person’s items by date or by group'], ['1.16.0', '2026-12-02', 'Recurring shows what is paid this month and moves on the next charge; deleting a recurring item is its own mode; line items follow the parent recurring item; Split all lines; Net follows Compare with income; click a person on the Dashboard; dropdown scroll bars; same-size buttons'], ['1.15.1', '2026-12-01', 'The type-a-date options now live in the Transactions date filter (quick ranges, exact or typed dates, months); other date boxes are back to normal'], ['1.15.0', '2026-12-01', 'Export to Excel moved to Settings, a better date picker (type a date like “3 days ago” or “last fri”, quick buttons, calendar), more room between receipts and tags on a transaction'], ['1.14.2', '2026-12-01', 'Dashboard Owed to me: the total sits in the amount column with a subtle requested, unpaid line under it'], ['1.14.1', '2026-12-01', 'Owed to me: the requested total sits with the other amounts on the Dashboard, and unmatched incoming payments can be ignored'], ['1.14.0', '2026-11-30', 'Future-dated transactions are counted unless you switch that off, Trends toggles between table and line graph, tidier Owed to me panels, hiding amounts when you leave is a setting (off by default)'], ['1.13.0', '2026-11-30', 'Tick-box filters, receipts folders, Trends total and graph, sort and filter on Recurring, hide amounts when you switch away (H), remove old transactions, create the other side of a transfer, requested items stand out under Owed to me, a welcome for first-time visitors'], ['1.12.0', '2026-11-29', 'Duplicates: whole rows are tinted (also in table-edit mode) and a Review window lets you keep one of each set'], ['1.11.0', '2026-11-28', 'Filters for no category and blank From, inactive items hidden on Trends, one scrollbar on Transactions, duplicates found a day or two apart, read-only viewing and a phone layout'], ['1.10.0', '2026-11-27', 'Bank CSV import: map the columns once per account, skip what you already have, guess categories'], ['1.9.0', '2026-11-27', 'Transfer matching: pair the two sides of a transfer so neither counts as spending or income'], ['1.8.0', '2026-11-27', 'Bulk edit: select several transactions to set category, accounts, recurring item, add a tag, or delete'], ['1.7.0', '2026-11-27', 'Undo and redo for edits and deletes (this session)'], ['1.6.0', '2026-11-27', 'Command palette (Ctrl+K): pages, commands, filters and transactions'], ['1.5.0', '2026-11-27', 'Tags: #words in the notes, filter by tag, tag totals on the Year page'], ['1.4.0', '2026-11-27', 'Inbox: sort uncategorized transactions one at a time from the keyboard'], ['1.3.0', '2026-11-27', 'Duplicate detector: flags look-alike transactions, with “not a duplicate”'], ['1.2.0', '2026-11-27', 'Year page: income, spent, saved, top categories and places, month by month'], ['1.1.0', '2026-11-27', 'Version number, N to add a transaction, category colors and icons, duplicate and templates']];
 { const v = document.getElementById('ver'); if (v) v.textContent = `Version ${VERSION} · ${BUILT}`; }
 function savedView() { try { const v = sessionStorage.getItem('view'); return v === 'roommate' ? 'owed' : ['dashboard', 'transactions', 'recurring', 'owed', 'trends', 'year', 'settings'].includes(v) ? v : 'dashboard'; } catch { return 'dashboard'; } } // opening the app lands on the dashboard; refreshing keeps the page you were on
 /* ───────── state ───────── */
-let local = false, viewOnly = false, demo = false, freshUser = false, handle = null, D = null, mtime = 0, pending = null, view = savedView(), recOrder = null, queue = Promise.resolve();
+let exp = null, local = false, viewOnly = false, demo = false, freshUser = false, handle = null, D = null, mtime = 0, pending = null, view = savedView(), recOrder = null, queue = Promise.resolve();
 const F = { q: '', month: '', cat: '', from: '', kind: '', review: false, rec: '', split: '', dups: false, tag: '', limit: 300 }; // the Transactions filters; kept for a page refresh
 const FCLEAR = { ...F }; // every filter off
 const MFK = ['month', 'cat', 'from', 'tag', 'split']; // these filters hold '' (everything), one value, or the list of values that are ticked
@@ -99,7 +99,7 @@ function migrate(d) {
 
 /* ───────── status / gate / storage (JSON is the source of truth) ───────── */
 const setStatus = (t, err) => { const s = $('#status'); s.textContent = t; s.className = 'status' + (err ? ' err' : ''); if (!err && /^(Saved|Exported)/.test(t)) setTimeout(() => { if (s.textContent === t) s.textContent = ''; }, 4000); };
-const gate = html => { $('#nav').hidden = true; $('#demobar').hidden = true; $('#robar').hidden = true; $('#localbar').hidden = true; $('#fab').hidden = true; document.body.classList.remove('ro'); $('#view').innerHTML = `<div class="card">${html}</div>`; };
+const gate = html => { $('#nav').hidden = true; $('#demobar').hidden = true; $('#expbar').hidden = true; $('#robar').hidden = true; $('#localbar').hidden = true; $('#fab').hidden = true; document.body.classList.remove('ro'); $('#view').innerHTML = `<div class="card">${html}</div>`; };
 const startHtml = () => `<h2>Set up your data file</h2><p>Your transactions are saved in a JSON file you choose, and you can export to Excel any time. Open your data file, or start a new one.</p>
   <button class="btn" id="open">Open data file…</button> <button class="btn ghost" id="create">Start a new data file…</button>
   <p class="muted small">Just looking? <a href="#" id="sample">Try it with sample data</a> — a made-up budget to click around in. Nothing is saved.</p>`;
@@ -135,6 +135,7 @@ function sampleData() { // the made-up budget, with its dates shifted so the new
   d.updated = new Date().toISOString(); return d;
 }
 function enterDemo(withTour, keep) {
+  if (exp) return setStatus('Finish or discard the experiment first.', true);
   clearUndo();
   if (!window.SAMPLE_DATA) return setStatus('The sample data file (sample.js) is missing.', true);
   demo = true; viewOnly = false; local = false; try { sessionStorage.setItem('demo', '1'); } catch {}
@@ -162,7 +163,7 @@ function localBarHtml() {
   const bk = lsGet('local-backup'), dirty = lsGet('local-dirty'), day = v => fmt(v.slice(0, 10));
   return `<span><b>On this device</b> — ${dirty ? (bk ? `changes since your last backup (${day(bk)})` : 'not backed up yet') : bk ? `backed up ${day(bk)}` : 'kept in this browser only'}</span><button class="btn sm" id="lexport" title="Save a copy of your data to Files, or send it to your computer">Export a backup</button>`;
 }
-async function exportLocal() { // hand the data file to the phone's share sheet (Save to Files, AirDrop…), or download it
+async function exportLocal() { if (exp) return setStatus('Finish or discard the experiment first.', true); // hand the data file to the phone's share sheet (Save to Files, AirDrop…), or download it
   const text = serialize(D), name = 'budget-data.json'; let done = false;
   try { const f = new File([text], name, { type: 'application/json' }); if (navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f], title: 'Budget data' }); done = true; } } catch (e) { if (e.name === 'AbortError') return; }
   if (!done) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
@@ -232,7 +233,7 @@ async function start() {
 }
 async function reload() { const file = await handle.getFile(); D = parseData(await file.text()); mtime = file.lastModified; clearUndo(); }
 window.addEventListener('focus', async () => { // pick up changes made to the data file elsewhere
-  if (demo || !handle || !D || document.activeElement?.closest?.('td')) return;
+  if (demo || exp || !handle || !D || document.activeElement?.closest?.('td')) return;
   try { const f = await handle.getFile(); if (f.lastModified !== mtime) { await reload(); render(); } } catch {}
 });
 
@@ -251,10 +252,10 @@ function undoRedo(dir) {
   if (!from.length) return setStatus(`Nothing to ${dir}`);
   queue = queue.then(async () => {
     try {
-      let f = null; if (!demo && !local) { f = await handle.getFile(); if (f.lastModified !== mtime) { clearUndo(); D = parseData(await f.text()); mtime = f.lastModified; render(); return setStatus('The file was changed somewhere else, so undo was cleared.', true); } }
+      let f = null; if (!demo && !exp && !local) { f = await handle.getFile(); if (f.lastModified !== mtime) { clearUndo(); D = parseData(await f.text()); mtime = f.lastModified; render(); return setStatus('The file was changed somewhere else, so undo was cleared.', true); } }
       const e = from.pop(); to.push({ before: snap(), label: e.label }); Object.assign(D, JSON.parse(e.before)); D.updated = new Date().toISOString();
-      if (local) { await localSave(); markDirty(); } else if (!demo) { const w = await handle.createWritable(); await w.write(serialize(D)); await w.close(); mtime = (await handle.getFile()).lastModified; }
-      updUndoBtn(); setStatus(demo ? `${dir === 'undo' ? 'Undid' : 'Redid'} — sample, not saved` : `${dir === 'undo' ? 'Undid' : 'Redid'} ${e.label} ✓`); render();
+      if (exp) { /* an experiment stays in memory */ } else if (local) { await localSave(); markDirty(); } else if (!demo) { const w = await handle.createWritable(); await w.write(serialize(D)); await w.close(); mtime = (await handle.getFile()).lastModified; }
+      updUndoBtn(); setStatus(demo || exp ? `${dir === 'undo' ? 'Undid' : 'Redid'} — ${exp ? 'experiment' : 'sample'}, not saved` : `${dir === 'undo' ? 'Undid' : 'Redid'} ${e.label} ✓`); render();
     } catch (err) { setStatus(err.message, true); }
   });
 }
@@ -271,8 +272,8 @@ function commit(fn, { redraw = true, undo = true } = {}) {
       try { fn(D); if (redraw) render(); } catch (err) { setStatus(err.message, true); }
       return;
     }
-    if (demo) { // sample data: changes live only in memory
-      try { const b = undo ? snap() : '', n0 = D.transactions.length; fn(D); track(b, n0, undo); setStatus('Sample — not saved'); if (redraw) render(); } catch (err) { setStatus(err.message, true); render(); }
+    if (demo || exp) { // sample data, or an experiment: changes live only in memory
+      try { const b = undo ? snap() : '', n0 = D.transactions.length; fn(D); track(b, n0, undo); setStatus(exp ? 'Experiment — not saved' : 'Sample — not saved'); if (redraw) render(); } catch (err) { setStatus(err.message, true); render(); }
       return;
     }
     if (local) { // kept in this browser's storage
@@ -296,8 +297,31 @@ function commit(fn, { redraw = true, undo = true } = {}) {
   return queue;
 }
 
+/* experiment: try changes on a copy held in memory; nothing is written until you keep it */
+function startExperiment() {
+  if (!D || demo || viewOnly || exp) return;
+  exp = snap(); clearUndo(); setStatus('Experimenting — nothing is saved'); render();
+}
+function endExperiment(keep) {
+  if (!exp) return;
+  const changed = snap() !== exp, where = local ? 'this device' : handle?.name || 'your data file';
+  if (changed && !confirm(keep ? `Keep these changes and save them to ${where}?\n\nYou can undo them until you close the app.` : 'Discard everything you changed in this experiment?\n\nYour data goes back to exactly how it was.')) return;
+  return (queue = queue.then(async () => {
+    try {
+      if (!keep || !changed) { if (changed) Object.assign(D, JSON.parse(exp)); exp = null; clearUndo(); closeCard(); setStatus(changed ? 'Experiment discarded — your data is as it was' : 'Experiment ended — nothing changed'); return render(); }
+      if (!local) { const f = await handle.getFile(); if (f.lastModified !== mtime && !confirm('The data file was changed somewhere else while you were experimenting. Keeping will replace those changes. Keep anyway?')) return; }
+      D.updated = new Date().toISOString();
+      if (local) { await localSave(); markDirty(); } else { const w = await handle.createWritable(); await w.write(serialize(D)); await w.close(); mtime = (await handle.getFile()).lastModified; }
+      exp = null; setStatus(local ? 'Saved on this device' : 'Saved'); render();
+    } catch (err) { setStatus(err.message, true); }
+  }));
+}
+window.addEventListener('beforeunload', e => { if (exp && snap() !== exp) { e.preventDefault(); e.returnValue = ''; } }); // closing the tab would lose the experiment
+document.addEventListener('click', e => { const id = e.target.id; if (id === 'expstart') startExperiment(); else if (id === 'expyes') endExperiment(true); else if (id === 'expno') endExperiment(false); });
+
 /* export: write the transactions into an Excel workbook (pivots, charts etc. in it are left alone) */
 async function exportXlsx() {
+  if (exp) throw new Error('Finish or discard the experiment first — the export would hold changes you are only trying out.');
   if (local) throw new Error('Excel export needs Chrome or Edge on a computer — use Export a backup here.');
   const target = await showSaveFilePicker({ suggestedName: 'Budget Creation.xlsx', types: XLSX_TYPE }); // first, while the click is fresh
   setStatus('Exporting…');
@@ -357,8 +381,8 @@ const flash = (el, p) => p.then(() => { if (el.isConnected && !$('#status').clas
 /* ───────── render / navigation ───────── */
 function render() {
   if (!D) return;
-  $('#welcome')?.remove(); $('#nav').hidden = false; $('#demobar').hidden = !demo; $('#robar').hidden = !viewOnly; document.body.classList.toggle('ro', viewOnly); document.body.classList.toggle('local', local && !demo);
-  { const lb = $('#localbar'); lb.hidden = !local || demo; if (!lb.hidden) { lb.className = 'demobar' + (localWarn() ? ' warn' : ''); lb.innerHTML = localBarHtml(); } $('#fab').hidden = viewOnly || view === 'settings'; }
+  $('#welcome')?.remove(); $('#nav').hidden = false; $('#demobar').hidden = !demo; $('#expbar').hidden = !exp; $('#robar').hidden = !viewOnly; document.body.classList.toggle('ro', viewOnly); document.body.classList.toggle('local', local && !demo);
+  { const lb = $('#localbar'); lb.hidden = !local || demo || !!exp; if (!lb.hidden) { lb.className = 'demobar' + (localWarn() ? ' warn' : ''); lb.innerHTML = localBarHtml(); } $('#fab').hidden = viewOnly || view === 'settings'; }
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.view === view));
   try { sessionStorage.setItem('view', view); sessionStorage.setItem('filters', JSON.stringify(F)); } catch {}
   const a = document.activeElement, tr = a?.closest?.('#view tr'), key = tr && a.dataset?.f ? [tr.dataset.id, a.dataset.f] : null; // keep focus across redraws
@@ -528,7 +552,7 @@ const txnRow = (t, cols, edit, lv) => `<tr data-id="${t.id}" class="${edit ? '' 
 function groupHtml(list, lvl, ctx) { // ctx: { cols, edit, ai (the Amount column), left (rows still allowed), cut }
   let h = '';
   for (const g of list) {
-    const open = TGopen.has(g.id), n = g.rows.length, tot = round2(g.rows.reduce((a, t) => a + (t.amt || 0), 0));
+    const open = TGopen.has(g.id), n = g.rows.length, tot = round2(g.rows.reduce((a, t) => a + (acctOff(t) ? 0 : t.amt || 0), 0));
     h += `<tr class="tgrow${open ? ' open' : ''}" data-lv="${lvl}" style="${gRails(lvl + 1)}" data-gk="${esc(g.id)}" tabindex="0" title="${open ? 'Click to fold' : 'Click to open'}"><td class="t c-desc" colspan="${ctx.ai + (selMode ? 1 : 0)}"><span class="gh" style="padding-left:${lvl * 20 + 10}px"><span class="caret">${open ? '▾' : '▸'}</span><b>${gLabel(g.k, g.raw)}</b><span class="muted">${n} transaction${n === 1 ? '' : 's'}</span></span></td><td class="t c-amt num"><b class="${tot < 0 ? 'neg' : 'pos'}">${money(tot)}</b></td><td class="t muted" colspan="${ctx.cols.length - ctx.ai - 1 + (F.rec ? 1 : 0) + 1}">${n > 1 ? `average ${money(round2(tot / n))}` : ''}</td></tr>`;
     if (open) h += g.kids ? groupHtml(g.kids, lvl + 1, ctx) : g.rows.map(t => { if (ctx.left <= 0) { ctx.cut = true; return ''; } ctx.left--; return txnRow(t, ctx.cols, ctx.edit, lvl + 1); }).join('');
   }
@@ -666,7 +690,7 @@ function body() {
   if (selMode) { const vis = new Set(cardIds); for (const id of [...sel]) if (!vis.has(id)) sel.delete(id); } // only what you can see stays selected
   const ctx = { cols, edit, ai: Math.max(1, cols.indexOf('amt')), left: F.limit, cut: false };
   $('#tb').innerHTML = (tree ? groupHtml(tree, 0, ctx) : rows.slice(0, F.limit).map(t => txnRow(t, cols, edit)).join('')) || `<tr><td colspan="${cols.length + 2 + (selMode ? 1 : 0)}" class="t muted">Nothing matches.</td></tr>`;
-  $('#sum').textContent = F.rec ? (() => { const cps = rows.map(t => countedParts(t, F.rec)), kept = round2(cps.reduce((a, c) => a + c.kept, 0)), nEx = cps.filter(c => c.cost !== c.kept).length; return `${rows.length} charge${rows.length === 1 ? '' : 's'} · ${money(kept)} counted${nEx ? ` · ${nEx} excluded` : ''}`; })() : `${rows.length} rows · net ${money(round2(rows.reduce((a, t) => a + (t.amt || 0), 0)))}${F.tag ? ` · ${money(round2(rows.reduce((a, t) => a + (['spend'].includes(catKind(t.cat)) ? mineOf(t) : 0), 0)))} spent` : ''}`;
+  $('#sum').textContent = F.rec ? (() => { const cps = rows.map(t => countedParts(t, F.rec)), kept = round2(cps.reduce((a, c) => a + c.kept, 0)), nEx = cps.filter(c => c.cost !== c.kept).length; return `${rows.length} charge${rows.length === 1 ? '' : 's'} · ${money(kept)} counted${nEx ? ` · ${nEx} excluded` : ''}`; })() : (() => { const inT = rows.filter(t => !acctOff(t)), nOff = rows.length - inT.length; return `${rows.length} rows · net ${money(round2(inT.reduce((a, t) => a + (t.amt || 0), 0)))}${F.tag ? ` · ${money(round2(inT.reduce((a, t) => a + (['spend'].includes(catKind(t.cat)) ? mineOf(t) : 0), 0)))} spent` : ''}${nOff ? ` · ${nOff} not in totals` : ''}`; })();
   if (tree && !F.rec) $('#sum').textContent += ` · ${tree.length} group${tree.length === 1 ? '' : 's'} by ${TG.map(GLABEL).join(' › ')}`;
   $('#more').textContent = tree ? (ctx.cut ? `Showing the first ${F.limit} transactions of the open groups — click to show more` : '') : rows.length > F.limit ? `Showing ${F.limit} of ${rows.length} — click to show more` : '';
   if (cardId != null) updCardNav();
@@ -1467,9 +1491,10 @@ function palItems(q) {
   add('Switch light / dark theme', 'Appearance', () => $('#theme').click(), 2);
   add(hiding ? 'Show dollar amounts' : 'Hide dollar amounts', 'Appearance', () => $('#hide').click(), 2);
   add(autoHide ? 'Stop hiding amounts when I leave' : 'Hide amounts when I leave this tab', 'Shift+H', () => setAutoHide(!autoHide), 2);
+  if (!demo && !viewOnly) { add(exp ? 'Keep the experiment' : 'Start an experiment', exp ? 'Save the changes' : 'Try changes, not saved', () => (exp ? endExperiment(true) : startExperiment()), 2); if (exp) add('Discard the experiment', 'Back to how it was', () => endExperiment(false), 2); }
   add('Take the tour', 'Help', () => startTour(), 2);
   add(demo ? 'Exit the sample data' : 'Look at the sample data', 'Sample data', () => (demo ? exitDemo() : enterDemo(false)), 2);
-  if (!demo) add('Export to Excel', 'Data', () => exportXlsx(), 2);
+  if (!demo && !exp) add('Export to Excel', 'Data', () => exportXlsx(), 2);
   add('Income', 'Filter', filt({ kind: 'income' })); add('Spending only', 'Filter', filt({ kind: 'spend' })); add('Needs review', 'Filter', filt({ review: true })); add('Possible duplicates', 'Filter', filt({ dups: true })); add('Review duplicates', 'Tidy up', () => openDupes(), 2);
   for (const cn of D.lists.categories || []) add('Category: ' + cn, 'Filter', filt({ cat: cn }));
   for (const [g] of tagCounts()) add('Tag: ' + g, 'Filter', filt({ tag: g }));
@@ -1570,7 +1595,7 @@ async function rcptRoot(ask) { // the receipts folder, if we may write to it (as
 }
 const safeName = x => String(x ?? '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
 const rcptGroup = t => { const name = t.rec || (t.parts || []).find(p => p.rec)?.rec, r = name && D.recurring.find(x => x.name === name); return safeName(r?.group) || 'Ungrouped'; };
-const rcptHtml = t => { if (viewOnly || demo || local || !('showDirectoryPicker' in window)) return ''; const L = t.receipts || [];
+const rcptHtml = t => { if (viewOnly || demo || exp || local || !('showDirectoryPicker' in window)) return ''; const L = t.receipts || [];
   return `<div class="span3 rcpts"><span class="lbl">Receipts</span>${L.map((f, i) => `<span class="chip rchip"><button class="lnk" data-act="rcptopen" data-i="${i}" title="Open ${esc(f)}">📎 ${esc(f.split('/').pop())}</button><button class="x" data-act="rcptdel" data-i="${i}" title="Remove from this transaction (the file stays in your folder)">✕</button></span>`).join('')}<button class="btn ghost sm" data-act="rcptadd" title="Save a receipt in your receipts folder, in a folder for this item's group">+ Add receipt…</button></div>`; };
 function rcptAsk(t, file, n, total) { // the date and a short reason; the file is named from them
   return new Promise(res => {
@@ -2038,10 +2063,10 @@ function vSettings() {
       ${opt('shide', 'Hide dollar amounts', 'Shows $••• instead, for showing someone the app. Click an amount to show just that one. Press H to switch.', hiding)}
       ${opt('sauto', 'Hide amounts when I leave', 'Hides them whenever you switch to another tab or window. Press Shift+H to switch.', autoHide, 'When you switch to another tab or window, amounts are hidden until you show them again')}
       ${opt('fut', 'Count future-dated transactions', 'A scheduled bill or a prediction counts in the totals. Turn off to leave them out.', !futureOff())}</section>
-    <section ${sc('data')}><h2>Your data</h2><p class="muted small">${demo ? 'You are looking at the <b>sample data</b> (made up, not saved).' : local ? 'Kept on <b>this device</b>, in this browser only.' : `Saved in <b>${esc(handle?.name || 'your data file')}</b>.`} ${D.transactions.length} transactions · ${D.recurring.length} recurring items.</p>
+    <section ${sc('data')}><h2>Your data</h2><p class="muted small">${exp ? 'You are <b>experimenting</b> on a copy: nothing is saved unless you keep it.' : demo ? 'You are looking at the <b>sample data</b> (made up, not saved).' : local ? 'Kept on <b>this device</b>, in this browser only.' : `Saved in <b>${esc(handle?.name || 'your data file')}</b>.`} ${D.transactions.length} transactions · ${D.recurring.length} recurring items.</p>
       <div class="srow"><span class="st1"><b>Bank file</b><small>Add transactions from a CSV your bank gives you</small></span><button class="btn ghost" id="simport">Import…</button></div>
-      ${local && !demo ? localRows() : ''}${demo || viewOnly || local ? '' : '<div class="srow"><span class="st1"><b>Excel</b><small>Write your transactions into a workbook you pick</small></span><button class="btn ghost" id="export" title="Write your transactions into an Excel workbook you pick">Export…</button></div>'}
-      ${'showDirectoryPicker' in window && !demo && !viewOnly && !local ? `<div class="srow"><span class="st1"><b>Receipts folder</b><small>${rcptDir ? esc(rcptDir.name) : 'Not chosen yet'} — one sub-folder per recurring group</small></span><button class="btn ghost" id="rcptfolder" title="Receipts you add to a transaction are saved here, in a folder for each recurring group">Choose…</button></div>` : ''}
+      ${demo || viewOnly || exp ? '' : '<div class="srow"><span class="st1"><b>Experiment</b><small>Try changes on a copy first; nothing is saved unless you keep it</small></span><button class="btn ghost" id="expstart">Start…</button></div>'}${local && !demo && !exp ? localRows() : ''}${demo || viewOnly || local || exp ? '' : '<div class="srow"><span class="st1"><b>Excel</b><small>Write your transactions into a workbook you pick</small></span><button class="btn ghost" id="export" title="Write your transactions into an Excel workbook you pick">Export…</button></div>'}
+      ${'showDirectoryPicker' in window && !demo && !exp && !viewOnly && !local ? `<div class="srow"><span class="st1"><b>Receipts folder</b><small>${rcptDir ? esc(rcptDir.name) : 'Not chosen yet'} — one sub-folder per recurring group</small></span><button class="btn ghost" id="rcptfolder" title="Receipts you add to a transaction are saved here, in a folder for each recurring group">Choose…</button></div>` : ''}
       <div class="srow stack trunc"><span class="st1"><b>Remove old transactions</b><small id="trn">Pick a date to see how many that would remove. You can undo it until you close the app.</small></span><span class="ctl"><select id="trk"><option value="before">before</option><option value="after">after</option></select><input type="date" id="trd" aria-label="Date"><button class="btn ghost sm" id="trgo" disabled>Remove…</button></span></div></section>
     ${LISTS.map(listPanel).join('')}
     <section ${sc('templates')}><h2>Templates</h2>${tpls.length ? tpls.map(x => `<div class="rrow" data-tid="${x.id}"><b>${esc(x.name)}</b><span class="muted small">${[x.cat, x.amt != null ? money(x.amt) : ''].filter(Boolean).map(esc).join(' · ')}</span><button class="x" data-tpldel title="Delete this template">✕</button></div>`).join('') : '<p class="muted small">None yet. Open a transaction and choose “Save as template” to reuse it from the Transactions page.</p>'}</section>
