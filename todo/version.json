@@ -1,4 +1,52 @@
-{"version":"1.74.0","build":"20261130120005","changelog":[
+{"version":"1.78.0","build":"20261207102028","changelog":[
+ {
+  "v": "1.78.0",
+  "title": "Formatting fixes, snooze comments, replies, landing page",
+  "items": [
+   "Fixed: formatting no longer disappears. Highlight, bold and similar on text that was also sized or coloured used to be dropped when the note was saved and redrawn; they are now kept. Headings pasted from elsewhere are no longer wrapped in bold.",
+   "A numbered list can start at any number: type 5. and a space and the list begins at 5.",
+   "Backspace or Delete on an empty bullet removes the bullet and leaves you on that line (a plain empty line), not on the line above.",
+   "Pasting is smarter: one pasted line goes inline, several lines pasted into a bullet become bullets, and a heading cannot be put inside a bullet (a message says so).",
+   "Answers filter on a person's page now means 'Waiting for my OK' or 'Nothing waiting for me'.",
+   "Check back is gone. It is merged into Snooze: any check-back date you had became a snooze until that day.",
+   "Snooze can take a comment ('Why?'). It is added to the action's note with the date.",
+   "You can Reply to a note answer from a teammate or Claude, or just Dismiss it.",
+   "When you send actions to someone you can tick 'Then delete them from this notebook' (with Undo).",
+   "A start screen appears when no notebook file is linked, with Open, Start new, or Continue without a file."
+  ]
+ },
+ {
+  "v": "1.77.0",
+  "title": "Answers filter on people, simple bar in focus mode, hidden notes from the right-click menu",
+  "items": [
+   "On a person's or Claude project's page there is a new Answers filter: All items, Responded to (they sent a done, a note or a hand-back on it, waiting or already decided), or Not responded to",
+   "Focus mode now has a simple formatting bar at the top: bold, italic, underline, highlight, text style, size, checkbox, bullets, numbers and a link. The full tools come back when you leave focus mode",
+   "Hidden notes: the Show hidden link at the top of Notes and Spreadsheets is gone. Right-click in the list (a note, a notebook, a folder or the empty space) and choose Show hidden to see them, or Hide the hidden ones again",
+   "Spreadsheet cell links: press Ctrl+K on a cell to add or change its link. The link window is redesigned: choose Web address or Note or spreadsheet, see the latest pages straight away, pick one from the list, and press Enter to save",
+   "Settings > Tracker types is redesigned: each type is a card showing how it looks, how many are open, a Shown switch, its name and icon, and a delete button. Quick picks (Idea, Question, Dependency and more) add a type in one click",
+   "The reason you type when you press Not yet is now kept up to 1,000 characters (it was cut off at 200)"
+  ]
+ },
+ {
+  "v": "1.76.0",
+  "title": "Font sizes, math in notes, snooze a whole group, cell links, Tracker",
+  "items": [
+   "Notes: the Size menu now has the usual font sizes (8 to 72) instead of Small / Normal / Large / Huge. Select the text, pick a number. Older sizes in your notes still show as they were.",
+   "Notes: do math as you write. Type a sum and an equals sign, then press Enter or Space: 12*1.07= gives 12*1.07= 12.84. It understands + - * / ^ % brackets, commas and $, and functions like sqrt(16)=. Type sum= (or avg=) under a column of numbers to add up the lines above.",
+   "To confirm: new Snooze all on each person's group (and a Snooze all (n) link at the top) puts a whole group of answers off in one go, with Undo.",
+   "Spreadsheet: new 🔗 Link… (Data > Names, notes and links) makes a cell open a web address, or another note or spreadsheet. Click the little arrow at the right of the cell, or Alt+click it.",
+   "The RAID log section is now called Tracker (Settings > Tracker types). If you had already named it yourself, your name stays."
+  ]
+ },
+ {
+  "v": "1.75.0",
+  "title": "Select several blocks in a spreadsheet, wider focus mode, find actions by created date",
+  "items": [
+   "Spreadsheet: hold Ctrl and click cells (or drag blocks, column letters or row numbers) to select several separate blocks at once. Bold, colours, number formats, wrap, Delete and the totals bar then apply to all of them. Ctrl+click a single cell you added to take it out again. Copy, merge, sort, fill and inserting or deleting rows still work on one block, and say so.",
+   "Focus mode now uses almost the whole width of the window instead of a narrow column in the middle.",
+   "Actions: new Created filter (Today, Yesterday, Last 7 days, Last 30 days) and a Group by Date created choice (newest first). Each action shows when it was added. Actions inside notes record their day from now on; older ones count as added when their note was."
+  ]
+ },
  {
   "v": "1.74.0",
   "title": "Lock, hide and password protect a note",

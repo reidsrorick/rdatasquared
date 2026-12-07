@@ -407,6 +407,7 @@ input.who:focus{border-color:var(--accent)}
 .rt blockquote{margin:0 0 0 2em;padding:0;border:0}
 .rt sup,.rt sub{font-size:.75em;line-height:0}
 .rt mark{background:#ffe58a;color:#222;border-radius:2px;padding:0 1px}
+.rt :where([style*="background-color"]){color:#1d1d1b}
 .rt a{color:var(--accent);text-decoration:underline;cursor:text}
 .rt table{border-collapse:collapse;margin:.5em 0;width:100%;table-layout:fixed;font-size:.95em}
 .rt td,.rt th{border:1px solid var(--line);padding:5px 9px;vertical-align:top;line-height:1.45;min-width:40px}
@@ -468,11 +469,16 @@ details.outline{margin:0 0 8px;border:1px solid var(--line);border-radius:8px;pa
 .stale{border-bottom:1px solid var(--line);padding:4px 0}.stbtns{display:flex;gap:6px;align-items:center;padding:2px 0 8px 34px}.stbtns small{color:var(--mute);margin-right:6px}
 .proc{max-width:760px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--panel)}.proc h2{margin:0 0 2px;font:600 20px Georgia,serif}.procbody{max-height:300px;overflow:auto;margin:10px 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
 .procrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.procrow>span{color:var(--mute);min-width:56px}
-body.focus .rail,body.focus .list,body.focus #banner,body.focus #status,body.focus #narrowbar,body.focus #fmtbar,body.focus #scrim{display:none !important}
+body.focus .rail,body.focus .list,body.focus #banner,body.focus #status,body.focus #narrowbar,body.focus #scrim{display:none !important}
+body.focus #fmtbar{display:flex !important;justify-content:center;flex-wrap:wrap;align-items:center;gap:2px;padding:3px 10px;background:transparent;border-bottom:0}
+body.focus #fmtbar .rtabs,body.focus #fmtbar .rqat,body.focus #fmtbar .rpane[data-pane="table"]{display:none !important}
+body.focus #fmtbar .rpane{display:contents !important}
+body.focus #fmtbar .rpane>*:not([data-cmd="bold"]):not([data-cmd="italic"]):not([data-cmd="underline"]):not([data-cmd="hilitelast"]):not(#fmtblock):not(#fmtsize):not([data-cmd="checkbox"]):not([data-cmd="insertUnorderedList"]):not([data-cmd="insertOrderedList"]):not([data-cmd="link"]){display:none !important}
+body.focus.focus-sheet #fmtbar{display:none !important}
 body.focus .app{grid-template-columns:1fr !important}
 body.focus #detail>:not(.title):not(.rt):not(#sheet):not(.shfx):not(.mtgbar):not(.shhead){display:none !important}
 body.focus .shhead>:not(.title){display:none !important}
-body.focus #detail{max-width:860px;margin:0 auto;width:100%}
+body.focus #detail{max-width:min(2200px,100%);margin:0 auto;width:100%;padding-left:clamp(20px,4vw,90px);padding-right:clamp(20px,4vw,90px)}
 body.focus.focus-sheet #detail{max-width:none}
 body.focus #sheet .shrib,body.focus #sheet .shhint{display:none}
 #focusbar{position:fixed;right:14px;bottom:12px;z-index:80;display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:5px 8px 5px 14px;font-size:12.5px;color:var(--mute);box-shadow:0 2px 10px #0003}
@@ -591,13 +597,23 @@ body.mobile .stkbtn,body.mobile .stkmenu{display:none}
 .shgrid td.shm{display:none}.shgrid td.shmg{vertical-align:middle}          /* a merged cell: the covered cells stay in the table but are not drawn */
 .shgrid td.sfh{outline:2px solid #e0b100;outline-offset:-2px}
 .shgrid td.sfc{outline:2px solid var(--accent);outline-offset:-2px}
-.shgrid td.scm{background-image:linear-gradient(225deg,#e0514b 0 6px,transparent 6px)}
+.shgrid td.scm{background-image:linear-gradient(225deg,#e0514b 0 6px,transparent 6px)} .shgrid td.slk{color:var(--accent);text-decoration:underline} .shgrid td.slk::after{content:"↗";float:right;padding-left:6px;font-size:11px;text-decoration:none;cursor:pointer}
 .shdvbtn{position:absolute;z-index:4;width:18px;height:20px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--text);font-size:10px;padding:0;cursor:pointer}
 .shdvbtn[hidden],.shdvmenu[hidden],.shstat[hidden]{display:none}
 .shdvmenu{position:absolute;z-index:9;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 16px #0004;font-size:13px;max-height:240px;overflow:auto}
 .shdvi{padding:5px 12px;cursor:pointer;white-space:nowrap}.shdvi:hover{background:var(--soft)}.shdvi.on{font-weight:700}.shdvi.clr{color:var(--mute);border-top:1px solid var(--line)}
 .shstat{display:flex;flex-wrap:wrap;gap:16px;margin-top:6px;padding:4px 10px;background:var(--hover);border-radius:8px;font-size:12.5px;color:var(--mute)}.shstat b{color:var(--text)}
 .shdlg{min-width:440px;max-width:620px}.shdbody{max-height:60vh;overflow:auto}.shdbody h4{margin:14px 0 6px;font-size:13px}.shdbody code{background:var(--hover2);border-radius:4px;padding:0 4px}
+.trkname{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.trkname label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}.trkname input,.trkfields input,.trkadd input{border:1px solid var(--line);border-radius:7px;padding:5px 9px;background:var(--field);color:var(--text);font-size:13px}.trkname small,.trkblurb,.trkoff,.trkideas small{color:var(--mute);font-size:12px}
+.trkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.trkcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);display:flex;flex-direction:column;gap:7px}.trkcard.off{opacity:.65}
+.trkhead{display:flex;align-items:center;gap:8px}.trkbadge{color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:6px}.trkcount{font-size:12px;color:var(--mute);flex:1}.trkon{font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer}.trkhead .x{border:0;background:none;cursor:pointer;font-size:14px;padding:2px 4px;border-radius:5px}.trkhead .x:hover:not(:disabled){background:var(--hover)}.trkhead .x:disabled{opacity:.3;cursor:default}
+.trkfields{display:flex;gap:10px;align-items:flex-end}.trkfields label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:600;color:var(--mute)}.trkfields label:first-child{flex:1}.trkfields label:first-child input{width:100%;box-sizing:border-box}.trkicon{width:56px;text-align:center}
+.trkadd{margin:12px 0 8px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}.trkadd .teamadd{margin:0}.trkideas{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.trkideas button{border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}.trkideas button:hover{background:var(--hover)}
+.szc{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin-top:8px}.szc textarea{border:1px solid var(--line);border-radius:7px;padding:6px 8px;background:var(--field);color:var(--text);font:400 13px inherit}
+.lkd{display:flex;flex-direction:column;gap:12px;min-width:min(480px,80vw)}.lkseg{display:flex;gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;align-self:flex-start}.lkseg button{border:0;background:var(--field);color:var(--text);padding:7px 16px;font-size:13px;cursor:pointer}.lkseg button+button{border-left:1px solid var(--line)}.lkseg button.on{background:var(--accent);color:#fff;font-weight:600}
+.lkpane[hidden]{display:none}.lkpane label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}.lkpane input{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--field);color:var(--text);font-size:14px;font-weight:400;width:100%;box-sizing:border-box}.lkpane input:focus{outline:2px solid var(--accent);outline-offset:-1px}.lkpane>small,.lkhow{color:var(--mute);font-size:12px;line-height:1.4}.lkpane>small{display:block;margin-top:6px}
+.lklist{display:flex;flex-direction:column;gap:2px;margin-top:8px;max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:3px;background:var(--panel)}.lklist button{display:flex;align-items:center;gap:8px;text-align:left;border:0;background:none;color:var(--text);padding:6px 8px;border-radius:6px;font-size:13px;cursor:pointer}.lklist button:hover{background:var(--hover)}.lklist button.on{background:var(--soft);color:var(--accent);font-weight:600}.lklist button i{font-style:normal;width:18px;text-align:center}.lklist button span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lklist button small{color:var(--mute);font-weight:400}.lklist>small{padding:8px}
+.lkpick{background:var(--soft);border-radius:8px;padding:7px 10px;font-size:13px}.lkbad{color:var(--red)}
 .shform{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.shform input,.shform select,.shdlg textarea{border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--field);color:var(--text);font-size:13px}
 .shrule{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}
 .shsw{display:inline-block;min-width:34px;text-align:center;border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin-right:8px}
@@ -721,6 +737,7 @@ h4.gh.folded::before{content:"▸"}
 h4.gh[data-gk]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .gh-hid{display:none !important}
 .donewhen{margin-left:8px;color:var(--mute);font-size:12px}
+.cremade{margin-left:8px;color:var(--mute);font-size:12px;white-space:nowrap}
 .railbtns{display:flex;gap:2px}
 .bellbtn{position:relative}
 .bellbtn .bellN{position:absolute;top:-2px;right:-3px;min-width:16px;height:16px;border-radius:99px;background:var(--accent);color:#fff;font:700 10px/16px inherit;text-align:center;padding:0 4px}
@@ -847,6 +864,11 @@ dialog p{color:var(--mute);font-size:13px}
 }
 body.mobile #narrowbar,body.mobile #scrim{display:none !important}
 /* ---- phone mode (body.mobile): a read-only copy, one screen at a time, tabs along the bottom ---- */
+#landing{position:fixed;inset:0;z-index:900;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}#landing[hidden]{display:none}
+#landing .lcard{max-width:640px;width:100%;text-align:center}#landing h1{font:700 40px/1.1 Georgia,serif;margin:0 0 8px;letter-spacing:.01em}#landing .ltag{color:var(--mute);font-size:16px;margin:0 0 26px}
+#landing .lbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}#landing .lbtns button{font-size:16px;padding:13px 26px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--text);cursor:pointer}#landing .lbtns button.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}#landing .lbtns button:hover{filter:brightness(1.08)}
+#landing .lsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;text-align:left;margin:0 0 20px}#landing .lsteps div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel);font-size:13px;color:var(--mute);line-height:1.45}#landing .lsteps b{display:block;color:var(--text);font-size:14px;margin-bottom:3px}
+#landing .lfoot{font-size:12.5px;color:var(--mute);line-height:1.5}#landing .lfoot a{color:var(--accent);cursor:pointer;text-decoration:underline}#landing .lerr{color:var(--red);font-size:13px;margin:0 0 14px}
 #mobstrip,#mobtabs,#mobwelcome{display:none}
 body.mobile{height:100vh;height:100dvh;font-size:15px}
 body.mobile #mobstrip{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;padding:6px 14px;background:var(--rail);border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
@@ -918,7 +940,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
   <nav class="rail">
     <div class="railtop"><h3>My Notebook</h3><span class="railbtns"><button class="sb" data-act="togglerail">«</button></span></div>
     <div id="filters"></div>
-    <div class="lbl">RAID log</div>
+    <div class="lbl">Tracker</div>
     <div id="raid"></div>
     <div class="lbl">Categories <a data-act="editcats">Edit</a></div>
     <div id="cats"></div>
@@ -971,11 +993,11 @@ body.mobile #mobwelcome .bad{color:var(--red)}
       <button data-cmd="hilitelast" title="Highlight with your last color. Click it again on the highlighted text to take it off">🖍</button>
       <select id="fmthl" title="Highlight color"><option value="">Highlight…</option><option value="#ffe58a" style="background:#ffe58a;color:#222">Yellow</option><option value="#bff0c8" style="background:#bff0c8;color:#222">Green</option><option value="#bfe0ff" style="background:#bfe0ff;color:#222">Blue</option><option value="#ffc9de" style="background:#ffc9de;color:#222">Pink</option><option value="#ffd6aa" style="background:#ffd6aa;color:#222">Orange</option><option value="none">Remove highlight</option></select>
       <select id="fmtfc" title="Font color"><option value="">Font color…</option><option value="#e0514b" style="color:#e0514b">Red</option><option value="#e08a1e" style="color:#e08a1e">Orange</option><option value="#3f9b5b" style="color:#3f9b5b">Green</option><option value="#4b8fd9" style="color:#4b8fd9">Blue</option><option value="#9b6bd3" style="color:#9b6bd3">Purple</option><option value="#8a8a8a" style="color:#8a8a8a">Gray</option><option value="default">Default color</option></select>
-      <select id="fmtsize" title="Text size"><option value="">Size…</option><option value="2">Small</option><option value="3">Normal</option><option value="5">Large</option><option value="6">Huge</option></select>
+      <select id="fmtsize" title="Font size (select the text first)"><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11" selected>11</option><option value="12">12</option><option value="14">14</option><option value="16">16</option><option value="18">18</option><option value="20">20</option><option value="24">24</option><option value="28">28</option><option value="32">32</option><option value="36">36</option><option value="48">48</option><option value="72">72</option></select>
       <span class="sep"></span>
       <select id="fmtblock" title="Text style"><option value="div">Normal text</option><option value="h1">Heading</option><option value="h2">Subheading</option><option value="h3">Small heading</option></select>
       <span class="sep"></span>
-      <select id="fmttag" title="Tag a line. Tagged lines become action items and RAID entries"><option value="">＋ Tag…</option><option value="ACTION">ACTION</option><option value="RISK">RISK</option><option value="ISSUE">ISSUE</option><option value="DECISION">DECISION</option></select>
+      <select id="fmttag" title="Tag a line. Tagged lines become action items and tracker entries"><option value="">＋ Tag…</option><option value="ACTION">ACTION</option><option value="RISK">RISK</option><option value="ISSUE">ISSUE</option><option value="DECISION">DECISION</option></select>
       <button data-cmd="checkbox" title="Checkbox line (or type [] at the start of a line)">☐ Checkbox</button>
       <span class="sep"></span>
       <button data-cmd="removeFormat" title="Clear formatting">✕ Clear</button>
@@ -1008,6 +1030,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 </div>
 <nav id="mobtabs"></nav>
 <div id="mobwelcome" hidden></div>
+<div id="landing" hidden></div>
 <input type="file" id="mobfile" accept=".json,application/json,text/plain" hidden>
 <input type="file" id="bringfile" accept=".json,application/json,text/plain" hidden>
 <input type="file" id="nbfile" accept=".json,application/json" hidden>
@@ -1017,7 +1040,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
   <h3 id="nbexpt">Export</h3>
   <p id="nbexpn"></p>
   <div class="expopt">
-    <label><input type="radio" name="nbfmt" value="json" checked> <span><b>Notebook file (.json)</b><small>To load into another copy of the app with Import. Keeps everything: pages, formatting, action items and RAID entries.</small></span></label>
+    <label><input type="radio" name="nbfmt" value="json" checked> <span><b>Notebook file (.json)</b><small>To load into another copy of the app with Import. Keeps everything: pages, formatting, action items and tracker entries.</small></span></label>
     <label><input type="radio" name="nbfmt" value="md"> <span><b>One Markdown file (.md)</b><small>Every page in one document, to read or paste into another notes app.</small></span></label>
     <label><input type="radio" name="nbfmt" value="pdf"> <span><b>Print / save as PDF</b><small>Clean pages, one after another.</small></span></label>
   </div>
@@ -1059,6 +1082,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
     <label><input type="checkbox" id="sendopen" checked> <span><b>Open actions only</b><small>Leave out the ones already done.</small></span></label>
     <label><input type="checkbox" id="sendnotes" checked> <span><b>Include the note on each action</b><small>The text you wrote in an action’s Notes box.</small></span></label>
     <label><input type="checkbox" id="sendtitle"> <span><b>Include the title of the page an action is in</b><small>Off by default, so page titles stay private.</small></span></label>
+    <label><input type="checkbox" id="sendremove"> <span><b>Then delete them from this notebook</b><small>After you save the file or copy the text, these actions are removed here, so only one copy exists (on the other device). Undo is offered. Actions in a locked note stay.</small></span></label>
   </div>
   <p id="sendcount" style="margin:12px 0 4px;font-weight:600"></p>
   <textarea id="sendtext" class="txtbox" rows="4" readonly placeholder="The text to copy appears here" spellcheck="false"></textarea>
@@ -1112,7 +1136,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 </dialog>
 <dialog id="setdlg">
   <h3>⚙ Settings</h3>
-  <div class="setwrap"><nav class="setnav" role="tablist" aria-label="Settings"><button role="tab" data-stab="notes" aria-selected="true" class="on">Your notes</button><button role="tab" data-stab="look" aria-selected="false" class="">Appearance</button><button role="tab" data-stab="raid" aria-selected="false" class="">RAID types</button><button role="tab" data-stab="alerts" aria-selected="false" class="">Alerts</button><button role="tab" data-stab="keys" aria-selected="false" class="">Shortcuts</button><button role="tab" data-stab="team" aria-selected="false" class="">Team</button><button role="tab" data-stab="setup" aria-selected="false" class="">Set up</button><button role="tab" data-stab="help" aria-selected="false" class="">Help</button></nav><div class="setbody">
+  <div class="setwrap"><nav class="setnav" role="tablist" aria-label="Settings"><button role="tab" data-stab="notes" aria-selected="true" class="on">Your notes</button><button role="tab" data-stab="look" aria-selected="false" class="">Appearance</button><button role="tab" data-stab="raid" aria-selected="false" class="">Tracker types</button><button role="tab" data-stab="alerts" aria-selected="false" class="">Alerts</button><button role="tab" data-stab="keys" aria-selected="false" class="">Shortcuts</button><button role="tab" data-stab="team" aria-selected="false" class="">Team</button><button role="tab" data-stab="setup" aria-selected="false" class="">Set up</button><button role="tab" data-stab="help" aria-selected="false" class="">Help</button></nav><div class="setbody">
 <div class="setpane" role="tabpanel" data-spane="notes">
   <div class="setsec"><h4>Save file</h4><div id="setfile"></div></div>
   <div class="setsec"><h4>Backup copy</h4><div id="setbackup"></div></div>
@@ -1132,7 +1156,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
   <div class="setsec"><h4>Help</h4><div class="setbtns"><button data-act="tour">▶ Take the tour</button><button data-act="setupguide">✔ Set-up guide</button><button data-act="shortcuts">⌨ Keyboard shortcuts</button><button data-act="about">What's new and updates</button></div></div>
 </div>
 <div class="setpane" role="tabpanel" data-spane="raid" hidden>
-  <div class="setsec"><h4>RAID types</h4><div class="setline" style="font-size:13px;color:var(--mute);display:block">Choose the types this notebook uses, what you call them, and add your own or delete the ones you do not need (at least one stays). It is saved in this notebook’s file, so your work and home notebooks can differ. Switching one off hides its page, menus and shortcuts; the items you already have stay in your notes.</div><div id="setraid"></div></div>
+  <div class="setsec"><h4>Tracker types</h4><div class="setline" style="font-size:13px;color:var(--mute);display:block">Choose the types this notebook uses, what you call them, and add your own or delete the ones you do not need (at least one stays). It is saved in this notebook’s file, so your work and home notebooks can differ. Switching one off hides its page, menus and shortcuts; the items you already have stay in your notes.</div><div id="setraid"></div></div>
 </div>
 <div class="setpane" role="tabpanel" data-spane="alerts" hidden>
 <div class="setsec"><h4>Notifications</h4><div id="setalerts"></div></div>
@@ -1192,7 +1216,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 </dialog>
 <dialog id="qadlg">
   <h3>⚡ Quick add</h3>
-  <p>Type it the way you'd say it, e.g. “call Sam Friday 3pm” or “timecards every other Friday”. Start with <b>note:</b> to make a note instead, or <b>risk:</b>, <b>issue:</b> or <b>decision:</b> for the RAID log.</p>
+  <p>Type it the way you'd say it, e.g. “call Sam Friday 3pm” or “timecards every other Friday”. Start with <b>note:</b> to make a note instead, or <b>risk:</b>, <b>issue:</b> or <b>decision:</b> for the tracker.</p>
   <textarea class="qawrap" rows="1" id="qai" placeholder="What needs doing, and when?" autocomplete="off" spellcheck="true"></textarea>
   <div class="qapv" id="qapv2" style="margin:0 0 4px"></div>
   <div class="dfoot"><span></span><span><button data-act="qacancel">Cancel</button> <button class="pri" data-act="qasave">Add</button></span></div>
@@ -1207,8 +1231,59 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 const MOBILE = /[?&]mobile=1\b/.test(location.search) || (!(typeof window.showOpenFilePicker === 'function' && typeof window.showSaveFilePicker === 'function') && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform))));
 if(MOBILE) document.body.classList.add('mobile');
 const SHEETS_APART = !MOBILE;                              // spreadsheets have their own section (the phone copy has no such section, so there they stay in Notes)
-const APP_VERSION = '1.74.0';
+const APP_VERSION = '1.78.0';
+const SZ_LIST = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 72];          // text sizes in points (the Size menu); a size is saved as the class sz-<n>
+const SZ_CSS = SZ_LIST.map(n => `.sz-${n}{font-size:${n}pt${n >= 18 ? ';line-height:1.3' : ''}}`).join('');
+try { const st = document.createElement('style'); st.id = 'szcss'; st.textContent = SZ_CSS; document.head.appendChild(st); } catch {}
 const CHANGELOG = /*CL*/[
+ {
+  "v": "1.78.0",
+  "title": "Formatting fixes, snooze comments, replies, landing page",
+  "items": [
+   "Fixed: formatting no longer disappears. Highlight, bold and similar on text that was also sized or coloured used to be dropped when the note was saved and redrawn; they are now kept. Headings pasted from elsewhere are no longer wrapped in bold.",
+   "A numbered list can start at any number: type 5. and a space and the list begins at 5.",
+   "Backspace or Delete on an empty bullet removes the bullet and leaves you on that line (a plain empty line), not on the line above.",
+   "Pasting is smarter: one pasted line goes inline, several lines pasted into a bullet become bullets, and a heading cannot be put inside a bullet (a message says so).",
+   "Answers filter on a person's page now means 'Waiting for my OK' or 'Nothing waiting for me'.",
+   "Check back is gone. It is merged into Snooze: any check-back date you had became a snooze until that day.",
+   "Snooze can take a comment ('Why?'). It is added to the action's note with the date.",
+   "You can Reply to a note answer from a teammate or Claude, or just Dismiss it.",
+   "When you send actions to someone you can tick 'Then delete them from this notebook' (with Undo).",
+   "A start screen appears when no notebook file is linked, with Open, Start new, or Continue without a file."
+  ]
+ },
+ {
+  "v": "1.77.0",
+  "title": "Answers filter on people, simple bar in focus mode, hidden notes from the right-click menu",
+  "items": [
+   "On a person's or Claude project's page there is a new Answers filter: All items, Responded to (they sent a done, a note or a hand-back on it, waiting or already decided), or Not responded to",
+   "Focus mode now has a simple formatting bar at the top: bold, italic, underline, highlight, text style, size, checkbox, bullets, numbers and a link. The full tools come back when you leave focus mode",
+   "Hidden notes: the Show hidden link at the top of Notes and Spreadsheets is gone. Right-click in the list (a note, a notebook, a folder or the empty space) and choose Show hidden to see them, or Hide the hidden ones again",
+   "Spreadsheet cell links: press Ctrl+K on a cell to add or change its link. The link window is redesigned: choose Web address or Note or spreadsheet, see the latest pages straight away, pick one from the list, and press Enter to save",
+   "Settings > Tracker types is redesigned: each type is a card showing how it looks, how many are open, a Shown switch, its name and icon, and a delete button. Quick picks (Idea, Question, Dependency and more) add a type in one click",
+   "The reason you type when you press Not yet is now kept up to 1,000 characters (it was cut off at 200)"
+  ]
+ },
+ {
+  "v": "1.76.0",
+  "title": "Font sizes, math in notes, snooze a whole group, cell links, Tracker",
+  "items": [
+   "Notes: the Size menu now has the usual font sizes (8 to 72) instead of Small / Normal / Large / Huge. Select the text, pick a number. Older sizes in your notes still show as they were.",
+   "Notes: do math as you write. Type a sum and an equals sign, then press Enter or Space: 12*1.07= gives 12*1.07= 12.84. It understands + - * / ^ % brackets, commas and $, and functions like sqrt(16)=. Type sum= (or avg=) under a column of numbers to add up the lines above.",
+   "To confirm: new Snooze all on each person's group (and a Snooze all (n) link at the top) puts a whole group of answers off in one go, with Undo.",
+   "Spreadsheet: new 🔗 Link… (Data > Names, notes and links) makes a cell open a web address, or another note or spreadsheet. Click the little arrow at the right of the cell, or Alt+click it.",
+   "The RAID log section is now called Tracker (Settings > Tracker types). If you had already named it yourself, your name stays."
+  ]
+ },
+ {
+  "v": "1.75.0",
+  "title": "Select several blocks in a spreadsheet, wider focus mode, find actions by created date",
+  "items": [
+   "Spreadsheet: hold Ctrl and click cells (or drag blocks, column letters or row numbers) to select several separate blocks at once. Bold, colours, number formats, wrap, Delete and the totals bar then apply to all of them. Ctrl+click a single cell you added to take it out again. Copy, merge, sort, fill and inserting or deleting rows still work on one block, and say so.",
+   "Focus mode now uses almost the whole width of the window instead of a narrow column in the middle.",
+   "Actions: new Created filter (Today, Yesterday, Last 7 days, Last 30 days) and a Group by Date created choice (newest first). Each action shows when it was added. Actions inside notes record their day from now on; older ones count as added when their note was."
+  ]
+ },
  {
   "v": "1.74.0",
   "title": "Lock, hide and password protect a note",
@@ -2343,7 +2418,7 @@ function cleanHtml(html, opt){          // opt.fromOutside: text copied from ano
     if(n.nodeType === 3) return esc(n.nodeValue);
     if(n.nodeType !== 1) return '';
     const tag = n.tagName; if(['SCRIPT', 'STYLE', 'TEMPLATE', 'HEAD', 'TITLE', 'META', 'LINK', 'IFRAME', 'OBJECT', 'EMBED'].includes(tag)) return '';
-    const inner = Array.from(n.childNodes, walk).join('');
+    const inner = Array.from(n.childNodes, walk).join(''); let wrapped = null;
     if(tag === 'A'){
       const nid = n.getAttribute('data-note') || ''; if(/^[\w-]{3,40}$/.test(nid)) return `<a class="notelink" data-note="${nid}">${inner}</a>`;          // a link to another page, by its id
       const href = (n.getAttribute('href') || '').trim();
@@ -2351,13 +2426,15 @@ function cleanHtml(html, opt){          // opt.fromOutside: text copied from ano
     }
     if(tag === 'FONT'){
       const z = +n.getAttribute('size'), c = z && z <= 2 ? 'sz-s' : z >= 6 ? 'sz-xl' : z >= 4 ? 'sz-l' : '', fc = opt && opt.fromOutside ? '' : fcClass(n.getAttribute('color'));
-      let o = inner; if(c) o = `<span class="${c}">${o}</span>`; if(fc) o = `<span class="fc-${fc}">${o}</span>`; return o;
-    }       // text size (the browser's own size command makes <font size>)
+      let o = inner; if(c) o = `<span class="${c}">${o}</span>`; if(fc) o = `<span class="fc-${fc}">${o}</span>`; wrapped = o;
+    }       // text size (the browser's own size command makes <font size>); falls through so a background or weight in its style is kept too
     if(tag === 'SPAN'){
       const cl = n.getAttribute('class') || '', tg = /\bt-([a-z][a-z0-9]*)\b/.exec(cl), rid = n.getAttribute('data-rid') || '';
       if(/\brtag\b/.test(cl)) return tg && /^[\w-]{3,40}$/.test(rid) ? `<span class="rtag t-${tg[1] === 'action' || isRaidKind(tg[1]) ? tg[1] : 'action'}" data-rid="${rid}">${inner}</span>` : inner;       // ACTION: / RISK: / ISSUE: / DECISION: markers
-      const sz = /\bsz-(s|l|xl)\b/.exec(cl); if(sz) return `<span class="sz-${sz[1]}">${inner}</span>`;
-      const fcc = /\bfc-(red|orange|green|blue|purple|gray)\b/.exec(cl); if(fcc) return `<span class="fc-${fcc[1]}">${inner}</span>`;
+      const sz = /\bsz-(s|l|xl|\d{1,2})\b/.exec(cl), fcc = /\bfc-(red|orange|green|blue|purple|gray)\b/.exec(cl); let o = inner;          // size and colour classes are kept, and the span's own style (highlight, bold...) still counts below
+      if(sz && (isNaN(+sz[1]) || SZ_LIST.includes(+sz[1]))) o = `<span class="sz-${sz[1]}">${o}</span>`;
+      if(fcc) o = `<span class="fc-${fcc[1]}">${o}</span>`;
+      if(o !== inner) wrapped = o;
     }
     if(tag === 'TABLE') return `<table>${inner}</table>`;                    // simple tables only: rows and cells (no merged cells, widths or colours)
     if(tag === 'TR') return `<tr>${inner}</tr>`;
@@ -2366,8 +2443,10 @@ function cleanHtml(html, opt){          // opt.fromOutside: text copied from ano
     if(['COLGROUP', 'COL', 'CAPTION'].includes(tag)) return '';
     const t = RT_TAGS[tag], st = n.style || {};
     if(t === 'br' || t === 'hr') return `<${t}>`;
-    let out = inner;
+    let out = wrapped !== null ? wrapped : inner;
     const docsWrapper = t === 'b' && /^(?:normal|[1-4]00)$/.test(st.fontWeight || '');          // Google Docs wraps pastes in <b style="font-weight:normal">
+    const lineTag = /^(?:div|li|h1|h2|h3|blockquote|pre)$/.test(t || ''), listTag = t === 'ul' || t === 'ol', headTag = /^h[1-3]$/.test(t || '');          // a line or list: its look goes INSIDE it (never <b><h1>), and a heading is already bold
+    let styled = null;                                                // for a line, the formatting that arrives as styles wraps the line's text
     if(t && !docsWrapper){
       let at = '';
       if((t === 'div' || t === 'li') && n.getAttribute('data-done') === '1') at += ' data-done="1"';          // the action on this tagged line is finished
@@ -2375,17 +2454,23 @@ function cleanHtml(html, opt){          // opt.fromOutside: text copied from ano
       if(t === 'div' || t === 'li'){ const cb = n.getAttribute('data-cb'); if(cb === '0' || cb === '1'){ at += ` data-cb="${cb}"`; const da = n.getAttribute('data-at'); if(cb === '1' && /^\d{4}-\d\d-\d\d$/.test(da || '')) at += ` data-at="${da}"`; } }                 // a checkbox line
       if((t === 'div' || t === 'li') && n.hasAttribute('data-seq') && /^[\w\-.]{0,24}$/.test(n.getAttribute('data-seq'))) at += ` data-seq="${esc(n.getAttribute('data-seq'))}"`;           // a numbered series (EAM_1, EAM_2…)
       if(t === 'li' && n.getAttribute('data-fold')) at += ' data-fold="1"';                       // a folded bullet (its sub-points are hidden)
+      if(t === 'ol'){ const st0 = parseInt(n.getAttribute('start'), 10); if(st0 > 1 && st0 < 10000) at += ` start="${st0}"`; }          // a numbered list that starts at a number other than 1
       const hc = t === 'mark' ? (/\bh-(green|blue|pink|orange)\b/.exec(n.getAttribute('class') || '') || [])[1] : '';
       out = `<${t}${at}${hc ? ` class="h-${hc}"` : ''}>${inner}</${t}>`;
+      if(lineTag){ styled = ''; out = `<${t}${at}>\u0001${t}\u0002</${t}>`; }          // the text is filled in below, after the look from the style is put around it
     }
-    if(t !== 'b' && (st.fontWeight === 'bold' || +st.fontWeight >= 600)) out = `<b>${out}</b>`;       // formatting that arrives as styles (Word, Docs, web pages)
-    if(t !== 'i' && st.fontStyle === 'italic') out = `<i>${out}</i>`;
-    const td = st.textDecorationLine || st.textDecoration || '';
-    if(t !== 'u' && /underline/.test(td)) out = `<u>${out}</u>`;
-    if(t !== 's' && /line-through/.test(td)) out = `<s>${out}</s>`;
-    const bg = st.backgroundColor;
-    if(!(opt && opt.fromOutside) && t !== 'mark' && bg && !/transparent|rgba\(0, ?0, ?0, ?0\)|^white$|rgb\(255, ?255, ?255\)|^#fff(?:fff)?$/i.test(bg)){ const hc = hlClass(bg); out = `<mark${hc ? ` class="h-${hc}"` : ''}>${out}</mark>`; }
-    return out;
+    const look = x => {                                              // formatting that arrives as styles (Word, Docs, web pages)
+      if(t !== 'b' && !listTag && !headTag && (st.fontWeight === 'bold' || +st.fontWeight >= 600)) x = `<b>${x}</b>`;
+      if(t !== 'i' && !listTag && st.fontStyle === 'italic') x = `<i>${x}</i>`;
+      const td = st.textDecorationLine || st.textDecoration || '';
+      if(t !== 'u' && !listTag && /underline/.test(td)) x = `<u>${x}</u>`;
+      if(t !== 's' && !listTag && /line-through/.test(td)) x = `<s>${x}</s>`;
+      const bg = st.backgroundColor;
+      if(!(opt && opt.fromOutside) && t !== 'mark' && !listTag && bg && !/transparent|rgba\(0, ?0, ?0, ?0\)|^white$|rgb\(255, ?255, ?255\)|^#fff(?:fff)?$/i.test(bg)){ const hc = hlClass(bg); x = `<mark${hc ? ` class="h-${hc}"` : ''}>${x}</mark>`; }
+      return x;
+    };
+    if(styled !== null) return out.replace('\u0001' + t + '\u0002', () => look(inner));
+    return look(out);
   };
   const out = Array.from(doc.body.childNodes, walk).join('');
   return isBlank(out) ? '' : out;
@@ -2615,7 +2700,7 @@ function setRepeat(o, key){
 /* tick/untick. A recurring action doesn't stay done: it rolls to its next date (with Undo). Returns true if it rolled. */
 const proposalOf = o => o && o.proposed && o.proposed.by && (o.assignee || '').toLowerCase() === o.proposed.by.toLowerCase() && !(o.proposed.kind === 'done' && o.done) ? o.proposed : null;
 function logProposal(entry){ db.proposals = db.proposals.filter(x => x.id !== entry.id); db.proposals.unshift(entry); if(db.proposals.length > 300) db.proposals.length = 300; }
-function settleProposal(id, status, why){ const e = db.proposals.find(x => x.id === id); if(e){ e.status = status; e.decidedAt = now(); e.decidedBy = db.me || 'You'; if(why !== undefined) e.why = clipS(why, 200); } }
+function settleProposal(id, status, why){ const e = db.proposals.find(x => x.id === id); if(e){ e.status = status; e.decidedAt = now(); e.decidedBy = db.me || 'You'; if(why !== undefined) e.why = clipS(why, 1000); } }
 function completeToggle(o, item, checked, by){
   item.updated = now();
   if(checked && o.repeat){
@@ -2677,7 +2762,7 @@ const cleanRaidCfg = c => {
 const raidCfgIsDefault = c => !c || (!c.title && RAID_BUILTIN.every(k => !c[k] || (c[k].on !== false && !c[k].name && !c[k].icon && !c[k].del)) && !Object.keys(c).some(k => RAID_ID_RE.test(k)));
 const raidC = k => { const c = raidCfgNow()[k]; return c && typeof c === 'object' ? c : {on:true, name:'', was:[]}; };
 const raidOn = k => { const c = raidCfgNow()[k]; return !!c && typeof c === 'object' && c.on !== false && !c.del; };
-const raidTitle = () => raidCfgNow().title || 'RAID log';
+const raidTitle = () => raidCfgNow().title || 'Tracker';
 const raidShort = () => raidTitle().replace(/\s+log$/i, '');
 const raidWire = k => !k ? '' : RAID_BUILTIN.includes(k) ? k : (raidOne(k) || k).toLowerCase();          // the name used in files for other people
 const raidOne = k => raidC(k).name || RAID_DEFAULT[k];
@@ -2730,7 +2815,7 @@ function cleanProposed(p){
   return {id:String(p.id), kind:p.kind, by:clipS(p.by, 40).trim(), at:okIso(p.at) || now(), note:clipS(p.note, 500)};
 }
 function cleanFeeds(a){ const seen = new Set(); return (Array.isArray(a) ? a : []).filter(f => f && typeof f.person === 'string' && f.person.trim() && !seen.has(f.person.trim().toLowerCase()) && seen.add(f.person.trim().toLowerCase())).map(f => ({person:clipS(f.person, 40).trim(), on:!!f.on, titles:!!f.titles, folder:clipS(f.folder, 80), file:clipS(f.file, 80), claude:!!f.claude, was:cleanPeople(f.was).slice(0, 5)})).slice(0, 50); }
-function cleanProposalLog(a){ const seen = new Set(); return (Array.isArray(a) ? a : []).filter(x => x && /^[\w\-.:]{1,80}$/.test(String(x.id || '')) && !seen.has(x.id) && seen.add(x.id)).map(x => ({id:String(x.id), item:clipS(x.item, 80), text:clipS(x.text, 160), by:clipS(x.by, 40), kind:x.kind === 'note' ? 'note' : x.kind === 'new' ? 'new' : x.kind === 'back' ? 'back' : 'done', due:okDate(x.due), note:clipS(x.note, 500), at:okIso(x.at) || now(), status:['pending', 'confirmed', 'declined', 'dismissed', 'ignored'].includes(x.status) ? x.status : 'pending', decidedAt:okIso(x.decidedAt), decidedBy:clipS(x.decidedBy, 40), why:clipS(x.why, 200)})).slice(0, 300); }
+function cleanProposalLog(a){ const seen = new Set(); return (Array.isArray(a) ? a : []).filter(x => x && /^[\w\-.:]{1,80}$/.test(String(x.id || '')) && !seen.has(x.id) && seen.add(x.id)).map(x => ({id:String(x.id), item:clipS(x.item, 80), text:clipS(x.text, 160), by:clipS(x.by, 40), kind:x.kind === 'note' ? 'note' : x.kind === 'new' ? 'new' : x.kind === 'back' ? 'back' : 'done', due:okDate(x.due), note:clipS(x.note, 500), at:okIso(x.at) || now(), status:['pending', 'confirmed', 'declined', 'dismissed', 'ignored'].includes(x.status) ? x.status : 'pending', decidedAt:okIso(x.decidedAt), decidedBy:clipS(x.decidedBy, 40), why:clipS(x.why, 1000)})).slice(0, 300); }
 /* Every action item (checklist entry) must have an id that no other note uses: lists such as Actions and Today find an entry by that id alone. */
 function renewChecklistIds(it){                           // give a copied note its own action items; its tagged lines are re-pointed at the new ids
   const map = {}; it.checklist.forEach(c => { const o = c.id; c.id = uid(); map[o] = c.id; });
@@ -2849,6 +2934,7 @@ function cleanReply(r, keep){
   return o.message.trim() || o.changes.length ? o : null;
 }
 function cleanReplies(a){ const seen = new Set(); return (Array.isArray(a) ? a : []).map(r => cleanReply(r, true)).filter(r => r && !seen.has(r.id) && seen.add(r.id)).slice(-200); }
+function fuToSnz(v){ const d = okDate(v); return d && d > todayStr() ? new Date(d + 'T08:00:00').toISOString() : ''; }          // the old Check back day became a snooze until that morning (v1.78)
 function normalize(d){
   const prev = _normLive; _normLive = new Set(raidLive(cleanRaidCfg(d && d.raidCfg)));
   try { return normalizeBody(d); } finally { _normLive = prev; }
@@ -2860,7 +2946,7 @@ function normalizeBody(d){
     id: i.id || uid(), type: i.type === 'task' ? 'task' : 'note',      // older files had a separate "meeting" type: meetings are now just notes that have a date
     title: i.title || '', body: conv(i.body), tags: Array.isArray(i.tags) ? i.tags : [], category: i.category || '',
     due: i.due || '', date: i.date || '', time: i.time || '', attendees: i.attendees || '', repeat: cleanRepeat(i.repeat),
-    done: !!i.done, doneAt: i.done ? (okIso(i.doneAt) || '') : '', doneBy: i.done ? clipS(i.doneBy, 40).trim() : '', pinned: !!i.pinned, pinAll: !!i.pinned && !!i.pinAll, proposed: cleanProposed(i.proposed), rv: okDate(i.rv), pr: i.pr === 'h' || i.pr === 'l' ? i.pr : '', fl: !!i.fl, snz: okIso(i.snz), psnz: okIso(i.psnz), locked: !!i.locked && i.type !== 'task', hidden: !!i.hidden && i.type !== 'task', enc: i.type === 'task' ? null : cleanEnc(i.enc), fu: okDate(i.fu), todayPin: i.type !== 'task' && !!i.todayPin, shared: i.shared && i.shared.on ? cleanShared(i.shared) : null, notebook: typeof i.notebook === 'string' ? i.notebook : '', sfolder: typeof i.sfolder === 'string' ? i.sfolder : '', assignee: typeof i.assignee === 'string' ? i.assignee.trim() : '', raid: isRaidKind(i.raid) ? i.raid : '', checklist: Array.isArray(i.checklist) ? i.checklist.map(c => ({id:c.id || uid(), text:c.text || '', done:!!c.done, doneAt:c.done ? (okIso(c.doneAt) || '') : '', doneBy:c.done ? clipS(c.doneBy, 40).trim() : '', due:c.due || '', time:c.time || '', cat:c.cat || '', assignee: typeof c.assignee === 'string' ? c.assignee.trim() : '', raid: isRaidKind(c.raid) ? c.raid : '', src: c.src === 'tag' ? 'tag' : '', note:conv(c.note), repeat:cleanRepeat(c.repeat), proposed:cleanProposed(c.proposed), rv: okDate(c.rv), pr: c.pr === 'h' || c.pr === 'l' ? c.pr : '', fl: !!c.fl, snz: okIso(c.snz), psnz: okIso(c.psnz), fu: okDate(c.fu)})) : [],
+    done: !!i.done, doneAt: i.done ? (okIso(i.doneAt) || '') : '', doneBy: i.done ? clipS(i.doneBy, 40).trim() : '', pinned: !!i.pinned, pinAll: !!i.pinned && !!i.pinAll, proposed: cleanProposed(i.proposed), rv: okDate(i.rv), pr: i.pr === 'h' || i.pr === 'l' ? i.pr : '', fl: !!i.fl, snz: okIso(i.snz) || fuToSnz(i.fu), psnz: okIso(i.psnz), locked: !!i.locked && i.type !== 'task', hidden: !!i.hidden && i.type !== 'task', enc: i.type === 'task' ? null : cleanEnc(i.enc), fu: '', todayPin: i.type !== 'task' && !!i.todayPin, shared: i.shared && i.shared.on ? cleanShared(i.shared) : null, notebook: typeof i.notebook === 'string' ? i.notebook : '', sfolder: typeof i.sfolder === 'string' ? i.sfolder : '', assignee: typeof i.assignee === 'string' ? i.assignee.trim() : '', raid: isRaidKind(i.raid) ? i.raid : '', checklist: Array.isArray(i.checklist) ? i.checklist.map(c => ({id:c.id || uid(), text:c.text || '', done:!!c.done, doneAt:c.done ? (okIso(c.doneAt) || '') : '', doneBy:c.done ? clipS(c.doneBy, 40).trim() : '', due:c.due || '', time:c.time || '', cat:c.cat || '', assignee: typeof c.assignee === 'string' ? c.assignee.trim() : '', raid: isRaidKind(c.raid) ? c.raid : '', src: c.src === 'tag' ? 'tag' : '', note:conv(c.note), repeat:cleanRepeat(c.repeat), proposed:cleanProposed(c.proposed), rv: okDate(c.rv), pr: c.pr === 'h' || c.pr === 'l' ? c.pr : '', fl: !!c.fl, snz: okIso(c.snz) || fuToSnz(c.fu), psnz: okIso(c.psnz), fu: '', created: okIso(c.created)})) : [],
     replies: cleanReplies(i.replies), autoDt: i.type === 'note' && !!i.autoDt && !!(i.date || i.time), created: i.created || now(), updated: i.updated || now(), ...(sh ? {sheet: sh} : {})
   }); };          // a spreadsheet note keeps its cells in `sheet` (only notes that are spreadsheets have one)
   d.items = (d.items || []).map(item);
@@ -2897,7 +2983,7 @@ const catDot = id => { const c = catById(id); return c ? `<i class="cdot" style=
 const catOptions = (sel, blank) => `<option value="">${esc(blank)}</option>` + db.categories.map(c => `<option value="${esc(c.id)}" ${c.id === sel ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
 function welcomeNote(){
   return {id:uid(), type:'note', title:'Welcome to your notebook', tags:[], category:'', due:'', date:'', time:'', attendees:'', repeat:null, done:false, checklist:[],
-    body:plainToHtml('Everything here saves automatically to the JSON file you choose.\nIf saving ever stops, a red bar appears at the top telling you why.\n\n• Use the + button to add an action or a note. A note can have a date and attendees too, which makes it a good place for meeting minutes.\n• Type ACTION:, RISK:, ISSUE: or DECISION: at the start of a line in a note and it becomes its own entry (with a due date and @person if you write them). Risks, issues and decisions get their own pages under RAID log.\n• Notes can have action items, each with its own due date, category and notes.\n• An action is anything you need to do. It can stand on its own, or sit inside a note or meeting as an action item. The Actions tab collects all of them in one list.\n• The Timeline tab is a planning calendar: drag across days to make a block, stretch it over weeks, and drag actions in from “Not planned yet”. Blocks are separate from due dates.\n• Type things like “send SOW by Friday 3pm” or “weekly report every Monday” and the date fills itself in (with Undo). Recurring actions roll to their next date when you tick them off.\n• Format notes with the toolbar above them: bold, underline, bullets, numbered lists, headings. Tab indents, and typing “- ” or “1. ” starts a list.\n• The « buttons hide the sidebars (Ctrl+\\ hides the left one).\n• Categories (Edit in the sidebar) group things; tags are free-form, e.g. acme, q4-planning.\n\nDelete this note whenever you like.'),
+    body:plainToHtml('Everything here saves automatically to the JSON file you choose.\nIf saving ever stops, a red bar appears at the top telling you why.\n\n• Use the + button to add an action or a note. A note can have a date and attendees too, which makes it a good place for meeting minutes.\n• Type ACTION:, RISK:, ISSUE: or DECISION: at the start of a line in a note and it becomes its own entry (with a due date and @person if you write them). Risks, issues and decisions get their own pages under Tracker.\n• Notes can have action items, each with its own due date, category and notes.\n• An action is anything you need to do. It can stand on its own, or sit inside a note or meeting as an action item. The Actions tab collects all of them in one list.\n• The Timeline tab is a planning calendar: drag across days to make a block, stretch it over weeks, and drag actions in from “Not planned yet”. Blocks are separate from due dates.\n• Type things like “send SOW by Friday 3pm” or “weekly report every Monday” and the date fills itself in (with Undo). Recurring actions roll to their next date when you tick them off.\n• Format notes with the toolbar above them: bold, underline, bullets, numbered lists, headings. Tab indents, and typing “- ” or “1. ” starts a list.\n• The « buttons hide the sidebars (Ctrl+\\ hides the left one).\n• Categories (Edit in the sidebar) group things; tags are free-form, e.g. acme, q4-planning.\n\nDelete this note whenever you like.'),
     created:now(), updated:now()};
 }
 const byId = id => db.items.find(i => i.id === id);
@@ -2910,7 +2996,7 @@ const curNb = () => nbById(nbView) ? nbView : (nbById(lastNb) ? lastNb : db.note
 /* ================= UI state ================= */
 let selCk = '';                    // when you open an action item from the list, which one (so it can be highlighted in its note)
 let selId = null, filter = 'today', search = '', sortMode = 'updated', hideDone = false;
-let actGroup = 'due', actCat = '', actDone = false, actTimer = null, autoDates = true, railOff = false, listOff = false;
+let actGroup = 'due', actCat = '', actCreated = '', actResp = '', actDone = false, actTimer = null, autoDates = true, railOff = false, listOff = false;
 const sheetFold = new Set();
 const pgFold = new Set(); let pgIdle = false;          // sidebar People: which groups are folded, and whether people with nothing open are hidden (kept per computer)
 try { (JSON.parse(localStorage.getItem('notebook-pgfold') || '[]') || []).forEach(k => pgFold.add(k)); pgIdle = localStorage.getItem('notebook-pgidle') === '1'; } catch {}
@@ -2937,9 +3023,9 @@ let tlWork = false, tlCat = '', tlHideDone = false, tlLayer = 'blocks';        /
 let chipsOff = {all:[], note:[]}, listCat = '', datedOnly = false;     // list filter bar: which type chips are switched off (remembered), category, dated-only
 const openTrail = new Set();       // ids of actions whose history of answers is open (not saved)
 const openNotes = new Set();       // ids of actions whose notes box is expanded (not saved)
-try { const u = JSON.parse(localStorage.getItem('notebook-ui') || '{}'); filter = u.filter === 'meeting' || String(u.filter).startsWith('nb:') ? 'note' : (u.filter && u.filter !== 'all' ? u.filter : 'today'); sortMode = ['updated', 'date', 'az', 'za'].includes(u.sort) ? u.sort : 'updated'; hideDone = !!u.hideDone; actGroup = u.actGroup || 'due'; actCat = u.actCat || ''; actDone = !!u.actDone; autoDates = u.autoDates !== false; railOff = !!u.railOff; listOff = !!u.listOff; listCat = u.listCat || ''; datedOnly = !!u.datedOnly; tlWork = !!u.tlWork; tlCat = u.tlCat || ''; tlHideDone = !!u.tlHideDone; tlLayer = ['blocks', 'due', 'both'].includes(u.tlLayer) ? u.tlLayer : 'blocks'; theme = ['light', 'dark'].includes(u.theme) ? u.theme : 'auto'; actPerson = u.actPerson || ''; todayMine = !!u.todayMine; actNb = u.actNb || ''; lastNb = u.lastNb || ''; nbView = typeof u.nbView === 'string' ? u.nbView : ''; lastNoteSel = typeof u.lastNoteSel === 'string' ? u.lastNoteSel : ''; hideCkDone = !!u.hideCkDone; metaOff = !!u.metaOff; dateField = ['updated', 'created', 'page'].includes(u.dateField) ? u.dateField : 'updated'; datePreset = ['today', 'week', 'month', 'thismonth', 'custom'].includes(u.datePreset) ? u.datePreset : ''; dateFrom = /^\d{4}-\d\d-\d\d$/.test(u.dateFrom || '') ? u.dateFrom : ''; dateTo = /^\d{4}-\d\d-\d\d$/.test(u.dateTo || '') ? u.dateTo : ''; (Array.isArray(u.nbFold) ? u.nbFold : []).forEach(x => nbFold.add(x)); (Array.isArray(u.pinFold) ? u.pinFold : []).forEach(x => pinFold.add(x));
+try { const u = JSON.parse(localStorage.getItem('notebook-ui') || '{}'); filter = u.filter === 'meeting' || String(u.filter).startsWith('nb:') ? 'note' : (u.filter && u.filter !== 'all' ? u.filter : 'today'); sortMode = ['updated', 'date', 'az', 'za'].includes(u.sort) ? u.sort : 'updated'; hideDone = !!u.hideDone; actGroup = ['due', 'source', 'category', 'created'].includes(u.actGroup) ? u.actGroup : 'due'; actCat = u.actCat || ''; actCreated = ['today', 'yesterday', 'week', 'month'].includes(u.actCreated) ? u.actCreated : ''; actDone = !!u.actDone; autoDates = u.autoDates !== false; railOff = !!u.railOff; listOff = !!u.listOff; listCat = u.listCat || ''; datedOnly = !!u.datedOnly; tlWork = !!u.tlWork; tlCat = u.tlCat || ''; tlHideDone = !!u.tlHideDone; tlLayer = ['blocks', 'due', 'both'].includes(u.tlLayer) ? u.tlLayer : 'blocks'; theme = ['light', 'dark'].includes(u.theme) ? u.theme : 'auto'; actPerson = u.actPerson || ''; todayMine = !!u.todayMine; actNb = u.actNb || ''; lastNb = u.lastNb || ''; nbView = typeof u.nbView === 'string' ? u.nbView : ''; lastNoteSel = typeof u.lastNoteSel === 'string' ? u.lastNoteSel : ''; hideCkDone = !!u.hideCkDone; metaOff = !!u.metaOff; dateField = ['updated', 'created', 'page'].includes(u.dateField) ? u.dateField : 'updated'; datePreset = ['today', 'week', 'month', 'thismonth', 'custom'].includes(u.datePreset) ? u.datePreset : ''; dateFrom = /^\d{4}-\d\d-\d\d$/.test(u.dateFrom || '') ? u.dateFrom : ''; dateTo = /^\d{4}-\d\d-\d\d$/.test(u.dateTo || '') ? u.dateTo : ''; (Array.isArray(u.nbFold) ? u.nbFold : []).forEach(x => nbFold.add(x)); (Array.isArray(u.pinFold) ? u.pinFold : []).forEach(x => pinFold.add(x));
   if(u.chipsOff){ const ok = a => Array.isArray(a) ? a.filter(k => ['note','action'].includes(k)) : []; chipsOff = {all: ok(u.chipsOff.all), note: ok(u.chipsOff.note)}; } } catch {}
-function saveUi(){ try { localStorage.setItem('notebook-ui', JSON.stringify({filter, sort:sortMode, hideDone, actGroup, actCat, actDone, autoDates, railOff, listOff, chipsOff, listCat, datedOnly, tlWork, tlCat, tlHideDone, tlLayer, theme, actPerson, todayMine, actNb, lastNb, nbView, lastNoteSel, hideCkDone, metaOff, dateField, datePreset, dateFrom, dateTo, nbFold:[...nbFold], pinFold:[...pinFold]})); } catch {} }
+function saveUi(){ try { localStorage.setItem('notebook-ui', JSON.stringify({filter, sort:sortMode, hideDone, actGroup, actCat, actCreated, actDone, autoDates, railOff, listOff, chipsOff, listCat, datedOnly, tlWork, tlCat, tlHideDone, tlLayer, theme, actPerson, todayMine, actNb, lastNb, nbView, lastNoteSel, hideCkDone, metaOff, dateField, datePreset, dateFrom, dateTo, nbFold:[...nbFold], pinFold:[...pinFold]})); } catch {} }
 
 function applyTheme(){ if(theme === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', theme); }
 applyTheme();
@@ -3283,9 +3369,7 @@ function renderFilterBar(){
   const bar = $('#nbbar'); bar.style.display = filter === 'note' || filter === 'sheet' ? '' : 'none';
   if(filter === 'sheet') bar.innerHTML = `<a data-act="newsf" title="Make a folder to group spreadsheets">＋ Folder</a>`;
   if(filter === 'sheet') bar.style.display = sfShown() && !search.trim() ? 'none' : '';
-  if(filter === 'sheet'){ const nh = db.items.filter(i => i.hidden).length; if(nh || showHidden) bar.insertAdjacentHTML('beforeend', `<a data-act="showhidden" title="Hidden notes are left out of every list until you ask to see them">${showHidden ? '🙈 Hide the hidden again' : '👁 Show hidden (' + nh + ')'}</a>`); }
   if(filter === 'note') bar.innerHTML = `<a data-act="newnbtab">＋ Notebook</a><a data-act="editnb" title="Rename, recolour or delete notebooks">⚙ Manage (${db.notebooks.length})</a><a data-act="nbimport" title="Add notes or notebooks from a file, or from text copied on another device">⤒ Import</a>`;
-  if(filter === 'note'){ const nh = db.items.filter(i => i.hidden).length; if(nh || showHidden) bar.insertAdjacentHTML('beforeend', `<a data-act="showhidden" title="Hidden notes are left out of every list until you ask to see them">${showHidden ? '🙈 Hide the hidden again' : '👁 Show hidden (' + nh + ')'}</a>`); }
   const opts = document.querySelector('.list .opts'); if(opts) opts.classList.toggle('nblist', filter === 'note' && !nbView && !search.trim());
   $('#datewrap').style.display = filter === 'note' ? '' : 'none'; $('#dfield').value = dateField; $('#dpreset').value = datePreset; $('#dcustom').style.display = datePreset === 'custom' ? '' : 'none'; $('#dfrom').value = dateFrom; $('#dto').value = dateTo;
   $('#datedwrap').style.display = sortMode === 'date' ? '' : 'none';
@@ -3317,7 +3401,23 @@ function enterNotes(){                                   // going to Notes keeps
   if(!nbById(nbView)) nbView = '';
 }
 
+let landingSkip = false;
+function renderLanding(){                                    // the first screen when no save file is linked on this computer (until you pick one, or choose to look around first)
+  const el = $('#landing'); if(!el) return;
+  const noFlag = /[?&]nolanding=1/.test(location.search);
+  const show = !MOBILE && !noFlag && fileState === 'none' && !landingSkip && !(typeof tourOpen !== 'undefined' && tourOpen);
+  if(el.hidden !== !show) el.hidden = !show;
+  if(!show){ if(el.dataset.shown){ el.innerHTML = ''; el.dataset.shown = ''; } return; }
+  if(el.dataset.shown) return; el.dataset.shown = '1';
+  const have = !!(db && db.items && db.items.length > 1);
+  el.innerHTML = `<div class="lcard"><h1>My Notebook</h1><p class="ltag">Notes, actions and spreadsheets in one place. Your notes live in a file on your own computer.</p>
+    ${writeError ? `<p class="lerr">${esc(writeError)}</p>` : ''}
+    <div class="lbtns"><button class="pri" data-act="open">Open my notebook file</button><button data-act="create">Start a new notebook</button></div>
+    <div class="lsteps"><div><b>1. Pick a file</b>Open your existing <code>todo-data.json</code>, or start a new notebook and choose where to keep it. A folder on OneDrive works well.</div><div><b>2. It saves itself</b>Every change is written to that file while you work. Nothing is sent to a server.</div><div><b>3. Use it anywhere</b>Open the same file on another computer, or use the read-only phone copy.</div></div>
+    <p class="lfoot">${have ? 'The notes you have started here are kept in this browser for now, and are saved into your file as soon as you pick one. ' : ''}Want to look around first? <a data-act="landskip">Continue without a file</a> (your notes stay in this browser until you pick one).</p></div>`;
+}
 function renderBanner(){
+  renderLanding();
   const b = (cls, msg, btns) => `<div class="bar ${cls}"><span>${msg}</span><div>${btns}</div></div>`;
   const btn = (act, label) => `<button data-act="${act}">${label}</button>`;
   const name = fileHandle ? esc(fileHandle.name) : 'your file';
@@ -3387,15 +3487,28 @@ function renderSettings(){
     + guestRowsHtml()
     + `<h5 class="tmh">Options</h5><div class="tmcard"><label class="tmrow">Label my files as <input type="text" id="srclabel" value="${esc(db.label || '')}" placeholder="${esc(db.me || 'e.g. Reid')}" maxlength="40" autocomplete="off" style="width:150px"></label><small>${sl ? `Feeds are written as <b>assigned.${esc(sl)}.json</b>${db.label ? '' : ' (from your “I am” name)'}` : 'No label, so the files are named assigned.json'}. The label shows people where actions came from, and lets two notebooks share one folder without overwriting each other.</small><label class="tmrow"><input type="checkbox" id="teamstrict" ${db.strict ? 'checked' : ''}> Only assign to people on the team (ask me before adding a new name)</label></div>`;
 }
+const RAID_IDEAS = [['Idea', 'Something to try later'], ['Question', 'Needs an answer from someone'], ['Dependency', 'Waiting on another team or thing'], ['Assumption', 'Something you are taking for granted'], ['Change', 'A change request'], ['Lesson', 'Something learned']];
 function renderRaidSettings(){
   const all = allRaid(), cfg = raidCfgNow(), live = raidLive(cfg), dead = RAID_BUILTIN.filter(k => cfg[k] && cfg[k].del);
-  const rows = live.map(k => { const on = raidOn(k), n = all.filter(x => x.raid === k).length, c = raidC(k), base = RAID_BASE_RAW[k];
-    return `<div class="feedrow raidrow"><label><input type="checkbox" data-raidon="${k}" ${on ? 'checked' : ''}> <b>${esc(raidOne(k))}</b></label> <label class="feedt">Icon <input type="text" data-raidicon="${k}" value="${esc(c.icon || '')}" placeholder="${esc(base ? base.icon : '◆')}" maxlength="4" autocomplete="off" style="width:48px;text-align:center"></label> <label class="feedt">Called <input type="text" data-raidname="${k}" value="${esc(c.name || '')}" placeholder="${esc(RAID_DEFAULT[k])}" maxlength="20" autocomplete="off" style="width:130px"></label> <button class="x" data-act="raiddel" data-k="${k}" title="${live.length < 2 ? 'At least one type has to stay' : 'Delete this type'}" ${live.length < 2 ? 'disabled' : ''}>×</button>${on ? '' : `<small>${n ? `${n} existing stay in your notes, hidden from the pages` : 'switched off'}</small>`}</div>`; }).join('');
-  $('#setraid').innerHTML = `<div class="feedrow"><label class="feedt" style="margin:0">Section name <input type="text" id="raidtitle" value="${esc(cfg.title || '')}" placeholder="RAID log" maxlength="30" autocomplete="off" style="width:170px"></label> <small>shown in the sidebar and on the pages</small></div>`
-    + rows
-    + `<div class="feedrow teamadd"><input type="text" id="raidnew" placeholder="Add your own type, e.g. Idea…" maxlength="20" autocomplete="off"><button data-act="raidadd">Add type</button></div>`
+  const colorOf = k => { const c = raidC(k); return c.custom && c.color ? c.color : ({risk:'#b8860b', issue:'#c0392b', decision:'#2f7d5b'})[k] || '#6b5b95'; };
+  const cards = live.map(k => {
+    const on = raidOn(k), mine = all.filter(x => x.raid === k), open = mine.filter(x => !x.done).length, c = raidC(k), base = RAID_BASE_RAW[k], icon = c.icon || (base ? base.icon : '◆');
+    const blurb = base ? base.blurb : 'A type you added.';
+    return `<div class="trkcard ${on ? '' : 'off'}">
+      <div class="trkhead"><span class="trkbadge" style="background:${esc(colorOf(k))}">${esc(icon)} ${esc(raidOne(k))}</span><span class="trkcount">${open} open${mine.length - open ? ` · ${mine.length - open} done` : ''}</span>
+        <label class="trkon" title="${on ? 'Shown in the sidebar, menus and the editor tag list' : 'Hidden. What you already have stays in your notes'}"><input type="checkbox" data-raidon="${k}" ${on ? 'checked' : ''}> ${on ? 'Shown' : 'Hidden'}</label>
+        <button class="x" data-act="raiddel" data-k="${k}" title="${live.length < 2 ? 'At least one type has to stay' : 'Delete this type'}" ${live.length < 2 ? 'disabled' : ''}>🗑</button></div>
+      <div class="trkblurb">${esc(blurb)} Tag a line with <b>${esc(raidOne(k).toUpperCase())}:</b></div>
+      <div class="trkfields"><label>Name <input type="text" data-raidname="${k}" value="${esc(c.name || '')}" placeholder="${esc(RAID_DEFAULT[k])}" maxlength="20" autocomplete="off"></label><label>Icon <input type="text" data-raidicon="${k}" value="${esc(c.icon || '')}" placeholder="${esc(base ? base.icon : '◆')}" maxlength="4" autocomplete="off" class="trkicon"></label></div>
+      ${on ? '' : `<small class="trkoff">${mine.length ? `${mine.length} existing stay in your notes, left out of the pages.` : 'Switched off.'}</small>`}
+    </div>`; }).join('');
+  const taken = w => raidWordTaken(w, '');
+  const ideas = RAID_IDEAS.filter(([w]) => !taken(w)).map(([w, t]) => `<button type="button" data-act="raidsuggest" data-w="${w}" title="${esc(t)}">＋ ${w}</button>`).join('');
+  $('#setraid').innerHTML = `<div class="trkname"><label>Section name <input type="text" id="raidtitle" value="${esc(cfg.title || '')}" placeholder="Tracker" maxlength="30" autocomplete="off"></label><small>Shown in the sidebar and on the pages.</small></div>`
+    + `<div class="trkgrid">${cards}</div>`
+    + `<div class="trkadd"><b>Add your own type</b><div class="feedrow teamadd"><input type="text" id="raidnew" placeholder="One word, e.g. Idea" maxlength="20" autocomplete="off"><button data-act="raidadd">Add type</button></div>${ideas ? `<div class="trkideas"><small>Quick picks:</small> ${ideas}</div>` : ''}</div>`
     + (dead.length ? `<div class="feedrow"><small>Removed starting types:</small> ${dead.map(k => `<button data-act="raidrestore" data-k="${k}">Restore ${esc(RAID_DEFAULT[k])}</button>`).join(' ')}</div>` : '')
-    + `<div class="setline" style="font-size:12px;color:var(--mute);display:block">One word, letters, numbers, - or _. Lines you already wrote keep the word they were written with. To tag a line, type the name in capitals (for example <b>${esc(tagListText())}</b>) or use ＋ Tag… in the editor. Deleting a type turns its items into plain actions (Undo is offered); at least one type stays.</div>`;
+    + `<div class="setline" style="font-size:12px;color:var(--mute);display:block">A name is one word (letters, numbers, - or _). Lines you already wrote keep the word they were written with. Use ＋ Tag… in the editor, or type the name in capitals at the start of a line. Deleting a type turns its items into plain actions (Undo is offered); at least one type stays. Saved in this notebook’s file, so your work and home notebooks can differ.</div>`;
 }
 const raidWordTaken = (w, except) => w.toUpperCase() === 'ACTION' || raidLive(raidCfgNow()).some(o => o !== except && [RAID_DEFAULT[o], raidC(o).name].some(x => x && x.toLowerCase() === w.toLowerCase()));
 function syncRaidCss(){                                            // colours for the types you add (the starting three have theirs in the stylesheet)
@@ -3669,7 +3782,7 @@ function renderList(){
 const ckHead = i => { const n = i.checklist.filter(c => c.done).length; return `<h4>${i.type === 'note' ? esc(raidShort()) : 'Action items'}${n || hideCkDone ? ` <label class="ckhide"><input type="checkbox" id="ckhide" ${hideCkDone ? 'checked' : ''}> Hide completed${n ? (hideCkDone ? ` (${n} hidden)` : ` (${n})`) : ''}</label>` : ''}</h4>`; };
 function ckRows(i){
   const inherit = catById(i.category), blank = inherit ? inherit.name + ' (inherited)' : 'No category';
-  return (hideCkDone ? i.checklist.filter(c => !c.done) : i.checklist).map(c => `<div class="ai ${c.done?'done':''}" ${doneText(c) ? `title="${esc(doneText(c))}"` : ''}><input type="checkbox" data-cc="${c.id}" class="${proposalOf(c) && proposalOf(c).kind === 'done' ? 'pcb' : ''}" ${c.done?'checked':''}>${propPill(c)}${raidBadge(c.raid || 'action')}<textarea class="tx" rows="1" data-ci="${c.id}">${esc(c.text)}</textarea><button class="nb ${isBlank(c.note) ? '' : 'has'}" data-act="cknote" data-id="${c.id}" title="Notes">📝</button><button class="nb ${c.fu ? 'has' : ''}" data-act="fuset" data-key="${c.id}" title="Pick a day to check back on this">↻</button><button class="nb ${c.fl ? 'has' : ''}" data-act="flpin" data-key="${c.id}" title="Keep this action in the floating window">⇱</button><button class="nb ${snoozed(c) ? 'has' : ''}" data-act="snzopen" data-key="${c.id}" title="Hide this for a while">⏰</button><button class="x" data-act="delck" data-id="${c.id}" title="Remove">×</button>${propLine(c, c.id)}<div class="ctl"><input type="date" data-cd="${c.id}" value="${esc(c.due)}" title="Due date"><input type="time" data-ct="${c.id}" value="${esc(c.time)}" title="Time"><select data-cs="${c.id}" title="Category: ${esc(catById(c.cat) ? catById(c.cat).name : blank)}">${catOptions(c.cat, blank)}</select><input type="text" class="who" autocomplete="off" data-ca="${c.id}" value="${esc(c.assignee || '')}" placeholder="Assign…" title="Assigned to (try typing @Sam in the action)"><select class="rp" data-cr="${c.id}" title="Repeat">${repeatOptions(c.repeat)}</select>${chipsFor(c, c.id)}</div>${openNotes.has(c.id) ? `<div class="rt cknote" contenteditable="true" spellcheck="true" data-cn="${c.id}" data-ph="Notes for this action…" ${isBlank(c.note) ? 'data-empty' : ''}>${forEditor(c.note)}</div>` : ''}</div>`).join('');
+  return (hideCkDone ? i.checklist.filter(c => !c.done) : i.checklist).map(c => `<div class="ai ${c.done?'done':''}" ${doneText(c) ? `title="${esc(doneText(c))}"` : ''}><input type="checkbox" data-cc="${c.id}" class="${proposalOf(c) && proposalOf(c).kind === 'done' ? 'pcb' : ''}" ${c.done?'checked':''}>${propPill(c)}${raidBadge(c.raid || 'action')}<textarea class="tx" rows="1" data-ci="${c.id}">${esc(c.text)}</textarea><button class="nb ${isBlank(c.note) ? '' : 'has'}" data-act="cknote" data-id="${c.id}" title="Notes">📝</button><button class="nb ${c.fl ? 'has' : ''}" data-act="flpin" data-key="${c.id}" title="Keep this action in the floating window">⇱</button><button class="nb ${snoozed(c) ? 'has' : ''}" data-act="snzopen" data-key="${c.id}" title="Hide this for a while">⏰</button><button class="x" data-act="delck" data-id="${c.id}" title="Remove">×</button>${propLine(c, c.id)}<div class="ctl"><input type="date" data-cd="${c.id}" value="${esc(c.due)}" title="Due date"><input type="time" data-ct="${c.id}" value="${esc(c.time)}" title="Time"><select data-cs="${c.id}" title="Category: ${esc(catById(c.cat) ? catById(c.cat).name : blank)}">${catOptions(c.cat, blank)}</select><input type="text" class="who" autocomplete="off" data-ca="${c.id}" value="${esc(c.assignee || '')}" placeholder="Assign…" title="Assigned to (try typing @Sam in the action)"><select class="rp" data-cr="${c.id}" title="Repeat">${repeatOptions(c.repeat)}</select>${chipsFor(c, c.id)}</div>${openNotes.has(c.id) ? `<div class="rt cknote" contenteditable="true" spellcheck="true" data-cn="${c.id}" data-ph="Notes for this action…" ${isBlank(c.note) ? 'data-empty' : ''}>${forEditor(c.note)}</div>` : ''}</div>`).join('');
 }
 
 /* ---- Actions tab: every task + every checklist/action item, in one list ---- */
@@ -3686,7 +3799,7 @@ function allRaid(){                                           // risks, issues a
   for(const it of db.items){
     if(it.type === 'task' && it.raid) out.push({key:it.id, kind:'task', item:it, text:it.title, due:it.due, time:it.time, repeat:null, note:it.body, cat:it.category, own:it.category, done:it.done, assignee:it.assignee || '', raid:it.raid});
     if(it.hidden) continue;
-    for(const c of it.checklist) if(c.raid) out.push({key:c.id, kind:'ck', item:it, ck:c, text:c.text, due:c.due, time:c.time, repeat:null, note:c.note, cat:c.cat || it.category, own:c.cat, done:c.done, assignee:c.assignee || '', raid:c.raid});
+    for(const c of it.checklist) if(c.raid) out.push({key:c.id, kind:'ck', item:it, ck:c, text:c.text, due:c.due, time:c.time, repeat:null, note:c.note, cat:c.cat || it.category, own:c.cat, done:c.done, assignee:c.assignee || '', raid:c.raid, created:c.created || '', createdGuess:!c.created, noteCreated:it.created || ''});
   }
   return out;
 }
@@ -3695,12 +3808,26 @@ const findEntry = key => allEntries().find(x => x.key === key) || null;
 function allActions(){
   const out = [];
   for(const it of db.items){
-    if(it.type === 'task' && !it.raid) out.push({key:it.id, kind:'task', item:it, text:it.title, due:it.due, time:it.time, repeat:it.repeat, note:it.body, cat:it.category, own:it.category, done:it.done, assignee:it.assignee || ''});
+    if(it.type === 'task' && !it.raid) out.push({key:it.id, kind:'task', item:it, text:it.title, due:it.due, time:it.time, repeat:it.repeat, note:it.body, cat:it.category, own:it.category, done:it.done, assignee:it.assignee || '', created:it.created || ''});
     if(it.hidden) continue;          // the actions of a hidden note are hidden with it
-    for(const c of it.checklist) if(!c.raid) out.push({key:c.id, kind:'ck', item:it, ck:c, text:c.text, due:c.due, time:c.time, repeat:c.repeat, note:c.note, cat:c.cat || it.category, own:c.cat, done:c.done, assignee:c.assignee || ''});
+    for(const c of it.checklist) if(!c.raid) out.push({key:c.id, kind:'ck', item:it, ck:c, text:c.text, due:c.due, time:c.time, repeat:c.repeat, note:c.note, cat:c.cat || it.category, own:c.cat, done:c.done, assignee:c.assignee || '', created:c.created || '', createdGuess:!c.created, noteCreated:it.created || ''});
   }
   return out;
 }
+const createdDay = x => { const t = x.created || x.noteCreated || ''; return t ? dayKey(new Date(t)) : ''; };          // an action in a note from before this feature has no stamp of its own: its note's day
+function dayKey(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function createdPass(x){                                                    // the "Created" filter on Actions and the RAID pages
+  if(!actCreated) return true;
+  const d = createdDay(x); if(!d) return false; const n = dayDiff(d);        // n = days ago, as a negative number
+  return actCreated === 'today' ? n === 0 : actCreated === 'yesterday' ? n === -1 : actCreated === 'week' ? n >= -6 : n >= -29;
+}
+function createdBucket(x){
+  const d = createdDay(x); if(!d) return 'Unknown'; const n = -dayDiff(d);
+  return n <= 0 ? 'Today' : n === 1 ? 'Yesterday' : n <= 6 ? 'Earlier this week' : n <= 13 ? 'Last week' : n <= 29 ? 'Earlier this month' : 'Older';
+}
+const CREATED_ORDER = ['Today', 'Yesterday', 'Earlier this week', 'Last week', 'Earlier this month', 'Older', 'Unknown'];
+const createdText = (x, long) => { const t = createdStamp(x); if(!t) return ''; let d; try { d = new Date(t); } catch { return ''; } if(isNaN(d)) return ''; const day = dayKey(d), n = -dayDiff(day); const w = n <= 0 ? 'today' : n === 1 ? 'yesterday' : d.toLocaleDateString([], {month:'short', day:'numeric', ...(d.getFullYear() !== new Date().getFullYear() ? {year:'numeric'} : {})}); return long ? (x.createdGuess ? 'Added on or after the day its note was made: ' : 'Added ') + d.toLocaleString([], {weekday:'short', month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit'}) : (x.createdGuess ? 'note from ' : 'added ') + w; };
+const createdStamp = x => x.created || x.noteCreated || '';
 function setAction(a, f, v){
   if(a.kind === 'task'){ a.item[{text:'title', due:'due', time:'time', cat:'category', done:'done', note:'body', assignee:'assignee'}[f]] = v; }
   else { a.ck[f] = v; }
@@ -3711,14 +3838,16 @@ function groupActions(list){
   for(const x of list){
     if(actGroup === 'source') add(x.kind === 'task' ? '~standalone' : x.item.id, x.kind === 'task' ? 'Standalone actions' : (x.item.title || 'Untitled'), x);
     else if(actGroup === 'category'){ const c = catById(x.cat); add(c ? c.id : '~none', c ? c.name : 'No category', x); }
+    else if(actGroup === 'created'){ const b = createdBucket(x); add(b, b, x); }
     else { const b = dueBucket(x.due, x.done, true); add(b, b, x); }
   }
   const groups = [...map.values()];
   if(actGroup === 'due') groups.sort((p, q) => BUCKETS.indexOf(p.k) - BUCKETS.indexOf(q.k));
+  else if(actGroup === 'created') groups.sort((p, q) => CREATED_ORDER.indexOf(p.k) - CREATED_ORDER.indexOf(q.k));
   else if(actGroup === 'category'){ const o = db.categories.map(c => c.id), r = k => k === '~none' ? 999 : o.indexOf(k); groups.sort((p, q) => r(p.k) - r(q.k)); }
   else groups.sort((p, q) => p.l.localeCompare(q.l));
   const dk = x => (x.due || '9999') + sortTime(x.time, x.text);
-  groups.forEach(g => g.rows.sort((p, q) => dk(p) < dk(q) ? -1 : dk(p) > dk(q) ? 1 : p.text.localeCompare(q.text)));
+  groups.forEach(g => g.rows.sort(actGroup === 'created' ? (p, q) => createdStamp(q).localeCompare(createdStamp(p)) || p.text.localeCompare(q.text) : (p, q) => dk(p) < dk(q) ? -1 : dk(p) > dk(q) ? 1 : p.text.localeCompare(q.text)));          // by created: newest first
   return groups;
 }
 const whenFmt = iso => iso ? new Date(iso).toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) : '';
@@ -3730,16 +3859,16 @@ const propLine = (o, key) => {
   if(p.kind === 'back') return `<div class="propln"><span class="pn"><b>${esc(p.by)}</b> hands this back${p.note ? ': ' + esc(p.note) : ''} <small>${esc(when)}</small></span><span class="pbtns"><button class="ok" data-act="propok" data-key="${esc(key)}">↩ Take it back</button><button data-act="propno" data-key="${esc(key)}">✕ Keep with ${esc(p.by)}</button><button data-act="propsnz" data-key="${esc(key)}" title="Put this off until later">⏰ Snooze</button></span><span class="pwhy" hidden><input class="whyin" placeholder="Why? (optional)" autocomplete="off"><button class="ok" data-act="propsend" data-key="${esc(key)}">Send</button><button data-act="propback">Back</button></span></div>`;
   return p.kind === 'done'
     ? `<div class="propln"><span class="pn"><b>${esc(p.by)}</b> says this is done${p.note ? ': ' + esc(p.note) : ''} <small>${esc(when)}</small></span><span class="pbtns"><button class="ok" data-act="propok" data-key="${esc(key)}">✓ Confirm</button><button data-act="propno" data-key="${esc(key)}">✕ Not yet</button><button data-act="propsnz" data-key="${esc(key)}" title="Put this off until later, for example until you have tested it">⏰ Snooze</button></span>${psnoozed(o) ? `<small class="psnzchip" title="Click to change">⏰ snoozed until ${esc(snoozeLabel(o, 'psnz'))}</small>` : ''}<span class="pwhy" hidden><input class="whyin" placeholder="Why not yet? (optional)" autocomplete="off"><button class="ok" data-act="propsend" data-key="${esc(key)}">Send</button><button data-act="propback">Back</button></span></div>`
-    : `<div class="propln info"><span class="pn"><b>${esc(p.by)}</b>: ${esc(p.note)} <small>${esc(when)}</small></span><button data-act="propdismiss" data-key="${esc(key)}">Dismiss</button></div>`;
+    : `<div class="propln info"><span class="pn"><b>${esc(p.by)}</b>: ${esc(p.note)} <small>${esc(when)}</small></span><span class="pbtns"><button class="ok" data-act="propno" data-key="${esc(key)}" title="Send an answer back to ${esc(p.by)}">↩ Reply</button><button data-act="propdismiss" data-key="${esc(key)}">Dismiss</button></span><span class="pwhy" hidden><input class="whyin" placeholder="Write back to ${esc(p.by)}…" autocomplete="off"><button class="ok" data-act="propsend" data-key="${esc(key)}">Send reply</button><button data-act="propback">Back</button></span></div>`;
 };
 function decideProposal(key, ok, why){
   const ent = findEntry(key); if(!ent) return;
   const o = ent.kind === 'task' ? ent.item : ent.ck, p = proposalOf(o); if(!p) return;
   if(ok && p.kind === 'done'){ completeToggle(o, ent.item, true, p.by); if(o.proposed){ settleProposal(p.id, 'confirmed'); o.proposed = null; } }
   else if(ok && p.kind === 'back'){ o.assignee = db.me || ''; settleProposal(p.id, 'confirmed'); o.proposed = null; }
-  else { settleProposal(p.id, p.kind === 'note' ? 'dismissed' : 'declined', why || ''); o.proposed = null; }
+  else { settleProposal(p.id, p.kind === 'note' && !why ? 'dismissed' : 'declined', why || ''); o.proposed = null; }          // a reply to a note is sent as a decline with your words in it (the sender reads proposal.why)
   ent.item.updated = now(); touch(); refreshViews(); renderRail();
-  toast(ok && p.kind === 'done' ? 'Confirmed: marked done.' : ok && p.kind === 'back' ? 'Taken back: ' + (db.me ? 'it is now assigned to ' + db.me + '.' : 'it is now unassigned.') : p.kind === 'note' ? 'Dismissed.' : p.kind === 'back' ? 'Kept with ' + p.by + ': they will see that.' : 'Not yet: ' + p.by + ' will see that it was declined.');
+  toast(ok && p.kind === 'done' ? 'Confirmed: marked done.' : ok && p.kind === 'back' ? 'Taken back: ' + (db.me ? 'it is now assigned to ' + db.me + '.' : 'it is now unassigned.') : p.kind === 'note' ? (why ? 'Reply sent: ' + p.by + ' will see it.' : 'Dismissed.') : p.kind === 'back' ? 'Kept with ' + p.by + ': they will see that.' : 'Not yet: ' + p.by + ' will see that it was declined.');
 }
 const waitingSuggestions = () => db.proposals.filter(x => x.kind === 'new' && x.status === 'pending');
 function decideSuggestion(id, ok, why){
@@ -3769,16 +3898,16 @@ function renderWaiting(){
   all.forEach(x => { const p = proposalOf(x.kind === 'task' ? x.item : x.ck); (groups[p.by] = groups[p.by] || []).push(x); });
   $('#detail').innerHTML = `<div class="type">Waiting</div><h1 class="ptitle">Waiting for your OK</h1>
     <p class="psub">Actions that the person they are assigned to says are done, and notes from them. Nothing changes until you confirm.</p>
-    ${(() => { const n = waitingEntries(true).length - waitingEntries().length; return n || waitSnz ? `<div class="afilters" style="margin-bottom:6px"><label title="Answers you snoozed are hidden until their time comes"><input type="checkbox" id="wsnz" ${waitSnz ? 'checked' : ''}> Show snoozed${n ? ' (' + n + ')' : ''}</label></div>` : ''; })()}
+    ${(() => { const n = waitingEntries(true).length - waitingEntries().length; const left = waitingEntries().length; return n || waitSnz || left > 1 ? `<div class="afilters" style="margin-bottom:6px">${n || waitSnz ? `<label title="Answers you snoozed are hidden until their time comes"><input type="checkbox" id="wsnz" ${waitSnz ? 'checked' : ''}> Show snoozed${n ? ' (' + n + ')' : ''}</label>` : ''}${left > 1 ? `<a class="nlink" data-act="propsnzgroup" data-by="" title="Put every answer waiting for you off until later">⏰ Snooze all (${left})</a>` : ''}</div>` : ''; })()}
     ${waitingSuggestions().length ? `<h4 class="gh">Suggested actions <small>${waitingSuggestions().length}</small></h4>${waitingSuggestions().map(sugRow).join('')}` : ''}
-    ${Object.keys(groups).sort((a, b) => a.localeCompare(b)).map(by => `<h4 class="gh">${esc(by)} <small>${groups[by].length}</small></h4>${groups[by].map(actRow).join('')}`).join('') || (waitingSuggestions().length ? '' : '<div class="empty">Nothing is waiting for you. 🎉</div>')}`;
+    ${Object.keys(groups).sort((a, b) => a.localeCompare(b)).map(by => `<h4 class="gh">${esc(by)} <small>${groups[by].length}</small>${groups[by].some(x => !psnoozed(oOf(x))) ? ` <a class="nlink" data-act="propsnzgroup" data-by="${esc(by)}" title="Put every answer from ${esc(by)} off until later">⏰ Snooze all</a>` : ''}</h4>${groups[by].map(actRow).join('')}`).join('') || (waitingSuggestions().length ? '' : '<div class="empty">Nothing is waiting for you. 🎉</div>')}`;
 }
 const trailOf = key => (db.proposals || []).filter(e => e.item === key && e.kind !== 'new').sort((a, b) => (a.at || '').localeCompare(b.at || ''));
 const trailWhen = iso => { try { return new Date(iso).toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}); } catch { return ''; } };
 function trailBlock(key){                                   // what was said about this action, oldest first: their answers and what you replied
   if(!openTrail.has(key)) return ''; const list = trailOf(key);
   const verb = {done:'says this is done', back:'hands this back', note:'wrote'};
-  const mine = e => e.status === 'confirmed' ? (e.kind === 'back' ? 'Took it back' : e.kind === 'note' ? 'Seen' : 'Confirmed') : e.status === 'declined' ? (e.kind === 'back' ? 'Kept it with them' : 'Said not yet') : e.status === 'dismissed' ? 'Dismissed' : '';
+  const mine = e => e.status === 'confirmed' ? (e.kind === 'back' ? 'Took it back' : e.kind === 'note' ? 'Seen' : 'Confirmed') : e.status === 'declined' ? (e.kind === 'back' ? 'Kept it with them' : e.kind === 'note' ? 'Replied' : 'Said not yet') : e.status === 'dismissed' ? 'Dismissed' : '';
   return `<div class="trail"><b>History</b>${list.length ? list.map(e => `<div class="tr"><b>${esc(e.by)}</b> <small>${esc(trailWhen(e.at))}</small> ${esc(verb[e.kind] || e.kind)}${e.note ? ': ' + esc(e.note) : ''}</div>${e.status === 'pending' ? '<div class="tr me"><small>waiting for you</small></div>' : mine(e) ? `<div class="tr me">↳ <b>${esc(e.decidedBy || 'You')}</b> <small>${esc(trailWhen(e.decidedAt))}</small> ${esc(mine(e))}${e.why ? ': ' + esc(e.why) : ''}</div>` : e.status === 'ignored' ? `<div class="tr me"><small>ignored (${esc(e.why || '')})</small></div>` : ''}`).join('') : '<div class="tr"><small>No answers yet.</small></div>'}</div>`;
 }
 function actRow(x){
@@ -3788,7 +3917,7 @@ function actRow(x){
   const po = x.kind === 'task' ? x.item : x.ck, pp = proposalOf(po);
   return `<div class="act ${x.done?'done':''} ${late ? 'late' : !x.done && x.due === todayStr() ? 'today' : ''} ${pp && pp.kind === 'done' ? 'hasprop' : ''}" data-key="${x.key}">
     <input type="checkbox" data-ax="done" class="${pp && pp.kind === 'done' ? 'pcb' : ''}" ${x.done?'checked':''}>
-    <div class="atext"><textarea class="tx" rows="1" data-ax="text">${esc(x.text)}</textarea><div class="srcline">${x.raid ? raidBadge(x.raid) : ''}<a class="src" data-open="${x.item.id}" title="Open the original">${src}</a><a class="nlink ${isBlank(x.note) ? '' : 'has'}" data-act="anote" data-key="${x.key}">📝 ${isBlank(x.note) ? 'Add note' : 'Notes'}</a><a class="nlink" data-act="flpin" data-key="${x.key}" title="Keep this action in the floating window">⇱ ${po.fl ? 'Pinned' : 'Float'}</a><a class="nlink" data-act="fuset" data-key="${x.key}" title="Pick a day to check back on this. If it is not done by then it shows on Today.">↻ ${po.fu ? 'Change check-back' : 'Check back'}</a><a class="nlink" data-act="snzopen" data-key="${x.key}" title="Hide this for a while">⏰ Snooze</a>${trailOf(x.key).length ? `<a class="nlink" data-act="trail" data-key="${x.key}" title="What was said about this action, and how you answered">💬 History (${trailOf(x.key).length})</a>` : ''}${chipsFor(po, x.key)}${doneText(po) ? `<small class="donewhen">✓ ${esc(doneText(po))}</small>` : ''}</div></div>
+    <div class="atext"><textarea class="tx" rows="1" data-ax="text">${esc(x.text)}</textarea><div class="srcline">${x.raid ? raidBadge(x.raid) : ''}<a class="src" data-open="${x.item.id}" title="Open the original">${src}</a><a class="nlink ${isBlank(x.note) ? '' : 'has'}" data-act="anote" data-key="${x.key}">📝 ${isBlank(x.note) ? 'Add note' : 'Notes'}</a><a class="nlink" data-act="flpin" data-key="${x.key}" title="Keep this action in the floating window">⇱ ${po.fl ? 'Pinned' : 'Float'}</a><a class="nlink" data-act="snzopen" data-key="${x.key}" title="Hide this for a while">⏰ Snooze</a>${trailOf(x.key).length ? `<a class="nlink" data-act="trail" data-key="${x.key}" title="What was said about this action, and how you answered">💬 History (${trailOf(x.key).length})</a>` : ''}${chipsFor(po, x.key)}${createdText(x) ? `<small class="cremade" title="${esc(createdText(x, true))}">${esc(createdText(x))}</small>` : ''}${doneText(po) ? `<small class="donewhen">✓ ${esc(doneText(po))}</small>` : ''}</div></div>
     <input type="date" class="${late?'late':''}" data-ax="due" value="${esc(x.due)}">
     <input type="time" data-ax="time" value="${esc(x.time)}" title="Time">
     <select data-ax="repeat" title="Repeat">${repeatOptions(x.repeat)}</select>
@@ -3803,6 +3932,7 @@ function renderActions(){
   if(actPerson === 'none') list = list.filter(x => !x.assignee); else if(actPerson) list = list.filter(x => (x.assignee || '').toLowerCase() === actPerson.toLowerCase());
   if(actNb === 'none') list = list.filter(x => !(x.kind === 'ck' && x.item.type === 'note')); else if(actNb) list = list.filter(x => x.kind === 'ck' && x.item.type === 'note' && nbKey(x.item) === actNb);
   if(!actDone) list = list.filter(x => !x.done);
+  list = list.filter(createdPass);
   const snzN = list.filter(x => !x.done && snoozed(oOf(x))).length; if(!actSnz) list = list.filter(x => x.done || !snoozed(oOf(x)));
   list = list.filter(matchQ).filter(matchD);
   const groups = groupActions(list);
@@ -3810,20 +3940,21 @@ function renderActions(){
   $('#detail').innerHTML = `
     <div class="type">Actions</div>
     <h1 class="ptitle">Everything to do</h1>
-    <p class="psub">Every action: the standalone ones, plus the action items inside your notes. ${raidKinds().length ? `${esc(capFirst(listAnd(raidKinds().map(k => raidMany(k).toLowerCase()))))} ${raidKinds().length === 1 ? 'has its' : 'have their'} own page${raidKinds().length === 1 ? '' : 's'} under RAID log. ` : ''}${open} open.</p>
+    <p class="psub">Every action: the standalone ones, plus the action items inside your notes. ${raidKinds().length ? `${esc(capFirst(listAnd(raidKinds().map(k => raidMany(k).toLowerCase()))))} ${raidKinds().length === 1 ? 'has its' : 'have their'} own page${raidKinds().length === 1 ? '' : 's'} under ${esc(raidTitle())}. ` : ''}${open} open.</p>
     ${pageSearchBox('Filter actions by text, person, category or note…', true)}
     <div class="addrow"><textarea class="qawrap" rows="1" id="anew" placeholder="Add an action…" spellcheck="true"></textarea><input type="date" id="adue" title="Due date"><select id="acat">${catOptions('', 'No category')}</select><button class="plain" data-act="addnotetoggle" title="Write a note on this action while you create it">📝 Note</button><button data-act="addaction">Add</button></div>
     <textarea id="anotefld" class="addnote" rows="3" hidden placeholder="Note for this action (optional)…"></textarea>
     <div class="qapv" id="apv"></div>
     <div class="afilters">
-      <label>Group by <select id="agroup">${opt('due','Due date',actGroup)}${opt('source','Note',actGroup)}${opt('category','Category',actGroup)}</select></label>
+      <label>Group by <select id="agroup">${opt('due','Due date',actGroup)}${opt('source','Note',actGroup)}${opt('category','Category',actGroup)}${opt('created','Date created',actGroup)}</select></label>
+      <label title="When the action was added. Actions inside a note from before this was recorded count as added when their note was.">Created <select id="acreated">${opt('', 'Any time', actCreated)}${opt('today', 'Today', actCreated)}${opt('yesterday', 'Yesterday', actCreated)}${opt('week', 'Last 7 days', actCreated)}${opt('month', 'Last 30 days', actCreated)}</select></label>
       <label>Category <select id="acatf">${opt('','All',actCat)}${opt('none','No category',actCat)}${db.categories.map(c => opt(esc(c.id), esc(c.name), actCat)).join('')}</select></label>
       ${db.notebooks.length > 1 ? `<label>Notebook <select id="anb">${opt('', 'Everywhere', actNb)}${opt('none', 'Not from a note', actNb)}${db.notebooks.map(n => opt(esc(n.id), esc(n.name), actNb)).join('')}</select></label>` : ''}
       <label>Assigned to <select id="apers">${opt('', 'Everyone', actPerson)}${opt('none', 'Unassigned', actPerson)}${everyone().sort((a, b) => a.localeCompare(b)).map(n => opt(esc(n), esc(n), actPerson)).join('')}</select></label>
       <label><input type="checkbox" id="adone" ${actDone?'checked':''}> Show completed</label>
       ${snzN || actSnz ? `<label title="Actions you snoozed are hidden until their time comes"><input type="checkbox" id="asnz" ${actSnz ? 'checked' : ''}> Show snoozed${snzN ? ' (' + snzN + ')' : ''}</label>` : ''}
       <label title="When an action has no date, look for things like “by Friday 3pm” or “in 3 days” in its text"><input type="checkbox" id="aauto" ${autoDates?'checked':''}> Auto-detect dates</label>
-      ${(actCat || actPerson || actNb || actDone || pageQ.trim() || pageDate) ? '<a data-act="clearafilters" class="clearf" title="Show everything again">✕ Clear all filters</a>' : ''}
+      ${(actCat || actPerson || actNb || actCreated || actDone || pageQ.trim() || pageDate) ? '<a data-act="clearafilters" class="clearf" title="Show everything again">✕ Clear all filters</a>' : ''}
       <a data-act="sendact" style="margin-left:auto;cursor:pointer;color:var(--accent)" title="Pack up one person's actions to take to another notebook">Send actions…</a><a data-act="bringact" style="cursor:pointer;color:var(--accent)" title="Add actions sent from another notebook">Bring in actions…</a><a data-act="scandates" style="cursor:pointer;color:var(--accent)">Find dates in my existing actions</a><a data-act="bulktoggle" style="cursor:pointer;color:var(--accent)" title="Tick several actions and change them together">${bulkMode ? '✕ Stop selecting' : '☑ Select several'}</a>
     </div>
     ${bulkMode ? bulkBarHtml() : ''}
@@ -3839,7 +3970,7 @@ function renderRaid(kind){
   if(actPerson === 'none') list = list.filter(x => !x.assignee); else if(actPerson) list = list.filter(x => (x.assignee || '').toLowerCase() === actPerson.toLowerCase());
   if(actNb === 'none') list = list.filter(x => !(x.kind === 'ck' && x.item.type === 'note')); else if(actNb) list = list.filter(x => x.kind === 'ck' && x.item.type === 'note' && nbKey(x.item) === actNb);
   if(!actDone) list = list.filter(x => !x.done);
-  list = list.filter(matchQ).filter(matchD);
+  list = list.filter(createdPass).filter(matchQ).filter(matchD);
   const groups = groupActions(list), opt = (v, l, cur) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${l}</option>`;
   $('#detail').innerHTML = `
     <div class="type">${esc(raidTitle())}</div>
@@ -3848,21 +3979,25 @@ function renderRaid(kind){
     ${pageSearchBox('Filter by text, owner, category or note…', true)}
     <div class="addrow"><textarea class="qawrap" rows="1" id="rnew" data-raid="${kind}" placeholder="${M.add}" autocomplete="off" spellcheck="true"></textarea><input type="date" id="rdue" title="Date to revisit"><select id="rcat">${catOptions('', 'No category')}</select><button data-act="addraid" data-raid="${kind}">Add</button></div>
     <div class="afilters">
+      <label title="When the action was added. Actions inside a note from before this was recorded count as added when their note was.">Created <select id="acreated">${opt('', 'Any time', actCreated)}${opt('today', 'Today', actCreated)}${opt('yesterday', 'Yesterday', actCreated)}${opt('week', 'Last 7 days', actCreated)}${opt('month', 'Last 30 days', actCreated)}</select></label>
       <label>Category <select id="acatf">${opt('', 'All', actCat)}${opt('none', 'No category', actCat)}${db.categories.map(c => opt(esc(c.id), esc(c.name), actCat)).join('')}</select></label>
       ${db.notebooks.length > 1 ? `<label>Notebook <select id="anb">${opt('', 'Everywhere', actNb)}${opt('none', 'Not from a note', actNb)}${db.notebooks.map(n => opt(esc(n.id), esc(n.name), actNb)).join('')}</select></label>` : ''}
       <label>Owner <select id="apers">${opt('', 'Everyone', actPerson)}${opt('none', 'Nobody yet', actPerson)}${everyone().sort((a, b) => a.localeCompare(b)).map(n => opt(esc(n), esc(n), actPerson)).join('')}</select></label>
       <label><input type="checkbox" id="adone" ${actDone ? 'checked' : ''}> Show ${M.done.toLowerCase()}</label>
-      ${(actCat || actPerson || actNb || actDone || pageQ.trim() || pageDate) ? '<a data-act="clearafilters" class="clearf" title="Show everything again">✕ Clear all filters</a>' : ''}
+      ${(actCat || actPerson || actNb || actCreated || actDone || pageQ.trim() || pageDate) ? '<a data-act="clearafilters" class="clearf" title="Show everything again">✕ Clear all filters</a>' : ''}
     </div>
-    ${groups.length ? groups.map(g => `<h4 class="gh ${g.k === 'Past due' && actGroup === 'due' ? 'late' : g.k === 'Today' && actGroup === 'due' ? 'today' : ''}">${esc(g.l)} <small>${g.rows.length}</small></h4>${g.rows.map(actRow).join('')}`).join('') : `<div class="empty">${(actCat || actPerson || actNb || pageQ.trim() || pageDate) && open ? `No ${M.many.toLowerCase()} match these filters.<br><a data-act="clearafilters">✕ Clear all filters</a>` : `No ${M.many.toLowerCase()} yet.`}</div>`}`;
+    ${groups.length ? groups.map(g => `<h4 class="gh ${g.k === 'Past due' && actGroup === 'due' ? 'late' : g.k === 'Today' && actGroup === 'due' ? 'today' : ''}">${esc(g.l)} <small>${g.rows.length}</small></h4>${g.rows.map(actRow).join('')}`).join('') : `<div class="empty">${(actCat || actPerson || actNb || actCreated || pageQ.trim() || pageDate) && open ? `No ${M.many.toLowerCase()} match these filters.<br><a data-act="clearafilters">✕ Clear all filters</a>` : `No ${M.many.toLowerCase()} yet.`}</div>`}`;
   $('#detail').querySelectorAll('.anote').forEach(grow);
 }
 /* ---- a person's page: everything assigned to them, actions and RAID together ---- */
+/* has the assignee answered this item (a done, note or hand-back, pending or already decided)? */
+const hasResponse = x => { const o = x.kind === 'task' ? x.item : x.ck; return !!proposalOf(o); };          // an answer from them that is waiting for your OK
+const respPass = x => !actResp || (actResp === 'yes') === hasResponse(x);
 function renderPerson(){
   const name = actPerson;
   if(!name){ $('#detail').innerHTML = `<div class="type">People</div><h1 class="ptitle">Who?</h1><p class="psub">Pick someone under People in the sidebar.</p>`; return; }
   const mine = allEntries().filter(x => x.text.trim() && (x.assignee || '').toLowerCase() === name.toLowerCase());
-  const open = mine.filter(x => !x.done).length, list = (actDone ? mine : mine.filter(x => !x.done)).filter(matchQ).filter(matchD);
+  const open = mine.filter(x => !x.done).length, list = (actDone ? mine : mine.filter(x => !x.done)).filter(matchQ).filter(matchD).filter(respPass);
   const dk = x => (x.due || '9999') + sortTime(x.time, x.text);
   const sec = (key, label) => { const rows = list.filter(x => (x.raid || '') === key).sort((a, b) => dk(a) < dk(b) ? -1 : dk(a) > dk(b) ? 1 : a.text.localeCompare(b.text)); return rows.length ? `<h4 class="gh ${rows.some(x => !x.done && x.due && x.due < todayStr()) ? 'late' : ''}">${label} <small>${rows.length}</small></h4>${rows.map(actRow).join('')}` : ''; };
   const counts = [['', 'action', 'actions'], ...RAID_KINDS.map(k => [k, raidOne(k).toLowerCase(), raidMany(k).toLowerCase()])].map(([k, w, ws]) => { const n = mine.filter(x => !x.done && (x.raid || '') === k).length; return n ? `<span>${n} ${n === 1 ? w : ws}</span>` : ''; }).join('');
@@ -3873,7 +4008,7 @@ function renderPerson(){
     <div class="addrow"><textarea class="qawrap" rows="1" id="pqa" placeholder="Add for ${esc(name)}: “call the vendor Friday 3pm”${raidKinds().length ? `, “${esc(raidOne(raidKinds()[0]).toLowerCase())}: vendor may slip”` : ''}" autocomplete="off" spellcheck="true"></textarea><button data-act="padd">Add</button></div>
     <div class="qapv" id="pqapv"></div>
     ${pageSearchBox('Filter this person’s items…', true)}
-    <div class="afilters" style="margin-bottom:6px"><label><input type="checkbox" id="adone" ${actDone ? 'checked' : ''}> Show completed</label></div>
+    <div class="afilters" style="margin-bottom:6px"><label><input type="checkbox" id="adone" ${actDone ? 'checked' : ''}> Show completed</label><label>Answers <select id="aresp" title="Whether ${esc(name)} has sent an answer (done, note, hand back) that is waiting for your OK"><option value="" ${actResp === '' ? 'selected' : ''}>All items</option><option value="yes" ${actResp === 'yes' ? 'selected' : ''}>Waiting for my OK</option><option value="no" ${actResp === 'no' ? 'selected' : ''}>Nothing waiting for me</option></select></label></div>
     ${sec('', 'Actions')}${RAID_KINDS.map(k => sec(k, esc(raidMany(k)))).join('')}
     ${list.length ? '' : `<div class="empty">Nothing ${actDone ? '' : 'open '}assigned to ${esc(name)}.</div>`}`;
   $('#detail').querySelectorAll('.anote').forEach(grow);
@@ -4751,7 +4886,7 @@ function openNbExport(ids){
   expIds = ids.filter(id => nbById(id)); if(!expIds.length) return;
   const n = expIds.reduce((t, id) => t + notebookPages(id).length, 0);
   $('#nbexpt').textContent = expIds.length === 1 ? `Export “${nbById(expIds[0]).name}”` : `Export all ${expIds.length} notebooks`;
-  $('#nbexpn').textContent = `${n} page${n === 1 ? '' : 's'}. Action items and RAID entries inside those pages come along with them.`;
+  $('#nbexpn').textContent = `${n} page${n === 1 ? '' : 's'}. Action items and tracker entries inside those pages come along with them.`;
   if($('#nbdlg').open) $('#nbdlg').close();
   $('#nbexp').showModal();
 }
@@ -4879,7 +5014,7 @@ function openSend(pre){
   if(!who.length){ toast('No action here is assigned to anyone yet, so there is nothing to send.'); return; }
   $('#sendwho').innerHTML = who.map(w => `<option value="${esc(w.name)}">${esc(w.name)} — ${w.open} open${w.all > w.open ? ', ' + (w.all - w.open) + ' done' : ''}</option>`).join('');
   if(pre){ const o = [...$('#sendwho').options].find(x => x.value.toLowerCase() === pre.toLowerCase()); if(o) $('#sendwho').value = o.value; }
-  $('#sendopen').checked = true; $('#sendnotes').checked = true; $('#sendtitle').checked = false;
+  $('#sendopen').checked = true; $('#sendnotes').checked = true; $('#sendtitle').checked = false; $('#sendremove').checked = false;
   if($('#setdlg').open) $('#setdlg').close();
   updateSend(); $('#senddlg').showModal();
 }
@@ -4890,10 +5025,28 @@ function updateSend(){
   $('#sendtext').value = n ? JSON.stringify(p) : '';
   $('#sendsave').disabled = $('#sendcopy').disabled = !n;
 }
-function sendSaveFile(){ const p = sendPayload(); if(!p.items.length) return; downloadFile(`actions-${slugOf(p.person)}-${todayStr()}.json`, JSON.stringify(p, null, 2), 'application/json'); toast(`Saved the ${p.items.length} action${p.items.length === 1 ? '' : 's'} for ${p.person}. On the other notebook choose Bring in actions…`); }
+function removeSent(){                                       // "Then delete them from this notebook": only what was just packed up, with one Undo
+  if(!$('#sendremove') || !$('#sendremove').checked) return '';
+  const list = actionsToSend($('#sendwho').value, $('#sendopen').checked), tasks = [], cks = []; let kept = 0;
+  takeSnapshot('before removing sent actions', true);
+  for(const x of list){
+    if(x.item.locked){ kept++; continue; }
+    if(x.kind === 'task'){ const at = db.items.indexOf(x.item); if(at < 0) continue; const entry = {item:x.item, deleted:now()}; db.items.splice(at, 1); db.trash.unshift(entry); tasks.push({at, entry}); }
+    else { const i = x.item, c = x.ck, at = i.checklist.indexOf(c); if(at < 0) continue; const tag = c.src === 'tag'; if(tag){ detachTagLine(i, c.id); c.src = ''; } db.plan.forEach(b => { if(b.link && b.link.ck === c.id) b.link = null; }); i.checklist.splice(at, 1); i.updated = now(); cks.push({i, c, at, tag}); }
+  }
+  const n = tasks.length + cks.length; if(!n) return '';
+  touch(); renderAll(); updateSend();
+  toast(`Deleted ${n} action${n === 1 ? '' : 's'} from this notebook${kept ? ' (' + kept + ' in a locked note stayed)' : ''}.`, () => {
+    tasks.slice().reverse().forEach(t => { db.trash = db.trash.filter(e => e !== t.entry); db.items.splice(Math.min(t.at, db.items.length), 0, t.entry.item); });
+    cks.slice().reverse().forEach(k => { k.i.checklist.splice(Math.min(k.at, k.i.checklist.length), 0, k.c); k.i.updated = now(); });
+    touch(); renderAll(); toast('Brought them back.');
+  }, 'Undo', undefined, 15000);
+  return ` ${n} deleted here.`;
+}
+function sendSaveFile(){ const p = sendPayload(); if(!p.items.length) return; downloadFile(`actions-${slugOf(p.person)}-${todayStr()}.json`, JSON.stringify(p, null, 2), 'application/json'); const rm = removeSent(); if(!rm) toast(`Saved the ${p.items.length} action${p.items.length === 1 ? '' : 's'} for ${p.person}. On the other notebook choose Bring in actions…`); }
 function sendCopyText(){
   const t = $('#sendtext').value; if(!t) return;
-  const done = () => toast('Copied. On the other notebook choose Bring in actions… and paste it in.');
+  const done = () => { const rm = removeSent(); if(!rm) toast('Copied. On the other notebook choose Bring in actions… and paste it in.'); };
   (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).then(done).catch(() => { $('#sendtext').select(); try { document.execCommand('copy'); done(); } catch { toast('Select the text in the box and copy it yourself (Ctrl + C).'); } });
 }
 
@@ -4961,7 +5114,7 @@ function runBring(){
   for(const it of chosen){
     const raid = it.raid && raidOn(it.raid) ? it.raid : '', note = isBlank(it.note) ? '' : cleanHtml(it.note), newId = uid();
     if(host){
-      const c = {id:newId, text:it.text, done:it.done, due:it.due, time:it.time, cat:catId(it.category), assignee, raid, src:'', note, repeat:cleanRepeat(it.repeat)};
+      const c = {id:newId, text:it.text, done:it.done, due:it.due, time:it.time, cat:catId(it.category), assignee, raid, src:'', note, repeat:cleanRepeat(it.repeat), created:now()};
       host.checklist.push(c); made.push({host, c});
     } else {
       const o = sanitizePage({id:newId, type:'task', title:it.text, body:note, tags:tag ? [tag] : [], category:catId(it.category), due:it.due, time:it.time, repeat:it.repeat, done:it.done, assignee, raid});
@@ -5488,7 +5641,7 @@ function applyChange(i, ch){                              // returns '' when it 
     return '';
   }
   if(ch.kind === 'addAction'){
-    i.checklist.push({id:uid(), text:ch.text, done:false, due:ch.due, time:ch.time, cat:'', assignee:ch.assignee, raid:ch.raid, src:'', note:'', repeat:null});
+    i.checklist.push({id:uid(), text:ch.text, done:false, due:ch.due, time:ch.time, cat:'', assignee:ch.assignee, raid:ch.raid, src:'', note:'', repeat:null, created:now()});
     if(ch.assignee) rememberName(ch.assignee);
     return '';
   }
@@ -5649,7 +5802,7 @@ function menuForObj(i, c, openFn){
   if(isTask){
     const setPr = v => { o.pr = v; edited(i); refreshViews(); };
     m.push({sep:1}, {hd:'Priority'}, {l:'High', ic: o.pr === 'h' ? '✓' : '', fn: () => setPr('h')}, {l:'Normal', ic: !o.pr ? '✓' : '', fn: () => setPr('')}, {l:'Low', ic: o.pr === 'l' ? '✓' : '', fn: () => setPr('l')},
-      {l: o.fu ? 'Check back: ' + fmtDay(o.fu) + '…' : 'Check back on a day…', ic:'↻', fn: () => fuDialog(o, i)}, {l: o.fl ? 'Take it off the floating window' : 'Keep it in the floating window', ic:'⇱', fn: () => pinToggle(c ? c.id : i.id)}, {l: snoozed(o) ? 'Snoozed until ' + snoozeLabel(o) + '…' : 'Snooze…', ic:'⏰', fn: () => snoozeDialog(o, i)});
+      {l: o.fl ? 'Take it off the floating window' : 'Keep it in the floating window', ic:'⇱', fn: () => pinToggle(c ? c.id : i.id)}, {l: snoozed(o) ? 'Snoozed until ' + snoozeLabel(o) + '…' : 'Snooze…', ic:'⏰', fn: () => snoozeDialog(o, i)});
   }
   if(db.categories.length){ m.push({sep:1}, {hd:'Category'}, {l:'None', ic: !cur ? '✓' : '', fn: () => setCat('')}, ...db.categories.map(k => ({l:k.name, ic: cur === k.id ? '✓' : '', dot:k.color, fn: () => setCat(k.id)}))); }
   if(isTask){
@@ -5697,6 +5850,12 @@ function openMenu(x, y, items, row){
   });
   el.querySelector('button').focus();
 }
+/* Hidden notes are only ever shown from a right-click in the list (no link at the top, so a hidden note leaves no trace there). */
+function hiddenMenuItems(){
+  if(filter !== 'note' && filter !== 'sheet') return [];
+  const nh = db.items.filter(i => i.hidden).length; if(!nh && !showHidden) return [];
+  return [{sep:1}, {l: showHidden ? 'Hide the hidden ones again' : 'Show hidden (' + nh + ')', ic: showHidden ? '🙈' : '👁', fn: () => { showHidden = !showHidden; fixSelection(); renderAll(); }}];
+}
 $('#items').addEventListener('contextmenu', e => {
   const gh = e.target.closest('[data-nbmenu]'), nb = gh && nbById(gh.dataset.nbmenu);          // right-click a notebook
   if(nb){
@@ -5708,7 +5867,7 @@ $('#items').addEventListener('contextmenu', e => {
       {l:'Export notebook…', ic:'⤓', fn: () => openNbExport([nb.id])},
       {l: nb.shared && nb.shared.on ? 'Sharing options…' : 'Share notebook to a folder…', ic:'⇪', fn: () => nbShareAction(nb, e.clientX, e.clientY)},
       {hd:'Colour'}, ...NB_COLORS.map((c, k) => ({l:['Blue', 'Green', 'Amber', 'Purple', 'Orange', 'Teal'][k], ic: nb.color === c ? '✓' : '', dot:c, fn: () => { nb.color = c; touch(); renderList(); }})),
-      {sep:1}, {l:'Delete notebook…', ic:'🗑', cls:'danger', fn: () => removeNotebook(nb.id)}], gh);
+      {sep:1}, {l:'Delete notebook…', ic:'🗑', cls:'danger', fn: () => removeNotebook(nb.id)}, ...hiddenMenuItems()], gh);
     return;
   }
   const sfh = e.target.closest('[data-sfmenu]'), sfo = sfh && sfById(sfh.dataset.sfmenu);          // right-click a spreadsheet folder
@@ -5718,12 +5877,13 @@ $('#items').addEventListener('contextmenu', e => {
       {l:'New spreadsheet here', ic:'＋', fn: () => { sfView = sfo.id; filter = 'sheet'; newItem('sheet'); }},
       {l:'Rename…', ic:'✎', fn: () => sfRename(sfo.id)},
       {l:'Move up', ic:'▲', fn: () => sfMoveBy(sfo.id, -1)}, {l:'Move down', ic:'▼', fn: () => sfMoveBy(sfo.id, 1)},
-      {sep:1}, {l:'Delete folder…', ic:'🗑', cls:'danger', fn: () => sfDelete(sfo.id)}], sfh);
+      {sep:1}, {l:'Delete folder…', ic:'🗑', cls:'danger', fn: () => sfDelete(sfo.id)}, ...hiddenMenuItems()], sfh);
     return;
   }
-  const row = e.target.closest('.it'); if(!row) return;
+  const row = e.target.closest('.it');
+  if(!row){ const hm = hiddenMenuItems().filter(x => !x.sep); if(hm.length){ e.preventDefault(); openMenu(e.clientX, e.clientY, hm, null); } return; }
   const m = menuFor(row); if(!m) return;
-  e.preventDefault(); openMenu(e.clientX, e.clientY, m, row);
+  e.preventDefault(); openMenu(e.clientX, e.clientY, [...m, ...hiddenMenuItems()], row);
 });
 $('#detail').addEventListener('contextmenu', e => {               // the same menus on the Actions page, Today, and the Timeline (note boxes and fields keep the normal browser menu)
   const t = e.target; if(t.closest('.rt, input, select, button')) return;
@@ -5794,7 +5954,7 @@ const PRINT_CSS = `
     h2{font-size:13pt;margin:1.4em 0 .3em;border-bottom:1px solid #ccc}ul,ol{margin:.3em 0 .3em 1.5em;padding:0}blockquote{margin:0 0 0 2em}
     table{border-collapse:collapse;width:100%;margin:.6em 0}td,th{border:1px solid #999;padding:4px 8px;vertical-align:top}th{background:#eee;text-align:left}
     mark{background:#ffe58a}mark.h-green{background:#bff0c8}mark.h-blue{background:#bfe0ff}mark.h-pink{background:#ffc9de}mark.h-orange{background:#ffd6aa}
-    .fc-red{color:#c0392b}.fc-orange{color:#c46a00}.fc-green{color:#2d7d46}.fc-blue{color:#2a6fb8}.fc-purple{color:#7b4bb5}.fc-gray{color:#777}.sz-l{font-size:1.3em}.sz-xl{font-size:1.75em}.sz-s{font-size:.82em}
+    .fc-red{color:#c0392b}.fc-orange{color:#c46a00}.fc-green{color:#2d7d46}.fc-blue{color:#2a6fb8}.fc-purple{color:#7b4bb5}.fc-gray{color:#777}.sz-l{font-size:1.3em}.sz-xl{font-size:1.75em}.sz-s{font-size:.82em}${SZ_CSS}
     a{color:#222}.ck{list-style:none;margin-left:0}.ck li::before{content:"☐ "}.ck li.d::before{content:"☑ "}.ck li.d{color:#666}
     [data-cb]{position:relative;padding-left:1.5em}[data-cb]::before{content:"☐";position:absolute;left:0}[data-cb="1"]::before{content:"☑"}[data-done="1"]{color:#666;text-decoration:line-through}[data-cb="1"]{color:#666;text-decoration:line-through}[data-cb="1"][data-at]::after{content:"  (done " attr(data-at) ")";font-size:.8em}hr{border:0;height:3px;background:#999}
     .nbcover{text-align:center;margin:30vh 0 0}.nbcover h1{font-size:34pt}section{page-break-before:always}`;
@@ -6585,7 +6745,7 @@ function renderRqat(){
   bar.hidden = !q.on; bar.textContent = '';
   const lab = document.createElement('span'); lab.className = 'rqlabel'; lab.textContent = 'Quick access'; bar.appendChild(lab);
   for(const p of items){
-    if(p.el.tagName === 'SELECT'){ const c = p.el.cloneNode(true); c.removeAttribute('id'); c.dataset.qsel = p.el.id; c.value = p.el.id === 'fmtblock' ? ($('#fmtblock') || {}).value || 'div' : ''; bar.appendChild(c); }
+    if(p.el.tagName === 'SELECT'){ const c = p.el.cloneNode(true); c.removeAttribute('id'); c.dataset.qsel = p.el.id; c.value = p.el.id === 'fmtblock' ? ($('#fmtblock') || {}).value || 'div' : p.el.id === 'fmtsize' ? ($('#fmtsize') || {}).value || '11' : ''; bar.appendChild(c); }
     else { const b = document.createElement('button'); b.dataset.cmd = p.id; b.title = p.el.title; b.innerHTML = p.el.innerHTML; bar.appendChild(b); }
   }
   if(!items.length){ const h = document.createElement('span'); h.className = 'rqhint'; h.textContent = 'Right-click any button below and choose Add to Quick Access Toolbar'; bar.appendChild(h); }
@@ -6600,7 +6760,7 @@ function rqatSet(id, on){
 document.getElementById('rqat').addEventListener('click', e => { if(e.target.closest('[data-rqat=edit]')) openSettings('keys'); });
 document.getElementById('rqat').addEventListener('change', e => {          // a pinned menu does what the original does
   const t = e.target, id = t.dataset && t.dataset.qsel; if(!id) return; const v = t.value, cmd = ED_SELS[id];
-  if(cmd === 'formatBlock') runCmd('formatBlock', v); else { t.value = ''; if(v) runCmd(cmd, cmd === 'hilite' && v === 'none' ? '' : v); }
+  if(cmd === 'formatBlock') runCmd('formatBlock', v); else { if(cmd !== 'size') t.value = ''; if(v) runCmd(cmd, cmd === 'hilite' && v === 'none' ? '' : v); }
 });
 document.getElementById('fmtbar').addEventListener('contextmenu', e => {
   const el = e.target.closest('[data-cmd], select'); if(!el || el.closest('.rtabs')) return;
@@ -6900,7 +7060,7 @@ function syncTags(i, live){
     seen.add(rid); b.setAttribute('data-raid', kind);
     const text = own.slice(own.indexOf(span) + 1).map(n => n.textContent).join('').replace(/\s+/g, ' ').trim();
     let e = i.checklist.find(c => c.id === rid); const want = kind === 'action' ? '' : kind;
-    if(!e){ if(text){ e = {id:rid, text, done:false, due:'', time:'', cat:'', assignee:'', raid:want, src:'tag', note:'', repeat:null}; i.checklist.push(e); applyParsed(e, text, i); created.push(e); } }
+    if(!e){ if(text){ e = {id:rid, text, done:false, due:'', time:'', cat:'', assignee:'', raid:want, src:'tag', note:'', repeat:null, created:now()}; i.checklist.push(e); applyParsed(e, text, i); created.push(e); } }
     else if(e.src === 'tag'){
       if(e.raid !== want){ e.raid = want; updated++; }
       if(text && e.text !== text){ e.text = text; applyParsed(e, text, i); updated++; }
@@ -7012,7 +7172,7 @@ function addCk(){
   let text = inp.value.trim(), raid = '';
   const TR = tagRes(), tm = TR.add.exec(text);          // "Decision: ship Friday", "RISK vendor late", "[Issue] login fails" (only the types that are switched on, under their current or default names)
   if(tm){ const kd = TR.on[tm[1].toUpperCase()]; raid = kd === 'action' ? '' : (kd || ''); text = tm[2].trim(); }
-  const c = {id:uid(), text, done:false, due:'', time:'', cat:'', assignee:'', raid, src:'', note:'', repeat:null};
+  const c = {id:uid(), text, done:false, due:'', time:'', cat:'', assignee:'', raid, src:'', note:'', repeat:null, created:now()};
   i.checklist.push(c); autoDate(c, c.text, i);
   $('#cklist').innerHTML = ckRows(i); inp.value = ''; inp.focus(); edited(i);
 }
@@ -7031,10 +7191,10 @@ const shColNum = s => { let n = 0; for(const ch of s) n = n * 26 + ch.charCodeAt
 const shKey = (r, c) => shColName(c) + (r + 1);                                                                                                     // zero-based row and column -> "B3"
 const shPos = k => { const m = SH_KEY_RE.exec(k); return m ? {r: +m[2] - 1, c: shColNum(m[1])} : null; };
 const SH_FMT_OK = /^(n|i|p|p0|c|c0|d[2-7w]?|t[1-4]|u[1-3]|dt2?|x:[^\u0000-\u001f]{1,60})$/;                 // number and date formats a cell can have (General has none)
-const shNew = () => ({r:30, c:26, cells:{}, f:{}, w:{}, wr:{}, st:{}, cm:{}, cf:[], dv:[], nm:{}, ln:{}});
+const shNew = () => ({r:30, c:26, cells:{}, f:{}, w:{}, wr:{}, st:{}, cm:{}, lk:{}, cf:[], dv:[], nm:{}, ln:{}});
 function cleanSheet(s){                                  // a sheet as read from a file: only valid cells, formats and widths, inside the size limit
   if(!s || typeof s !== 'object' || Array.isArray(s)) return null;
-  const out = {r:30, c:26, cells:{}, f:{}, w:{}, wr:{}, st:{}, cm:{}, cf:[], dv:[], nm:{}, ln:{}}; let mr = 0, mc = 0;
+  const out = {r:30, c:26, cells:{}, f:{}, w:{}, wr:{}, st:{}, cm:{}, lk:{}, cf:[], dv:[], nm:{}, ln:{}}; let mr = 0, mc = 0;
   if(s.cells && typeof s.cells === 'object') for(const [k, v] of Object.entries(s.cells)){
     const p = shPos(k); if(!p || p.r >= SH_MAX_R || p.c >= SH_MAX_C) continue;
     const t = typeof v === 'number' && isFinite(v) ? String(v) : typeof v === 'string' ? v.slice(0, 2000) : ''; if(t === '') continue;
@@ -7048,6 +7208,9 @@ function cleanSheet(s){                                  // a sheet as read from
     const o = {}; if(v && typeof v === 'object'){ if(v.b) o.b = 1; if(v.i) o.i = 1; if(v.u) o.u = 1; if(SH_INK[v.c]) o.c = v.c; if(SH_FILL[v.bg]) o.bg = v.bg; if(v.al === 'l' || v.al === 'c' || v.al === 'r') o.al = v.al; } return o; };
   if(s.st && typeof s.st === 'object') for(const k of Object.keys(s.st)){ if(!inBox(k)) continue; const o = cleanSt(s.st[k]); if(Object.keys(o).length) out.st[k] = o; }
   if(s.cm && typeof s.cm === 'object') for(const k of Object.keys(s.cm)){ if(inBox(k) && typeof s.cm[k] === 'string' && s.cm[k].trim()) out.cm[k] = s.cm[k].slice(0, 600); }
+  if(s.lk && typeof s.lk === 'object') for(const k of Object.keys(s.lk)){          // cells that open a web address or another page
+    const l = s.lk[k]; if(!inBox(k) || !l || typeof l !== 'object') continue;
+    if(l.t === 'url' && typeof l.v === 'string' && /^(?:https?:|mailto:)/i.test(l.v) && l.v.length <= 500) out.lk[k] = {t:'url', v:l.v}; else if(l.t === 'note' && typeof l.v === 'string' && /^[\w-]{3,40}$/.test(l.v)) out.lk[k] = {t:'note', v:l.v}; }
   const okRng = x => typeof x === 'string' && SH_RNG_RE.test(x);
   if(Array.isArray(s.cf)) for(const x of s.cf.slice(0, 30)){ if(!x || !okRng(x.rng) || !SH_CF_OPS.includes(x.op)) continue; const st = cleanSt(x.st); if(!Object.keys(st).length) continue; out.cf.push({rng: x.rng, op: x.op, v: typeof x.v === 'string' || typeof x.v === 'number' ? String(x.v).slice(0, 200) : '', v2: typeof x.v2 === 'string' || typeof x.v2 === 'number' ? String(x.v2).slice(0, 200) : '', st}); }
   if(Array.isArray(s.dv)) for(const x of s.dv.slice(0, 30)){ if(!x || !okRng(x.rng)) continue; if(Array.isArray(x.list)){ const list = x.list.filter(v => typeof v === 'string' && v.trim()).map(v => v.slice(0, 200)).slice(0, 200); if(list.length) out.dv.push({rng: x.rng, list}); } else if(okRng(x.src)) out.dv.push({rng: x.rng, src: x.src}); }
@@ -7695,7 +7858,7 @@ function shRelocate(s, axis, at, n, del){
   const cells = {};
   for(const [k, v] of Object.entries(s.cells)){ const p = shPos(k); if(del && p[axis] >= at && p[axis] < at + n) continue; if(p[axis] >= at + (del ? n : 0)) p[axis] += del ? -n : n; cells[shKey(p.r, p.c)] = shAdjust(v, axis, at, n, del); }
   s.cells = cells;
-  for(const m of ['f', 'wr', 'st', 'cm']) s[m] = shShiftMap(s[m], axis, at, n, del);
+  s.lk = s.lk || {}; for(const m of ['f', 'wr', 'st', 'cm', 'lk']) s[m] = shShiftMap(s[m], axis, at, n, del);
   if(axis === 'c'){ const w = {}; for(const [k, v] of Object.entries(s.w)){ const c = +k; if(del){ if(c >= at && c < at + n) continue; w[c >= at + n ? c - n : c] = v; } else w[c >= at ? c + n : c] = v; } s.w = w; }
   if(axis === 'r' && s.rh){ const h = {}; for(const [k, v] of Object.entries(s.rh)){ const r = +k; if(del){ if(r >= at && r < at + n) continue; h[r >= at + n ? r - n : r] = v; } else h[r >= at ? r + n : r] = v; } if(Object.keys(h).length) s.rh = h; else delete s.rh; }
   const hk = axis === 'r' ? 'hr' : 'hc'; if(s[hk]){ const l = s[hk].map(x => del ? (x >= at && x < at + n ? -1 : x >= at + n ? x - n : x) : (x >= at ? x + n : x)).filter(x => x >= 0); if(l.length) s[hk] = l; else delete s[hk]; }
@@ -7728,9 +7891,9 @@ function shSortRows(s, vals, r1, r2, c1, c2, col, dir){  // rows r1..r2 (columns
   const blank = v => v === null || v === undefined || v === '';
   rows.sort((a, b) => { const x = vals.get(shKey(a, col)), y = vals.get(shKey(b, col)), bx = blank(x), by = blank(y); if(bx || by) return bx === by ? a - b : bx ? 1 : -1; const c = shCmp(x, y); return c ? c * dir : a - b; });
   if(rows.every((r, k) => r === r1 + k)) return false;
-  const old = {}; for(const m of ['cells', 'f', 'wr', 'st', 'cm']) old[m] = Object.assign({}, s[m]);
-  for(let r = r1; r <= r2; r++) for(let c = c1; c <= c2; c++){ const k = shKey(r, c); for(const m of ['cells', 'f', 'wr', 'st', 'cm']) delete s[m][k]; }
-  rows.forEach((from, k) => { const to = r1 + k; for(let c = c1; c <= c2; c++){ const a = shKey(from, c), b = shKey(to, c); for(const m of ['cells', 'f', 'wr', 'st', 'cm']){ if(old[m][a] !== undefined) s[m][b] = m === 'cells' ? shMoveRefs(old[m][a], to - from, 0) : old[m][a]; } } });
+  s.lk = s.lk || {}; const old = {}; for(const m of ['cells', 'f', 'wr', 'st', 'cm', 'lk']) old[m] = Object.assign({}, s[m]);
+  for(let r = r1; r <= r2; r++) for(let c = c1; c <= c2; c++){ const k = shKey(r, c); for(const m of ['cells', 'f', 'wr', 'st', 'cm', 'lk']) delete s[m][k]; }
+  rows.forEach((from, k) => { const to = r1 + k; for(let c = c1; c <= c2; c++){ const a = shKey(from, c), b = shKey(to, c); for(const m of ['cells', 'f', 'wr', 'st', 'cm', 'lk']){ if(old[m][a] !== undefined) s[m][b] = m === 'cells' ? shMoveRefs(old[m][a], to - from, 0) : old[m][a]; } } });
   return true;
 }
 
@@ -7761,9 +7924,22 @@ function shToText(rows, delim){ return rows.map(r => r.map(v => shQuote(v, delim
 /* ================= spreadsheet notes: the grid on screen ================= */
 const SH_W = 110;                                          // default column width in px
 const shSelMap = new Map(), shHist = new Map(), shWarned = new Set();
-let shHdrAnchor = 0, shEdit = null, shDragging = false, shResize = null, shResizeR = null, shClip = null, shShown = new Map();
+let shAddMode = false, shHdrAnchor = 0, shEdit = null, shDragging = false, shResize = null, shResizeR = null, shClip = null, shShown = new Map();
 const shItem = () => { const id = $('#detail').dataset.item; const i = id ? byId(id) : null; return i && i.sheet ? i : null; };          // the sheet the screen was drawn for
-const shSelOf = i => { let s = shSelMap.get(i.id); if(!s){ s = {ar:0, ac:0, er:0, ec:0, r1:0, c1:0, r2:0, c2:0}; shSelMap.set(i.id, s); } return s; };
+const shSelOf = i => { let s = shSelMap.get(i.id); if(!s){ s = {ar:0, ac:0, er:0, ec:0, r1:0, c1:0, r2:0, c2:0, more:[]}; shSelMap.set(i.id, s); } return s; };
+/* Ctrl+click: several blocks selected at once. `more` holds the earlier blocks, the current block (r1..c2) is the last one. Formatting, clearing and the totals use all of them. */
+const shAllRects = i => { const q = shSelOf(i); return (q.more || []).concat([{r1:q.r1, c1:q.c1, r2:q.r2, c2:q.c2}]); };
+const shMulti = i => !!(shSelOf(i).more || []).length;
+function shSingle(i, what){ if(!shMulti(i)) return true; toast(what + ' works on one block of cells at a time. Click a cell to go back to one block.'); return false; }
+function shInSel(i){ const rs = shAllRects(i); return p => rs.some(g => p.r >= g.r1 && p.r <= g.r2 && p.c >= g.c1 && p.c <= g.c2); }
+function shSelKeys(i){                                        // every selected cell (only the filled ones inside a very big block)
+  const out = new Set(), cells = i.sheet.cells;
+  for(const g of shAllRects(i)){
+    if((g.r2 - g.r1 + 1) * (g.c2 - g.c1 + 1) <= 5000){ for(let r = g.r1; r <= g.r2; r++) for(let c = g.c1; c <= g.c2; c++) out.add(shKey(r, c)); }
+    else for(const k of Object.keys(cells)){ const p = shPos(k); if(p.r >= g.r1 && p.r <= g.r2 && p.c >= g.c1 && p.c <= g.c2) out.add(k); }
+  }
+  return [...out];
+}
 const shTd = (r, c) => { const j = shItem(), a = j && j.sheet.mg ? shAnchorOf(j.sheet, r, c) : null; return document.querySelector(`#detail .shgrid td[data-k="${a ? shKey(a.r, a.c) : shKey(r, c)}"]`); };          // a cell inside a merged cell gives the merged cell
 const shFocus = () => { const g = document.querySelector('#detail .shgrid'); if(g) g.focus({preventScroll:true}); };
 const shCls = (v, wrapped) => ((typeof v === 'number' ? 'sn' : typeof v === 'boolean' ? 'sbool' : v instanceof ShErr ? 'se' : '') + (wrapped ? ' sw' : '')).trim();
@@ -7774,14 +7950,14 @@ function shRowHtml(s, r, vals, ctx){
   ctx = ctx || shCtx(s, vals);
   let h = `<tr${ctx.hidR.has(r) ? ' class="shh"' : ''}${s.rh && s.rh[r] ? ` style="height:${s.rh[r]}px"` : ''}><th class="shrh" data-rh="${r}">${r + 1}<i class="shrzr" data-rzr="${r}" title="Drag to change the height. Double-click to fit the text."></i></th>`;
   for(let c = 0; c < s.c; c++){
-    const k = shKey(r, c), raw = s.cells[k], v = vals.get(k), cm = s.cm[k]; let hid = ctx.hidC.has(c) ? ' shh' : '', mat = '';
+    const k = shKey(r, c), raw = s.cells[k], v = vals.get(k), cm = s.cm[k], lk = s.lk && s.lk[k]; let hid = ctx.hidC.has(c) ? ' shh' : '', mat = '';
     const m = ctx.mg.of.get(k);
     if(m){ if(m.r1 !== r || m.c1 !== c){ h += `<td data-k="${k}" class="shm"></td>`; continue; }          // covered by a merged cell: there, but not drawn
       let cs = 0, rs = 0; for(let x = m.c1; x <= m.c2; x++) if(!ctx.hidC.has(x)) cs++; for(let y = m.r1; y <= m.r2; y++) if(!ctx.hidR.has(y)) rs++;
       hid += ' shmg'; mat = (cs > 1 ? ` colspan="${cs}"` : '') + (rs > 1 ? ` rowspan="${rs}"` : ''); }
-    const css = shCssText(shMergedStyle(s, k, r, c, v, ctx.rules)), attrs = (css ? ` style="${css}"` : '') + (cm ? ` title="${esc(cm)}"` : '') + mat;
-    if(raw === undefined && (v === undefined || v === null)){ const cl = ((s.wr[k] ? 'sw' : '') + (cm ? ' scm' : '') + hid).trim(); h += `<td data-k="${k}"${cl ? ` class="${cl}"` : ''}${attrs}></td>`; continue; }
-    const t = shShow(v, shFmtOf(s, k, raw)), cl = (shCls(v, s.wr[k]) + (cm ? ' scm' : '') + hid).trim(); shShown.set(k, t);
+    const css = shCssText(shMergedStyle(s, k, r, c, v, ctx.rules)), attrs = (css ? ` style="${css}"` : '') + ((cm || lk) ? ` title="${esc([cm, lk ? 'Link: ' + (lk.t === 'url' ? lk.v : byId(lk.v) ? (byId(lk.v).title || 'Untitled') : 'that page is gone') + ' (click the arrow, or Alt+click)' : ''].filter(Boolean).join('\n'))}"` : '') + mat;
+    if(raw === undefined && (v === undefined || v === null)){ const cl = ((s.wr[k] ? 'sw' : '') + (cm ? ' scm' : '') + (lk ? ' slk' : '') + hid).trim(); h += `<td data-k="${k}"${cl ? ` class="${cl}"` : ''}${attrs}></td>`; continue; }
+    const t = shShow(v, shFmtOf(s, k, raw)), cl = (shCls(v, s.wr[k]) + (cm ? ' scm' : '') + (lk ? ' slk' : '') + hid).trim(); shShown.set(k, t);
     h += `<td data-k="${k}"${cl ? ` class="${cl}"` : ''}${attrs}>${esc(t)}</td>`;
   }
   return h + '</tr>';
@@ -7821,7 +7997,7 @@ function shHtml(i){
       <div class="shpane" data-shpane="data" hidden>
         <div class="shgrp"><div class="shgb"><button data-sh="sorta" title="Sort the rows by this column, A to Z or smallest first">Sort A→Z</button><button data-sh="sortz" title="Sort the rows by this column, Z to A or biggest first">Sort Z→A</button><button data-sh="filter" title="Show only some of the values in this column">Filter</button></div><div class="shgl">Sort and filter</div></div>
         <div class="shgrp"><div class="shgb"><button data-sh="cf" title="Colour cells automatically by what they hold">Highlight rules…</button><button data-sh="dv" title="Give cells a dropdown list to pick from">Dropdown lists…</button></div><div class="shgl">Rules</div></div>
-        <div class="shgrp"><div class="shgb"><button data-sh="names" title="Name some cells, or link another spreadsheet">Names…</button><button data-sh="cm" title="A note on the selected cell (it shows when you hover)">💬 Note</button></div><div class="shgl">Names and notes</div></div>
+        <div class="shgrp"><div class="shgb"><button data-sh="names" title="Name some cells, or link another spreadsheet">Names…</button><button data-sh="cm" title="A note on the selected cell (it shows when you hover)">💬 Note</button><button data-sh="link" title="Make the selected cell open a web address, or another note or spreadsheet">🔗 Link…</button></div><div class="shgl">Names, notes and links</div></div>
       </div>
       <div class="shpane" data-shpane="file" hidden>
         <div class="shgrp"><div class="shgb"><button data-sh="import" title="Put the cells of a CSV file in, starting at the selected cell">⬆ Import CSV</button><button data-sh="xlsx" title="Download as an Excel file: formulas, colours, widths and formats come along">⬇ Export Excel</button><button data-sh="export" title="Download the values you see as a CSV file">⬇ Export CSV</button><button data-sh="print" title="Print this sheet, or save it as a PDF">🖨 Print</button><input type="file" id="shfile" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden></div><div class="shgl">Move data in and out</div></div>
@@ -7863,26 +8039,28 @@ function shZoomApply(i){
 }
 function shZoomStep(i, dir){ const k = SH_ZOOMS.findIndex(z => Math.abs(z - shZoomV) < .01); let n = k < 0 ? SH_ZOOMS.findIndex(z => z > shZoomV) - (dir > 0 ? 0 : 1) : k + dir; n = Math.max(0, Math.min(SH_ZOOMS.length - 1, n < 0 ? 0 : n)); shZoomSet(i, SH_ZOOMS[n]); }
 function shZoomSet(i, z){ shZoomV = z; try { localStorage.setItem('notebook-shzoom', String(z)); } catch {} shZoomApply(i); }
-function shAfterRender(i){ const s = shSelOf(i); shTabSet(shTabNow()); shZoomApply(null); shFreeze(i); shOverflow(); shSetSel(i, s.ar, s.ac, s.er, s.ec); shFindReapply(i); }
+function shAfterRender(i){ const s = shSelOf(i); shTabSet(shTabNow()); shZoomApply(null); shFreeze(i); shOverflow(); shSetSel(i, s.ar, s.ac, s.er, s.ec, true); shFindReapply(i); }
 function shShowSel(i){
-  const sel = shSelOf(i), box = document.querySelector('#detail .shsel'), a = shTd(sel.r1, sel.c1), b = shTd(sel.r2, sel.c2); if(!box || !a || !b) return;
+  const sel = shSelOf(i), box = document.querySelector('#detail .shsel:not(.shsel2)'), a = shTd(sel.r1, sel.c1), b = shTd(sel.r2, sel.c2); if(!box || !a || !b) return;
   box.style.cssText = `left:${a.offsetLeft}px;top:${a.offsetTop}px;width:${b.offsetLeft + b.offsetWidth - a.offsetLeft}px;height:${b.offsetTop + b.offsetHeight - a.offsetTop}px`;
+  box.parentNode.querySelectorAll('.shsel2').forEach(x => x.remove());          // the blocks added with Ctrl
+  for(const g of (sel.more || [])){ const p = shTd(g.r1, g.c1), q = shTd(g.r2, g.c2); if(!p || !q) continue; const d = document.createElement('div'); d.className = 'shsel shsel2'; d.style.cssText = `left:${p.offsetLeft}px;top:${p.offsetTop}px;width:${q.offsetLeft + q.offsetWidth - p.offsetLeft}px;height:${q.offsetTop + q.offsetHeight - p.offsetTop}px`; box.parentNode.appendChild(d); }
   document.querySelectorAll('#detail .shgrid td.sa').forEach(x => x.classList.remove('sa')); const act = shTd(sel.ar, sel.ac); if(act) act.classList.add('sa');
   const k = shKey(sel.ar, sel.ac), nm = document.querySelector('#detail .shname'), fx = document.querySelector('#detail .shfxin'), fm = document.querySelector('#detail [data-shfmt]');
-  if(nm) nm.textContent = sel.r1 === sel.r2 && sel.c1 === sel.c2 ? k : shKey(sel.r1, sel.c1) + ':' + shKey(sel.r2, sel.c2);
+  if(nm) nm.textContent = (sel.more || []).length ? (sel.more.length + 1) + ' blocks' : sel.r1 === sel.r2 && sel.c1 === sel.c2 ? k : shKey(sel.r1, sel.c1) + ':' + shKey(sel.r2, sel.c2);
   if(fx && document.activeElement !== fx){ fx.value = i.sheet.cells[k] || ''; fx.dataset.k = k; }
   if(fm){ const fv = i.sheet.f[k] || (i.sheet.cells[k] ? shFmtOf(i.sheet, k, i.sheet.cells[k]) : '') || 'g', xo = fm.querySelector('option[value=x]'); if(xo) xo.textContent = fv[0] === 'x' ? 'Custom: ' + fv.slice(2) : 'Custom format…'; fm.value = fv[0] === 'x' ? 'x' : fv; if(fm.value !== (fv[0] === 'x' ? 'x' : fv)) fm.value = 'g'; }
   const wb = document.querySelector('#detail [data-sh=wrap]'); if(wb) wb.classList.toggle('on', !!i.sheet.wr[k]);
   shToolbarState(i); shGuideIdle(i);
   const fz = document.querySelector('#detail [data-shfz]'), z = i.sheet.fz; if(fz){ fz.options[0].textContent = z ? 'Frozen: ' + [z.r ? z.r + (z.r === 1 ? ' row' : ' rows') : '', z.c ? z.c + (z.c === 1 ? ' column' : ' columns') : ''].filter(Boolean).join(', ') : 'Freeze: off'; fz.value = ''; }
 }
-function shSetSel(i, ar, ac, er, ec){
+function shSetSel(i, ar, ac, er, ec, keep){
   const s = i.sheet, cl = (v, m) => Math.max(0, Math.min(v, m - 1)), sel = shSelOf(i);
   ar = cl(ar, s.r); ac = cl(ac, s.c); er = cl(er, s.r); ec = cl(ec, s.c);
   let r1 = Math.min(ar, er), r2 = Math.max(ar, er), c1 = Math.min(ac, ec), c2 = Math.max(ac, ec);
   if(s.mg && s.mg.length){ const a = shAnchorOf(s, ar, ac); ar = a.r; ac = a.c; r1 = Math.min(ar, er); r2 = Math.max(ar, er); c1 = Math.min(ac, ec); c2 = Math.max(ac, ec);
     [r1, c1, r2, c2] = shExpandSel(s, r1, c1, r2, c2); er = er >= ar ? r2 : r1; ec = ec >= ac ? c2 : c1; }          // the moving corner is the far one, so Shift+arrows go on from there
-  Object.assign(sel, {ar, ac, er, ec, r1, r2, c1, c2});
+  Object.assign(sel, {ar, ac, er, ec, r1, r2, c1, c2}); if(!keep) sel.more = [];          // any ordinary click or arrow key goes back to one block
   shShowSel(i);
 }
 const shScrollTo = (r, c) => { const td = shTd(r, c); if(td) td.scrollIntoView({block:'nearest', inline:'nearest'}); };
@@ -8106,6 +8284,7 @@ function shCopy(e, cut){
   if(!e.target.closest || !e.target.closest('.shgrid') || e.target.classList.contains('shin')) return;
   const i = shItem(); if(!i) return; const s = i.sheet, sel = shSelOf(i);
   e.preventDefault();
+  if(!shSingle(i, cut ? 'Cut' : 'Copy')) return;
   const text = shToText(shRect(s, sel.r1, sel.c1, sel.r2, sel.c2), '\t'), raw = [], fm = [], sm = [];
   for(let r = sel.r1; r <= sel.r2; r++){ const a = [], b = [], m = []; for(let c = sel.c1; c <= sel.c2; c++){ const k = shKey(r, c); a.push(s.cells[k] || ''); b.push(s.f[k] || ''); m.push({st: s.st[k] ? {...s.st[k]} : null, wr: !!s.wr[k]}); } raw.push(a); fm.push(b); sm.push(m); }
   shClip = {text, raw, fm, sm, r:sel.r1, c:sel.c1};
@@ -8129,8 +8308,8 @@ function shPaste(e){
   shPutBlock(i, sel.r1, sel.c1, rows, {fm, sm});
 }
 function shClearSel(i){
-  const sel = shSelOf(i);
-  shDo(i, s => { let n = 0; for(const k of Object.keys(s.cells)){ const p = shPos(k); if(p.r >= sel.r1 && p.r <= sel.r2 && p.c >= sel.c1 && p.c <= sel.c2){ delete s.cells[k]; n++; } } if(!n) return false; });
+  const inS = shInSel(i);
+  shDo(i, s => { let n = 0; for(const k of Object.keys(s.cells)){ if(inS(shPos(k))){ delete s.cells[k]; n++; } } if(!n) return false; });
 }
 function shExportCsv(i){
   const s = i.sheet, x = shExtent(s, shValues(s)); if(!x.r){ toast('This sheet is empty. There is nothing to export yet.'); return; }
@@ -8163,9 +8342,7 @@ function shFill(i, dir){
   });
 }
 function shWrap(i){                                        // wrapped text on or off for the selected cells
-  const sel = shSelOf(i), area = (sel.r2 - sel.r1 + 1) * (sel.c2 - sel.c1 + 1), keys = [];
-  if(area <= 5000){ for(let r = sel.r1; r <= sel.r2; r++) for(let c = sel.c1; c <= sel.c2; c++) keys.push(shKey(r, c)); }
-  else for(const k of Object.keys(i.sheet.cells)){ const p = shPos(k); if(p.r >= sel.r1 && p.r <= sel.r2 && p.c >= sel.c1 && p.c <= sel.c2) keys.push(k); }
+  const keys = shSelKeys(i);
   const on = !keys.every(k => i.sheet.wr[k]);
   shDo(i, s => { if(!s.wr) s.wr = {}; for(const k of keys){ if(on) s.wr[k] = 1; else delete s.wr[k]; } }, {redraw:true});
 }
@@ -8204,14 +8381,11 @@ function shCustomFormat(i){                                 // type your own for
   upd(); inp.focus(); d.addEventListener('close', () => { try { shToolbarState(i); } catch {} });
 }
 function shSetFormat(i, f){
-  const sel = shSelOf(i), area = (sel.r2 - sel.r1 + 1) * (sel.c2 - sel.c1 + 1);
-  shDo(i, s => {
-    const each = k => { if(f === 'g') delete s.f[k]; else s.f[k] = f; };
-    if(area <= 5000){ for(let r = sel.r1; r <= sel.r2; r++) for(let c = sel.c1; c <= sel.c2; c++) each(shKey(r, c)); }
-    else for(const k of Object.keys(s.cells)){ const p = shPos(k); if(p.r >= sel.r1 && p.r <= sel.r2 && p.c >= sel.c1 && p.c <= sel.c2) each(k); }
-  });
+  const keys = shSelKeys(i);
+  shDo(i, s => { for(const k of keys){ if(f === 'g') delete s.f[k]; else s.f[k] = f; } });
 }
 function shMergeSel(i){
+  if(!shSingle(i, 'Merging')) return;
   const s = i.sheet, sel = shSelOf(i), n = (sel.r2 - sel.r1 + 1) * (sel.c2 - sel.c1 + 1);
   if(n < 2){ toast('Select two or more cells first, then merge them.'); return; }
   const inside = shMerges(s).list.filter(m => m.r1 >= sel.r1 && m.r2 <= sel.r2 && m.c1 >= sel.c1 && m.c2 <= sel.c2);
@@ -8223,11 +8397,12 @@ function shMergeSel(i){
   shDo(i, s2 => {
     s2.mg = (s2.mg || []).filter(t => { const g = shRectOf(t); return !(g && g.r1 >= R1 && g.r2 <= R2 && g.c1 >= C1 && g.c2 <= C2); });
     s2.mg.push(shKey(R1, C1) + ':' + shKey(R2, C2));
-    for(const m of ['cells', 'cm']) for(const k of Object.keys(s2[m] || {})){ const p = shPos(k); if(p.r >= R1 && p.r <= R2 && p.c >= C1 && p.c <= C2 && !(p.r === R1 && p.c === C1)) delete s2[m][k]; }
+    for(const m of ['cells', 'cm', 'lk']) for(const k of Object.keys(s2[m] || {})){ const p = shPos(k); if(p.r >= R1 && p.r <= R2 && p.c >= C1 && p.c <= C2 && !(p.r === R1 && p.c === C1)) delete s2[m][k]; }
   }, {redraw: true});
   shSetSel(i, R1, C1, R2, C2); shFocus();
 }
 function shUnmergeSel(i){
+  if(!shSingle(i, 'Unmerging')) return;
   const s = i.sheet, sel = shSelOf(i), hit = shMerges(s).list.filter(m => m.r1 <= sel.r2 && m.r2 >= sel.r1 && m.c1 <= sel.c2 && m.c2 >= sel.c1);
   if(!hit.length){ toast('There is no merged cell in the selection.'); return; }
   shDo(i, s2 => { s2.mg = (s2.mg || []).filter(t => { const g = shRectOf(t); return !(g && hit.some(m => m.r1 === g.r1 && m.c1 === g.c1 && m.r2 === g.r2 && m.c2 === g.c2)); }); if(!s2.mg.length) delete s2.mg; }, {redraw: true});
@@ -8237,6 +8412,7 @@ function shOp(i, op){
   const sel = shSelOf(i), nr = sel.r2 - sel.r1 + 1, nc = sel.c2 - sel.c1 + 1;
   if(op === 'undo') return shUndoStep(i, -1);
   if(op === 'redo') return shUndoStep(i, 1);
+  if(/^(add|del)(row|col)/.test(op) && !shSingle(i, 'Adding or deleting rows and columns')) return;
   if(op === 'import') return document.getElementById('shfile').click();
   if(op === 'export') return shExportCsv(i);
   if(op === 'xlsx') return shExportXlsx(i);
@@ -8248,7 +8424,7 @@ function shOp(i, op){
   if(op === 'alignl') return shAlign(i, 'l'); if(op === 'alignc') return shAlign(i, 'c'); if(op === 'alignr') return shAlign(i, 'r');
   if(op === 'hiderow') return shHide(i, 'r'); if(op === 'hidecol') return shHide(i, 'c'); if(op === 'showall') return shShowAll(i);
   if(op === 'sorta') return shSortCmd(i, 1); if(op === 'sortz') return shSortCmd(i, -1); if(op === 'filter') return shFilterDialog(i);
-  if(op === 'cf') return shCfDialog(i); if(op === 'dv') return shDvDialog(i); if(op === 'names') return shNamesDialog(i); if(op === 'cm') return shCommentDialog(i);
+  if(op === 'cf') return shCfDialog(i); if(op === 'dv') return shDvDialog(i); if(op === 'names') return shNamesDialog(i); if(op === 'cm') return shCommentDialog(i); if(op === 'link') return shLinkDialog(i);
   if(op === 'print') return shPrintNow(i);
   if(op === 'filld') return shFill(i, 'd');
   if(op === 'fillr') return shFill(i, 'r');
@@ -8268,6 +8444,7 @@ $('#detail').addEventListener('mousedown', e => {
   if(ac){ e.preventDefault(); if(shAcFor) shAcAccept(shAcFor, ac.dataset.fn); return; }
   const g = e.target.closest && e.target.closest('.shgrid'); if(!g || e.button !== 0 || e.target.closest('.shin')) return;
   const i = shItem(); if(!i) return;
+  { const lt = e.target.closest('td.slk'); if(lt && !shEdit && (e.altKey || e.clientX >= lt.getBoundingClientRect().right - 22 * shZoomV)){ e.preventDefault(); shOpenLink(i, lt.dataset.k); return; } }          // a cell that opens something: the little arrow, or Alt+click
   const rz = e.target.closest('[data-rz]');
   const rzr = e.target.closest('[data-rzr]');
   if(rzr){ e.preventDefault(); const r = +rzr.dataset.rzr, tr = rzr.closest('tr'); shResizeR = {id:i.id, r, y:e.clientY, h:tr.offsetHeight, now:tr.offsetHeight, tr}; return; }
@@ -8281,15 +8458,23 @@ $('#detail').addEventListener('mousedown', e => {
   else if(rh){ const r = +rh.dataset.rh; a = e.shiftKey ? [sel.ar, 0, r, s.c - 1] : [r, 0, r, s.c - 1]; shDragging = 'row'; shHdrAnchor = e.shiftKey ? sel.ar : r; }
   else if(co) a = [0, 0, s.r - 1, s.c - 1];
   if(!a) return;
-  e.preventDefault(); shSetSel(i, ...a); shFocus();
+  e.preventDefault();
+  const add = (e.ctrlKey || e.metaKey) && !e.shiftKey && !co; shAddMode = add;
+  if(add){
+    const more = sel.more || (sel.more = []), one = g => g.r1 === g.r2 && g.c1 === g.c2, same = (g, h) => g.r1 === h.r1 && g.c1 === h.c1 && g.r2 === h.r2 && g.c2 === h.c2, cur = {r1:sel.r1, c1:sel.c1, r2:sel.r2, c2:sel.c2};
+    const hit = td ? more.findIndex(g => one(g) && g.r1 === a[0] && g.c1 === a[1]) : -1;
+    if(hit >= 0){ more.splice(hit, 1); shDragging = false; shAddMode = false; shShowSel(i); shFocus(); return; }          // Ctrl+click on a block you added: take it out again
+    if(!more.some(g => same(g, cur))) more.push(cur);
+  }
+  shSetSel(i, ...a, add); shFocus();
 });
 $('#detail').addEventListener('mouseover', e => {
   if(!shDragging) return;
-  if(shDragging === 'col' || shDragging === 'row'){ const th = e.target.closest && e.target.closest(shDragging === 'col' ? 'th[data-ch]' : 'th[data-rh]'), j = shItem(); if(th && j) shDragging === 'col' ? shSetSel(j, 0, shHdrAnchor, j.sheet.r - 1, +th.dataset.ch) : shSetSel(j, shHdrAnchor, 0, +th.dataset.rh, j.sheet.c - 1); return; }
+  if(shDragging === 'col' || shDragging === 'row'){ const th = e.target.closest && e.target.closest(shDragging === 'col' ? 'th[data-ch]' : 'th[data-rh]'), j = shItem(); if(th && j) shDragging === 'col' ? shSetSel(j, 0, shHdrAnchor, j.sheet.r - 1, +th.dataset.ch, shAddMode) : shSetSel(j, shHdrAnchor, 0, +th.dataset.rh, j.sheet.c - 1, shAddMode); return; }
   const td = e.target.closest && e.target.closest('td[data-k]'); if(!td) return;
   if(shDragging === 'fill'){ const j = shItem(); if(j) shFhOver(j, shPos(td.dataset.k)); return; }
   if(shDragging === 'point'){ const q = shPos(td.dataset.k); shPointSet(q.r, q.c); return; }
-  const i = shItem(); if(!i) return; const p = shPos(td.dataset.k), sel = shSelOf(i); shSetSel(i, sel.ar, sel.ac, p.r, p.c);
+  const i = shItem(); if(!i) return; const p = shPos(td.dataset.k), sel = shSelOf(i); shSetSel(i, sel.ar, sel.ac, p.r, p.c, shAddMode);
 });
 document.addEventListener('mousemove', e => {
   if(shResizeR){ const q = shResizeR, h = Math.max(20, Math.min(600, Math.round(q.h + e.clientY - q.y))); q.tr.style.height = h + 'px'; q.now = Math.round(q.tr.offsetHeight); const i = shItem(); if(i){ if(i.sheet.fz) shFreeze(i); shShowSel(i); } return; }
@@ -8299,7 +8484,7 @@ document.addEventListener('mousemove', e => {
   const i = shItem(); if(i){ if(i.sheet.fz && i.sheet.fz.c) shFreeze(i); shShowSel(i); shOverSoon(); }
 });
 document.addEventListener('mouseup', () => {
-  shDragging = false;
+  shDragging = false; shAddMode = false;
   if(shResizeR){ const q = shResizeR; shResizeR = null; const i = byId(q.id); if(i && i.sheet && q.now !== q.h){ const was = i.sheet.rh && i.sheet.rh[q.r]; q.tr.style.height = was ? was + 'px' : ''; shDo(i, s => { if(!s.rh) s.rh = {}; if(q.now <= 26) delete s.rh[q.r]; else s.rh[q.r] = q.now; if(!Object.keys(s.rh).length) delete s.rh; }, {redraw:true}); } else if(i && i.sheet && q.tr.isConnected && !(i.sheet.rh && i.sheet.rh[q.r])) q.tr.style.height = ''; }
   if(shResize){ const r = shResize; shResize = null; const i = byId(r.id); if(i && i.sheet && r.now !== r.w){ if(r.now === SH_W) delete i.sheet.w[r.c]; else i.sheet.w[r.c] = r.now; edited(i); } }
 });
@@ -8378,6 +8563,7 @@ function shGridKey(e, i){
   else if(k === 'Enter' || k === 'F2') shStartEdit(i, sel.ar, sel.ac);
   else if(k === 'Delete' || k === 'Backspace') shClearSel(i);
   else if(mod && lk === 'a') shSetSel(i, 0, 0, s.r - 1, s.c - 1);
+  else if(mod && lk === 'k') shLinkDialog(i);
   else if(mod && lk === 'b') shToggle(i, 'b');
   else if(mod && lk === 'i') shToggle(i, 'i');
   else if(mod && lk === 'u') shToggle(i, 'u');
@@ -8462,7 +8648,7 @@ function shCssText(m){
 const shCtx = (s, vals) => ({hidR: shHiddenRows(s, vals), hidC: new Set(s.hc || []), rules: shRules(s, vals), mg: shMerges(s)});
 
 /* ---- toolbar: bold, italic, colours, alignment ---- */
-function shEachSel(i, limit){ const sel = shSelOf(i), n = (sel.r2 - sel.r1 + 1) * (sel.c2 - sel.c1 + 1); if(n > limit){ toast('Select a smaller block first (up to ' + limit.toLocaleString() + ' cells).'); return null; } const ks = []; for(let r = sel.r1; r <= sel.r2; r++) for(let c = sel.c1; c <= sel.c2; c++) ks.push(shKey(r, c)); return ks; }
+function shEachSel(i, limit){ const rs = shAllRects(i); let n = 0; for(const g of rs) n += (g.r2 - g.r1 + 1) * (g.c2 - g.c1 + 1); if(n > limit){ toast('Select a smaller block first (up to ' + limit.toLocaleString() + ' cells).'); return null; } const ks = new Set(); for(const g of rs) for(let r = g.r1; r <= g.r2; r++) for(let c = g.c1; c <= g.c2; c++) ks.add(shKey(r, c)); return [...ks]; }
 function shStyle(i, fn){                                    // fn(styleObject, keys) changes the style of every selected cell
   const ks = shEachSel(i, 20000); if(!ks) return;
   shDo(i, s => { for(const k of ks){ const o = Object.assign({}, s.st[k]); fn(o); if(Object.keys(o).length) s.st[k] = o; else delete s.st[k]; } }, {redraw:true});
@@ -8474,7 +8660,7 @@ function shAlign(i, a){ const ks = shEachSel(i, 20000); if(!ks) return; const on
 function shToolbarState(i){
   const s = i.sheet, sel = shSelOf(i), k = shKey(sel.ar, sel.ac), st = s.st[k] || {};
   const on = (a, v) => { const b = document.querySelector('#detail [data-sh=' + a + ']'); if(b) b.classList.toggle('on', !!v); };
-  on('bold', st.b); on('italic', st.i); on('underline', st.u); on('alignl', st.al === 'l'); on('alignc', st.al === 'c'); on('alignr', st.al === 'r'); on('cm', s.cm[k]); on('filter', s.fl); on('merge', shMgAt(s, sel.ar, sel.ac));
+  on('bold', st.b); on('italic', st.i); on('underline', st.u); on('alignl', st.al === 'l'); on('alignc', st.al === 'c'); on('alignr', st.al === 'r'); on('cm', s.cm[k]); on('link', (s.lk || {})[k]); on('filter', s.fl); on('merge', shMgAt(s, sel.ar, sel.ac));
   const sa = document.querySelector('#detail [data-sh=showall]'); if(sa) sa.hidden = !((s.hr && s.hr.length) || (s.hc && s.hc.length) || s.fl);
   shFhPlace(i);
   const btn = document.querySelector('#detail .shdvbtn'), rule = shDvRule(s, sel.ar, sel.ac), td = shTd(sel.ar, sel.ac);
@@ -8488,13 +8674,13 @@ let shStatTimer = null;
 function shStatSoon(i){ clearTimeout(shStatTimer); shStatTimer = setTimeout(() => { const j = shItem(); if(j && j.id === i.id) shStat(j); }, 90); }
 function shStat(i){
   const el = document.querySelector('#detail .shstat'); if(!el) return;
-  const s = i.sheet, sel = shSelOf(i), n = (sel.r2 - sel.r1 + 1) * (sel.c2 - sel.c1 + 1);
+  const s = i.sheet, sel = shSelOf(i), rs = shAllRects(i); let n = 0; for(const g of rs) n += (g.r2 - g.r1 + 1) * (g.c2 - g.c1 + 1);
   if(n < 2){ el.textContent = 'Ready · select several cells to see their count, sum and average'; el.hidden = false; return; }
   const vals = shValues(s); let cnt = 0, num = 0, sum = 0, min = Infinity, max = -Infinity;
-  for(let r = sel.r1; r <= sel.r2; r++) for(let c = sel.c1; c <= sel.c2; c++){ const v = vals.get(shKey(r, c)); if(shBlank(v)) continue; cnt++; if(typeof v === 'number'){ num++; sum += v; if(v < min) min = v; if(v > max) max = v; } }
+  const done = new Set(); for(const g of rs) for(let r = g.r1; r <= g.r2; r++) for(let c = g.c1; c <= g.c2; c++){ const kk = shKey(r, c); if(rs.length > 1){ if(done.has(kk)) continue; done.add(kk); } const v = vals.get(kk); if(shBlank(v)) continue; cnt++; if(typeof v === 'number'){ num++; sum += v; if(v < min) min = v; if(v > max) max = v; } }
   const ak = shKey(sel.ar, sel.ac), f = shFmtOf(s, ak, s.cells[ak]), nf = shIsTimeFmt(f) ? shDurOf(f) : (f && f[0] !== 'd' ? f : ''), fmt = x => shNumText(+x.toPrecision(12), nf);
   el.hidden = false;
-  el.innerHTML = num ? `<span>Sum <b>${esc(fmt(sum))}</b></span><span>Average <b>${esc(fmt(sum / num))}</b></span><span>Count <b>${cnt}</b></span><span>Min <b>${esc(fmt(min))}</b></span><span>Max <b>${esc(fmt(max))}</b></span>` : `<span>Count <b>${cnt}</b></span>`;
+  el.innerHTML = (rs.length > 1 ? `<span>${rs.length} blocks</span>` : '') + (num ? `<span>Sum <b>${esc(fmt(sum))}</b></span><span>Average <b>${esc(fmt(sum / num))}</b></span><span>Count <b>${cnt}</b></span><span>Min <b>${esc(fmt(min))}</b></span><span>Max <b>${esc(fmt(max))}</b></span>` : `<span>Count <b>${cnt}</b></span>`);
 }
 
 /* ---- dialogs ---- */
@@ -8607,6 +8793,47 @@ function shNamesDialog(i){
   });
 }
 
+function shOpenLink(i, k){
+  const l = (i.sheet.lk || {})[k]; if(!l) return;
+  if(l.t === 'url') window.open(l.v, '_blank', 'noopener,noreferrer');
+  else if(byId(l.v)) openItemById(l.v); else toast('That page is no longer there.');
+}
+function shLinkDialog(i){
+  const id = i.id, sel = shSelOf(i), k = shKey(sel.ar, sel.ac), cur = (i.sheet.lk || {})[k];
+  let mode = cur && cur.t === 'note' ? 'note' : 'url', pick = cur && cur.t === 'note' ? cur.v : '';
+  const title = x => x.title || 'Untitled';
+  const d = shDialog('Link for cell ' + k, `<div class="lkd">
+    <div class="lkseg" role="tablist"><button type="button" data-lm="url">🌐 Web address</button><button type="button" data-lm="note">📄 Note or spreadsheet</button></div>
+    <div class="lkpane" data-lp="url"><label>Address<input type="text" id="lkurl" placeholder="https://example.com" value="${esc(cur && cur.t === 'url' ? cur.v : '')}" autocomplete="off" spellcheck="false"></label><small>Also works with mailto: addresses. If you leave out https://, it is added for you.</small></div>
+    <div class="lkpane" data-lp="note"><label>Find a page<input type="text" id="lkq" placeholder="Start typing a title (or leave empty for the latest)" autocomplete="off"></label><div id="lklist" class="lklist"></div></div>
+    <div class="lkpick" id="lkpick"></div>
+    <small class="lkhow">Afterwards, click the small arrow at the right of the cell, or hold Alt and click the cell, to open it. Ctrl+K on a cell brings this window back.</small></div>`, {ok: 'Save link'});
+  const list = d.querySelector('#lklist'), pk = d.querySelector('#lkpick');
+  const setMode = m => { mode = m; d.querySelectorAll('[data-lm]').forEach(b => b.classList.toggle('on', b.dataset.lm === m)); d.querySelectorAll('[data-lp]').forEach(p => { p.hidden = p.dataset.lp !== m; }); showPick(); (d.querySelector(m === 'url' ? '#lkurl' : '#lkq')).focus(); };
+  const showPick = () => { const x = pick && byId(pick); pk.innerHTML = mode === 'note' ? (x ? 'This cell will open: <b>' + esc((x.sheet ? '▦ ' : '✎ ') + title(x)) + '</b>' : pick ? '<span class="lkbad">That page is no longer there.</span>' : '') : ''; pk.hidden = !pk.innerHTML; };
+  const draw = () => {
+    const q = d.querySelector('#lkq').value.trim().toLowerCase();
+    const rows = db.items.filter(x => x.type === 'note' && !x.hidden && !x.enc && x.id !== id && (!q || title(x).toLowerCase().includes(q))).sort((a, b) => (b.updated || '').localeCompare(a.updated || '')).slice(0, 10);
+    list.innerHTML = rows.map(x => `<button type="button" data-pk="${esc(x.id)}" class="${x.id === pick ? 'on' : ''}"><i>${x.sheet ? '▦' : '✎'}</i><span>${esc(title(x))}</span><small>${esc(fmtDay(dstr(new Date(x.updated || x.created || Date.now()))))}</small></button>`).join('') || '<small>No page matches.</small>';
+  };
+  d.querySelectorAll('[data-lm]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); setMode(b.dataset.lm); }));
+  d.querySelector('#lkq').addEventListener('input', draw);
+  list.addEventListener('click', e => { const b = e.target.closest('[data-pk]'); if(!b) return; e.stopPropagation(); pick = b.dataset.pk; draw(); showPick(); });
+  const ok = d.querySelector('[data-d=ok]'), prev = ok.cloneNode(true);
+  const save = () => {
+    let l = null;
+    if(mode === 'note'){ if(!pick || !byId(pick)) return shMsg(d, 'Choose a page from the list first.'); l = {t:'note', v:pick}; }
+    else { let url = d.querySelector('#lkurl').value.trim(); if(!url) return shMsg(d, 'Type a web address, or switch to Note or spreadsheet.'); if(!/^(?:https?:|mailto:)/i.test(url)) url = 'https://' + url; if(url.length > 500) return shMsg(d, 'That address is too long.'); l = {t:'url', v:url}; }
+    const j = shCur(id); if(j) shDo(j, s => { s.lk = s.lk || {}; s.lk[k] = l; }, {redraw:true}); d.close();
+  };
+  ok.replaceWith(prev); prev.addEventListener('click', e => { e.stopImmediatePropagation(); save(); });
+  d.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); save(); } });
+  if(cur){
+    const op = document.createElement('button'); op.textContent = 'Open it'; op.addEventListener('click', e => { e.stopPropagation(); const j = shCur(id); if(j) shOpenLink(j, k); }); d.querySelector('.dfoot span').prepend(op, ' ');
+    const rm = document.createElement('button'); rm.textContent = 'Remove link'; rm.className = 'danger'; rm.addEventListener('click', e => { e.stopPropagation(); const j = shCur(id); if(j) shDo(j, s => { if(s.lk) delete s.lk[k]; }, {redraw:true}); d.close(); }); d.querySelector('.dfoot span').prepend(rm, ' ');
+  }
+  draw(); setMode(mode);
+}
 function shCommentDialog(i){
   const id = i.id, sel = shSelOf(i), k = shKey(sel.ar, sel.ac), cur = i.sheet.cm[k] || '';
   const d = shDialog('Note on ' + k, `<textarea id="cmtext" rows="5" style="width:100%" placeholder="Write a note for this cell">${esc(cur)}</textarea>`, {ok: 'Save'});
@@ -8618,6 +8845,7 @@ function shCommentDialog(i){
 
 /* ---- hide, sort, filter ---- */
 function shHide(i, axis){
+  if(!shSingle(i, 'Hiding')) return;
   const sel = shSelOf(i), s = i.sheet, a = axis === 'r' ? sel.r1 : sel.c1, b = axis === 'r' ? sel.r2 : sel.c2, key = axis === 'r' ? 'hr' : 'hc', have = new Set(s[key] || []);
   for(let x = a; x <= b; x++) have.add(x);
   if(have.size >= s[axis]){ toast('Leave at least one ' + (axis === 'r' ? 'row' : 'column') + ' showing.'); return; }
@@ -8627,6 +8855,7 @@ function shHide(i, axis){
 }
 function shShowAll(i){ shDo(i, s => { delete s.hr; delete s.hc; delete s.fl; }, {redraw:true}); }
 function shSortCmd(i, dir){
+  if(!shSingle(i, 'Sorting')) return;
   const s = i.sheet, sel = shSelOf(i), vals = shValues(s); let r1, r2, c1, c2, col = sel.ac;
   if(sel.r1 === sel.r2 && sel.c1 === sel.c2){ const x = shExtent(s, vals); if(!x.r){ toast('There is nothing to sort yet.'); return; } r1 = 0; r2 = x.r - 1; c1 = 0; c2 = x.c - 1; }
   else { r1 = sel.r1; r2 = sel.r2; c1 = sel.c1; c2 = sel.c2; if(col < c1 || col > c2) col = c1; }
@@ -8715,7 +8944,7 @@ document.addEventListener('mousedown', e => { const m = document.querySelector('
 /* ---- the fill handle: the little square at the bottom right of the selection ---- */
 function shFhPlace(i){
   const h = document.querySelector('#detail .shfh'); if(!h) return; const sel = shSelOf(i), td = shTd(sel.r2, sel.c2);
-  if(MOBILE || shEdit || !td || td.offsetParent === null){ h.hidden = true; return; }
+  if(MOBILE || shEdit || !td || td.offsetParent === null || shMulti(i)){ h.hidden = true; return; }
   h.hidden = false; h.style.left = (td.offsetLeft + td.offsetWidth - 6) + 'px'; h.style.top = (td.offsetTop + td.offsetHeight - 6) + 'px';
 }
 function shSeriesOf(raws, s, ks){                         // how a run of cells goes on: numbers, dates and "Row 1, Row 2" continue; anything else repeats. Returns (steps, forward) -> text, or null
@@ -9357,10 +9586,10 @@ function chipsFor(o, key){
   let h = '';
   if(o.pr === 'h') h += '<span class="prchip hi" title="High priority">! High</span>'; else if(o.pr === 'l') h += '<span class="prchip lo" title="Low priority">↓ Low</span>';
   if(snoozed(o)) h += `<span class="fuchip snzchip" data-act="snzopen" data-key="${esc(key || '')}" title="Snoozed: hidden from Today and the Actions page until then. Click to change.">⏰ until ${esc(snoozeLabel(o))}</span>`;
-  if(o.fu) h += `<span class="fuchip ${o.fu <= todayStr() && !o.done ? 'due' : ''}" title="You plan to check back on this">↻ check back ${esc(fmtDay(o.fu))}</span>`;
   return h;
 }
 function fuEntries(withSnoozed){                              // actions you handed over and wanted to check on, when that day has come and no answer is waiting (snoozed ones only when asked for)
+  return [];                                                  // Check back was merged into Snooze
   const T = todayStr();
   return allEntries().filter(x => !x.done && x.text.trim() && oOf(x).fu && oOf(x).fu <= T && !proposalOf(oOf(x)) && (withSnoozed || !snoozed(oOf(x)))).sort((a, b) => oOf(a).fu.localeCompare(oOf(b).fu));
 }
@@ -9671,7 +9900,7 @@ function shExportXlsx(i){
   if(!shHas(i.sheet)){ toast('This sheet is empty.'); return; }
   const bytes = xlsxBuild(i), name = fileSlug(i) + '.xlsx', s = i.sheet;
   downloadBytes(name, bytes, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-  const left = [Object.keys(s.cm || {}).length ? 'cell notes' : '', Object.keys(s.ln || {}).length ? 'formulas that use other spreadsheets (their values are kept)' : '', /(TEXTSPLIT|SEQUENCE|FILTER|SORT)\s*\(/i.test(Object.values(s.cells).join(' ')) ? 'filled-in results of TEXTSPLIT, SEQUENCE, FILTER and SORT (their values are kept)' : ''].filter(Boolean);
+  const left = [Object.keys(s.cm || {}).length ? 'cell notes' : '', Object.keys(s.lk || {}).length ? 'cell links' : '', Object.keys(s.ln || {}).length ? 'formulas that use other spreadsheets (their values are kept)' : '', /(TEXTSPLIT|SEQUENCE|FILTER|SORT)\s*\(/i.test(Object.values(s.cells).join(' ')) ? 'filled-in results of TEXTSPLIT, SEQUENCE, FILTER and SORT (their values are kept)' : ''].filter(Boolean);
   toast(`Saved ${name} with your formulas, colours, widths and formats.${left.length ? ' Not carried over as live parts: ' + left.join('; ') + '.' : ''}`);
 }
 
@@ -9835,16 +10064,33 @@ document.addEventListener('change', e => { if(e.target && e.target.id === 'start
 /* ---- snooze (any action): hidden from Today, the Actions page and the floating list until the time comes ---- */
 function snoozeLabel(o, fld = 'snz'){ const d = new Date(o[fld]); return d.toLocaleDateString([], {weekday: 'short', month: 'short', day: 'numeric'}) + ' ' + d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}); }
 function snoozeSet(o, item, iso, fld = 'snz'){ o[fld] = iso || ''; edited(item); refreshViews(); renderRail(); }
-function snoozeDialog(o, item, fld = 'snz'){
-  const P = fld === 'psnz', on = P ? psnoozed(o) : snoozed(o);
+function snoozeMany(many, iso, fld = 'snz'){                  // one choice for a whole group of answers
+  const was = many.map(m => m.o[fld] || '');
+  many.forEach(m => { m.o[fld] = iso || ''; edited(m.item); }); refreshViews(); renderRail();
+  toast(`Snoozed ${many.length} answer${many.length === 1 ? '' : 's'} until ${snoozeLabel(many[0].o, fld)}.`, () => { many.forEach((m, k) => { m.o[fld] = was[k]; edited(m.item); }); refreshViews(); renderRail(); });
+}
+function snoozeDialog(o, item, fld = 'snz', many){            // many = [{o, item}]: snooze all of them at once
+  if(many) o = many[0].o;
+  const P = fld === 'psnz', on = !many && (P ? psnoozed(o) : snoozed(o));
+  let dlg = null;
+  const go = iso => {
+    const cm = dlg && dlg.querySelector('#szcomment'), txt = cm ? cm.value.trim() : '';
+    if(txt && !many && fld === 'snz'){                              // the comment is written into the action's note, on a new line, with the day and until when
+      const nf = o.checklist ? 'body' : 'note', until = fmtDay(dstr(new Date(iso))) + (/T0?8:00/.test(iso) ? '' : ' ' + fmtTime(pad(new Date(iso).getHours()) + ':' + pad(new Date(iso).getMinutes())));
+      o[nf] = (o[nf] || '') + `<div>${esc(todayStr())} \u00b7 snoozed until ${esc(until)}: ${esc(txt)}</div>`;
+    }
+    return many ? snoozeMany(many, iso, fld) : snoozeSet(o, item, iso, fld);
+  };
   const hrs = n => new Date(Date.now() + n * 3600e3).toISOString(), wk = () => { const d = new Date(); d.setDate(d.getDate() + 7); d.setHours(8, 0, 0, 0); return d.toISOString(); };
   const opts = [['1 hour', hrs(1)], ['3 hours', hrs(3)], ['Tomorrow morning', snoozeUntil('tom')], ['Monday morning', snoozeUntil('mon')], ['Next week', wk()]];
-  const d = shDialog(P ? 'Snooze this answer' : 'Snooze this action', `<p>${P ? 'Hides it from To confirm and the alerts until the time you pick, for when you need to test it first or check it later. The action itself is not changed and stays where it is everywhere else.' : 'Hides it from Today, the Actions page, the floating window and the start screen until the time you pick. The action itself, its due date and the note it lives in are not changed.'}${on ? '<br><b>Snoozed until ' + esc(snoozeLabel(o, fld)) + '.</b>' : ''}</p>
+  const d = shDialog(many ? 'Snooze ' + many.length + ' answers' : P ? 'Snooze this answer' : 'Snooze this action', `<p>${many ? '<b>All ' + many.length + ' answers in this group</b> are put off together. ' : ''}${P ? 'Hides it from To confirm and the alerts until the time you pick, for when you need to test it first or check it later. The action itself is not changed and stays where it is everywhere else.' : 'Hides it from Today, the Actions page, the floating window and the start screen until the time you pick. The action itself, its due date and the note it lives in are not changed.'}${on ? '<br><b>Snoozed until ' + esc(snoozeLabel(o, fld)) + '.</b>' : ''}</p>
     <div class="shform">${opts.map(([l, v], k) => `<button data-sz="${k}">${l}</button>`).join('')}</div>
-    <div class="shform">Until <input type="date" id="szdate" min="${todayStr()}"> <input type="time" id="sztime" value="08:00"> <button class="pri" id="szgo">Snooze until then</button></div>`, {});
+    <div class="shform">Until <input type="date" id="szdate" min="${todayStr()}"> <input type="time" id="sztime" value="08:00"> <button class="pri" id="szgo">Snooze until then</button></div>
+    ${!many && !P ? `<label class="szc">Why? (optional)<textarea id="szcomment" rows="2" placeholder="A short comment. It is added to this action’s note on a new line, with today’s date and when it wakes." style="width:100%;min-height:0"></textarea></label>` : ''}`, {});
+  dlg = d;
   d.addEventListener('click', e => {
-    const b = e.target.closest('[data-sz]'); if(b){ snoozeSet(o, item, opts[+b.dataset.sz][1], fld); d.close(); return; }
-    if(e.target.id === 'szgo'){ const dv = d.querySelector('#szdate').value, tv = d.querySelector('#sztime').value || '08:00'; if(!dv) return shMsg(d, 'Pick a day.'); const t = new Date(dv + 'T' + tv); if(!(t > new Date())) return shMsg(d, 'Pick a time in the future.'); snoozeSet(o, item, t.toISOString(), fld); d.close(); }
+    const b = e.target.closest('[data-sz]'); if(b){ go(opts[+b.dataset.sz][1]); d.close(); return; }
+    if(e.target.id === 'szgo'){ const dv = d.querySelector('#szdate').value, tv = d.querySelector('#sztime').value || '08:00'; if(!dv) return shMsg(d, 'Pick a day.'); const t = new Date(dv + 'T' + tv); if(!(t > new Date())) return shMsg(d, 'Pick a time in the future.'); go(t.toISOString()); d.close(); }
   });
   if(on){ const w = document.createElement('button'); w.textContent = 'Wake it now'; w.addEventListener('click', e => { e.stopPropagation(); snoozeSet(o, item, '', fld); d.close(); }); d.querySelector('.dfoot span').appendChild(w); }
 }
@@ -9856,7 +10102,7 @@ let bulkLast = '';
 function bulkBarHtml(){
   const n = bulkSel.size, mb = (k, l, t) => `<button class="bm" data-bm="${k}" title="${esc(t)}">${l} <i>▾</i></button>`;
   return `<div class="bulkbar" id="bulkbar"><div class="bulkl"><b id="bulkn">${n} selected</b>${mb('sel', 'Select', 'Pick which actions are ticked')}</div>
-    <div class="bulkm">${mb('due', '📅 Due date', 'Change the due date of the ticked actions')}${mb('who', '👤 Owner', 'Assign the ticked actions')}${mb('cat', '🏷 Category', 'Set the category')}${mb('pr', '! Priority', 'High, normal or low')}${mb('fu', '↻ Check back', 'Pick a day to check back')}${mb('snz', '⏰ Snooze', 'Hide them for a while')}</div>
+    <div class="bulkm">${mb('due', '📅 Due date', 'Change the due date of the ticked actions')}${mb('who', '👤 Owner', 'Assign the ticked actions')}${mb('cat', '🏷 Category', 'Set the category')}${mb('pr', '! Priority', 'High, normal or low')}${mb('snz', '⏰ Snooze', 'Hide them for a while')}</div>
     <div class="bulkr"><button data-act="bulkdone" title="Mark the ticked actions done">✓ Done</button><button class="bad" data-act="bulkdel" title="Delete the ticked actions">🗑 Delete</button><button data-act="bulktoggle" title="Stop selecting">✕</button></div></div>`;
 }
 function bulkMenuItems(kind){                                       // [value, label, dot colour] ; value '__date' = a date box
@@ -10007,7 +10253,9 @@ $('#detail').addEventListener('change', e => {            // Actions tab control
   }
   else if(t.id === 'agroup'){ actGroup = t.value; saveUi(); renderDetail(); }
   else if(t.id === 'acatf'){ actCat = t.value; saveUi(); renderDetail(); }
+  else if(t.id === 'acreated'){ actCreated = t.value; saveUi(); renderDetail(); }
   else if(t.id === 'adone'){ actDone = t.checked; saveUi(); renderDetail(); }
+  else if(t.id === 'aresp'){ actResp = t.value; saveUi(); renderDetail(); }
   else if(t.id === 'aauto'){ autoDates = t.checked; saveUi(); }
   else if(t.dataset.ax === 'due' || t.dataset.ax === 'cat' || t.dataset.ax === 'repeat') renderDetail();
   else if(t.dataset.ax === 'text'){                       // finished typing an action: look for a date in it
@@ -10073,7 +10321,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-act]');
   if(a){
     const act = a.dataset.act;
-    if(act === 'create') createNew(); else if(act === 'open') openExisting(); else if(act === 'reconnect') reconnect();
+    if(act === 'landskip'){ landingSkip = true; renderBanner(); } else if(act === 'create') createNew(); else if(act === 'open') openExisting(); else if(act === 'reconnect') reconnect();
     else if(act === 'retry'){ writeError = ''; renderAll(); flush(); }
     else if(act === 'reload') reloadFromDisk(); else if(act === 'keep') keepMine(); else if(act === 'backup') downloadBackup();
     else if(act === 'copyflag'){ try { navigator.clipboard.writeText('brave://flags/#file-system-access-api'); a.textContent = 'Copied — paste in a new tab'; } catch {} }
@@ -10095,7 +10343,7 @@ document.addEventListener('click', e => {
     else if(act === 'snaps') openSnaps(); else if(act === 'snapclose') $('#snapdlg').close();
     else if(act === 'snappick'){ snapSel = +a.dataset.i; renderSnaps(); }
     else if(act === 'snaprestore') restoreSnapItem(+a.dataset.i, a.dataset.id); else if(act === 'snapdl') downloadSnap(+a.dataset.i);
-    else if(act === 'clearafilters'){ actCat = ''; actPerson = ''; actNb = ''; actDone = false; pageQ = ''; pageDate = ''; pageDF = ''; pageDT = ''; saveUi(); renderDetail(); }
+    else if(act === 'clearafilters'){ actCat = ''; actPerson = ''; actNb = ''; actCreated = ''; actResp = ''; actDone = false; pageQ = ''; pageDate = ''; pageDF = ''; pageDT = ''; saveUi(); renderDetail(); }
     else if(act === 'addnotetoggle'){ const nf = $('#anotefld'); if(nf){ nf.hidden = !nf.hidden; a.classList.toggle('on', !nf.hidden); if(!nf.hidden) nf.focus(); } }
     else if(act === 'qanodate' || act === 'qadateon'){ qaNoDate = act === 'qanodate'; const pv = a.closest('.qapv'), bx = pv && document.getElementById(QA_BOXES[pv.id] || ''); qaPvRefresh(bx); if(bx) bx.focus(); }
     else if(act === 'autoon'){ autoDates = true; saveUi(); const an = $('#anew'); renderDetail(); const n2 = $('#anew'); if(n2 && an){ n2.value = an.value; n2.dispatchEvent(new Event('input', {bubbles:true})); n2.focus(); } }
@@ -10129,6 +10377,7 @@ document.addEventListener('click', e => {
     else if(act === 'nameclose'){ nameChosen(undefined); }
     else if(act === 'cpadd') addClaudeProject();
     else if(act === 'raidadd') addRaidType();
+    else if(act === 'raidsuggest'){ const inp = $('#raidnew'); if(inp){ inp.value = a.dataset.w || ''; addRaidType(); } }
     else if(act === 'raiddel') deleteRaidType(a.dataset.k);
     else if(act === 'raidrestore'){ const k = a.dataset.k, nm = RAID_DEFAULT[k]; if(raidWordTaken(nm, k)){ toast(`“${nm}” is used by another type now. Rename that one first.`); } else { db.raidCfg[k].del = false; db.raidCfg[k].on = true; touch(); renderAll(); renderRaidSettings(); toast(`Brought back ${nm}.`); } }
     else if(act === 'feedrename') renameFromSettings(a.dataset.p);
@@ -10188,6 +10437,7 @@ document.addEventListener('click', e => {
     else if(act === 'flpin') pinToggle(a.dataset.key);
     else if(act === 'trail'){ const k = a.dataset.key; if(openTrail.has(k)) openTrail.delete(k); else openTrail.add(k); renderDetail(); }
     else if(act === 'propsnz'){ const x = findEntry(a.dataset.key); if(x) snoozeDialog(oOf(x), x.item, 'psnz'); }
+    else if(act === 'propsnzgroup'){ const by = a.dataset.by || '', many = waitingEntries().filter(x => !by || proposalOf(oOf(x)).by === by).map(x => ({o: oOf(x), item: x.item})); if(many.length) snoozeDialog(null, null, 'psnz', many); else toast('Nothing to snooze here.'); }
     else if(act === 'snzopen'){ const x = findEntry(a.dataset.key); if(x) snoozeDialog(oOf(x), x.item); }
     else if(act === 'floatopen') openFloat({note: stickyId || ''});
     else if(act === 'startnow') startScreen(true);
@@ -10319,6 +10569,8 @@ function fmtState(){
   let blk = ''; try { blk = String(document.queryCommandValue('formatBlock')).toLowerCase().replace(/[<>]/g, ''); } catch {}
   $('#fmtblock').value = ['h1', 'h2', 'h3'].includes(blk) ? blk : 'div';
   document.querySelectorAll('#rqat [data-qsel=fmtblock]').forEach(x => { x.value = $('#fmtblock').value; });
+  { let sz = '11'; const an = sel.anchorNode, el = an && (an.nodeType === 1 ? an : an.parentElement), c = el && el.closest ? el.closest('[class*="sz-"]') : null, m = c && /\bsz-(\d{1,2})\b/.exec(c.className || '');
+    if(m && SZ_LIST.includes(+m[1])) sz = m[1]; $('#fmtsize').value = sz; document.querySelectorAll('#rqat [data-qsel=fmtsize]').forEach(x => { x.value = sz; }); }          // unsized text counts as 11, the normal size
 }
 document.addEventListener('selectionchange', () => {
   const s = getSelection(); if(!s.rangeCount) return;
@@ -10418,6 +10670,21 @@ function toggleCheckbox(ed){
   if(!blk){ toast('Click in a line first, then add the checkbox.'); return; }
   if(blk.hasAttribute('data-cb')){ blk.removeAttribute('data-cb'); blk.removeAttribute('data-at'); } else blk.setAttribute('data-cb', '0');
 }
+function applySize(ed, arg){                                  // the Size menu: a size in points for the selected text
+  const n = +arg; if(!SZ_LIST.includes(n)) return;
+  const sel = getSelection();
+  if(!sel.rangeCount || sel.isCollapsed){ toast('Select the text first, then choose a size.'); return; }
+  document.execCommand('fontSize', false, '7');                 // the browser marks the text; we turn the mark into our own class
+  const made = [];
+  ed.querySelectorAll('font[size="7"]').forEach(f => {
+    f.querySelectorAll('[class*="sz-"], font[size]').forEach(x => { while(x.firstChild) x.parentNode.insertBefore(x.firstChild, x); x.remove(); });          // an older size inside it goes
+    const sp = document.createElement('span'); sp.className = 'sz-' + n; while(f.firstChild) sp.appendChild(f.firstChild); f.replaceWith(sp); made.push(sp);
+    const par = sp.parentElement; if(par && par !== ed && /\bsz-/.test(par.className || '') && par.textContent === sp.textContent) par.replaceWith(sp);          // the old size span was only this text: it goes
+  });
+  if(made.length){ const r = document.createRange(); r.setStartBefore(made[0]); r.setEndAfter(made[made.length - 1]); sel.removeAllRanges(); sel.addRange(r); }
+  ed.dispatchEvent(new Event('input', {bubbles:true}));
+  fmtState();
+}
 function runCmd(cmd, arg){
   const ed = editorForCommand(); if(!ed) return;
   if(cmd === 'link'){
@@ -10429,7 +10696,7 @@ function runCmd(cmd, arg){
   } else if(cmd === 'hilitelast'){ applyHighlight(ed, lastHl);
   } else if(cmd === 'hilite'){ if(arg) lastHl = arg; applyHighlight(ed, arg);
   } else if(cmd === 'fcolor'){ applyFontColor(ed, arg);
-  } else if(cmd === 'size'){ document.execCommand('fontSize', false, arg);
+  } else if(cmd === 'size'){ applySize(ed, arg);
   } else if(cmd === 'tag'){ document.execCommand('insertText', false, arg + ': ');
   } else if(cmd === 'fold' || cmd === 'unfoldall'){
     if(cmd === 'unfoldall') ed.querySelectorAll('li[data-fold]').forEach(li => li.removeAttribute('data-fold'));
@@ -10441,7 +10708,11 @@ function runCmd(cmd, arg){
     document.execCommand('insertHTML', false, '<hr data-new="1"><div><br></div>');
     const h = ed.querySelector('hr[data-new]'); if(h){ h.removeAttribute('data-new'); const nx = h.nextElementSibling; if(nx) putCaret(nx); }
   }
-  else if(cmd === 'formatBlock') document.execCommand('formatBlock', false, '<' + arg + '>');
+  else if(cmd === 'formatBlock'){
+    const s1 = getSelection(), n1 = s1.anchorNode, e1 = n1 && (n1.nodeType === 1 ? n1 : n1.parentElement);
+    if(arg !== 'div' && e1 && e1.closest('li') && ed.contains(e1.closest('li'))){ toast('A heading cannot sit inside a bullet or numbered list. Take the line out of the list first (press Backspace on an empty bullet, or click the list button again).'); fmtState(); return; }
+    document.execCommand('formatBlock', false, '<' + arg + '>');
+  }
   else document.execCommand(cmd, false, null);
   ed.dispatchEvent(new Event('input', {bubbles:true})); fmtState();
 }
@@ -10463,7 +10734,7 @@ $('#fmtbar').addEventListener('click', e => {
 $('#fmtbar').addEventListener('dblclick', e => { const tb = e.target.closest('[data-rtab]'); if(!tb) return; e.preventDefault(); rtabOff = !rtabWas; rtabSet(tb.dataset.rtab, true); });          // double-click a tab: hide the tools, or bring them back if they were hidden
 rtabSet(rtab);
 $('#fmtblock').addEventListener('change', e => runCmd('formatBlock', e.target.value));
-for(const [id, cmd] of [['fmthl', 'hilite'], ['fmtfc', 'fcolor'], ['fmtsize', 'size'], ['fmttag', 'tag']]) $('#' + id).addEventListener('change', e => { const v = e.target.value; e.target.value = ''; if(v) runCmd(cmd, cmd === 'hilite' && v === 'none' ? '' : v); });
+for(const [id, cmd] of [['fmthl', 'hilite'], ['fmtfc', 'fcolor'], ['fmtsize', 'size'], ['fmttag', 'tag']]) $('#' + id).addEventListener('change', e => { const v = e.target.value; if(cmd !== 'size') e.target.value = ''; if(v) runCmd(cmd, cmd === 'hilite' && v === 'none' ? '' : v); });
 document.addEventListener('click', e => {                                           // click a bullet that has sub-points to fold / unfold it
   const li = e.target.closest && e.target.closest('.rt li'); if(!li || !li.querySelector(':scope > ul, :scope > ol')) return;
   if(e.clientX < li.getBoundingClientRect().left - 1){ if(li.hasAttribute('data-fold')) li.removeAttribute('data-fold'); else li.setAttribute('data-fold', '1'); li.closest('.rt').dispatchEvent(new Event('input', {bubbles:true})); }
@@ -10477,8 +10748,49 @@ if(!(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'))){   
   window.addEventListener('resize', fitAll);
 }
 document.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.classList && e.target.classList.contains('whyin')){ e.preventDefault(); const b = e.target.parentNode.querySelector('[data-act=propsend], [data-act=sugsend]'); if(b) b.click(); } });
+/* ---- math in notes: write a sum, type =, press Enter or Space, and the answer follows ("12*1.07=" -> "12*1.07= 12.84"; "sum=" adds the numbers on the lines above) ---- */
+function noteMathLine(ed){                                      // the text before the cursor on this line, and the text after it
+  const sel = getSelection(); if(!sel.rangeCount || !sel.isCollapsed) return null;
+  const r = sel.getRangeAt(0); if(!ed.contains(r.startContainer)) return null;
+  let blk = r.startContainer.nodeType === 3 ? r.startContainer.parentNode : r.startContainer; while(blk && blk !== ed && !/^(DIV|P|LI|H[1-6]|TD|TH|BLOCKQUOTE)$/.test(blk.tagName)) blk = blk.parentNode;
+  if(!blk) return null;
+  const b = document.createRange(), a = document.createRange();
+  if(blk === ed){ b.selectNodeContents(ed); b.setEnd(r.startContainer, r.startOffset); const n = r.startContainer; return {blk: null, ed, before: b.toString(), after: n.nodeType === 3 ? n.data.slice(r.startOffset) : ''}; }          // loose text on the first line
+  b.selectNodeContents(blk); b.setEnd(r.startContainer, r.startOffset); a.selectNodeContents(blk); a.setStart(r.startContainer, r.startOffset);
+  return {blk, ed, before: b.toString(), after: a.toString()};
+}
+function noteMathExpr(t){                                       // "rent is 1,200*12 =" -> "1,200*12"
+  let x = t.replace(/\u00a0/g, ' ').replace(/\s+$/, ''); if(!/=$/.test(x)) return '';
+  x = x.slice(0, -1); { const w = /(?:^|[^A-Za-z])(sum|total|avg|average)\s*$/i.exec(x); if(w) return w[1]; }          // sum= and avg= add up the lines above
+  const m = /[0-9a-zA-Z_ +\-*\/^%().,$]*$/.exec(x); x = (m ? m[0] : '').replace(/^\s+/, '');
+  for(let k = 0; k < 8 && x && !/^(?:[\d$(.+\-]|[A-Za-z]{2,10}\s*\()/.test(x); k++) x = x.replace(/^\S+\s*/, '');          // drop the words in front of the sum
+  return x.trim();
+}
+function noteMathValue(expr, line){
+  if(/^(sum|total|avg|average)$/i.test(expr)){
+    if(!line.blk) return null; const vals = [], numRe = /-?\$?\s?\d[\d,]*(?:\.\d+)?/g, lastNum = tx => { const m = tx.replace(/\u00a0/g, ' ').match(numRe); return m ? parseFloat(m[m.length - 1].replace(/[$,\s]/g, '')) : null; };
+    let p = line.blk.previousElementSibling, top = true;
+    while(p && vals.length < 500){ const tx = p.textContent || '', v = lastNum(tx); if(!tx.trim() || v === null){ top = false; break; } vals.push(v); p = p.previousElementSibling; }          // the last number on each line above, until a line without one
+    if(top && !p && line.blk.parentNode === line.ed){ let t = ''; for(const n of line.ed.childNodes){ if(n.nodeType === 1 && /^(DIV|P|UL|OL|H[1-6]|TABLE|BLOCKQUOTE|HR)$/.test(n.tagName)) break; t += n.textContent; } const v = t.trim() ? lastNum(t) : null; if(v !== null) vals.push(v); }          // a first line typed straight into the note
+    if(!vals.length) return null; const tot = vals.reduce((x, y) => x + y, 0); return shShow(+(/^(avg|average)$/i.test(expr) ? tot / vals.length : tot).toPrecision(12), '');
+  }
+  const e0 = expr.replace(/\$/g, '').replace(/(\d),(?=\d{3}(?!\d))/g, '$1');
+  if(!/\d/.test(e0) || /[A-Za-z]/.test(e0.replace(/\b[A-Za-z]{2,10}\s*\(/g, ''))) return null;
+  if(!/[+*\/^%]|\w\s*[-]|\w\s*\(/.test(e0.replace(/^[-+]/, ''))) return null;          // a lone number is not a sum
+  try { const sh = shNew(); sh.cells.A1 = '=' + e0; const v = shValues(sh).get('A1'); return typeof v === 'number' && isFinite(v) ? shShow(+v.toPrecision(12), '') : null; } catch { return null; }
+}
+function noteMathKey(e, ed){                                    // Enter or Space right after "="
+  if(e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || ed.closest('.shgrid')) return false;
+  const line = noteMathLine(ed); if(!line || line.after.trim() || !/=\s*$/.test(line.before)) return false;
+  const expr = noteMathExpr(line.before); if(!expr) return false;
+  const res = noteMathValue(expr, line); if(res === null) return false;
+  const lead = /\s$/.test(line.before) ? '' : ' ';
+  if(e.key === ' '){ e.preventDefault(); document.execCommand('insertText', false, lead + res + ' '); return true; }
+  document.execCommand('insertText', false, lead + res); return false;          // Enter goes on to start the next line
+}
 document.addEventListener('keydown', e => {
   const ed = e.target.closest && e.target.closest('.rt'); if(!ed) return;
+  if((e.key === 'Enter' || e.key === ' ') && noteMathKey(e, ed)) return;
   if(e.key === 'Tab'){
     const cell = cellOf(getSelection().anchorNode);
     if(cell){                                                                       // in a table, Tab moves between cells (and adds a row after the last one)
@@ -10488,6 +10800,15 @@ document.addEventListener('keydown', e => {
     }
     e.preventDefault(); document.execCommand(e.shiftKey ? 'outdent' : 'indent'); ed.dispatchEvent(new Event('input', {bubbles:true})); return; }
   { const cm = keyCap ? null : comboMap().get(comboOf(e)); if(cm && cm.scope === 'editor'){ e.preventDefault(); cm.run(ed); return; } }          // link, divider, subscript, superscript (Word's keys unless you changed them)
+  if((e.key === 'Backspace' || e.key === 'Delete') && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey){                // an empty bullet: the key takes the bullet away and you stay on that line (it does not jump back to the line above)
+    const s0 = getSelection(), an0 = s0.anchorNode, el0 = an0 && (an0.nodeType === 1 ? an0 : an0.parentElement), li0 = el0 && el0.closest('li');
+    if(s0.isCollapsed && li0 && ed.contains(li0) && !li0.querySelector('ul, ol, table') && !li0.textContent.replace(/[\u200b\s]/g, '') && !li0.hasAttribute('data-cb')){
+      e.preventDefault(); document.execCommand('outdent');
+      let nl = null; ed.querySelectorAll('br').forEach(br => { const pv = br.previousSibling, par = br.parentNode; if(br.nextSibling && br.nextSibling.nodeType === 1 && !/^(DIV|UL|OL|H[1-3]|BLOCKQUOTE|HR|TABLE)$/.test(br.nextSibling.tagName)) return; if(par === ed || (par.tagName === 'DIV' && pv && /^(UL|OL)$/.test(pv.tagName) && !par.querySelector(':scope > :not(ul):not(ol):not(br)'))){ if(pv && pv.nodeType === 1 && !/^(UL|OL)$/.test(pv.tagName) && par !== ed) return; const d = document.createElement('div'); d.appendChild(document.createElement('br')); br.replaceWith(d); nl = nl || d; } });          // the empty line is a real line, not a loose break
+      if(nl) putCaret(nl);
+      ed.dispatchEvent(new Event('input', {bubbles:true})); return;
+    }
+  }
   if(e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey){                                            // --- on its own line becomes a divider
     const blk0 = currentBlock(ed);
     if(blk0 && blk0.parentNode === ed && !blk0.hasAttribute('data-raid') && !blk0.hasAttribute('data-cb') && /^(-{3,}|\*{3,}|_{3,})$/.test(blk0.textContent.trim())){
@@ -10518,15 +10839,38 @@ document.addEventListener('keydown', e => {
     if(!node.nodeValue && !node.nextSibling) node.parentNode.appendChild(document.createElement('br'));       // keep the (now empty) line a real line, or the list swallows the line above it
     const r = document.createRange(); r.setStart(node, 0); r.collapse(true); s.removeAllRanges(); s.addRange(r);
     document.execCommand(/\d/.test(typed) ? 'insertOrderedList' : 'insertUnorderedList');
+    if(/\d/.test(typed)){                                                          // "5. " starts the numbering at 5 (not always at 1)
+      const num = parseInt(typed, 10), s2 = getSelection(), li2 = s2.anchorNode && (s2.anchorNode.nodeType === 1 ? s2.anchorNode : s2.anchorNode.parentElement).closest('li'), ol2 = li2 && li2.parentElement;
+      if(ol2 && ol2.tagName === 'OL' && ed.contains(ol2) && ol2.children.length === 1 && num > 1) ol2.setAttribute('start', String(num));
+    }
     ed.dispatchEvent(new Event('input', {bubbles:true}));
   }
 });
+function fitPaste(h, ed){                                          // make pasted lines land the way Word or OneNote would put them
+  if(!h) return h;
+  const box = document.createElement('div'); box.innerHTML = h;
+  const kids = [...box.childNodes].filter(n => !(n.nodeType === 3 && !n.nodeValue.trim()));
+  const plain = el => el.nodeType === 1 && el.tagName === 'DIV' && !el.attributes.length && !el.querySelector('div, ul, ol, li, h1, h2, h3, blockquote, table, hr');
+  const sel = getSelection(), an = sel.anchorNode, el0 = an && (an.nodeType === 1 ? an : an.parentElement), li = el0 && el0.closest && el0.closest('li');
+  if(kids.length === 1){
+    const k = kids[0];
+    if(plain(k)) return k.innerHTML;                                // one line pasted into a line: just its text, no new line
+    if((k.tagName === 'UL' || k.tagName === 'OL') && k.children.length === 1){
+      const only = k.children[0]; if(!only.attributes.length && !only.querySelector('ul, ol, div, table')) return only.innerHTML;
+    }
+  }
+  if(li && ed.contains(li) && kids.length > 1 && kids.every(plain)){          // several lines pasted into a bullet: each becomes a bullet
+    const tag = li.parentElement && li.parentElement.tagName === 'OL' ? 'ol' : 'ul';
+    return `<${tag}>` + kids.map(k => `<li>${k.innerHTML || '<br>'}</li>`).join('') + `</${tag}>`;
+  }
+  return h;
+}
 document.addEventListener('paste', e => {                                          // pasted formatting is kept, but cleaned
   const ed = e.target.closest && e.target.closest('.rt'); if(!ed || !e.clipboardData) return;
   e.preventDefault();
   const html = e.clipboardData.getData('text/html');
   const ours = /class="[^"]*\b(?:h-(?:green|blue|pink|orange)|fc-[a-z]+)\b/.test(html) || /data-cb=|data-rid=|class="notelink"/.test(html);          // copied from one of your own notes: keep its highlights and colours
-  if(html) document.execCommand('insertHTML', false, forEditor(cleanHtml(html, {fromOutside: !ours}))); else document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
+  if(html) document.execCommand('insertHTML', false, fitPaste(forEditor(cleanHtml(html, {fromOutside: !ours})), ed)); else document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
 });
 document.addEventListener('drop', e => { if(e.target.closest && e.target.closest('.rt') && e.dataTransfer && e.dataTransfer.files.length) e.preventDefault(); });
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.rt a'); if(a && (e.ctrlKey || e.metaKey)){ e.preventDefault(); window.open(a.href, '_blank', 'noopener'); } });
@@ -10629,7 +10973,7 @@ if(MOBILE){          // these run on window (capture), so they get every event b
 }
 (MOBILE ? mobInit : init)();
 </script>
-<script>window.NB_BUILD = '20261130120005';</script>
+<script>window.NB_BUILD = '20261207102028';</script>
 <script>if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>
