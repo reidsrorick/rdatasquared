@@ -74,6 +74,13 @@ window.PROJECTS = [
     tags: ["Finance", "Local-first"]
   },
   {
+    name: "Game Night Companion",
+    description: "Live score tracking, timers and randomizers for card and board game nights.",
+    demo: "https://game-night-companion.reidr.workers.dev/",
+    icon: "🎲",
+    tags: ["Games", "Live scores"]
+  },
+  {
     name: "Car Tracker",
     description: "Keep tabs on your vehicles and their maintenance. Your data lives in an Excel sheet that you own: open it, edit it, import or download it.",
     demo: LIVE + "carz/",
@@ -86,13 +93,6 @@ window.PROJECTS = [
     demo: LIVE + "daily_games/",
     icon: "🎮",
     tags: ["Games"]
-  },
-  {
-    name: "Game Night Companion",
-    description: "Live score tracking, timers and randomizers for card and board game nights.",
-    demo: "https://game-night-companion.reidr.workers.dev/",
-    icon: "🎲",
-    tags: ["Games", "Live scores"]
   },
   {
     name: "Uno Rules",
