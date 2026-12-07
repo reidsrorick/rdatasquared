@@ -88,6 +88,13 @@ window.PROJECTS = [
     tags: ["Games"]
   },
   {
+    name: "Game Night Companion",
+    description: "Live score tracking, timers and randomizers for card and board game nights.",
+    demo: "https://game-night-companion.reidr.workers.dev/",
+    icon: "🎲",
+    tags: ["Games", "Live scores"]
+  },
+  {
     name: "Uno Rules",
     description: "A quick reference for the rules of Uno, so game night arguments end fast.",
     demo: LIVE + "uno/",
