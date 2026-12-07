@@ -1,4 +1,13 @@
-{"version":"1.78.1","build":"20261207105010","changelog":[
+{"version":"1.79.0","build":"20261207110218","changelog":[
+ {
+  "v": "1.79.0",
+  "title": "Calculator blocks in notes",
+  "items": [
+   "New: calculator blocks in notes. Insert tab > 🧮 Calculator adds a small box where every line shows its answer on the right and updates as you type. Name a number (rent = 1200), use the name later (year = rent * 12), and use any spreadsheet function (round, sqrt, if…). sum, total and avg add up the lines above until a blank line; ans is the previous answer; lines that are only words or start with # are left alone.",
+   "Press Enter on an empty last line to leave the box. Answers are shown when you print, share as HTML or send the page to Claude, but they are never stored in the note itself.",
+   "Names work across every calculator box in the same note."
+  ]
+ },
  {
   "v": "1.78.1",
   "title": "Snooze comments on the first line",

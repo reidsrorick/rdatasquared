@@ -673,6 +673,10 @@ body.mobile .shbar,body.mobile .shrib,body.mobile .shfx,body.mobile .shhint,body
 .rt [data-cb="1"]{color:var(--mute);text-decoration:line-through}
 .rt [data-done="1"]{color:var(--mute);text-decoration:line-through}
 .rt [data-cb="1"][data-at]::after{content:"  ·  done " attr(data-at);font-size:.72em;text-decoration:none;display:inline-block;color:var(--mute);opacity:.85}
+.rt .calc{border:1px solid var(--line,#d8d4cc);background:var(--hover2,#f3f1ec);border-radius:8px;padding:6px 12px;margin:8px 0;font:14px/1.6 Consolas,"Cascadia Mono",monospace}
+.rt .calc>div{position:relative;padding-right:42%;min-height:1.6em}
+.rt .calc>div::after{content:attr(data-r);position:absolute;right:0;top:0;max-width:40%;text-align:right;color:var(--accent);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:none;pointer-events:none}
+.rt .calc>div[data-e]::after{color:#c0392b}
 .rt hr{border:0;height:3px;background:var(--accent);opacity:.55;border-radius:3px;margin:.9em 0}
 .rt code,.rt pre{font-family:Consolas,monospace;background:var(--hover);border-radius:4px;padding:0 4px}
 .rt.cknote{flex-basis:100%;width:calc(100% - 26px);margin:2px 0 6px 26px;min-height:70px;font:14px/1.5 "Segoe UI",system-ui,sans-serif;padding:10px}
@@ -1015,6 +1019,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
       <button data-cmd="link" title="Add a link (Ctrl+K)">🔗</button>
       <button data-cmd="hr" title="Divider line">―</button>
       <button data-cmd="table" title="Insert a table">▦ Table</button>
+      <button data-cmd="calc" title="Insert a calculator: name numbers (rent = 1200) and use them in later lines; every line shows its answer and updates as you type">🧮 Calculator</button>
       <button data-cmd="numbering" title="Numbered lines with your own prefix and start, like EAM_5, EAM_6…">＃ Numbering…</button>
       </div>
       <div class="rpane" data-pane="table" hidden>
@@ -1231,11 +1236,20 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 const MOBILE = /[?&]mobile=1\b/.test(location.search) || (!(typeof window.showOpenFilePicker === 'function' && typeof window.showSaveFilePicker === 'function') && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform))));
 if(MOBILE) document.body.classList.add('mobile');
 const SHEETS_APART = !MOBILE;                              // spreadsheets have their own section (the phone copy has no such section, so there they stay in Notes)
-const APP_VERSION = '1.78.1';
+const APP_VERSION = '1.79.0';
 const SZ_LIST = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 72];          // text sizes in points (the Size menu); a size is saved as the class sz-<n>
 const SZ_CSS = SZ_LIST.map(n => `.sz-${n}{font-size:${n}pt${n >= 18 ? ';line-height:1.3' : ''}}`).join('');
 try { const st = document.createElement('style'); st.id = 'szcss'; st.textContent = SZ_CSS; document.head.appendChild(st); } catch {}
 const CHANGELOG = /*CL*/[
+ {
+  "v": "1.79.0",
+  "title": "Calculator blocks in notes",
+  "items": [
+   "New: calculator blocks in notes. Insert tab > 🧮 Calculator adds a small box where every line shows its answer on the right and updates as you type. Name a number (rent = 1200), use the name later (year = rent * 12), and use any spreadsheet function (round, sqrt, if…). sum, total and avg add up the lines above until a blank line; ans is the previous answer; lines that are only words or start with # are left alone.",
+   "Press Enter on an empty last line to leave the box. Answers are shown when you print, share as HTML or send the page to Claude, but they are never stored in the note itself.",
+   "Names work across every calculator box in the same note."
+  ]
+ },
  {
   "v": "1.78.1",
   "title": "Snooze comments on the first line",
@@ -2460,6 +2474,7 @@ function cleanHtml(html, opt){          // opt.fromOutside: text copied from ano
       if(t === 'div' || t === 'li'){ const rk = n.getAttribute('data-raid'); if(rk === 'action' || isRaidKind(rk)) at += ` data-raid="${rk}"`; }
       if(t === 'div' || t === 'li'){ const cb = n.getAttribute('data-cb'); if(cb === '0' || cb === '1'){ at += ` data-cb="${cb}"`; const da = n.getAttribute('data-at'); if(cb === '1' && /^\d{4}-\d\d-\d\d$/.test(da || '')) at += ` data-at="${da}"`; } }                 // a checkbox line
       if((t === 'div' || t === 'li') && n.hasAttribute('data-seq') && /^[\w\-.]{0,24}$/.test(n.getAttribute('data-seq'))) at += ` data-seq="${esc(n.getAttribute('data-seq'))}"`;           // a numbered series (EAM_1, EAM_2…)
+      if(t === 'div' && /\bcalc\b/.test(n.getAttribute('class') || '')) at += ' class="calc"';          // a calculator block (its lines are the divs inside it)
       if(t === 'li' && n.getAttribute('data-fold')) at += ' data-fold="1"';                       // a folded bullet (its sub-points are hidden)
       if(t === 'ol'){ const st0 = parseInt(n.getAttribute('start'), 10); if(st0 > 1 && st0 < 10000) at += ` start="${st0}"`; }          // a numbered list that starts at a number other than 1
       const hc = t === 'mark' ? (/\bh-(green|blue|pink|orange)\b/.exec(n.getAttribute('class') || '') || [])[1] : '';
@@ -2495,7 +2510,7 @@ function plainToHtml(s){
   close(); return out.join('');
 }
 function htmlToPlain(h){                                 // a note as readable plain text: bullets and numbers kept, table cells tab-separated
-  if(!h) return '';
+  if(!h) return ''; h = calcBake(h);
   const doc = new DOMParser().parseFromString('<!doctype html><body>' + h, 'text/html');
   const walk = (n, depth) => {
     if(n.nodeType === 3) return n.nodeValue;
@@ -4832,7 +4847,7 @@ function lockUi(i){                                         // a locked note sho
   d.querySelectorAll('input, textarea, select').forEach(x => { if(x.closest('.typerow, .lockbar')) return; if(x.tagName === 'SELECT' || ['date', 'time', 'checkbox'].includes(x.type)) x.disabled = true; else x.readOnly = true; });
   if(!d.querySelector('.lockbar')) d.insertAdjacentHTML('afterbegin', '<div class="lockbar">🔒 This note is locked (read-only). <button data-act="privacy">Unlock…</button></div>');
 }
-new MutationObserver(() => { try { lockUi(byId($('#detail').dataset.item)); } catch {} }).observe(document.getElementById('detail'), {childList:true, subtree:true});
+new MutationObserver(() => { try { lockUi(byId($('#detail').dataset.item)); } catch {} try { calcRefresh($('#detail')); } catch {} }).observe(document.getElementById('detail'), {childList:true, subtree:true});
 const sealedHtml = i => `<div class="typerow"><div class="type">Note</div><span class="typebtns"><button class="stkbtn" data-act="privacy">🔒 Privacy</button></span></div><h1 class="ptitle">🔑 ${esc(i.title || 'Untitled')}</h1><p class="psub">This note is password protected. Its text and action items are scrambled in your saved file.</p><div class="setbtns"><button class="pri" data-act="unlocknote">Enter the password…</button></div>`;
 function edited(i){ i.updated = now(); touch(); renderList(); renderRail(); if(stickyId && stickyId === i.id) stickyPull(); try { histNote(i); } catch {} if(stickyWin) floatSoon(); }
 function parseTags(s){ return [...new Set(s.split(/[,\s]+/).map(t => t.replace(/^#/, '').toLowerCase()).filter(Boolean))]; }
@@ -5906,7 +5921,7 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('#ctxmenu
 window.addEventListener('blur', closeMenu); $('#items').addEventListener('scroll', closeMenu);
 /* ---- export a note: Markdown, plain text, or print / save as PDF ---- */
 function htmlToMd(h){
-  if(!h) return '';
+  if(!h) return ''; h = calcBake(h);
   const doc = new DOMParser().parseFromString('<!doctype html><body>' + h, 'text/html');
   const md = (n, depth) => {
     if(n.nodeType === 3) return n.nodeValue;
@@ -5955,7 +5970,8 @@ function itemToMd(i){
   if(cks.length){ L.push('## Action items', ''); cks.forEach(k => L.push(`- [${k.done ? 'x' : ' '}] ${k.text}${k.assignee && !k.text.includes('@' + k.assignee) ? ' (@' + k.assignee + ')' : ''}${k.due ? ' (due ' + fmtDay(k.due) + (k.time ? ' ' + fmtTime(k.time) : '') + ')' : ''}`)); L.push(''); }
   return L.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
 }
-const PRINT_CSS = `
+const PRINT_CSS = `.calc{border:1px solid #bbb;background:#f6f6f6;border-radius:6px;padding:4px 10px;margin:8px 0;font-family:Consolas,monospace}.calcr{font-weight:700;color:#1a5fb4}
+
     body{font:12pt/1.55 Georgia,serif;color:#222;max-width:42em;margin:2em auto;padding:0 1em}
     h1{font-size:22pt;margin:0 0 .2em}.meta{color:#555;font:10pt "Segoe UI",sans-serif;margin-bottom:1.2em}.meta b{color:#222}
     h2{font-size:13pt;margin:1.4em 0 .3em;border-bottom:1px solid #ccc}ul,ol{margin:.3em 0 .3em 1.5em;padding:0}blockquote{margin:0 0 0 2em}
@@ -5969,7 +5985,7 @@ function itemPrintBody(i){
   const meta = itemMeta(i), cks = i.checklist.filter(k => k.text.trim());
   return `<h1>${esc(i.title || 'Untitled')}</h1>
   ${meta.length ? `<div class="meta">${meta.map(([k, v]) => `<b>${esc(k)}:</b> ${esc(v)}`).join(' &nbsp;·&nbsp; ')}</div>` : ''}
-  <div>${i.sheet ? shPrintTable(i.sheet) : ''}${i.body || ''}</div>
+  <div>${i.sheet ? shPrintTable(i.sheet) : ''}${calcBake(i.body || '')}</div>
   ${cks.length ? `<h2>Action items</h2><ul class="ck">${cks.map(k => `<li class="${k.done ? 'd' : ''}">${esc(k.text)}${k.assignee && !k.text.includes('@' + k.assignee) ? ' → ' + esc(k.assignee) : ''}${k.due ? ` <small>(due ${esc(fmtDay(k.due))}${k.time ? ' ' + esc(fmtTime(k.time)) : ''})</small>` : ''}</li>`).join('')}</ul>` : ''}`;
 }
 const printDoc = (title, body) => `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>${PRINT_CSS}</style></head><body>${body}<\/body><\/html>`;
@@ -6576,7 +6592,7 @@ document.addEventListener('input', e => {
     if(!el.classList.contains('rt')) return;
     const sel = getSelection(); if(!sel.rangeCount || !sel.isCollapsed) return;
     const n = sel.anchorNode, off = sel.anchorOffset; if(!n || n.nodeType !== 3) return;
-    let blk = n.parentNode; while(blk && blk !== el && !/^(DIV|P|LI|H[1-6]|BLOCKQUOTE|TD|TH)$/.test(blk.nodeName)) blk = blk.parentNode; if(!blk) return;
+    let blk = n.parentNode; while(blk && blk !== el && !/^(DIV|P|LI|H[1-6]|BLOCKQUOTE|TD|TH)$/.test(blk.nodeName)) blk = blk.parentNode; if(!blk || (blk.closest && blk.closest('.calc'))) return;
     if(blk.closest && blk.closest('pre, code')) return;
     const pre = document.createRange(); pre.selectNodeContents(blk); pre.setEnd(n, off);
     const m = AC_WORD.exec(pre.toString()); if(!m) return;
@@ -6602,7 +6618,7 @@ document.addEventListener('input', e => {                    // Enter: the line 
   if(e.inputType !== 'insertParagraph' || !autoCapOn() || MOBILE) return;
   const el = e.target; if(!el || !el.isContentEditable || !el.classList.contains('rt')) return;
   const sel = getSelection(); if(!sel.rangeCount || !sel.isCollapsed) return;
-  let blk = sel.anchorNode; while(blk && blk !== el && !/^(DIV|P|LI|H[1-6]|BLOCKQUOTE)$/.test(blk.nodeName)) blk = blk.parentNode; if(!blk || blk === el) return;
+  let blk = sel.anchorNode; while(blk && blk !== el && !/^(DIV|P|LI|H[1-6]|BLOCKQUOTE)$/.test(blk.nodeName)) blk = blk.parentNode; if(!blk || blk === el || (blk.closest && blk.closest('.calc'))) return;
   const BLK = /^(DIV|P|LI|H[1-6]|BLOCKQUOTE|UL|OL|TABLE|PRE)$/, line = [];          // the line before: a block, or (the very first line of a note) loose text before this block
   for(let x = blk.previousSibling; x && !(x.nodeType === 1 && BLK.test(x.nodeName)); x = x.previousSibling) line.unshift(x);
   if(!line.length){ const pb = blk.previousElementSibling; if(!pb || pb.nextSibling !== blk || !/^(DIV|P|LI|H[1-6]|BLOCKQUOTE)$/.test(pb.nodeName) || (pb.closest && pb.closest('pre, code'))) return; line.push(pb); }
@@ -10711,6 +10727,12 @@ function runCmd(cmd, arg){
       if(mine && mine.querySelector(':scope > ul, :scope > ol')){ if(mine.hasAttribute('data-fold')) mine.removeAttribute('data-fold'); else mine.setAttribute('data-fold', '1'); } else toast('Put the cursor in a bullet that has sub-points, then fold it.'); }
   } else if(cmd === 'table') insertTable(ed);
   else if(cmd.startsWith('tbl-')) tableCmd(cmd.slice(4));
+  else if(cmd === 'calc'){
+    document.execCommand('insertHTML', false, '<div class="calc" data-new="1"><div>price = 25</div><div>qty = 4</div><div>price * qty</div></div><div><br></div>');
+    const c = ed.querySelector('.calc[data-new]'); if(c){ c.removeAttribute('data-new'); const par = c.parentElement; if(par && par !== ed && par.tagName === 'DIV' && par.parentNode === ed && [...par.children].every(x => x === c || (x.tagName === 'DIV' && !x.textContent.trim()))) par.replaceWith(...par.childNodes);          // typed on an empty line: do not leave the block wrapped in that line
+      const l = c.lastElementChild; if(l){ const r = document.createRange(); r.selectNodeContents(l); r.collapse(false); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); } }
+    toast('Calculator added. Each line shows its answer on the right. Name a number (rent = 1200) and use the name in later lines; sum, total and avg add up the lines above. Press Enter on an empty last line to leave it.');
+  }
   else if(cmd === 'hr'){                                               // the divider always comes with an empty line below it, and the cursor goes there
     document.execCommand('insertHTML', false, '<hr data-new="1"><div><br></div>');
     const h = ed.querySelector('hr[data-new]'); if(h){ h.removeAttribute('data-new'); const nx = h.nextElementSibling; if(nx) putCaret(nx); }
@@ -10766,6 +10788,69 @@ function noteMathLine(ed){                                      // the text befo
   b.selectNodeContents(blk); b.setEnd(r.startContainer, r.startOffset); a.selectNodeContents(blk); a.setStart(r.startContainer, r.startOffset);
   return {blk, ed, before: b.toString(), after: a.toString()};
 }
+/* ---- Calculator blocks: <div class="calc"><div>rent = 1200</div><div>rent * 12</div></div> ----
+   Stored as plain lines. The answers are never saved: calcRefresh puts each one in the line's data-r (drawn by CSS) and calcBake
+   writes them as text when the note is printed, shared or exported. Names are shared by every calculator in the note, top to bottom. */
+function calcFmt(v){
+  if(v instanceof ShErr) return v.e; if(typeof v === 'boolean') return v ? 'TRUE' : 'FALSE';
+  if(typeof v === 'number'){ if(!isFinite(v)) return '#NUM!'; const r = +v.toPrecision(12); return r !== 0 && (Math.abs(r) >= 1e15 || Math.abs(r) < 1e-9) ? String(r) : r.toLocaleString('en-US', {maximumFractionDigits:10}); }
+  return v === null || v === undefined ? '' : String(v);
+}
+function calcEval(expr, names, sp, assign){                              // -> null (not a sum: leave the line alone) or {v, named}
+  let e = expr.replace(/\u00a0/g, ' ').replace(/\$/g, '').replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/\s*=\s*$/, '').trim(), named = false, bad = false;
+  if(!e) return null;
+  e = e.replace(/"[^"]*"|\b[A-Za-z_]\w*\b(?!\s*\()/g, m => {
+    if(m[0] === '"' || /^(?:TRUE|FALSE)$/i.test(m)) return m;
+    const k = m.toLowerCase(); let v = names.has(k) ? names.get(k) : sp[k];
+    if(v === undefined){ bad = true; return m; }
+    named = true; return '(' + (/e/i.test(String(v)) ? Number(v).toFixed(12) : String(v)) + ')';
+  });
+  if(bad || !(named || /\d/.test(e))) return null;
+  if(!named && !assign && /^[-+]?\(?[\d.]+\)?%?$/.test(e)) return null;       // a lone number is not a sum
+  let v; try { const sh = shNew(); sh.cells.A1 = '=' + e; v = shValues(sh).get('A1'); } catch { return null; }
+  if(v instanceof ShArr) return null;
+  if(v instanceof ShErr && v.e === '#NAME?') return null;           // words, not maths
+  return {v, named};
+}
+function calcRun(root){                                           // -> Map(line element -> {r, err, num}) for every calculator block under root, in order
+  const out = new Map(), names = new Map();
+  root.querySelectorAll('.calc').forEach(blk => {
+    let run = [], last = null;
+    [...blk.children].filter(c => c.tagName === 'DIV').slice(0, 400).forEach(ln => {
+      const raw = (ln.textContent || '').replace(/\u00a0/g, ' ').trim();
+      if(!raw){ run = []; return; }
+      if(/^(?:#|\/\/)/.test(raw)) return;                           // a comment
+      const am = /^([A-Za-z_]\w*)\s*=(?!=)\s*(.*?)\s*=?\s*$/.exec(raw), name = am ? am[1].toLowerCase() : '', body = am ? am[2] : raw;
+      if(!body) return;
+      const tot = run.reduce((a, b) => a + b, 0), sp = {sum:tot, total:tot, avg:run.length ? tot / run.length : 0, average:run.length ? tot / run.length : 0, pi:Math.PI};
+      if(last !== null){ sp.ans = last; sp.prev = last; }
+      if(/^(?:sum|total|avg|average)$/i.test(body.trim()) && !run.length) return;
+      const r = calcEval(body, names, sp, !!name); if(!r) return;
+      const isErr = r.v instanceof ShErr, num = typeof r.v === 'number' && isFinite(r.v);
+      if(num){ if(name) names.set(name, r.v); last = r.v; if(/^(?:sum|total|avg|average)$/i.test(body.trim())) run = [r.v]; else run.push(r.v); }
+      out.set(ln, {r: calcFmt(r.v), err: isErr, num});
+    });
+  });
+  return out;
+}
+function calcRefresh(root){
+  if(!root || !root.querySelector || !root.querySelector('.calc')) return;
+  let res; try { res = calcRun(root); } catch { return; }
+  root.querySelectorAll('.calc > div').forEach(ln => {
+    const x = res.get(ln), r = x ? x.r : null;
+    if(r === null){ if(ln.hasAttribute('data-r')) ln.removeAttribute('data-r'); if(ln.hasAttribute('data-e')) ln.removeAttribute('data-e'); return; }
+    if(ln.getAttribute('data-r') !== '= ' + r) ln.setAttribute('data-r', '= ' + r);
+    if(x.err){ if(!ln.hasAttribute('data-e')) ln.setAttribute('data-e', '1'); } else if(ln.hasAttribute('data-e')) ln.removeAttribute('data-e');
+  });
+}
+function calcBake(h){                                             // the saved HTML with every answer written out as text (print, share, Markdown, plain text)
+  if(!h || !/class="calc"/.test(h)) return h;
+  const doc = new DOMParser().parseFromString('<!doctype html><body>' + h, 'text/html'); let res; try { res = calcRun(doc.body); } catch { return h; }
+  res.forEach((x, ln) => { const sp = doc.createElement('span'); sp.className = 'calcr'; sp.textContent = '  \u2192 ' + x.r; ln.appendChild(sp); });
+  return doc.body.innerHTML;
+}
+let calcTimer = 0;
+document.addEventListener('input', e => { const ed = e.target && e.target.closest && e.target.closest('.rt'); if(!ed || !ed.querySelector('.calc')) return; clearTimeout(calcTimer); calcTimer = setTimeout(() => calcRefresh(ed), 60); });
 function noteMathExpr(t){                                       // "rent is 1,200*12 =" -> "1,200*12"
   let x = t.replace(/\u00a0/g, ' ').replace(/\s+$/, ''); if(!/=$/.test(x)) return '';
   x = x.slice(0, -1); { const w = /(?:^|[^A-Za-z])(sum|total|avg|average)\s*$/i.exec(x); if(w) return w[1]; }          // sum= and avg= add up the lines above
@@ -10788,6 +10873,7 @@ function noteMathValue(expr, line){
 }
 function noteMathKey(e, ed){                                    // Enter or Space right after "="
   if(e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || ed.closest('.shgrid')) return false;
+  { const an = getSelection().anchorNode, ae = an && (an.nodeType === 1 ? an : an.parentElement); if(ae && ae.closest('.calc')) return false; }          // a calculator block works out its own lines
   const line = noteMathLine(ed); if(!line || line.after.trim() || !/=\s*$/.test(line.before)) return false;
   const expr = noteMathExpr(line.before); if(!expr) return false;
   const res = noteMathValue(expr, line); if(res === null) return false;
@@ -10814,6 +10900,14 @@ document.addEventListener('keydown', e => {
       let nl = null; ed.querySelectorAll('br').forEach(br => { const pv = br.previousSibling, par = br.parentNode; if(br.nextSibling && br.nextSibling.nodeType === 1 && !/^(DIV|UL|OL|H[1-3]|BLOCKQUOTE|HR|TABLE)$/.test(br.nextSibling.tagName)) return; if(par === ed || (par.tagName === 'DIV' && pv && /^(UL|OL)$/.test(pv.tagName) && !par.querySelector(':scope > :not(ul):not(ol):not(br)'))){ if(pv && pv.nodeType === 1 && !/^(UL|OL)$/.test(pv.tagName) && par !== ed) return; const d = document.createElement('div'); d.appendChild(document.createElement('br')); br.replaceWith(d); nl = nl || d; } });          // the empty line is a real line, not a loose break
       if(nl) putCaret(nl);
       ed.dispatchEvent(new Event('input', {bubbles:true})); return;
+    }
+  }
+  if(e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey){                                            // Enter on the empty last line of a calculator leaves it
+    const sc = getSelection(), an1 = sc.anchorNode, el1 = an1 && (an1.nodeType === 1 ? an1 : an1.parentElement), ln1 = el1 && el1.closest('.calc > div');
+    if(sc.isCollapsed && ln1 && ed.contains(ln1) && !ln1.textContent.trim() && !ln1.nextElementSibling){
+      e.preventDefault(); const blk1 = ln1.parentElement, nx1 = document.createElement('div'); nx1.innerHTML = '<br>';
+      if(blk1.children.length > 1){ ln1.remove(); blk1.after(nx1); } else blk1.replaceWith(nx1);
+      putCaret(nx1); ed.dispatchEvent(new Event('input', {bubbles:true})); return;
     }
   }
   if(e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey){                                            // --- on its own line becomes a divider
@@ -10980,7 +11074,7 @@ if(MOBILE){          // these run on window (capture), so they get every event b
 }
 (MOBILE ? mobInit : init)();
 </script>
-<script>window.NB_BUILD = '20261207105010';</script>
+<script>window.NB_BUILD = '20261207110218';</script>
 <script>if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>
