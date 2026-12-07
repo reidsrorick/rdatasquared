@@ -407,6 +407,7 @@ input.who:focus{border-color:var(--accent)}
 .rt blockquote{margin:0 0 0 2em;padding:0;border:0}
 .rt sup,.rt sub{font-size:.75em;line-height:0}
 .rt mark{background:#ffe58a;color:#222;border-radius:2px;padding:0 1px}
+.rt :where([style*="background-color"]){color:#1d1d1b}
 .rt a{color:var(--accent);text-decoration:underline;cursor:text}
 .rt table{border-collapse:collapse;margin:.5em 0;width:100%;table-layout:fixed;font-size:.95em}
 .rt td,.rt th{border:1px solid var(--line);padding:5px 9px;vertical-align:top;line-height:1.45;min-width:40px}
@@ -608,6 +609,7 @@ body.mobile .stkbtn,body.mobile .stkmenu{display:none}
 .trkhead{display:flex;align-items:center;gap:8px}.trkbadge{color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:6px}.trkcount{font-size:12px;color:var(--mute);flex:1}.trkon{font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer}.trkhead .x{border:0;background:none;cursor:pointer;font-size:14px;padding:2px 4px;border-radius:5px}.trkhead .x:hover:not(:disabled){background:var(--hover)}.trkhead .x:disabled{opacity:.3;cursor:default}
 .trkfields{display:flex;gap:10px;align-items:flex-end}.trkfields label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:600;color:var(--mute)}.trkfields label:first-child{flex:1}.trkfields label:first-child input{width:100%;box-sizing:border-box}.trkicon{width:56px;text-align:center}
 .trkadd{margin:12px 0 8px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}.trkadd .teamadd{margin:0}.trkideas{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.trkideas button{border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}.trkideas button:hover{background:var(--hover)}
+.szc{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin-top:8px}.szc textarea{border:1px solid var(--line);border-radius:7px;padding:6px 8px;background:var(--field);color:var(--text);font:400 13px inherit}
 .lkd{display:flex;flex-direction:column;gap:12px;min-width:min(480px,80vw)}.lkseg{display:flex;gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;align-self:flex-start}.lkseg button{border:0;background:var(--field);color:var(--text);padding:7px 16px;font-size:13px;cursor:pointer}.lkseg button+button{border-left:1px solid var(--line)}.lkseg button.on{background:var(--accent);color:#fff;font-weight:600}
 .lkpane[hidden]{display:none}.lkpane label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}.lkpane input{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--field);color:var(--text);font-size:14px;font-weight:400;width:100%;box-sizing:border-box}.lkpane input:focus{outline:2px solid var(--accent);outline-offset:-1px}.lkpane>small,.lkhow{color:var(--mute);font-size:12px;line-height:1.4}.lkpane>small{display:block;margin-top:6px}
 .lklist{display:flex;flex-direction:column;gap:2px;margin-top:8px;max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:3px;background:var(--panel)}.lklist button{display:flex;align-items:center;gap:8px;text-align:left;border:0;background:none;color:var(--text);padding:6px 8px;border-radius:6px;font-size:13px;cursor:pointer}.lklist button:hover{background:var(--hover)}.lklist button.on{background:var(--soft);color:var(--accent);font-weight:600}.lklist button i{font-style:normal;width:18px;text-align:center}.lklist button span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lklist button small{color:var(--mute);font-weight:400}.lklist>small{padding:8px}
@@ -862,6 +864,11 @@ dialog p{color:var(--mute);font-size:13px}
 }
 body.mobile #narrowbar,body.mobile #scrim{display:none !important}
 /* ---- phone mode (body.mobile): a read-only copy, one screen at a time, tabs along the bottom ---- */
+#landing{position:fixed;inset:0;z-index:900;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}#landing[hidden]{display:none}
+#landing .lcard{max-width:640px;width:100%;text-align:center}#landing h1{font:700 40px/1.1 Georgia,serif;margin:0 0 8px;letter-spacing:.01em}#landing .ltag{color:var(--mute);font-size:16px;margin:0 0 26px}
+#landing .lbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}#landing .lbtns button{font-size:16px;padding:13px 26px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--text);cursor:pointer}#landing .lbtns button.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}#landing .lbtns button:hover{filter:brightness(1.08)}
+#landing .lsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;text-align:left;margin:0 0 20px}#landing .lsteps div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel);font-size:13px;color:var(--mute);line-height:1.45}#landing .lsteps b{display:block;color:var(--text);font-size:14px;margin-bottom:3px}
+#landing .lfoot{font-size:12.5px;color:var(--mute);line-height:1.5}#landing .lfoot a{color:var(--accent);cursor:pointer;text-decoration:underline}#landing .lerr{color:var(--red);font-size:13px;margin:0 0 14px}
 #mobstrip,#mobtabs,#mobwelcome{display:none}
 body.mobile{height:100vh;height:100dvh;font-size:15px}
 body.mobile #mobstrip{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;padding:6px 14px;background:var(--rail);border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
@@ -1023,6 +1030,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 </div>
 <nav id="mobtabs"></nav>
 <div id="mobwelcome" hidden></div>
+<div id="landing" hidden></div>
 <input type="file" id="mobfile" accept=".json,application/json,text/plain" hidden>
 <input type="file" id="bringfile" accept=".json,application/json,text/plain" hidden>
 <input type="file" id="nbfile" accept=".json,application/json" hidden>
@@ -1074,6 +1082,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
     <label><input type="checkbox" id="sendopen" checked> <span><b>Open actions only</b><small>Leave out the ones already done.</small></span></label>
     <label><input type="checkbox" id="sendnotes" checked> <span><b>Include the note on each action</b><small>The text you wrote in an action’s Notes box.</small></span></label>
     <label><input type="checkbox" id="sendtitle"> <span><b>Include the title of the page an action is in</b><small>Off by default, so page titles stay private.</small></span></label>
+    <label><input type="checkbox" id="sendremove"> <span><b>Then delete them from this notebook</b><small>After you save the file or copy the text, these actions are removed here, so only one copy exists (on the other device). Undo is offered. Actions in a locked note stay.</small></span></label>
   </div>
   <p id="sendcount" style="margin:12px 0 4px;font-weight:600"></p>
   <textarea id="sendtext" class="txtbox" rows="4" readonly placeholder="The text to copy appears here" spellcheck="false"></textarea>
@@ -1222,11 +1231,27 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 const MOBILE = /[?&]mobile=1\b/.test(location.search) || (!(typeof window.showOpenFilePicker === 'function' && typeof window.showSaveFilePicker === 'function') && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform))));
 if(MOBILE) document.body.classList.add('mobile');
 const SHEETS_APART = !MOBILE;                              // spreadsheets have their own section (the phone copy has no such section, so there they stay in Notes)
-const APP_VERSION = '1.77.0';
+const APP_VERSION = '1.78.0';
 const SZ_LIST = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 72];          // text sizes in points (the Size menu); a size is saved as the class sz-<n>
 const SZ_CSS = SZ_LIST.map(n => `.sz-${n}{font-size:${n}pt${n >= 18 ? ';line-height:1.3' : ''}}`).join('');
 try { const st = document.createElement('style'); st.id = 'szcss'; st.textContent = SZ_CSS; document.head.appendChild(st); } catch {}
 const CHANGELOG = /*CL*/[
+ {
+  "v": "1.78.0",
+  "title": "Formatting fixes, snooze comments, replies, landing page",
+  "items": [
+   "Fixed: formatting no longer disappears. Highlight, bold and similar on text that was also sized or coloured used to be dropped when the note was saved and redrawn; they are now kept. Headings pasted from elsewhere are no longer wrapped in bold.",
+   "A numbered list can start at any number: type 5. and a space and the list begins at 5.",
+   "Backspace or Delete on an empty bullet removes the bullet and leaves you on that line (a plain empty line), not on the line above.",
+   "Pasting is smarter: one pasted line goes inline, several lines pasted into a bullet become bullets, and a heading cannot be put inside a bullet (a message says so).",
+   "Answers filter on a person's page now means 'Waiting for my OK' or 'Nothing waiting for me'.",
+   "Check back is gone. It is merged into Snooze: any check-back date you had became a snooze until that day.",
+   "Snooze can take a comment ('Why?'). It is added to the action's note with the date.",
+   "You can Reply to a note answer from a teammate or Claude, or just Dismiss it.",
+   "When you send actions to someone you can tick 'Then delete them from this notebook' (with Undo).",
+   "A start screen appears when no notebook file is linked, with Open, Start new, or Continue without a file."
+  ]
+ },
  {
   "v": "1.77.0",
   "title": "Answers filter on people, simple bar in focus mode, hidden notes from the right-click menu",
@@ -2393,7 +2418,7 @@ function cleanHtml(html, opt){          // opt.fromOutside: text copied from ano
     if(n.nodeType === 3) return esc(n.nodeValue);
     if(n.nodeType !== 1) return '';
     const tag = n.tagName; if(['SCRIPT', 'STYLE', 'TEMPLATE', 'HEAD', 'TITLE', 'META', 'LINK', 'IFRAME', 'OBJECT', 'EMBED'].includes(tag)) return '';
-    const inner = Array.from(n.childNodes, walk).join('');
+    const inner = Array.from(n.childNodes, walk).join(''); let wrapped = null;
     if(tag === 'A'){
       const nid = n.getAttribute('data-note') || ''; if(/^[\w-]{3,40}$/.test(nid)) return `<a class="notelink" data-note="${nid}">${inner}</a>`;          // a link to another page, by its id
       const href = (n.getAttribute('href') || '').trim();
@@ -2401,13 +2426,15 @@ function cleanHtml(html, opt){          // opt.fromOutside: text copied from ano
     }
     if(tag === 'FONT'){
       const z = +n.getAttribute('size'), c = z && z <= 2 ? 'sz-s' : z >= 6 ? 'sz-xl' : z >= 4 ? 'sz-l' : '', fc = opt && opt.fromOutside ? '' : fcClass(n.getAttribute('color'));
-      let o = inner; if(c) o = `<span class="${c}">${o}</span>`; if(fc) o = `<span class="fc-${fc}">${o}</span>`; return o;
-    }       // text size (the browser's own size command makes <font size>)
+      let o = inner; if(c) o = `<span class="${c}">${o}</span>`; if(fc) o = `<span class="fc-${fc}">${o}</span>`; wrapped = o;
+    }       // text size (the browser's own size command makes <font size>); falls through so a background or weight in its style is kept too
     if(tag === 'SPAN'){
       const cl = n.getAttribute('class') || '', tg = /\bt-([a-z][a-z0-9]*)\b/.exec(cl), rid = n.getAttribute('data-rid') || '';
       if(/\brtag\b/.test(cl)) return tg && /^[\w-]{3,40}$/.test(rid) ? `<span class="rtag t-${tg[1] === 'action' || isRaidKind(tg[1]) ? tg[1] : 'action'}" data-rid="${rid}">${inner}</span>` : inner;       // ACTION: / RISK: / ISSUE: / DECISION: markers
-      const sz = /\bsz-(s|l|xl|\d{1,2})\b/.exec(cl); if(sz && (isNaN(+sz[1]) || SZ_LIST.includes(+sz[1]))) return `<span class="sz-${sz[1]}">${inner}</span>`;
-      const fcc = /\bfc-(red|orange|green|blue|purple|gray)\b/.exec(cl); if(fcc) return `<span class="fc-${fcc[1]}">${inner}</span>`;
+      const sz = /\bsz-(s|l|xl|\d{1,2})\b/.exec(cl), fcc = /\bfc-(red|orange|green|blue|purple|gray)\b/.exec(cl); let o = inner;          // size and colour classes are kept, and the span's own style (highlight, bold...) still counts below
+      if(sz && (isNaN(+sz[1]) || SZ_LIST.includes(+sz[1]))) o = `<span class="sz-${sz[1]}">${o}</span>`;
+      if(fcc) o = `<span class="fc-${fcc[1]}">${o}</span>`;
+      if(o !== inner) wrapped = o;
     }
     if(tag === 'TABLE') return `<table>${inner}</table>`;                    // simple tables only: rows and cells (no merged cells, widths or colours)
     if(tag === 'TR') return `<tr>${inner}</tr>`;
@@ -2416,8 +2443,10 @@ function cleanHtml(html, opt){          // opt.fromOutside: text copied from ano
     if(['COLGROUP', 'COL', 'CAPTION'].includes(tag)) return '';
     const t = RT_TAGS[tag], st = n.style || {};
     if(t === 'br' || t === 'hr') return `<${t}>`;
-    let out = inner;
+    let out = wrapped !== null ? wrapped : inner;
     const docsWrapper = t === 'b' && /^(?:normal|[1-4]00)$/.test(st.fontWeight || '');          // Google Docs wraps pastes in <b style="font-weight:normal">
+    const lineTag = /^(?:div|li|h1|h2|h3|blockquote|pre)$/.test(t || ''), listTag = t === 'ul' || t === 'ol', headTag = /^h[1-3]$/.test(t || '');          // a line or list: its look goes INSIDE it (never <b><h1>), and a heading is already bold
+    let styled = null;                                                // for a line, the formatting that arrives as styles wraps the line's text
     if(t && !docsWrapper){
       let at = '';
       if((t === 'div' || t === 'li') && n.getAttribute('data-done') === '1') at += ' data-done="1"';          // the action on this tagged line is finished
@@ -2425,17 +2454,23 @@ function cleanHtml(html, opt){          // opt.fromOutside: text copied from ano
       if(t === 'div' || t === 'li'){ const cb = n.getAttribute('data-cb'); if(cb === '0' || cb === '1'){ at += ` data-cb="${cb}"`; const da = n.getAttribute('data-at'); if(cb === '1' && /^\d{4}-\d\d-\d\d$/.test(da || '')) at += ` data-at="${da}"`; } }                 // a checkbox line
       if((t === 'div' || t === 'li') && n.hasAttribute('data-seq') && /^[\w\-.]{0,24}$/.test(n.getAttribute('data-seq'))) at += ` data-seq="${esc(n.getAttribute('data-seq'))}"`;           // a numbered series (EAM_1, EAM_2…)
       if(t === 'li' && n.getAttribute('data-fold')) at += ' data-fold="1"';                       // a folded bullet (its sub-points are hidden)
+      if(t === 'ol'){ const st0 = parseInt(n.getAttribute('start'), 10); if(st0 > 1 && st0 < 10000) at += ` start="${st0}"`; }          // a numbered list that starts at a number other than 1
       const hc = t === 'mark' ? (/\bh-(green|blue|pink|orange)\b/.exec(n.getAttribute('class') || '') || [])[1] : '';
       out = `<${t}${at}${hc ? ` class="h-${hc}"` : ''}>${inner}</${t}>`;
+      if(lineTag){ styled = ''; out = `<${t}${at}>\u0001${t}\u0002</${t}>`; }          // the text is filled in below, after the look from the style is put around it
     }
-    if(t !== 'b' && (st.fontWeight === 'bold' || +st.fontWeight >= 600)) out = `<b>${out}</b>`;       // formatting that arrives as styles (Word, Docs, web pages)
-    if(t !== 'i' && st.fontStyle === 'italic') out = `<i>${out}</i>`;
-    const td = st.textDecorationLine || st.textDecoration || '';
-    if(t !== 'u' && /underline/.test(td)) out = `<u>${out}</u>`;
-    if(t !== 's' && /line-through/.test(td)) out = `<s>${out}</s>`;
-    const bg = st.backgroundColor;
-    if(!(opt && opt.fromOutside) && t !== 'mark' && bg && !/transparent|rgba\(0, ?0, ?0, ?0\)|^white$|rgb\(255, ?255, ?255\)|^#fff(?:fff)?$/i.test(bg)){ const hc = hlClass(bg); out = `<mark${hc ? ` class="h-${hc}"` : ''}>${out}</mark>`; }
-    return out;
+    const look = x => {                                              // formatting that arrives as styles (Word, Docs, web pages)
+      if(t !== 'b' && !listTag && !headTag && (st.fontWeight === 'bold' || +st.fontWeight >= 600)) x = `<b>${x}</b>`;
+      if(t !== 'i' && !listTag && st.fontStyle === 'italic') x = `<i>${x}</i>`;
+      const td = st.textDecorationLine || st.textDecoration || '';
+      if(t !== 'u' && !listTag && /underline/.test(td)) x = `<u>${x}</u>`;
+      if(t !== 's' && !listTag && /line-through/.test(td)) x = `<s>${x}</s>`;
+      const bg = st.backgroundColor;
+      if(!(opt && opt.fromOutside) && t !== 'mark' && !listTag && bg && !/transparent|rgba\(0, ?0, ?0, ?0\)|^white$|rgb\(255, ?255, ?255\)|^#fff(?:fff)?$/i.test(bg)){ const hc = hlClass(bg); x = `<mark${hc ? ` class="h-${hc}"` : ''}>${x}</mark>`; }
+      return x;
+    };
+    if(styled !== null) return out.replace('\u0001' + t + '\u0002', () => look(inner));
+    return look(out);
   };
   const out = Array.from(doc.body.childNodes, walk).join('');
   return isBlank(out) ? '' : out;
@@ -2899,6 +2934,7 @@ function cleanReply(r, keep){
   return o.message.trim() || o.changes.length ? o : null;
 }
 function cleanReplies(a){ const seen = new Set(); return (Array.isArray(a) ? a : []).map(r => cleanReply(r, true)).filter(r => r && !seen.has(r.id) && seen.add(r.id)).slice(-200); }
+function fuToSnz(v){ const d = okDate(v); return d && d > todayStr() ? new Date(d + 'T08:00:00').toISOString() : ''; }          // the old Check back day became a snooze until that morning (v1.78)
 function normalize(d){
   const prev = _normLive; _normLive = new Set(raidLive(cleanRaidCfg(d && d.raidCfg)));
   try { return normalizeBody(d); } finally { _normLive = prev; }
@@ -2910,7 +2946,7 @@ function normalizeBody(d){
     id: i.id || uid(), type: i.type === 'task' ? 'task' : 'note',      // older files had a separate "meeting" type: meetings are now just notes that have a date
     title: i.title || '', body: conv(i.body), tags: Array.isArray(i.tags) ? i.tags : [], category: i.category || '',
     due: i.due || '', date: i.date || '', time: i.time || '', attendees: i.attendees || '', repeat: cleanRepeat(i.repeat),
-    done: !!i.done, doneAt: i.done ? (okIso(i.doneAt) || '') : '', doneBy: i.done ? clipS(i.doneBy, 40).trim() : '', pinned: !!i.pinned, pinAll: !!i.pinned && !!i.pinAll, proposed: cleanProposed(i.proposed), rv: okDate(i.rv), pr: i.pr === 'h' || i.pr === 'l' ? i.pr : '', fl: !!i.fl, snz: okIso(i.snz), psnz: okIso(i.psnz), locked: !!i.locked && i.type !== 'task', hidden: !!i.hidden && i.type !== 'task', enc: i.type === 'task' ? null : cleanEnc(i.enc), fu: okDate(i.fu), todayPin: i.type !== 'task' && !!i.todayPin, shared: i.shared && i.shared.on ? cleanShared(i.shared) : null, notebook: typeof i.notebook === 'string' ? i.notebook : '', sfolder: typeof i.sfolder === 'string' ? i.sfolder : '', assignee: typeof i.assignee === 'string' ? i.assignee.trim() : '', raid: isRaidKind(i.raid) ? i.raid : '', checklist: Array.isArray(i.checklist) ? i.checklist.map(c => ({id:c.id || uid(), text:c.text || '', done:!!c.done, doneAt:c.done ? (okIso(c.doneAt) || '') : '', doneBy:c.done ? clipS(c.doneBy, 40).trim() : '', due:c.due || '', time:c.time || '', cat:c.cat || '', assignee: typeof c.assignee === 'string' ? c.assignee.trim() : '', raid: isRaidKind(c.raid) ? c.raid : '', src: c.src === 'tag' ? 'tag' : '', note:conv(c.note), repeat:cleanRepeat(c.repeat), proposed:cleanProposed(c.proposed), rv: okDate(c.rv), pr: c.pr === 'h' || c.pr === 'l' ? c.pr : '', fl: !!c.fl, snz: okIso(c.snz), psnz: okIso(c.psnz), fu: okDate(c.fu), created: okIso(c.created)})) : [],
+    done: !!i.done, doneAt: i.done ? (okIso(i.doneAt) || '') : '', doneBy: i.done ? clipS(i.doneBy, 40).trim() : '', pinned: !!i.pinned, pinAll: !!i.pinned && !!i.pinAll, proposed: cleanProposed(i.proposed), rv: okDate(i.rv), pr: i.pr === 'h' || i.pr === 'l' ? i.pr : '', fl: !!i.fl, snz: okIso(i.snz) || fuToSnz(i.fu), psnz: okIso(i.psnz), locked: !!i.locked && i.type !== 'task', hidden: !!i.hidden && i.type !== 'task', enc: i.type === 'task' ? null : cleanEnc(i.enc), fu: '', todayPin: i.type !== 'task' && !!i.todayPin, shared: i.shared && i.shared.on ? cleanShared(i.shared) : null, notebook: typeof i.notebook === 'string' ? i.notebook : '', sfolder: typeof i.sfolder === 'string' ? i.sfolder : '', assignee: typeof i.assignee === 'string' ? i.assignee.trim() : '', raid: isRaidKind(i.raid) ? i.raid : '', checklist: Array.isArray(i.checklist) ? i.checklist.map(c => ({id:c.id || uid(), text:c.text || '', done:!!c.done, doneAt:c.done ? (okIso(c.doneAt) || '') : '', doneBy:c.done ? clipS(c.doneBy, 40).trim() : '', due:c.due || '', time:c.time || '', cat:c.cat || '', assignee: typeof c.assignee === 'string' ? c.assignee.trim() : '', raid: isRaidKind(c.raid) ? c.raid : '', src: c.src === 'tag' ? 'tag' : '', note:conv(c.note), repeat:cleanRepeat(c.repeat), proposed:cleanProposed(c.proposed), rv: okDate(c.rv), pr: c.pr === 'h' || c.pr === 'l' ? c.pr : '', fl: !!c.fl, snz: okIso(c.snz) || fuToSnz(c.fu), psnz: okIso(c.psnz), fu: '', created: okIso(c.created)})) : [],
     replies: cleanReplies(i.replies), autoDt: i.type === 'note' && !!i.autoDt && !!(i.date || i.time), created: i.created || now(), updated: i.updated || now(), ...(sh ? {sheet: sh} : {})
   }); };          // a spreadsheet note keeps its cells in `sheet` (only notes that are spreadsheets have one)
   d.items = (d.items || []).map(item);
@@ -3365,7 +3401,23 @@ function enterNotes(){                                   // going to Notes keeps
   if(!nbById(nbView)) nbView = '';
 }
 
+let landingSkip = false;
+function renderLanding(){                                    // the first screen when no save file is linked on this computer (until you pick one, or choose to look around first)
+  const el = $('#landing'); if(!el) return;
+  const noFlag = /[?&]nolanding=1/.test(location.search);
+  const show = !MOBILE && !noFlag && fileState === 'none' && !landingSkip && !(typeof tourOpen !== 'undefined' && tourOpen);
+  if(el.hidden !== !show) el.hidden = !show;
+  if(!show){ if(el.dataset.shown){ el.innerHTML = ''; el.dataset.shown = ''; } return; }
+  if(el.dataset.shown) return; el.dataset.shown = '1';
+  const have = !!(db && db.items && db.items.length > 1);
+  el.innerHTML = `<div class="lcard"><h1>My Notebook</h1><p class="ltag">Notes, actions and spreadsheets in one place. Your notes live in a file on your own computer.</p>
+    ${writeError ? `<p class="lerr">${esc(writeError)}</p>` : ''}
+    <div class="lbtns"><button class="pri" data-act="open">Open my notebook file</button><button data-act="create">Start a new notebook</button></div>
+    <div class="lsteps"><div><b>1. Pick a file</b>Open your existing <code>todo-data.json</code>, or start a new notebook and choose where to keep it. A folder on OneDrive works well.</div><div><b>2. It saves itself</b>Every change is written to that file while you work. Nothing is sent to a server.</div><div><b>3. Use it anywhere</b>Open the same file on another computer, or use the read-only phone copy.</div></div>
+    <p class="lfoot">${have ? 'The notes you have started here are kept in this browser for now, and are saved into your file as soon as you pick one. ' : ''}Want to look around first? <a data-act="landskip">Continue without a file</a> (your notes stay in this browser until you pick one).</p></div>`;
+}
 function renderBanner(){
+  renderLanding();
   const b = (cls, msg, btns) => `<div class="bar ${cls}"><span>${msg}</span><div>${btns}</div></div>`;
   const btn = (act, label) => `<button data-act="${act}">${label}</button>`;
   const name = fileHandle ? esc(fileHandle.name) : 'your file';
@@ -3730,7 +3782,7 @@ function renderList(){
 const ckHead = i => { const n = i.checklist.filter(c => c.done).length; return `<h4>${i.type === 'note' ? esc(raidShort()) : 'Action items'}${n || hideCkDone ? ` <label class="ckhide"><input type="checkbox" id="ckhide" ${hideCkDone ? 'checked' : ''}> Hide completed${n ? (hideCkDone ? ` (${n} hidden)` : ` (${n})`) : ''}</label>` : ''}</h4>`; };
 function ckRows(i){
   const inherit = catById(i.category), blank = inherit ? inherit.name + ' (inherited)' : 'No category';
-  return (hideCkDone ? i.checklist.filter(c => !c.done) : i.checklist).map(c => `<div class="ai ${c.done?'done':''}" ${doneText(c) ? `title="${esc(doneText(c))}"` : ''}><input type="checkbox" data-cc="${c.id}" class="${proposalOf(c) && proposalOf(c).kind === 'done' ? 'pcb' : ''}" ${c.done?'checked':''}>${propPill(c)}${raidBadge(c.raid || 'action')}<textarea class="tx" rows="1" data-ci="${c.id}">${esc(c.text)}</textarea><button class="nb ${isBlank(c.note) ? '' : 'has'}" data-act="cknote" data-id="${c.id}" title="Notes">📝</button><button class="nb ${c.fu ? 'has' : ''}" data-act="fuset" data-key="${c.id}" title="Pick a day to check back on this">↻</button><button class="nb ${c.fl ? 'has' : ''}" data-act="flpin" data-key="${c.id}" title="Keep this action in the floating window">⇱</button><button class="nb ${snoozed(c) ? 'has' : ''}" data-act="snzopen" data-key="${c.id}" title="Hide this for a while">⏰</button><button class="x" data-act="delck" data-id="${c.id}" title="Remove">×</button>${propLine(c, c.id)}<div class="ctl"><input type="date" data-cd="${c.id}" value="${esc(c.due)}" title="Due date"><input type="time" data-ct="${c.id}" value="${esc(c.time)}" title="Time"><select data-cs="${c.id}" title="Category: ${esc(catById(c.cat) ? catById(c.cat).name : blank)}">${catOptions(c.cat, blank)}</select><input type="text" class="who" autocomplete="off" data-ca="${c.id}" value="${esc(c.assignee || '')}" placeholder="Assign…" title="Assigned to (try typing @Sam in the action)"><select class="rp" data-cr="${c.id}" title="Repeat">${repeatOptions(c.repeat)}</select>${chipsFor(c, c.id)}</div>${openNotes.has(c.id) ? `<div class="rt cknote" contenteditable="true" spellcheck="true" data-cn="${c.id}" data-ph="Notes for this action…" ${isBlank(c.note) ? 'data-empty' : ''}>${forEditor(c.note)}</div>` : ''}</div>`).join('');
+  return (hideCkDone ? i.checklist.filter(c => !c.done) : i.checklist).map(c => `<div class="ai ${c.done?'done':''}" ${doneText(c) ? `title="${esc(doneText(c))}"` : ''}><input type="checkbox" data-cc="${c.id}" class="${proposalOf(c) && proposalOf(c).kind === 'done' ? 'pcb' : ''}" ${c.done?'checked':''}>${propPill(c)}${raidBadge(c.raid || 'action')}<textarea class="tx" rows="1" data-ci="${c.id}">${esc(c.text)}</textarea><button class="nb ${isBlank(c.note) ? '' : 'has'}" data-act="cknote" data-id="${c.id}" title="Notes">📝</button><button class="nb ${c.fl ? 'has' : ''}" data-act="flpin" data-key="${c.id}" title="Keep this action in the floating window">⇱</button><button class="nb ${snoozed(c) ? 'has' : ''}" data-act="snzopen" data-key="${c.id}" title="Hide this for a while">⏰</button><button class="x" data-act="delck" data-id="${c.id}" title="Remove">×</button>${propLine(c, c.id)}<div class="ctl"><input type="date" data-cd="${c.id}" value="${esc(c.due)}" title="Due date"><input type="time" data-ct="${c.id}" value="${esc(c.time)}" title="Time"><select data-cs="${c.id}" title="Category: ${esc(catById(c.cat) ? catById(c.cat).name : blank)}">${catOptions(c.cat, blank)}</select><input type="text" class="who" autocomplete="off" data-ca="${c.id}" value="${esc(c.assignee || '')}" placeholder="Assign…" title="Assigned to (try typing @Sam in the action)"><select class="rp" data-cr="${c.id}" title="Repeat">${repeatOptions(c.repeat)}</select>${chipsFor(c, c.id)}</div>${openNotes.has(c.id) ? `<div class="rt cknote" contenteditable="true" spellcheck="true" data-cn="${c.id}" data-ph="Notes for this action…" ${isBlank(c.note) ? 'data-empty' : ''}>${forEditor(c.note)}</div>` : ''}</div>`).join('');
 }
 
 /* ---- Actions tab: every task + every checklist/action item, in one list ---- */
@@ -3807,16 +3859,16 @@ const propLine = (o, key) => {
   if(p.kind === 'back') return `<div class="propln"><span class="pn"><b>${esc(p.by)}</b> hands this back${p.note ? ': ' + esc(p.note) : ''} <small>${esc(when)}</small></span><span class="pbtns"><button class="ok" data-act="propok" data-key="${esc(key)}">↩ Take it back</button><button data-act="propno" data-key="${esc(key)}">✕ Keep with ${esc(p.by)}</button><button data-act="propsnz" data-key="${esc(key)}" title="Put this off until later">⏰ Snooze</button></span><span class="pwhy" hidden><input class="whyin" placeholder="Why? (optional)" autocomplete="off"><button class="ok" data-act="propsend" data-key="${esc(key)}">Send</button><button data-act="propback">Back</button></span></div>`;
   return p.kind === 'done'
     ? `<div class="propln"><span class="pn"><b>${esc(p.by)}</b> says this is done${p.note ? ': ' + esc(p.note) : ''} <small>${esc(when)}</small></span><span class="pbtns"><button class="ok" data-act="propok" data-key="${esc(key)}">✓ Confirm</button><button data-act="propno" data-key="${esc(key)}">✕ Not yet</button><button data-act="propsnz" data-key="${esc(key)}" title="Put this off until later, for example until you have tested it">⏰ Snooze</button></span>${psnoozed(o) ? `<small class="psnzchip" title="Click to change">⏰ snoozed until ${esc(snoozeLabel(o, 'psnz'))}</small>` : ''}<span class="pwhy" hidden><input class="whyin" placeholder="Why not yet? (optional)" autocomplete="off"><button class="ok" data-act="propsend" data-key="${esc(key)}">Send</button><button data-act="propback">Back</button></span></div>`
-    : `<div class="propln info"><span class="pn"><b>${esc(p.by)}</b>: ${esc(p.note)} <small>${esc(when)}</small></span><button data-act="propdismiss" data-key="${esc(key)}">Dismiss</button></div>`;
+    : `<div class="propln info"><span class="pn"><b>${esc(p.by)}</b>: ${esc(p.note)} <small>${esc(when)}</small></span><span class="pbtns"><button class="ok" data-act="propno" data-key="${esc(key)}" title="Send an answer back to ${esc(p.by)}">↩ Reply</button><button data-act="propdismiss" data-key="${esc(key)}">Dismiss</button></span><span class="pwhy" hidden><input class="whyin" placeholder="Write back to ${esc(p.by)}…" autocomplete="off"><button class="ok" data-act="propsend" data-key="${esc(key)}">Send reply</button><button data-act="propback">Back</button></span></div>`;
 };
 function decideProposal(key, ok, why){
   const ent = findEntry(key); if(!ent) return;
   const o = ent.kind === 'task' ? ent.item : ent.ck, p = proposalOf(o); if(!p) return;
   if(ok && p.kind === 'done'){ completeToggle(o, ent.item, true, p.by); if(o.proposed){ settleProposal(p.id, 'confirmed'); o.proposed = null; } }
   else if(ok && p.kind === 'back'){ o.assignee = db.me || ''; settleProposal(p.id, 'confirmed'); o.proposed = null; }
-  else { settleProposal(p.id, p.kind === 'note' ? 'dismissed' : 'declined', why || ''); o.proposed = null; }
+  else { settleProposal(p.id, p.kind === 'note' && !why ? 'dismissed' : 'declined', why || ''); o.proposed = null; }          // a reply to a note is sent as a decline with your words in it (the sender reads proposal.why)
   ent.item.updated = now(); touch(); refreshViews(); renderRail();
-  toast(ok && p.kind === 'done' ? 'Confirmed: marked done.' : ok && p.kind === 'back' ? 'Taken back: ' + (db.me ? 'it is now assigned to ' + db.me + '.' : 'it is now unassigned.') : p.kind === 'note' ? 'Dismissed.' : p.kind === 'back' ? 'Kept with ' + p.by + ': they will see that.' : 'Not yet: ' + p.by + ' will see that it was declined.');
+  toast(ok && p.kind === 'done' ? 'Confirmed: marked done.' : ok && p.kind === 'back' ? 'Taken back: ' + (db.me ? 'it is now assigned to ' + db.me + '.' : 'it is now unassigned.') : p.kind === 'note' ? (why ? 'Reply sent: ' + p.by + ' will see it.' : 'Dismissed.') : p.kind === 'back' ? 'Kept with ' + p.by + ': they will see that.' : 'Not yet: ' + p.by + ' will see that it was declined.');
 }
 const waitingSuggestions = () => db.proposals.filter(x => x.kind === 'new' && x.status === 'pending');
 function decideSuggestion(id, ok, why){
@@ -3855,7 +3907,7 @@ const trailWhen = iso => { try { return new Date(iso).toLocaleString([], {month:
 function trailBlock(key){                                   // what was said about this action, oldest first: their answers and what you replied
   if(!openTrail.has(key)) return ''; const list = trailOf(key);
   const verb = {done:'says this is done', back:'hands this back', note:'wrote'};
-  const mine = e => e.status === 'confirmed' ? (e.kind === 'back' ? 'Took it back' : e.kind === 'note' ? 'Seen' : 'Confirmed') : e.status === 'declined' ? (e.kind === 'back' ? 'Kept it with them' : 'Said not yet') : e.status === 'dismissed' ? 'Dismissed' : '';
+  const mine = e => e.status === 'confirmed' ? (e.kind === 'back' ? 'Took it back' : e.kind === 'note' ? 'Seen' : 'Confirmed') : e.status === 'declined' ? (e.kind === 'back' ? 'Kept it with them' : e.kind === 'note' ? 'Replied' : 'Said not yet') : e.status === 'dismissed' ? 'Dismissed' : '';
   return `<div class="trail"><b>History</b>${list.length ? list.map(e => `<div class="tr"><b>${esc(e.by)}</b> <small>${esc(trailWhen(e.at))}</small> ${esc(verb[e.kind] || e.kind)}${e.note ? ': ' + esc(e.note) : ''}</div>${e.status === 'pending' ? '<div class="tr me"><small>waiting for you</small></div>' : mine(e) ? `<div class="tr me">↳ <b>${esc(e.decidedBy || 'You')}</b> <small>${esc(trailWhen(e.decidedAt))}</small> ${esc(mine(e))}${e.why ? ': ' + esc(e.why) : ''}</div>` : e.status === 'ignored' ? `<div class="tr me"><small>ignored (${esc(e.why || '')})</small></div>` : ''}`).join('') : '<div class="tr"><small>No answers yet.</small></div>'}</div>`;
 }
 function actRow(x){
@@ -3865,7 +3917,7 @@ function actRow(x){
   const po = x.kind === 'task' ? x.item : x.ck, pp = proposalOf(po);
   return `<div class="act ${x.done?'done':''} ${late ? 'late' : !x.done && x.due === todayStr() ? 'today' : ''} ${pp && pp.kind === 'done' ? 'hasprop' : ''}" data-key="${x.key}">
     <input type="checkbox" data-ax="done" class="${pp && pp.kind === 'done' ? 'pcb' : ''}" ${x.done?'checked':''}>
-    <div class="atext"><textarea class="tx" rows="1" data-ax="text">${esc(x.text)}</textarea><div class="srcline">${x.raid ? raidBadge(x.raid) : ''}<a class="src" data-open="${x.item.id}" title="Open the original">${src}</a><a class="nlink ${isBlank(x.note) ? '' : 'has'}" data-act="anote" data-key="${x.key}">📝 ${isBlank(x.note) ? 'Add note' : 'Notes'}</a><a class="nlink" data-act="flpin" data-key="${x.key}" title="Keep this action in the floating window">⇱ ${po.fl ? 'Pinned' : 'Float'}</a><a class="nlink" data-act="fuset" data-key="${x.key}" title="Pick a day to check back on this. If it is not done by then it shows on Today.">↻ ${po.fu ? 'Change check-back' : 'Check back'}</a><a class="nlink" data-act="snzopen" data-key="${x.key}" title="Hide this for a while">⏰ Snooze</a>${trailOf(x.key).length ? `<a class="nlink" data-act="trail" data-key="${x.key}" title="What was said about this action, and how you answered">💬 History (${trailOf(x.key).length})</a>` : ''}${chipsFor(po, x.key)}${createdText(x) ? `<small class="cremade" title="${esc(createdText(x, true))}">${esc(createdText(x))}</small>` : ''}${doneText(po) ? `<small class="donewhen">✓ ${esc(doneText(po))}</small>` : ''}</div></div>
+    <div class="atext"><textarea class="tx" rows="1" data-ax="text">${esc(x.text)}</textarea><div class="srcline">${x.raid ? raidBadge(x.raid) : ''}<a class="src" data-open="${x.item.id}" title="Open the original">${src}</a><a class="nlink ${isBlank(x.note) ? '' : 'has'}" data-act="anote" data-key="${x.key}">📝 ${isBlank(x.note) ? 'Add note' : 'Notes'}</a><a class="nlink" data-act="flpin" data-key="${x.key}" title="Keep this action in the floating window">⇱ ${po.fl ? 'Pinned' : 'Float'}</a><a class="nlink" data-act="snzopen" data-key="${x.key}" title="Hide this for a while">⏰ Snooze</a>${trailOf(x.key).length ? `<a class="nlink" data-act="trail" data-key="${x.key}" title="What was said about this action, and how you answered">💬 History (${trailOf(x.key).length})</a>` : ''}${chipsFor(po, x.key)}${createdText(x) ? `<small class="cremade" title="${esc(createdText(x, true))}">${esc(createdText(x))}</small>` : ''}${doneText(po) ? `<small class="donewhen">✓ ${esc(doneText(po))}</small>` : ''}</div></div>
     <input type="date" class="${late?'late':''}" data-ax="due" value="${esc(x.due)}">
     <input type="time" data-ax="time" value="${esc(x.time)}" title="Time">
     <select data-ax="repeat" title="Repeat">${repeatOptions(x.repeat)}</select>
@@ -3939,7 +3991,7 @@ function renderRaid(kind){
 }
 /* ---- a person's page: everything assigned to them, actions and RAID together ---- */
 /* has the assignee answered this item (a done, note or hand-back, pending or already decided)? */
-const hasResponse = x => { const o = x.kind === 'task' ? x.item : x.ck; return !!(o && (o.proposed || trailOf(o.id).length)); };
+const hasResponse = x => { const o = x.kind === 'task' ? x.item : x.ck; return !!proposalOf(o); };          // an answer from them that is waiting for your OK
 const respPass = x => !actResp || (actResp === 'yes') === hasResponse(x);
 function renderPerson(){
   const name = actPerson;
@@ -3956,7 +4008,7 @@ function renderPerson(){
     <div class="addrow"><textarea class="qawrap" rows="1" id="pqa" placeholder="Add for ${esc(name)}: “call the vendor Friday 3pm”${raidKinds().length ? `, “${esc(raidOne(raidKinds()[0]).toLowerCase())}: vendor may slip”` : ''}" autocomplete="off" spellcheck="true"></textarea><button data-act="padd">Add</button></div>
     <div class="qapv" id="pqapv"></div>
     ${pageSearchBox('Filter this person’s items…', true)}
-    <div class="afilters" style="margin-bottom:6px"><label><input type="checkbox" id="adone" ${actDone ? 'checked' : ''}> Show completed</label><label>Answers <select id="aresp" title="Whether ${esc(name)} has sent an answer (done, note, hand back) on the item"><option value="" ${actResp === '' ? 'selected' : ''}>All items</option><option value="yes" ${actResp === 'yes' ? 'selected' : ''}>Responded to</option><option value="no" ${actResp === 'no' ? 'selected' : ''}>Not responded to</option></select></label></div>
+    <div class="afilters" style="margin-bottom:6px"><label><input type="checkbox" id="adone" ${actDone ? 'checked' : ''}> Show completed</label><label>Answers <select id="aresp" title="Whether ${esc(name)} has sent an answer (done, note, hand back) that is waiting for your OK"><option value="" ${actResp === '' ? 'selected' : ''}>All items</option><option value="yes" ${actResp === 'yes' ? 'selected' : ''}>Waiting for my OK</option><option value="no" ${actResp === 'no' ? 'selected' : ''}>Nothing waiting for me</option></select></label></div>
     ${sec('', 'Actions')}${RAID_KINDS.map(k => sec(k, esc(raidMany(k)))).join('')}
     ${list.length ? '' : `<div class="empty">Nothing ${actDone ? '' : 'open '}assigned to ${esc(name)}.</div>`}`;
   $('#detail').querySelectorAll('.anote').forEach(grow);
@@ -4962,7 +5014,7 @@ function openSend(pre){
   if(!who.length){ toast('No action here is assigned to anyone yet, so there is nothing to send.'); return; }
   $('#sendwho').innerHTML = who.map(w => `<option value="${esc(w.name)}">${esc(w.name)} — ${w.open} open${w.all > w.open ? ', ' + (w.all - w.open) + ' done' : ''}</option>`).join('');
   if(pre){ const o = [...$('#sendwho').options].find(x => x.value.toLowerCase() === pre.toLowerCase()); if(o) $('#sendwho').value = o.value; }
-  $('#sendopen').checked = true; $('#sendnotes').checked = true; $('#sendtitle').checked = false;
+  $('#sendopen').checked = true; $('#sendnotes').checked = true; $('#sendtitle').checked = false; $('#sendremove').checked = false;
   if($('#setdlg').open) $('#setdlg').close();
   updateSend(); $('#senddlg').showModal();
 }
@@ -4973,10 +5025,28 @@ function updateSend(){
   $('#sendtext').value = n ? JSON.stringify(p) : '';
   $('#sendsave').disabled = $('#sendcopy').disabled = !n;
 }
-function sendSaveFile(){ const p = sendPayload(); if(!p.items.length) return; downloadFile(`actions-${slugOf(p.person)}-${todayStr()}.json`, JSON.stringify(p, null, 2), 'application/json'); toast(`Saved the ${p.items.length} action${p.items.length === 1 ? '' : 's'} for ${p.person}. On the other notebook choose Bring in actions…`); }
+function removeSent(){                                       // "Then delete them from this notebook": only what was just packed up, with one Undo
+  if(!$('#sendremove') || !$('#sendremove').checked) return '';
+  const list = actionsToSend($('#sendwho').value, $('#sendopen').checked), tasks = [], cks = []; let kept = 0;
+  takeSnapshot('before removing sent actions', true);
+  for(const x of list){
+    if(x.item.locked){ kept++; continue; }
+    if(x.kind === 'task'){ const at = db.items.indexOf(x.item); if(at < 0) continue; const entry = {item:x.item, deleted:now()}; db.items.splice(at, 1); db.trash.unshift(entry); tasks.push({at, entry}); }
+    else { const i = x.item, c = x.ck, at = i.checklist.indexOf(c); if(at < 0) continue; const tag = c.src === 'tag'; if(tag){ detachTagLine(i, c.id); c.src = ''; } db.plan.forEach(b => { if(b.link && b.link.ck === c.id) b.link = null; }); i.checklist.splice(at, 1); i.updated = now(); cks.push({i, c, at, tag}); }
+  }
+  const n = tasks.length + cks.length; if(!n) return '';
+  touch(); renderAll(); updateSend();
+  toast(`Deleted ${n} action${n === 1 ? '' : 's'} from this notebook${kept ? ' (' + kept + ' in a locked note stayed)' : ''}.`, () => {
+    tasks.slice().reverse().forEach(t => { db.trash = db.trash.filter(e => e !== t.entry); db.items.splice(Math.min(t.at, db.items.length), 0, t.entry.item); });
+    cks.slice().reverse().forEach(k => { k.i.checklist.splice(Math.min(k.at, k.i.checklist.length), 0, k.c); k.i.updated = now(); });
+    touch(); renderAll(); toast('Brought them back.');
+  }, 'Undo', undefined, 15000);
+  return ` ${n} deleted here.`;
+}
+function sendSaveFile(){ const p = sendPayload(); if(!p.items.length) return; downloadFile(`actions-${slugOf(p.person)}-${todayStr()}.json`, JSON.stringify(p, null, 2), 'application/json'); const rm = removeSent(); if(!rm) toast(`Saved the ${p.items.length} action${p.items.length === 1 ? '' : 's'} for ${p.person}. On the other notebook choose Bring in actions…`); }
 function sendCopyText(){
   const t = $('#sendtext').value; if(!t) return;
-  const done = () => toast('Copied. On the other notebook choose Bring in actions… and paste it in.');
+  const done = () => { const rm = removeSent(); if(!rm) toast('Copied. On the other notebook choose Bring in actions… and paste it in.'); };
   (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).then(done).catch(() => { $('#sendtext').select(); try { document.execCommand('copy'); done(); } catch { toast('Select the text in the box and copy it yourself (Ctrl + C).'); } });
 }
 
@@ -5732,7 +5802,7 @@ function menuForObj(i, c, openFn){
   if(isTask){
     const setPr = v => { o.pr = v; edited(i); refreshViews(); };
     m.push({sep:1}, {hd:'Priority'}, {l:'High', ic: o.pr === 'h' ? '✓' : '', fn: () => setPr('h')}, {l:'Normal', ic: !o.pr ? '✓' : '', fn: () => setPr('')}, {l:'Low', ic: o.pr === 'l' ? '✓' : '', fn: () => setPr('l')},
-      {l: o.fu ? 'Check back: ' + fmtDay(o.fu) + '…' : 'Check back on a day…', ic:'↻', fn: () => fuDialog(o, i)}, {l: o.fl ? 'Take it off the floating window' : 'Keep it in the floating window', ic:'⇱', fn: () => pinToggle(c ? c.id : i.id)}, {l: snoozed(o) ? 'Snoozed until ' + snoozeLabel(o) + '…' : 'Snooze…', ic:'⏰', fn: () => snoozeDialog(o, i)});
+      {l: o.fl ? 'Take it off the floating window' : 'Keep it in the floating window', ic:'⇱', fn: () => pinToggle(c ? c.id : i.id)}, {l: snoozed(o) ? 'Snoozed until ' + snoozeLabel(o) + '…' : 'Snooze…', ic:'⏰', fn: () => snoozeDialog(o, i)});
   }
   if(db.categories.length){ m.push({sep:1}, {hd:'Category'}, {l:'None', ic: !cur ? '✓' : '', fn: () => setCat('')}, ...db.categories.map(k => ({l:k.name, ic: cur === k.id ? '✓' : '', dot:k.color, fn: () => setCat(k.id)}))); }
   if(isTask){
@@ -9516,10 +9586,10 @@ function chipsFor(o, key){
   let h = '';
   if(o.pr === 'h') h += '<span class="prchip hi" title="High priority">! High</span>'; else if(o.pr === 'l') h += '<span class="prchip lo" title="Low priority">↓ Low</span>';
   if(snoozed(o)) h += `<span class="fuchip snzchip" data-act="snzopen" data-key="${esc(key || '')}" title="Snoozed: hidden from Today and the Actions page until then. Click to change.">⏰ until ${esc(snoozeLabel(o))}</span>`;
-  if(o.fu) h += `<span class="fuchip ${o.fu <= todayStr() && !o.done ? 'due' : ''}" title="You plan to check back on this">↻ check back ${esc(fmtDay(o.fu))}</span>`;
   return h;
 }
 function fuEntries(withSnoozed){                              // actions you handed over and wanted to check on, when that day has come and no answer is waiting (snoozed ones only when asked for)
+  return [];                                                  // Check back was merged into Snooze
   const T = todayStr();
   return allEntries().filter(x => !x.done && x.text.trim() && oOf(x).fu && oOf(x).fu <= T && !proposalOf(oOf(x)) && (withSnoozed || !snoozed(oOf(x)))).sort((a, b) => oOf(a).fu.localeCompare(oOf(b).fu));
 }
@@ -10002,12 +10072,22 @@ function snoozeMany(many, iso, fld = 'snz'){                  // one choice for 
 function snoozeDialog(o, item, fld = 'snz', many){            // many = [{o, item}]: snooze all of them at once
   if(many) o = many[0].o;
   const P = fld === 'psnz', on = !many && (P ? psnoozed(o) : snoozed(o));
-  const go = iso => many ? snoozeMany(many, iso, fld) : snoozeSet(o, item, iso, fld);
+  let dlg = null;
+  const go = iso => {
+    const cm = dlg && dlg.querySelector('#szcomment'), txt = cm ? cm.value.trim() : '';
+    if(txt && !many && fld === 'snz'){                              // the comment is written into the action's note, on a new line, with the day and until when
+      const nf = o.checklist ? 'body' : 'note', until = fmtDay(dstr(new Date(iso))) + (/T0?8:00/.test(iso) ? '' : ' ' + fmtTime(pad(new Date(iso).getHours()) + ':' + pad(new Date(iso).getMinutes())));
+      o[nf] = (o[nf] || '') + `<div>${esc(todayStr())} \u00b7 snoozed until ${esc(until)}: ${esc(txt)}</div>`;
+    }
+    return many ? snoozeMany(many, iso, fld) : snoozeSet(o, item, iso, fld);
+  };
   const hrs = n => new Date(Date.now() + n * 3600e3).toISOString(), wk = () => { const d = new Date(); d.setDate(d.getDate() + 7); d.setHours(8, 0, 0, 0); return d.toISOString(); };
   const opts = [['1 hour', hrs(1)], ['3 hours', hrs(3)], ['Tomorrow morning', snoozeUntil('tom')], ['Monday morning', snoozeUntil('mon')], ['Next week', wk()]];
   const d = shDialog(many ? 'Snooze ' + many.length + ' answers' : P ? 'Snooze this answer' : 'Snooze this action', `<p>${many ? '<b>All ' + many.length + ' answers in this group</b> are put off together. ' : ''}${P ? 'Hides it from To confirm and the alerts until the time you pick, for when you need to test it first or check it later. The action itself is not changed and stays where it is everywhere else.' : 'Hides it from Today, the Actions page, the floating window and the start screen until the time you pick. The action itself, its due date and the note it lives in are not changed.'}${on ? '<br><b>Snoozed until ' + esc(snoozeLabel(o, fld)) + '.</b>' : ''}</p>
     <div class="shform">${opts.map(([l, v], k) => `<button data-sz="${k}">${l}</button>`).join('')}</div>
-    <div class="shform">Until <input type="date" id="szdate" min="${todayStr()}"> <input type="time" id="sztime" value="08:00"> <button class="pri" id="szgo">Snooze until then</button></div>`, {});
+    <div class="shform">Until <input type="date" id="szdate" min="${todayStr()}"> <input type="time" id="sztime" value="08:00"> <button class="pri" id="szgo">Snooze until then</button></div>
+    ${!many && !P ? `<label class="szc">Why? (optional)<textarea id="szcomment" rows="2" placeholder="A short comment. It is added to this action’s note on a new line, with today’s date and when it wakes." style="width:100%;min-height:0"></textarea></label>` : ''}`, {});
+  dlg = d;
   d.addEventListener('click', e => {
     const b = e.target.closest('[data-sz]'); if(b){ go(opts[+b.dataset.sz][1]); d.close(); return; }
     if(e.target.id === 'szgo'){ const dv = d.querySelector('#szdate').value, tv = d.querySelector('#sztime').value || '08:00'; if(!dv) return shMsg(d, 'Pick a day.'); const t = new Date(dv + 'T' + tv); if(!(t > new Date())) return shMsg(d, 'Pick a time in the future.'); go(t.toISOString()); d.close(); }
@@ -10022,7 +10102,7 @@ let bulkLast = '';
 function bulkBarHtml(){
   const n = bulkSel.size, mb = (k, l, t) => `<button class="bm" data-bm="${k}" title="${esc(t)}">${l} <i>▾</i></button>`;
   return `<div class="bulkbar" id="bulkbar"><div class="bulkl"><b id="bulkn">${n} selected</b>${mb('sel', 'Select', 'Pick which actions are ticked')}</div>
-    <div class="bulkm">${mb('due', '📅 Due date', 'Change the due date of the ticked actions')}${mb('who', '👤 Owner', 'Assign the ticked actions')}${mb('cat', '🏷 Category', 'Set the category')}${mb('pr', '! Priority', 'High, normal or low')}${mb('fu', '↻ Check back', 'Pick a day to check back')}${mb('snz', '⏰ Snooze', 'Hide them for a while')}</div>
+    <div class="bulkm">${mb('due', '📅 Due date', 'Change the due date of the ticked actions')}${mb('who', '👤 Owner', 'Assign the ticked actions')}${mb('cat', '🏷 Category', 'Set the category')}${mb('pr', '! Priority', 'High, normal or low')}${mb('snz', '⏰ Snooze', 'Hide them for a while')}</div>
     <div class="bulkr"><button data-act="bulkdone" title="Mark the ticked actions done">✓ Done</button><button class="bad" data-act="bulkdel" title="Delete the ticked actions">🗑 Delete</button><button data-act="bulktoggle" title="Stop selecting">✕</button></div></div>`;
 }
 function bulkMenuItems(kind){                                       // [value, label, dot colour] ; value '__date' = a date box
@@ -10241,7 +10321,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-act]');
   if(a){
     const act = a.dataset.act;
-    if(act === 'create') createNew(); else if(act === 'open') openExisting(); else if(act === 'reconnect') reconnect();
+    if(act === 'landskip'){ landingSkip = true; renderBanner(); } else if(act === 'create') createNew(); else if(act === 'open') openExisting(); else if(act === 'reconnect') reconnect();
     else if(act === 'retry'){ writeError = ''; renderAll(); flush(); }
     else if(act === 'reload') reloadFromDisk(); else if(act === 'keep') keepMine(); else if(act === 'backup') downloadBackup();
     else if(act === 'copyflag'){ try { navigator.clipboard.writeText('brave://flags/#file-system-access-api'); a.textContent = 'Copied — paste in a new tab'; } catch {} }
@@ -10628,7 +10708,11 @@ function runCmd(cmd, arg){
     document.execCommand('insertHTML', false, '<hr data-new="1"><div><br></div>');
     const h = ed.querySelector('hr[data-new]'); if(h){ h.removeAttribute('data-new'); const nx = h.nextElementSibling; if(nx) putCaret(nx); }
   }
-  else if(cmd === 'formatBlock') document.execCommand('formatBlock', false, '<' + arg + '>');
+  else if(cmd === 'formatBlock'){
+    const s1 = getSelection(), n1 = s1.anchorNode, e1 = n1 && (n1.nodeType === 1 ? n1 : n1.parentElement);
+    if(arg !== 'div' && e1 && e1.closest('li') && ed.contains(e1.closest('li'))){ toast('A heading cannot sit inside a bullet or numbered list. Take the line out of the list first (press Backspace on an empty bullet, or click the list button again).'); fmtState(); return; }
+    document.execCommand('formatBlock', false, '<' + arg + '>');
+  }
   else document.execCommand(cmd, false, null);
   ed.dispatchEvent(new Event('input', {bubbles:true})); fmtState();
 }
@@ -10716,6 +10800,15 @@ document.addEventListener('keydown', e => {
     }
     e.preventDefault(); document.execCommand(e.shiftKey ? 'outdent' : 'indent'); ed.dispatchEvent(new Event('input', {bubbles:true})); return; }
   { const cm = keyCap ? null : comboMap().get(comboOf(e)); if(cm && cm.scope === 'editor'){ e.preventDefault(); cm.run(ed); return; } }          // link, divider, subscript, superscript (Word's keys unless you changed them)
+  if((e.key === 'Backspace' || e.key === 'Delete') && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey){                // an empty bullet: the key takes the bullet away and you stay on that line (it does not jump back to the line above)
+    const s0 = getSelection(), an0 = s0.anchorNode, el0 = an0 && (an0.nodeType === 1 ? an0 : an0.parentElement), li0 = el0 && el0.closest('li');
+    if(s0.isCollapsed && li0 && ed.contains(li0) && !li0.querySelector('ul, ol, table') && !li0.textContent.replace(/[\u200b\s]/g, '') && !li0.hasAttribute('data-cb')){
+      e.preventDefault(); document.execCommand('outdent');
+      let nl = null; ed.querySelectorAll('br').forEach(br => { const pv = br.previousSibling, par = br.parentNode; if(br.nextSibling && br.nextSibling.nodeType === 1 && !/^(DIV|UL|OL|H[1-3]|BLOCKQUOTE|HR|TABLE)$/.test(br.nextSibling.tagName)) return; if(par === ed || (par.tagName === 'DIV' && pv && /^(UL|OL)$/.test(pv.tagName) && !par.querySelector(':scope > :not(ul):not(ol):not(br)'))){ if(pv && pv.nodeType === 1 && !/^(UL|OL)$/.test(pv.tagName) && par !== ed) return; const d = document.createElement('div'); d.appendChild(document.createElement('br')); br.replaceWith(d); nl = nl || d; } });          // the empty line is a real line, not a loose break
+      if(nl) putCaret(nl);
+      ed.dispatchEvent(new Event('input', {bubbles:true})); return;
+    }
+  }
   if(e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey){                                            // --- on its own line becomes a divider
     const blk0 = currentBlock(ed);
     if(blk0 && blk0.parentNode === ed && !blk0.hasAttribute('data-raid') && !blk0.hasAttribute('data-cb') && /^(-{3,}|\*{3,}|_{3,})$/.test(blk0.textContent.trim())){
@@ -10746,15 +10839,38 @@ document.addEventListener('keydown', e => {
     if(!node.nodeValue && !node.nextSibling) node.parentNode.appendChild(document.createElement('br'));       // keep the (now empty) line a real line, or the list swallows the line above it
     const r = document.createRange(); r.setStart(node, 0); r.collapse(true); s.removeAllRanges(); s.addRange(r);
     document.execCommand(/\d/.test(typed) ? 'insertOrderedList' : 'insertUnorderedList');
+    if(/\d/.test(typed)){                                                          // "5. " starts the numbering at 5 (not always at 1)
+      const num = parseInt(typed, 10), s2 = getSelection(), li2 = s2.anchorNode && (s2.anchorNode.nodeType === 1 ? s2.anchorNode : s2.anchorNode.parentElement).closest('li'), ol2 = li2 && li2.parentElement;
+      if(ol2 && ol2.tagName === 'OL' && ed.contains(ol2) && ol2.children.length === 1 && num > 1) ol2.setAttribute('start', String(num));
+    }
     ed.dispatchEvent(new Event('input', {bubbles:true}));
   }
 });
+function fitPaste(h, ed){                                          // make pasted lines land the way Word or OneNote would put them
+  if(!h) return h;
+  const box = document.createElement('div'); box.innerHTML = h;
+  const kids = [...box.childNodes].filter(n => !(n.nodeType === 3 && !n.nodeValue.trim()));
+  const plain = el => el.nodeType === 1 && el.tagName === 'DIV' && !el.attributes.length && !el.querySelector('div, ul, ol, li, h1, h2, h3, blockquote, table, hr');
+  const sel = getSelection(), an = sel.anchorNode, el0 = an && (an.nodeType === 1 ? an : an.parentElement), li = el0 && el0.closest && el0.closest('li');
+  if(kids.length === 1){
+    const k = kids[0];
+    if(plain(k)) return k.innerHTML;                                // one line pasted into a line: just its text, no new line
+    if((k.tagName === 'UL' || k.tagName === 'OL') && k.children.length === 1){
+      const only = k.children[0]; if(!only.attributes.length && !only.querySelector('ul, ol, div, table')) return only.innerHTML;
+    }
+  }
+  if(li && ed.contains(li) && kids.length > 1 && kids.every(plain)){          // several lines pasted into a bullet: each becomes a bullet
+    const tag = li.parentElement && li.parentElement.tagName === 'OL' ? 'ol' : 'ul';
+    return `<${tag}>` + kids.map(k => `<li>${k.innerHTML || '<br>'}</li>`).join('') + `</${tag}>`;
+  }
+  return h;
+}
 document.addEventListener('paste', e => {                                          // pasted formatting is kept, but cleaned
   const ed = e.target.closest && e.target.closest('.rt'); if(!ed || !e.clipboardData) return;
   e.preventDefault();
   const html = e.clipboardData.getData('text/html');
   const ours = /class="[^"]*\b(?:h-(?:green|blue|pink|orange)|fc-[a-z]+)\b/.test(html) || /data-cb=|data-rid=|class="notelink"/.test(html);          // copied from one of your own notes: keep its highlights and colours
-  if(html) document.execCommand('insertHTML', false, forEditor(cleanHtml(html, {fromOutside: !ours}))); else document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
+  if(html) document.execCommand('insertHTML', false, fitPaste(forEditor(cleanHtml(html, {fromOutside: !ours})), ed)); else document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
 });
 document.addEventListener('drop', e => { if(e.target.closest && e.target.closest('.rt') && e.dataTransfer && e.dataTransfer.files.length) e.preventDefault(); });
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.rt a'); if(a && (e.ctrlKey || e.metaKey)){ e.preventDefault(); window.open(a.href, '_blank', 'noopener'); } });
@@ -10857,7 +10973,7 @@ if(MOBILE){          // these run on window (capture), so they get every event b
 }
 (MOBILE ? mobInit : init)();
 </script>
-<script>window.NB_BUILD = '20261203155524';</script>
+<script>window.NB_BUILD = '20261207102028';</script>
 <script>if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>

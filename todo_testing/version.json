@@ -1,4 +1,20 @@
-{"version":"1.77.0","build":"20261203155524","changelog":[
+{"version":"1.78.0","build":"20261207102028","changelog":[
+ {
+  "v": "1.78.0",
+  "title": "Formatting fixes, snooze comments, replies, landing page",
+  "items": [
+   "Fixed: formatting no longer disappears. Highlight, bold and similar on text that was also sized or coloured used to be dropped when the note was saved and redrawn; they are now kept. Headings pasted from elsewhere are no longer wrapped in bold.",
+   "A numbered list can start at any number: type 5. and a space and the list begins at 5.",
+   "Backspace or Delete on an empty bullet removes the bullet and leaves you on that line (a plain empty line), not on the line above.",
+   "Pasting is smarter: one pasted line goes inline, several lines pasted into a bullet become bullets, and a heading cannot be put inside a bullet (a message says so).",
+   "Answers filter on a person's page now means 'Waiting for my OK' or 'Nothing waiting for me'.",
+   "Check back is gone. It is merged into Snooze: any check-back date you had became a snooze until that day.",
+   "Snooze can take a comment ('Why?'). It is added to the action's note with the date.",
+   "You can Reply to a note answer from a teammate or Claude, or just Dismiss it.",
+   "When you send actions to someone you can tick 'Then delete them from this notebook' (with Undo).",
+   "A start screen appears when no notebook file is linked, with Open, Start new, or Continue without a file."
+  ]
+ },
  {
   "v": "1.77.0",
   "title": "Answers filter on people, simple bar in focus mode, hidden notes from the right-click menu",
