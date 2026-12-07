@@ -677,6 +677,9 @@ body.mobile .shbar,body.mobile .shrib,body.mobile .shfx,body.mobile .shhint,body
 .rt .calc>div{position:relative;padding-right:42%;min-height:1.6em}
 .rt .calc>div::after{content:attr(data-r);position:absolute;right:0;top:0;max-width:40%;text-align:right;color:var(--accent);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:none;pointer-events:none}
 .rt .calc>div[data-e]::after{color:#c0392b}
+.calcac{position:fixed;z-index:60;min-width:200px;max-width:420px;max-height:240px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 22px #0004;font:13px Consolas,"Cascadia Mono",monospace;padding:3px}
+.calcac[hidden]{display:none}.calcac>div{display:flex;justify-content:space-between;gap:18px;padding:4px 9px;border-radius:5px;cursor:pointer}.calcac>div.on{background:var(--accent);color:#fff}.calcac small{color:var(--mute);font:12px "Segoe UI",system-ui,sans-serif;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.calcac>div.on small{color:#fffd}
+.qarow{display:flex;gap:6px;align-items:flex-start;margin:6px 0}.qarow .qaslash{padding-top:7px;color:var(--mute);font-weight:700}.qarow .qakey{width:110px;flex:none}.qarow textarea{flex:1;min-height:0;width:auto}
 .rt hr{border:0;height:3px;background:var(--accent);opacity:.55;border-radius:3px;margin:.9em 0}
 .rt code,.rt pre{font-family:Consolas,monospace;background:var(--hover);border-radius:4px;padding:0 4px}
 .rt.cknote{flex-basis:100%;width:calc(100% - 26px);margin:2px 0 6px 26px;min-height:70px;font:14px/1.5 "Segoe UI",system-ui,sans-serif;padding:10px}
@@ -1019,6 +1022,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
       <button data-cmd="link" title="Add a link (Ctrl+K)">🔗</button>
       <button data-cmd="hr" title="Divider line">―</button>
       <button data-cmd="table" title="Insert a table">▦ Table</button>
+      <button data-cmd="qactions" title="Add one of your standard actions (set them up in Settings > Notes > Quick actions, or type / and the word)">⚡ Quick action</button>
       <button data-cmd="calc" title="Insert a calculator: name numbers (rent = 1200) and use them in later lines; every line shows its answer and updates as you type">🧮 Calculator</button>
       <button data-cmd="numbering" title="Numbered lines with your own prefix and start, like EAM_5, EAM_6…">＃ Numbering…</button>
       </div>
@@ -1146,6 +1150,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
   <div class="setsec"><h4>Save file</h4><div id="setfile"></div></div>
   <div class="setsec"><h4>Backup copy</h4><div id="setbackup"></div></div>
   <div class="setsec"><h4>Calendar</h4><div id="setcal"></div></div>
+  <div class="setsec"><h4>Quick actions</h4><div id="setqa"></div></div>
   <div class="setsec"><h4>Earlier versions</h4><div class="setline">The app keeps a snapshot of your notes every few minutes.</div><div class="setbtns"><button data-act="snaps">Browse earlier versions…</button><button data-act="hist" title="The last 50 changes to single notes and actions, each with a Restore">Recent changes…</button></div></div>
   <div class="setsec"><h4>Move actions between notebooks</h4><div class="setline" style="font-size:13px;color:var(--mute);display:block">Send the actions assigned to one person from this notebook, and bring them into another one, without sharing any notes or pages. For example, ideas you jot down at home that you want in your work notebook.</div><div class="setbtns"><button data-act="sendact">Send actions…</button><button data-act="bringact">Bring in actions…</button></div></div>
 </div><div class="setpane" role="tabpanel" data-spane="look" hidden>
@@ -1236,11 +1241,22 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 const MOBILE = /[?&]mobile=1\b/.test(location.search) || (!(typeof window.showOpenFilePicker === 'function' && typeof window.showSaveFilePicker === 'function') && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform))));
 if(MOBILE) document.body.classList.add('mobile');
 const SHEETS_APART = !MOBILE;                              // spreadsheets have their own section (the phone copy has no such section, so there they stay in Notes)
-const APP_VERSION = '1.79.0';
+const APP_VERSION = '1.80.0';
 const SZ_LIST = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 72];          // text sizes in points (the Size menu); a size is saved as the class sz-<n>
 const SZ_CSS = SZ_LIST.map(n => `.sz-${n}{font-size:${n}pt${n >= 18 ? ';line-height:1.3' : ''}}`).join('');
 try { const st = document.createElement('style'); st.id = 'szcss'; st.textContent = SZ_CSS; document.head.appendChild(st); } catch {}
 const CHANGELOG = /*CL*/[
+ {
+  "v": "1.80.0",
+  "title": "Calculator names and dates, quick actions, floating note keys",
+  "items": [
+   "Calculator blocks suggest your names while you type: type test and a list shows testing_number_1 and the others you made above, with their values. Arrow keys choose, Tab or Enter takes it, Esc closes. Function names, sum, total, avg and ans are offered too.",
+   "A mistyped name in a calculator now shows ? and the name in red (for example rent * monhts shows ? monhts) instead of nothing. Plain words are still left alone.",
+   "Date and time sums: in a calculator block, or in any note on a line that starts with calc. Examples: calc Jan 4 2026 + 14 days, Jan 4 2026 + 14 weekdays, 9 am + 8 hours, Dec 25 2026 - Dec 1 2026 (gives the days and weekdays between). Press Enter after a calc line and the answer is written after it. In a calculator block dates can be named (start = Jan 4 2026, due = start + 2 weeks).",
+   "Quick actions: set up your standard actions once in Settings > Notes > Quick actions (for example rec = Upload recording and transcript @Reid). In any note type / and the word, then Enter or Tab: the ACTION line is added. A list of your quick actions appears as you type the slash, and there is a ⚡ Quick action button on the Insert tab. Several lines make several actions.",
+   "The floating window's note now follows the main editor's typing rules: * - 1. or [] then Space starts a list or checkbox, Tab and Shift+Tab indent, Backspace on an empty bullet removes it, = answers, and first letters get a capital."
+  ]
+ },
  {
   "v": "1.79.0",
   "title": "Calculator blocks in notes",
@@ -2825,7 +2841,7 @@ function cleanQat(o){                 // the notes quick access toolbar (v2: edi
   return {v:2, on: ok ? o.on !== false : true, items: ok && Array.isArray(o.items) ? [...new Set(o.items.filter(x => typeof x === 'string' && /^[A-Za-z0-9:_-]{2,32}$/.test(x)))].slice(0, 24) : QAT_DEFAULT.slice()};
 }
 const cleanSFolders = a => { const seen = new Set(); return (Array.isArray(a) ? a : []).filter(f => f && typeof f.id === 'string' && f.id && typeof f.name === 'string' && f.name.trim() && !seen.has(f.id) && seen.add(f.id)).slice(0, 100).map(f => ({id: f.id, name: clipS(f.name, 60).trim()})); };          // spreadsheet folders (their own, separate from notebooks)
-const BLANK = () => ({app:'notebook', version:3, bodyFormat:'html', savedAt:'', categories:DEFAULT_CATS(), items:[], plan:[], trash:[], people:[], me:'', feeds:[], proposals:[], strict:true, guests:[], templates:[], sfolders:[], cals:[], label:'', sourceId:'', raidCfg:cleanRaidCfg(), shortcuts:{}, qat:cleanQat(), imported:[], notebooks:[{id:'general', name:'General', color:'#3b6ea5'}]});
+const BLANK = () => ({app:'notebook', version:3, bodyFormat:'html', savedAt:'', categories:DEFAULT_CATS(), items:[], plan:[], trash:[], people:[], me:'', feeds:[], proposals:[], strict:true, guests:[], templates:[], qactions:[], sfolders:[], cals:[], label:'', sourceId:'', raidCfg:cleanRaidCfg(), shortcuts:{}, qat:cleanQat(), imported:[], notebooks:[{id:'general', name:'General', color:'#3b6ea5'}]});
 const TRASH_DAYS = 30;
 let db = BLANK();
 const strDates = a => Array.isArray(a) ? [...new Set(a.filter(x => typeof x === 'string' && /^\d{4}-\d\d-\d\d$/.test(x)))].sort() : [];
@@ -2993,6 +3009,7 @@ function normalizeBody(d){
     const files = new Set(); d.cals.forEach(c => { let f = c.id === 'main' && c.name === 'My Notebook' ? 'my-notebook' : calSlug(c.name), g = f, n = 2; while(files.has(g)) g = f + '-' + n++; files.add(g); c.file = g + '.ics'; }); }          // each calendar is one file, with its own filter
   d.guests = cleanPeople(d.guests).filter(g => !d.people.some(p => p.toLowerCase() === g.toLowerCase()));
   d.sfolders = cleanSFolders(d.sfolders);
+  d.qactions = (Array.isArray(d.qactions) ? d.qactions : []).filter(q => q && typeof q.key === 'string' && typeof q.text === 'string').slice(0, 60).map(q => ({id: typeof q.id === 'string' && q.id ? q.id.slice(0, 40) : uid(), key: q.key.trim().replace(/^\/+/, '').replace(/[^\w-]/g, '').toLowerCase().slice(0, 20), text: q.text.slice(0, 2000)})).filter(q => q.key);          // your standard actions (type /word in a note)
   d.templates = (Array.isArray(d.templates) ? d.templates : []).filter(t => t && typeof t.name === 'string' && t.name.trim() && typeof t.body === 'string').slice(0, 50).map(t => ({id: typeof t.id === 'string' && t.id ? t.id.slice(0, 40) : uid(), name: t.name.trim().slice(0, 80), title: typeof t.title === 'string' ? t.title.slice(0, 200) : '', body: cleanHtml(t.body)})).filter(t => t.body.length <= 200000);          // your own templates (the built-in ones are in the code)
   healIds(d);
   d.version = 3; d.bodyFormat = 'html';
@@ -3130,6 +3147,7 @@ function mergeDb(fileDb, local){
   fileDb.guests = cleanPeople([...(fileDb.guests || []), ...(local.guests || [])]).filter(g => !(fileDb.people || []).some(p => p.toLowerCase() === g.toLowerCase()));
   { const cm = new Map((fileDb.cals || []).map(c => [c.id, c])); for(const c of local.cals || []) if(!cm.has(c.id)) cm.set(c.id, c); fileDb.cals = [...cm.values()].slice(0, 12); }
   { const sm = new Map((fileDb.sfolders || []).map(f => [f.id, f])); for(const f of local.sfolders || []) if(!sm.has(f.id)) sm.set(f.id, f); fileDb.sfolders = [...sm.values()].slice(0, 100); }
+  { const qm = new Map((fileDb.qactions || []).map(t => [t.id, t])); for(const t of local.qactions || []) if(!qm.has(t.id)) qm.set(t.id, t); fileDb.qactions = [...qm.values()].slice(0, 60); }
   { const tm = new Map((fileDb.templates || []).map(t => [t.id, t])); for(const t of local.templates || []) if(!tm.has(t.id)) tm.set(t.id, t); fileDb.templates = [...tm.values()].slice(0, 50); }
   healIds(fileDb);
   return fileDb;
@@ -3486,7 +3504,7 @@ function renderSettings(){
   const ok = fileState === 'ready' && !writeError;
   $('#setfile').innerHTML = (fileHandle ? `<div class="setline">${ok ? 'Autosaving to' : '<span class="bad">Not saving to</span>'} <b>${esc(fileHandle.name)}</b></div>` : '<div class="setline"><b class="bad">No save file chosen</b></div>')
     + `<div class="setbtns"><button data-act="${fileHandle ? 'open' : 'create'}">${fileHandle ? 'Change file…' : 'Choose file…'}</button><button data-act="backup" title="Download a copy of all your notes">Download a backup</button></div>`;
-  $('#settheme').value = theme; $('#autocap').checked = autoCapOn(); try { renderBackupSettings(); } catch {} try { renderCalSettings(); } catch {} try { renderInstallHelp(); } catch {} renderInboxSettings(); renderRaidSettings(); renderAlertSettings(); renderKeySettings(); try { renderSetup(); } catch {}
+  $('#settheme').value = theme; $('#autocap').checked = autoCapOn(); try { renderBackupSettings(); } catch {} try { renderCalSettings(); } catch {} try { renderQaSettings(); } catch {} try { renderInstallHelp(); } catch {} renderInboxSettings(); renderRaidSettings(); renderAlertSettings(); renderKeySettings(); try { renderSetup(); } catch {}
   const hasClaude = [...db.people, ...(db.feeds || []).map(f => f.person)].some(n => /^claude/i.test(n) || claudeStem(n)) || (db.feeds || []).some(f => f.claude), names = [...new Set([...(hasClaude ? [] : ['Claude']), ...db.people, ...(db.feeds || []).map(f => f.person)])].sort((a, b) => a.localeCompare(b));
   const sl = srcSlug(), onTeam = n => db.people.some(p => personKey(p) === personKey(n)), feedOf = n => (db.feeds || []).find(x => personKey(x.person) === personKey(n));
   const openOf = n => feedItems({person:n, titles:false}).filter(x => !x.done).length, openUnder = n => allEntries().filter(x => !x.done && (x.assignee || '').toLowerCase() === n.toLowerCase()).length;
@@ -6585,25 +6603,25 @@ document.addEventListener('input', e => {
 /* ---- the first word of a line starts with a capital (on by default; Settings > Look > Typing) ---- */
 const autoCapOn = () => { try { return localStorage.getItem('notebook-autocap') !== '0'; } catch { return true; } };
 const AC_WORD = /^([\s\u00a0]*(?:(?:[-*•–—>☐☑☒]|\d{1,3}[.)]|[a-z][.)]|\[[ xX]?\])[\s\u00a0]+)?)([a-z])([a-z']*)[\s\u00a0]$/;          // only: optional spaces, one plain lower-case word, then the space just typed
-document.addEventListener('input', e => {
+function acSpace(e, W){
   if(e.inputType !== 'insertText' || !/^[\s\u00a0]$/.test(e.data || '') || e.isComposing || !autoCapOn()) return;
   const el = e.target; if(!el || MOBILE) return;
   if(el.isContentEditable){
     if(!el.classList.contains('rt')) return;
-    const sel = getSelection(); if(!sel.rangeCount || !sel.isCollapsed) return;
+    const sel = W.getSelection(); if(!sel.rangeCount || !sel.isCollapsed) return;
     const n = sel.anchorNode, off = sel.anchorOffset; if(!n || n.nodeType !== 3) return;
     let blk = n.parentNode; while(blk && blk !== el && !/^(DIV|P|LI|H[1-6]|BLOCKQUOTE|TD|TH)$/.test(blk.nodeName)) blk = blk.parentNode; if(!blk || (blk.closest && blk.closest('.calc'))) return;
     if(blk.closest && blk.closest('pre, code')) return;
-    const pre = document.createRange(); pre.selectNodeContents(blk); pre.setEnd(n, off);
+    const pre = W.document.createRange(); pre.selectNodeContents(blk); pre.setEnd(n, off);
     const m = AC_WORD.exec(pre.toString()); if(!m) return;
     const want = m[1].length; let seen = 0, tn = null, to = 0;          // find the text node and offset of the first letter
-    const w = document.createTreeWalker(blk, NodeFilter.SHOW_TEXT);
+    const w = W.document.createTreeWalker(blk, NodeFilter.SHOW_TEXT);
     for(let x = w.nextNode(); x; x = w.nextNode()){ const L = x === n ? off : x.nodeValue.length; if(seen + L > want){ tn = x; to = want - seen; break; } seen += L; if(x === n) break; }
     if(!tn || tn.nodeValue[to] !== m[2]) return;
-    const keep = {n, off: off}, r = document.createRange(); r.setStart(tn, to); r.setEnd(tn, to + 1); sel.removeAllRanges(); sel.addRange(r);
-    let ok = false; try { ok = document.execCommand('insertText', false, m[2].toUpperCase()); } catch {}
+    const keep = {n, off: off}, r = W.document.createRange(); r.setStart(tn, to); r.setEnd(tn, to + 1); sel.removeAllRanges(); sel.addRange(r);
+    let ok = false; try { ok = W.document.execCommand('insertText', false, m[2].toUpperCase()); } catch {}
     if(!ok){ tn.replaceData(to, 1, m[2].toUpperCase()); }
-    const c = document.createRange(); try { c.setStart(keep.n, Math.min(keep.off, keep.n.nodeValue.length)); } catch { return; } c.collapse(true); sel.removeAllRanges(); sel.addRange(c);
+    const c = W.document.createRange(); try { c.setStart(keep.n, Math.min(keep.off, keep.n.nodeValue.length)); } catch { return; } c.collapse(true); sel.removeAllRanges(); sel.addRange(c);
   } else if(el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && /^(text|search|)$/i.test(el.getAttribute('type') || ''))){
     if(el.readOnly || el.disabled || el.classList.contains('shin') || el.classList.contains('shfxin') || el.classList.contains('shfind')) return;
     if(!(el.classList.contains('title') || el.classList.contains('qawrap'))) return;
@@ -6611,27 +6629,29 @@ document.addEventListener('input', e => {
     const lineStart = el.value.lastIndexOf('\n', pos - 1) + 1, m = AC_WORD.exec(el.value.slice(lineStart, pos)); if(!m) return;
     const at = lineStart + m[1].length; el.setRangeText(m[2].toUpperCase(), at, at + 1, 'preserve');
   }
-});
+}
+document.addEventListener('input', e => acSpace(e, window));
 const AC_START = /^([\s\u00a0]*(?:(?:[-*•–—>☐☑☒]|\d{1,3}[.)]|[a-z][.)]|\[[ xX]?\])[\s\u00a0]+)?)([a-z])([a-z']*)(?=[\s\u00a0]|$)/;          // a line that starts with a plain lower-case word
 const capLine = t => { const m = AC_START.exec(t); return m ? t.slice(0, m[1].length) + m[2].toUpperCase() + t.slice(m[1].length + 1) : t; };          // the same line with its first letter capitalised (if it needed it)
-document.addEventListener('input', e => {                    // Enter: the line you just finished gets its capital even if you never pressed Space after the first word
+function acEnter(e, W){                    // Enter: the line you just finished gets its capital even if you never pressed Space after the first word
   if(e.inputType !== 'insertParagraph' || !autoCapOn() || MOBILE) return;
   const el = e.target; if(!el || !el.isContentEditable || !el.classList.contains('rt')) return;
-  const sel = getSelection(); if(!sel.rangeCount || !sel.isCollapsed) return;
+  const sel = W.getSelection(); if(!sel.rangeCount || !sel.isCollapsed) return;
   let blk = sel.anchorNode; while(blk && blk !== el && !/^(DIV|P|LI|H[1-6]|BLOCKQUOTE)$/.test(blk.nodeName)) blk = blk.parentNode; if(!blk || blk === el || (blk.closest && blk.closest('.calc'))) return;
   const BLK = /^(DIV|P|LI|H[1-6]|BLOCKQUOTE|UL|OL|TABLE|PRE)$/, line = [];          // the line before: a block, or (the very first line of a note) loose text before this block
   for(let x = blk.previousSibling; x && !(x.nodeType === 1 && BLK.test(x.nodeName)); x = x.previousSibling) line.unshift(x);
   if(!line.length){ const pb = blk.previousElementSibling; if(!pb || pb.nextSibling !== blk || !/^(DIV|P|LI|H[1-6]|BLOCKQUOTE)$/.test(pb.nodeName) || (pb.closest && pb.closest('pre, code'))) return; line.push(pb); }
-  const texts = []; for(const nd of line){ if(nd.nodeType === 3) texts.push(nd); else if(nd.nodeType === 1){ const w0 = document.createTreeWalker(nd, NodeFilter.SHOW_TEXT); for(let x = w0.nextNode(); x; x = w0.nextNode()) texts.push(x); } }
+  const texts = []; for(const nd of line){ if(nd.nodeType === 3) texts.push(nd); else if(nd.nodeType === 1){ const w0 = W.document.createTreeWalker(nd, NodeFilter.SHOW_TEXT); for(let x = w0.nextNode(); x; x = w0.nextNode()) texts.push(x); } }
   const m = AC_START.exec(texts.map(x => x.nodeValue).join('')); if(!m) return;
   const want = m[1].length; let seen = 0, tn = null, to = 0;
   for(const x of texts){ const L = x.nodeValue.length; if(seen + L > want){ tn = x; to = want - seen; break; } seen += L; }
   if(!tn || tn.nodeValue[to] !== m[2]) return;
-  const keep = sel.getRangeAt(0).cloneRange(), r = document.createRange(); r.setStart(tn, to); r.setEnd(tn, to + 1); sel.removeAllRanges(); sel.addRange(r);
-  let ok = false; try { ok = document.execCommand('insertText', false, m[2].toUpperCase()); } catch {}
+  const keep = sel.getRangeAt(0).cloneRange(), r = W.document.createRange(); r.setStart(tn, to); r.setEnd(tn, to + 1); sel.removeAllRanges(); sel.addRange(r);
+  let ok = false; try { ok = W.document.execCommand('insertText', false, m[2].toUpperCase()); } catch {}
   if(!ok) tn.replaceData(to, 1, m[2].toUpperCase());
   sel.removeAllRanges(); sel.addRange(keep);
-});
+}
+document.addEventListener('input', e => acEnter(e, window));
 document.addEventListener('keydown', e => {                  // Enter in a title or an add box: capitalise before it is saved
   if(e.key !== 'Enter' || e.isComposing || !autoCapOn() || MOBILE) return;
   const el = e.target; if(!el || el.tagName !== 'TEXTAREA' || !(el.classList.contains('title') || el.classList.contains('qawrap')) || el.readOnly || el.disabled) return;
@@ -9230,6 +9250,8 @@ async function openFloat(o){
     if(e.key === 'Enter'){ e.preventDefault(); floatAdd(e.target.value); }
   });
   // ---- the note ----
+  ed.addEventListener('keydown', e => edKeydown(e, w));                 // the same keys as the main editor: - * 1. [] lists, Tab, empty bullet, = answers
+  ed.addEventListener('input', e => { acSpace(e, w); acEnter(e, w); });          // the same capital letters
   ed.addEventListener('input', e => {
     if(e.inputType === 'insertParagraph'){                                // Enter on a checkbox line: the new line is an unchecked checkbox; Enter on an empty one ends the list
       const sel = w.getSelection(), an = sel.anchorNode, el = an && (an.nodeType === 1 ? an : an.parentElement), cb = el && el.closest('[data-cb]');
@@ -10555,7 +10577,7 @@ setInterval(() => { if(!document.hidden) syncFromFile(); }, 30000);
 let lastEd = null, lastRange = null;
 const inRt = n => n && (n.nodeType === 1 ? n : n.parentElement) && (n.nodeType === 1 ? n : n.parentElement).closest('.rt');
 const cellOf = n => { const el = n && (n.nodeType === 1 ? n : n.parentElement); return el && el.closest ? el.closest('td,th') : null; };
-const putCaret = el => { const r = document.createRange(); r.selectNodeContents(el); r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+const putCaret = (el, W = window) => { const r = W.document.createRange(); r.selectNodeContents(el); r.collapse(true); const s = W.getSelection(); s.removeAllRanges(); s.addRange(r); };
 function replaceNode(node, html){                         // goes through the editor's own insert so Ctrl+Z still undoes it
   const r = document.createRange(); r.selectNode(node); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
   document.execCommand('insertHTML', false, html);
@@ -10682,8 +10704,8 @@ function numberingMenu(ed){
   const b = $('[data-cmd=numbering]'), r = b.getBoundingClientRect();
   openMenu(r.left, r.bottom + 4, [{l:'Start numbering…', ic:'＃', fn: () => startNumbering(editorForCommand() || ed)}, {l:'Renumber this list', ic:'↻', fn: () => renumberSeries(editorForCommand() || ed)}, {l:'Stop numbering this line', ic:'⏹', fn: () => stopNumbering(editorForCommand() || ed)}], null);
 }
-function currentBlock(ed){                                  // the line (or list item) the cursor is in
-  const s = getSelection(); let el = s.anchorNode && (s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode.parentElement);
+function currentBlock(ed, W = window){                                  // the line (or list item) the cursor is in
+  const s = W.getSelection(); let el = s.anchorNode && (s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode.parentElement);
   while(el && el !== ed){ if(el.tagName === 'LI' || (el.tagName === 'DIV' && el.parentElement === ed)) return el; el = el.parentElement; }
   return null;
 }
@@ -10727,6 +10749,12 @@ function runCmd(cmd, arg){
       if(mine && mine.querySelector(':scope > ul, :scope > ol')){ if(mine.hasAttribute('data-fold')) mine.removeAttribute('data-fold'); else mine.setAttribute('data-fold', '1'); } else toast('Put the cursor in a bullet that has sub-points, then fold it.'); }
   } else if(cmd === 'table') insertTable(ed);
   else if(cmd.startsWith('tbl-')) tableCmd(cmd.slice(4));
+  else if(cmd === 'qactions'){
+    const list = db.qactions || []; if(!list.length){ toast('No quick actions yet. Add them in Settings > Notes > Quick actions, then type / and the word in any note.'); return; }
+    const sl = getSelection(), rg = sl.rangeCount ? sl.getRangeAt(0).cloneRange() : null, bt = document.querySelector('#fmtbar [data-cmd="qactions"]'), r0 = bt ? bt.getBoundingClientRect() : {left: 200, bottom: 200};
+    openMenu(r0.left, r0.bottom + 4, [{hd: 'Add a quick action'}, ...list.map(q => ({l: '/' + q.key + '   ' + String(q.text).split('\n')[0].slice(0, 50), ic: '⚡', fn: () => { ed.focus(); if(rg){ const s2 = getSelection(); s2.removeAllRanges(); s2.addRange(rg); } qaApply(ed, q, true); }}))]);
+    return;
+  }
   else if(cmd === 'calc'){
     document.execCommand('insertHTML', false, '<div class="calc" data-new="1"><div>price = 25</div><div>qty = 4</div><div>price * qty</div></div><div><br></div>');
     const c = ed.querySelector('.calc[data-new]'); if(c){ c.removeAttribute('data-new'); const par = c.parentElement; if(par && par !== ed && par.tagName === 'DIV' && par.parentNode === ed && [...par.children].every(x => x === c || (x.tagName === 'DIV' && !x.textContent.trim()))) par.replaceWith(...par.childNodes);          // typed on an empty line: do not leave the block wrapped in that line
@@ -10778,12 +10806,12 @@ if(!(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'))){   
 }
 document.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.classList && e.target.classList.contains('whyin')){ e.preventDefault(); const b = e.target.parentNode.querySelector('[data-act=propsend], [data-act=sugsend]'); if(b) b.click(); } });
 /* ---- math in notes: write a sum, type =, press Enter or Space, and the answer follows ("12*1.07=" -> "12*1.07= 12.84"; "sum=" adds the numbers on the lines above) ---- */
-function noteMathLine(ed){                                      // the text before the cursor on this line, and the text after it
-  const sel = getSelection(); if(!sel.rangeCount || !sel.isCollapsed) return null;
+function noteMathLine(ed, W = window){                                      // the text before the cursor on this line, and the text after it
+  const sel = W.getSelection(); if(!sel.rangeCount || !sel.isCollapsed) return null;
   const r = sel.getRangeAt(0); if(!ed.contains(r.startContainer)) return null;
   let blk = r.startContainer.nodeType === 3 ? r.startContainer.parentNode : r.startContainer; while(blk && blk !== ed && !/^(DIV|P|LI|H[1-6]|TD|TH|BLOCKQUOTE)$/.test(blk.tagName)) blk = blk.parentNode;
   if(!blk) return null;
-  const b = document.createRange(), a = document.createRange();
+  const b = W.document.createRange(), a = W.document.createRange();
   if(blk === ed){ b.selectNodeContents(ed); b.setEnd(r.startContainer, r.startOffset); const n = r.startContainer; return {blk: null, ed, before: b.toString(), after: n.nodeType === 3 ? n.data.slice(r.startOffset) : ''}; }          // loose text on the first line
   b.selectNodeContents(blk); b.setEnd(r.startContainer, r.startOffset); a.selectNodeContents(blk); a.setStart(r.startContainer, r.startOffset);
   return {blk, ed, before: b.toString(), after: a.toString()};
@@ -10803,9 +10831,17 @@ function calcEval(expr, names, sp, assign){                              // -> n
     if(m[0] === '"' || /^(?:TRUE|FALSE)$/i.test(m)) return m;
     const k = m.toLowerCase(); let v = names.has(k) ? names.get(k) : sp[k];
     if(v === undefined){ bad = true; return m; }
+    if(v && typeof v === 'object') v = dcNum(v);
     named = true; return '(' + (/e/i.test(String(v)) ? Number(v).toFixed(12) : String(v)) + ')';
   });
-  if(bad || !(named || /\d/.test(e))) return null;
+  if(bad){                                                         // words that are not names: prose (silent), unless the rest is a real sum, then it is probably a mistyped name
+    if(!(named || /\d/.test(expr))) return null;
+    const words = [], e2 = e.replace(/"[^"]*"|\b[A-Za-z_]\w*\b(?!\s*\()/g, m => { if(m[0] === '"' || /^(?:TRUE|FALSE)$/i.test(m)) return m; words.push(m); return '0'; });
+    if(!words.length || !/[-+*\/^]/.test(e2.replace(/^\s*[-+]/, ''))) return null;
+    try { const sh = shNew(); sh.cells.A1 = '=' + e2; if(typeof shValues(sh).get('A1') === 'number') return {unknown: [...new Set(words)]}; } catch {}
+    return null;
+  }
+  if(!(named || /\d/.test(e))) return null;
   if(!named && !assign && /^[-+]?\(?[\d.]+\)?%?$/.test(e)) return null;       // a lone number is not a sum
   let v; try { const sh = shNew(); sh.cells.A1 = '=' + e; v = shValues(sh).get('A1'); } catch { return null; }
   if(v instanceof ShArr) return null;
@@ -10813,7 +10849,7 @@ function calcEval(expr, names, sp, assign){                              // -> n
   return {v, named};
 }
 function calcRun(root){                                           // -> Map(line element -> {r, err, num}) for every calculator block under root, in order
-  const out = new Map(), names = new Map();
+  const out = new Map(), names = new Map(); out.defs = [];
   root.querySelectorAll('.calc').forEach(blk => {
     let run = [], last = null;
     [...blk.children].filter(c => c.tagName === 'DIV').slice(0, 400).forEach(ln => {
@@ -10825,8 +10861,12 @@ function calcRun(root){                                           // -> Map(line
       const tot = run.reduce((a, b) => a + b, 0), sp = {sum:tot, total:tot, avg:run.length ? tot / run.length : 0, average:run.length ? tot / run.length : 0, pi:Math.PI};
       if(last !== null){ sp.ans = last; sp.prev = last; }
       if(/^(?:sum|total|avg|average)$/i.test(body.trim()) && !run.length) return;
+      const dc = dcalc(body, names);                                // "Jan 4 2026 + 14 days", "9 am + 8 hours", "start + 2 weeks"
+      if(dc){ if(name && dc.val){ names.set(name, Object.assign({dc: 1}, dc.val)); out.defs.push({name: am[1], ln, h: dc.text}); } out.set(ln, {r: dc.text, err: false, num: false}); return; }
       const r = calcEval(body, names, sp, !!name); if(!r) return;
+      if(r.unknown){ out.set(ln, {r: '? ' + r.unknown.join(', '), err: true, num: false}); return; }
       const isErr = r.v instanceof ShErr, num = typeof r.v === 'number' && isFinite(r.v);
+      if(num && name) out.defs.push({name: am[1], ln, h: calcFmt(r.v)});
       if(num){ if(name) names.set(name, r.v); last = r.v; if(/^(?:sum|total|avg|average)$/i.test(body.trim())) run = [r.v]; else run.push(r.v); }
       out.set(ln, {r: calcFmt(r.v), err: isErr, num});
     });
@@ -10849,6 +10889,160 @@ function calcBake(h){                                             // the saved H
   res.forEach((x, ln) => { const sp = doc.createElement('span'); sp.className = 'calcr'; sp.textContent = '  \u2192 ' + x.r; ln.appendChild(sp); });
   return doc.body.innerHTML;
 }
+/* ---- Date and time sums: "Jan 4 2026 + 14 days", "Jan 4 2026 + 10 weekdays", "9 am + 8 hours", "Dec 25 - today" ---- */
+const DC_MONRE = '(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
+const DC_DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], DC_MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DC_UNIT = '(calendar\\s+days?|week\\s*days?|business\\s+days?|work(?:ing)?\\s+days?|days?|weeks?|months?|years?|yrs?|hours?|hrs?|minutes?|mins?)\\b';
+const dcDay = (y, m, d) => Math.round(Date.UTC(y, m, d) / 864e5), dcYmd = n => { const t = new Date(n * 864e5); return [t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()]; };
+const dcDow = n => (((n + 4) % 7) + 7) % 7, dcOk = (y, m, d) => m >= 0 && m < 12 && d >= 1 && d <= 31 && dcYmd(dcDay(y, m, d)).join() === [y, m, d].join();
+const dcNum = v => v.day !== null && v.day !== undefined ? v.day + 25569 + (v.min || 0) / 1440 : (v.min || 0) / 1440;          // a date or time as the number a spreadsheet would use
+function dcRead(src, pos, names){                                  // one thing: a date, a time, a length of time (3 days) or the name of a date. -> {v, end} or {dur, end}
+  const at = re => { re.lastIndex = pos; return re.exec(src); }, mon = t => { t = t.slice(0, 3).toLowerCase(); return ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(t); };
+  const yr = y => (+y < 100 ? 2000 + +y : +y), thisYear = () => new Date().getFullYear(), now = new Date(), today = dcDay(now.getFullYear(), now.getMonth(), now.getDate());
+  let m, d;
+  if((m = at(/(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ](\d{1,2}):(\d\d))?(?![\d:])/y))){ if(!dcOk(+m[1], +m[2] - 1, +m[3])) return null; return {v: {day: dcDay(+m[1], +m[2] - 1, +m[3]), min: m[4] != null ? +m[4] * 60 + +m[5] : null, h24: m[4] != null}, end: pos + m[0].length}; }
+  if((m = at(/(\d{1,2})\/(\d{1,2})\/(\d{4}|\d{2})(?!\d)/y))){ const y = yr(m[3]); if(!dcOk(y, +m[1] - 1, +m[2])) return null; return {v: {day: dcDay(y, +m[1] - 1, +m[2]), min: null}, end: pos + m[0].length}; }
+  if((m = at(new RegExp(DC_MONRE + '\\b\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?:,?\\s*(\\d{4}))?', 'iy')))){ const y = m[3] ? +m[3] : thisYear(); if(!dcOk(y, mon(m[1]), +m[2])) return null; return {v: {day: dcDay(y, mon(m[1]), +m[2]), min: null}, end: pos + m[0].length}; }
+  if((m = at(new RegExp('(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?' + DC_MONRE + '\\b\\.?(?:,?\\s*(\\d{4}))?', 'iy')))){ const y = m[3] ? +m[3] : thisYear(); if(!dcOk(y, mon(m[2]), +m[1])) return null; return {v: {day: dcDay(y, mon(m[2]), +m[1]), min: null}, end: pos + m[0].length}; }
+  if((m = at(/(today|tomorrow|yesterday|now|noon|midnight)\b/iy))){ const k = m[1].toLowerCase(), e = pos + m[0].length;
+    if(k === 'today') return {v: {day: today, min: null}, end: e}; if(k === 'tomorrow') return {v: {day: today + 1, min: null}, end: e}; if(k === 'yesterday') return {v: {day: today - 1, min: null}, end: e};
+    if(k === 'now') return {v: {day: today, min: now.getHours() * 60 + now.getMinutes(), h12: true}, end: e}; return {v: {day: null, min: k === 'noon' ? 720 : 0, h12: true}, end: e}; }
+  if((m = at(/(\d{1,2})(?::(\d\d))?\s*([ap])\.?m\b\.?/iy))){ const h = +m[1], mi = m[2] ? +m[2] : 0; if(h < 1 || h > 12 || mi > 59) return null; return {v: {day: null, min: (h % 12 + (m[3].toLowerCase() === 'p' ? 12 : 0)) * 60 + mi, h12: true}, end: pos + m[0].length}; }
+  if((m = at(/(\d{1,2}):(\d\d)(?::\d\d)?(?![\d:])/y))){ const h = +m[1], mi = +m[2]; if(h > 23 || mi > 59) return null; return {v: {day: null, min: h * 60 + mi, h24: true}, end: pos + m[0].length}; }
+  if((m = at(new RegExp('(\\d+(?:\\.\\d+)?)\\s*' + DC_UNIT, 'iy')))){ const u = m[2].toLowerCase().replace(/\s+/g, ''), code = /^(?:weekday|businessday|workday|workingday)/.test(u) ? 'wd' : /^calendarday|^day/.test(u) ? 'd' : /^week/.test(u) ? 'w' : /^month/.test(u) ? 'mo' : /^(?:year|yr)/.test(u) ? 'y' : /^(?:hour|hr)/.test(u) ? 'h' : 'mi'; return {dur: {n: +m[1], u: code}, end: pos + m[0].length}; }
+  if((m = at(/([A-Za-z_]\w*)(?!\s*\()/y)) && names && names.has(m[1].toLowerCase())){ const v = names.get(m[1].toLowerCase()); if(v && typeof v === 'object' && v.dc) return {v: {day: v.day, min: v.min, h24: v.h24, h12: v.h12}, end: pos + m[0].length}; }
+  return null;
+}
+function dcAddMonths(day, n){ const [y, mo, d] = dcYmd(day), tot = y * 12 + mo + n, ny = Math.floor(tot / 12), nm = tot - ny * 12; return dcDay(ny, nm, Math.min(d, new Date(Date.UTC(ny, nm + 1, 0)).getUTCDate())); }
+function dcAdd(V, n, u, sign){                                      // V + n units (or minus), or null when that makes no sense
+  const x = {...V}; n *= sign;
+  if(u === 'h' || u === 'mi'){ const add = Math.round(n * (u === 'h' ? 60 : 1)); if(x.day !== null && x.min === null) x.min = 0; x.min += add; const q = Math.floor(x.min / 1440); x.min -= q * 1440; if(x.day !== null) x.day += q; else x.shift = (x.shift || 0) + q; return x; }
+  if(x.day === null) return null;
+  if(u === 'd') x.day += Math.round(n); else if(u === 'w') x.day += Math.round(n * 7); else if(u === 'mo') x.day = dcAddMonths(x.day, Math.round(n)); else if(u === 'y') x.day = dcAddMonths(x.day, Math.round(n * 12));
+  else if(u === 'wd'){ let c = Math.abs(Math.round(n)); const st = n < 0 ? -1 : 1; while(c > 0){ x.day += st; const w = dcDow(x.day); if(w !== 0 && w !== 6) c--; } }
+  return x;
+}
+const dcFmtDate = n => { const [y, m, d] = dcYmd(n); return `${DC_DOW[dcDow(n)]}, ${DC_MN[m]} ${d}, ${y}`; };
+const dcFmtTime = (min, h24) => { const h = Math.floor(min / 60), mi = min % 60; return h24 ? pad(h) + ':' + pad(mi) : `${h % 12 || 12}:${pad(mi)} ${h >= 12 ? 'PM' : 'AM'}`; };
+const dcPlural = (n, w) => n + ' ' + w + (Math.abs(n) === 1 ? '' : 's');
+function dcSpan(mins){ const sg = mins < 0 ? '-' : '', a = Math.abs(mins), d = Math.floor(a / 1440), h = Math.floor(a % 1440 / 60), m = a % 60, p = []; if(d) p.push(dcPlural(d, 'day')); if(h) p.push(dcPlural(h, 'hour')); if(m) p.push(dcPlural(m, 'minute')); return sg + (p.join(' ') || '0 minutes'); }
+function dcalc(src, names){                                         // -> {text, val} (val = a date/time you can name) or null when the text is not a date or time sum
+  src = String(src).replace(/\u00a0/g, ' ').trim().replace(/\s*=\s*$/, ''); if(!src || !/[A-Za-z\d]/.test(src)) return null;
+  let pos = 0; const skip = () => { while(src[pos] === ' ') pos++; };
+  const first = dcRead(src, pos, names); if(!first || first.dur) return null; pos = first.end;
+  let V = {...first.v}, h24 = !!V.h24, h12 = !!V.h12;
+  skip(); { const t = /^(?:at\s+|@\s*|,\s*)/i.exec(src.slice(pos)); const p2 = pos + (t ? t[0].length : 0), tm = V.day !== null && V.min === null ? dcRead(src, p2, names) : null;          // "Jan 4 2026 9 am"
+    if(tm && tm.v && tm.v.day === null){ V.min = tm.v.min; h24 = h24 || !!tm.v.h24; h12 = h12 || !!tm.v.h12; pos = tm.end; } }
+  let diff = null;
+  for(;;){
+    skip(); if(pos >= src.length) break;
+    if(diff) return null;
+    const op = /^(\+|-|plus\b|minus\b)/i.exec(src.slice(pos)); if(!op) return null;
+    const sign = /^(?:\+|plus)/i.test(op[1]) ? 1 : -1; pos += op[0].length; skip();
+    const nx = dcRead(src, pos, names); if(!nx) return null; pos = nx.end;
+    if(nx.dur){ V = dcAdd(V, nx.dur.n, nx.dur.u, sign); if(!V) return null; continue; }
+    if(sign > 0) return null;
+    let B = {...nx.v}; h24 = h24 || !!B.h24; h12 = h12 || !!B.h12;
+    skip(); { const tm = B.day !== null && B.min === null ? dcRead(src, pos, names) : null; if(tm && tm.v && tm.v.day === null){ B.min = tm.v.min; pos = tm.end; } }
+    if((V.day === null) !== (B.day === null)) return null;
+    if(V.day !== null && V.min === null && B.min === null){ const dd = V.day - B.day, lo = Math.min(V.day, B.day), hi = Math.max(V.day, B.day); let wk = 0; for(let q = lo + 1; q <= hi; q++){ const w = dcDow(q); if(w !== 0 && w !== 6) wk++; } diff = `${dcPlural(dd, 'day')}${Math.abs(dd) > 1 ? ` (${dcPlural(dd < 0 ? -wk : wk, 'weekday')})` : ''}`; }
+    else diff = dcSpan((V.day !== null ? V.day * 1440 : 0) + (V.min || 0) + (V.shift || 0) * 1440 - ((B.day !== null ? B.day * 1440 : 0) + (B.min || 0)));
+  }
+  if(diff) return {text: diff, val: null};
+  if(V.day === null && V.min === null) return null;
+  let txt = V.day !== null && V.min !== null ? dcFmtDate(V.day) + ' ' + dcFmtTime(V.min, h24 && !h12) : V.day !== null ? dcFmtDate(V.day) : dcFmtTime(V.min, h24 && !h12);
+  if(V.day === null && V.shift) txt += V.shift === 1 ? ' (next day)' : V.shift === -1 ? ' (previous day)' : ` (${V.shift > 0 ? '+' : ''}${V.shift} days)`;
+  return {text: txt, val: {day: V.day, min: V.min, h24, h12}};
+}
+function calcAny(x){                                                // for a "calc ..." line in an ordinary note: a date or time sum first, then ordinary maths
+  const dc = dcalc(x, new Map()); if(dc) return dc.text;
+  const r = calcEval(x, new Map(), {pi: Math.PI}, false); return r && r.v !== undefined ? calcFmt(r.v) : null;
+}
+function noteCalcKey(e, ed, W){                                     // "calc Jan 4 2026 + 14 days" then Enter writes the answer after it
+  if(e.key !== 'Enter' || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  const line = noteMathLine(ed, W); if(!line || line.after.trim()) return;
+  const m = /^\s*calc(?:ulate)?\s*:?\s+(.+?)\s*$/i.exec(line.before.replace(/\u00a0/g, ' ')); if(!m || /\s=\s/.test(m[1])) return;
+  if(line.blk && line.blk.closest && line.blk.closest('.calc')) return;
+  const r = calcAny(m[1]); if(r === null){ toast('calc: I could not read that. Try “calc Jan 4 2026 + 14 days”, “calc Jan 4 2026 + 10 weekdays”, “calc 9 am + 8 hours” or “calc 12 * 1.07”.'); return; }
+  W.document.execCommand('insertText', false, ' = ' + r);
+}
+/* ---- suggestions while typing: your calculator's names, and your quick actions after a / ---- */
+const miniAc = {el: null, items: [], at: 0, pick: null};
+function acHide(){ if(miniAc.el) miniAc.el.hidden = true; miniAc.items = []; }
+function acPaint(){ miniAc.el.innerHTML = miniAc.items.map((it, k) => `<div data-i="${k}" class="${k === miniAc.at ? 'on' : ''}"><span>${esc(it.l)}</span><small>${esc(it.h || '')}</small></div>`).join(''); }
+function acShow(items, pick){
+  if(!items.length){ acHide(); return; }
+  if(!miniAc.el){ miniAc.el = document.createElement('div'); miniAc.el.className = 'calcac'; miniAc.el.addEventListener('mousedown', e => { const r = e.target.closest('[data-i]'); if(!r) return; e.preventDefault(); const it = miniAc.items[+r.dataset.i], pk = miniAc.pick; acHide(); pk(it); }); document.body.appendChild(miniAc.el); }
+  miniAc.items = items; miniAc.pick = pick; miniAc.at = 0; miniAc.el.hidden = false; acPaint();
+  const sel = getSelection(); let rc = null; if(sel.rangeCount){ const r = sel.getRangeAt(0).cloneRange(); rc = r.getClientRects()[0] || r.getBoundingClientRect(); if(rc && !rc.width && !rc.height && !rc.top){ const el = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement; rc = el && el.getBoundingClientRect(); } }
+  if(!rc){ acHide(); return; }
+  const h = miniAc.el.offsetHeight, w = miniAc.el.offsetWidth; let top = rc.bottom + 4; if(top + h > innerHeight - 8) top = Math.max(8, rc.top - h - 4);
+  miniAc.el.style.top = top + 'px'; miniAc.el.style.left = Math.max(8, Math.min(rc.left, innerWidth - w - 8)) + 'px';
+}
+document.addEventListener('keydown', e => {                          // while the list is open it owns these keys
+  if(!miniAc.items.length || !miniAc.el || miniAc.el.hidden) return;
+  const n = miniAc.items.length;
+  if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); e.stopPropagation(); miniAc.at = (miniAc.at + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; acPaint(); return; }
+  if(e.key === 'Tab' || (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey)){ e.preventDefault(); e.stopPropagation(); const it = miniAc.items[miniAc.at], pk = miniAc.pick; acHide(); pk(it); return; }
+  if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); acHide(); }
+}, true);
+function calcSuggest(ed, blk, word){
+  const lc = word.toLowerCase(), res = calcRun(ed), seen = new Map();
+  res.defs.forEach(d => { if(d.ln.compareDocumentPosition(blk) & Node.DOCUMENT_POSITION_FOLLOWING) seen.set(d.name.toLowerCase(), d); });          // only names defined above this line
+  const all = [...seen.values()]; if(seen.has(lc)) return [];
+  const a = all.filter(d => d.name.toLowerCase().startsWith(lc)), b = all.filter(d => !a.includes(d) && d.name.toLowerCase().includes(lc) && lc.length >= 2);
+  const items = [...a, ...b].map(d => ({l: d.name, h: '= ' + d.h, ins: d.name}));
+  if(word.length >= 2){
+    ['sum', 'total', 'avg', 'ans', 'pi'].filter(k => k.startsWith(lc) && k !== lc).forEach(k => items.push({l: k, h: k === 'pi' ? '3.14159…' : k === 'ans' ? 'the line above' : 'adds the lines above', ins: k}));
+    SH_FNS.filter(f => f[0].toLowerCase().startsWith(lc) && f[0].toLowerCase() !== lc).slice(0, 5).forEach(f => items.push({l: f[0] + '(', h: f[1] || '', ins: f[0] + '('}));
+  }
+  return items.slice(0, 8);
+}
+function acBack(n){ const s = getSelection(); for(let k = 0; k < n; k++) s.modify('extend', 'backward', 'character'); }          // selects what was typed, so the next insertText replaces it (and the line itself stays)
+function acTrigger(){
+  const ed = document.activeElement; if(!ed || !ed.isContentEditable || !ed.classList || !ed.classList.contains('rt') || ed.closest('.shgrid')){ acHide(); return; }
+  const sel = getSelection(); if(!sel.rangeCount || !sel.isCollapsed){ acHide(); return; }
+  const line = noteMathLine(ed, window); if(!line || /^\w/.test(line.after)){ acHide(); return; }
+  const blk = line.blk, inCalc = blk && blk.parentElement && blk.parentElement.classList.contains('calc');
+  if(inCalc){
+    const m = /[A-Za-z_][A-Za-z0-9_]*$/.exec(line.before); if(!m || /[\d.]$/.test(line.before.slice(0, line.before.length - m[0].length))){ acHide(); return; }
+    const word = m[0]; acShow(calcSuggest(ed, blk, word), it => { acBack(word.length); document.execCommand('insertText', false, it.ins); });
+  } else if((db.qactions || []).length){
+    const m = /^\s*\/([\w-]*)$/.exec(line.before); if(!m){ acHide(); return; }
+    const lc = m[1].toLowerCase(), items = db.qactions.filter(q => q.key.startsWith(lc)).map(q => ({l: '/' + q.key, h: q.text.split('\n')[0].slice(0, 60), q}));
+    acShow(items, it => { acBack(m[0].replace(/^\s+/, '').length); qaApply(ed, it.q, false); });
+  } else acHide();
+}
+document.addEventListener('input', e => { if(e.target && e.target.closest && e.target.closest('.rt')) acTrigger(); else if(miniAc.items.length) acHide(); });
+document.addEventListener('click', () => { if(miniAc.items.length) acTrigger(); });
+document.addEventListener('focusout', e => { if(e.target && e.target.closest && e.target.closest('.rt')) setTimeout(() => { if(!(document.activeElement && document.activeElement.closest && document.activeElement.closest('.rt'))) acHide(); }, 120); });
+/* ---- quick actions: your own standard actions, added to a note with /word then Enter (Settings > Notes) ---- */
+function qaLines(qa){ const tr = tagRes(); return String(qa.text || '').split(/\n/).map(x => x.trim()).filter(Boolean).map(x => tr.sep.test(x) || tr.caps.test(x) ? x : 'ACTION: ' + x); }
+function qaApply(ed, qa, newLine){
+  const lines = qaLines(qa); if(!lines.length) return;
+  const line = noteMathLine(ed, window);
+  if(newLine && line && (line.before.trim() || line.after.trim())) document.execCommand('insertParagraph');
+  lines.forEach((t, k) => { if(k) document.execCommand('insertParagraph'); document.execCommand('insertText', false, t); });
+  ed.dispatchEvent(new Event('input', {bubbles: true}));
+  toast(lines.length === 1 ? 'Added the action.' : 'Added ' + lines.length + ' actions.');
+}
+function renderQaSettings(){
+  const box = $('#setqa'); if(!box) return; const list = db.qactions || [];
+  box.innerHTML = `<div class="setline" style="display:block;font-size:13px;color:var(--mute)">Standard actions you add often. In any note type <b>/</b> and the word (for example <b>/rec</b>) and press Enter or Tab: the action is added as an ACTION line. Put <b>@name</b> and words like <b>tomorrow</b> in the text if you want them filled in. Several lines make several actions.</div>
+    ${list.map(q => `<div class="qarow" data-q="${esc(q.id)}"><span class="qaslash">/</span><input class="qakey" data-qak maxlength="20" placeholder="word" value="${esc(q.key)}" autocomplete="off"><textarea data-qat rows="2" placeholder="Upload recording and transcript @Reid">${esc(q.text)}</textarea><button data-act="qadel" title="Delete">×</button></div>`).join('')}
+    <div class="setbtns"><button data-act="qadd">＋ Add a quick action</button></div>`;
+}
+$('#setqa').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if(!b) return;
+  if(b.dataset.act === 'qadd'){ if((db.qactions || []).length >= 60) return toast('That is the most quick actions (60).'); (db.qactions = db.qactions || []).push({id: uid(), key: '', text: ''}); touch(); renderQaSettings(); const k = $('#setqa').querySelectorAll('.qakey'); if(k.length) k[k.length - 1].focus(); }
+  else if(b.dataset.act === 'qadel'){ const id = b.closest('[data-q]').dataset.q; db.qactions = (db.qactions || []).filter(q => q.id !== id); touch(); renderQaSettings(); }
+});
+$('#setqa').addEventListener('change', e => {
+  const row = e.target.closest('[data-q]'); if(!row) return; const q = (db.qactions || []).find(x => x.id === row.dataset.q); if(!q) return;
+  if(e.target.matches('[data-qak]')){ const k = e.target.value.trim().replace(/^\/+/, '').replace(/[^\w-]/g, '').toLowerCase().slice(0, 20); if(k && db.qactions.some(x => x !== q && x.key === k)){ toast('Another quick action already uses /' + k + '.'); e.target.value = q.key; return; } q.key = k; e.target.value = k; }
+  else q.text = e.target.value.slice(0, 2000);
+  touch();
+});
 let calcTimer = 0;
 document.addEventListener('input', e => { const ed = e.target && e.target.closest && e.target.closest('.rt'); if(!ed || !ed.querySelector('.calc')) return; clearTimeout(calcTimer); calcTimer = setTimeout(() => calcRefresh(ed), 60); });
 function noteMathExpr(t){                                       // "rent is 1,200*12 =" -> "1,200*12"
@@ -10871,63 +11065,64 @@ function noteMathValue(expr, line){
   if(!/[+*\/^%]|\w\s*[-]|\w\s*\(/.test(e0.replace(/^[-+]/, ''))) return null;          // a lone number is not a sum
   try { const sh = shNew(); sh.cells.A1 = '=' + e0; const v = shValues(sh).get('A1'); return typeof v === 'number' && isFinite(v) ? shShow(+v.toPrecision(12), '') : null; } catch { return null; }
 }
-function noteMathKey(e, ed){                                    // Enter or Space right after "="
+function noteMathKey(e, ed, W = window){                                    // Enter or Space right after "="
   if(e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || ed.closest('.shgrid')) return false;
-  { const an = getSelection().anchorNode, ae = an && (an.nodeType === 1 ? an : an.parentElement); if(ae && ae.closest('.calc')) return false; }          // a calculator block works out its own lines
-  const line = noteMathLine(ed); if(!line || line.after.trim() || !/=\s*$/.test(line.before)) return false;
+  { const an = W.getSelection().anchorNode, ae = an && (an.nodeType === 1 ? an : an.parentElement); if(ae && ae.closest('.calc')) return false; }          // a calculator block works out its own lines
+  const line = noteMathLine(ed, W); if(!line || line.after.trim() || !/=\s*$/.test(line.before)) return false;
   const expr = noteMathExpr(line.before); if(!expr) return false;
   const res = noteMathValue(expr, line); if(res === null) return false;
   const lead = /\s$/.test(line.before) ? '' : ' ';
-  if(e.key === ' '){ e.preventDefault(); document.execCommand('insertText', false, lead + res + ' '); return true; }
-  document.execCommand('insertText', false, lead + res); return false;          // Enter goes on to start the next line
+  if(e.key === ' '){ e.preventDefault(); W.document.execCommand('insertText', false, lead + res + ' '); return true; }
+  W.document.execCommand('insertText', false, lead + res); return false;          // Enter goes on to start the next line
 }
-document.addEventListener('keydown', e => {
+function edKeydown(e, W){                                           // the editor's own keys; W is the window the editor is in (the floating window passes its own)
   const ed = e.target.closest && e.target.closest('.rt'); if(!ed) return;
-  if((e.key === 'Enter' || e.key === ' ') && noteMathKey(e, ed)) return;
+  noteCalcKey(e, ed, W);
+  if((e.key === 'Enter' || e.key === ' ') && noteMathKey(e, ed, W)) return;
   if(e.key === 'Tab'){
-    const cell = cellOf(getSelection().anchorNode);
+    const cell = cellOf(W.getSelection().anchorNode);
     if(cell){                                                                       // in a table, Tab moves between cells (and adds a row after the last one)
       e.preventDefault(); const cells = [...cell.closest('table').querySelectorAll('th,td')], i = cells.indexOf(cell);
-      if(e.shiftKey){ if(i > 0) putCaret(cells[i - 1]); } else if(i < cells.length - 1) putCaret(cells[i + 1]); else { tableCmd('addrow', true); ed.dispatchEvent(new Event('input', {bubbles:true})); }
+      if(e.shiftKey){ if(i > 0) putCaret(cells[i - 1], W); } else if(i < cells.length - 1) putCaret(cells[i + 1], W); else if(W === window){ tableCmd('addrow', true); ed.dispatchEvent(new W.Event('input', {bubbles:true})); }
       return;
     }
-    e.preventDefault(); document.execCommand(e.shiftKey ? 'outdent' : 'indent'); ed.dispatchEvent(new Event('input', {bubbles:true})); return; }
-  { const cm = keyCap ? null : comboMap().get(comboOf(e)); if(cm && cm.scope === 'editor'){ e.preventDefault(); cm.run(ed); return; } }          // link, divider, subscript, superscript (Word's keys unless you changed them)
+    e.preventDefault(); W.document.execCommand(e.shiftKey ? 'outdent' : 'indent'); ed.dispatchEvent(new W.Event('input', {bubbles:true})); return; }
+  { const cm = keyCap || W !== window ? null : comboMap().get(comboOf(e)); if(cm && cm.scope === 'editor'){ e.preventDefault(); cm.run(ed); return; } }          // link, divider, subscript, superscript (Word's keys unless you changed them)
   if((e.key === 'Backspace' || e.key === 'Delete') && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey){                // an empty bullet: the key takes the bullet away and you stay on that line (it does not jump back to the line above)
-    const s0 = getSelection(), an0 = s0.anchorNode, el0 = an0 && (an0.nodeType === 1 ? an0 : an0.parentElement), li0 = el0 && el0.closest('li');
+    const s0 = W.getSelection(), an0 = s0.anchorNode, el0 = an0 && (an0.nodeType === 1 ? an0 : an0.parentElement), li0 = el0 && el0.closest('li');
     if(s0.isCollapsed && li0 && ed.contains(li0) && !li0.querySelector('ul, ol, table') && !li0.textContent.replace(/[\u200b\s]/g, '') && !li0.hasAttribute('data-cb')){
-      e.preventDefault(); document.execCommand('outdent');
-      let nl = null; ed.querySelectorAll('br').forEach(br => { const pv = br.previousSibling, par = br.parentNode; if(br.nextSibling && br.nextSibling.nodeType === 1 && !/^(DIV|UL|OL|H[1-3]|BLOCKQUOTE|HR|TABLE)$/.test(br.nextSibling.tagName)) return; if(par === ed || (par.tagName === 'DIV' && pv && /^(UL|OL)$/.test(pv.tagName) && !par.querySelector(':scope > :not(ul):not(ol):not(br)'))){ if(pv && pv.nodeType === 1 && !/^(UL|OL)$/.test(pv.tagName) && par !== ed) return; const d = document.createElement('div'); d.appendChild(document.createElement('br')); br.replaceWith(d); nl = nl || d; } });          // the empty line is a real line, not a loose break
-      if(nl) putCaret(nl);
-      ed.dispatchEvent(new Event('input', {bubbles:true})); return;
+      e.preventDefault(); W.document.execCommand('outdent');
+      let nl = null; ed.querySelectorAll('br').forEach(br => { const pv = br.previousSibling, par = br.parentNode; if(br.nextSibling && br.nextSibling.nodeType === 1 && !/^(DIV|UL|OL|H[1-3]|BLOCKQUOTE|HR|TABLE)$/.test(br.nextSibling.tagName)) return; if(par === ed || (par.tagName === 'DIV' && pv && /^(UL|OL)$/.test(pv.tagName) && !par.querySelector(':scope > :not(ul):not(ol):not(br)'))){ if(pv && pv.nodeType === 1 && !/^(UL|OL)$/.test(pv.tagName) && par !== ed) return; const d = W.document.createElement('div'); d.appendChild(W.document.createElement('br')); br.replaceWith(d); nl = nl || d; } });          // the empty line is a real line, not a loose break
+      if(nl) putCaret(nl, W);
+      ed.dispatchEvent(new W.Event('input', {bubbles:true})); return;
     }
   }
   if(e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey){                                            // Enter on the empty last line of a calculator leaves it
-    const sc = getSelection(), an1 = sc.anchorNode, el1 = an1 && (an1.nodeType === 1 ? an1 : an1.parentElement), ln1 = el1 && el1.closest('.calc > div');
+    const sc = W.getSelection(), an1 = sc.anchorNode, el1 = an1 && (an1.nodeType === 1 ? an1 : an1.parentElement), ln1 = el1 && el1.closest('.calc > div');
     if(sc.isCollapsed && ln1 && ed.contains(ln1) && !ln1.textContent.trim() && !ln1.nextElementSibling){
-      e.preventDefault(); const blk1 = ln1.parentElement, nx1 = document.createElement('div'); nx1.innerHTML = '<br>';
+      e.preventDefault(); const blk1 = ln1.parentElement, nx1 = W.document.createElement('div'); nx1.innerHTML = '<br>';
       if(blk1.children.length > 1){ ln1.remove(); blk1.after(nx1); } else blk1.replaceWith(nx1);
-      putCaret(nx1); ed.dispatchEvent(new Event('input', {bubbles:true})); return;
+      putCaret(nx1, W); ed.dispatchEvent(new W.Event('input', {bubbles:true})); return;
     }
   }
   if(e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey){                                            // --- on its own line becomes a divider
-    const blk0 = currentBlock(ed);
+    const blk0 = currentBlock(ed, W);
     if(blk0 && blk0.parentNode === ed && !blk0.hasAttribute('data-raid') && !blk0.hasAttribute('data-cb') && /^(-{3,}|\*{3,}|_{3,})$/.test(blk0.textContent.trim())){
-      e.preventDefault(); blk0.innerHTML = '<br>'; putCaret(blk0); runCmd('hr');
-      if(blk0.parentNode === ed && blk0.querySelector(':scope > hr')){ const kids = [...blk0.childNodes], last = kids[kids.length - 1]; blk0.replaceWith(...kids); if(last && last.nodeType === 1) putCaret(last); }          // the divider sits directly in the page, not inside a wrapper line
+      e.preventDefault(); blk0.innerHTML = '<br>'; putCaret(blk0, W); if(W !== window) return; runCmd('hr');
+      if(blk0.parentNode === ed && blk0.querySelector(':scope > hr')){ const kids = [...blk0.childNodes], last = kids[kids.length - 1]; blk0.replaceWith(...kids); if(last && last.nodeType === 1) putCaret(last, W); }          // the divider sits directly in the page, not inside a wrapper line
       else if(blk0.parentNode && !blk0.textContent.trim() && !blk0.querySelector('hr') && blk0.nextElementSibling && blk0.nextElementSibling.tagName === 'HR') blk0.remove();
-      ed.dispatchEvent(new Event('input', {bubbles:true})); return;
+      ed.dispatchEvent(new W.Event('input', {bubbles:true})); return;
     }
   }
   if(e.key === ' ' && !e.ctrlKey && !e.metaKey){                                   // "- " or "1. " at the start of a line starts a list
-    const s = getSelection(); if(!s.isCollapsed || !s.anchorNode || s.anchorNode.nodeType !== 3 || s.anchorNode.previousSibling) return;
+    const s = W.getSelection(); if(!s.isCollapsed || !s.anchorNode || s.anchorNode.nodeType !== 3 || s.anchorNode.previousSibling) return;
     const node = s.anchorNode, typed = node.nodeValue.slice(0, s.anchorOffset);
     if(/^\[\s?\]$/.test(typed)){                                                 // "[] " at the start of a line makes it a checkbox
       e.preventDefault(); node.nodeValue = node.nodeValue.slice(s.anchorOffset);
-      const r0 = document.createRange(); r0.setStart(node, 0); r0.collapse(true); s.removeAllRanges(); s.addRange(r0);
-      let blk = currentBlock(ed); if(!blk){ document.execCommand('formatBlock', false, 'div'); blk = currentBlock(ed); }
-      if(blk){ blk.setAttribute('data-cb', '0'); if(!blk.textContent && !blk.querySelector('br')) blk.appendChild(document.createElement('br')); }
-      ed.dispatchEvent(new Event('input', {bubbles:true})); return;
+      const r0 = W.document.createRange(); r0.setStart(node, 0); r0.collapse(true); s.removeAllRanges(); s.addRange(r0);
+      let blk = currentBlock(ed, W); if(!blk){ W.document.execCommand('formatBlock', false, 'div'); blk = currentBlock(ed, W); }
+      if(blk){ blk.setAttribute('data-cb', '0'); if(!blk.textContent && !blk.querySelector('br')) blk.appendChild(W.document.createElement('br')); }
+      ed.dispatchEvent(new W.Event('input', {bubbles:true})); return;
     }
     if(!/^(?:[-*•]|\d{1,2}\.)$/.test(typed)) return;
     const inLi = node.parentElement && node.parentElement.closest('li');
@@ -10937,16 +11132,17 @@ document.addEventListener('keydown', e => {
     }
     e.preventDefault();
     node.nodeValue = node.nodeValue.slice(s.anchorOffset);
-    if(!node.nodeValue && !node.nextSibling) node.parentNode.appendChild(document.createElement('br'));       // keep the (now empty) line a real line, or the list swallows the line above it
-    const r = document.createRange(); r.setStart(node, 0); r.collapse(true); s.removeAllRanges(); s.addRange(r);
-    document.execCommand(/\d/.test(typed) ? 'insertOrderedList' : 'insertUnorderedList');
+    if(!node.nodeValue && !node.nextSibling) node.parentNode.appendChild(W.document.createElement('br'));       // keep the (now empty) line a real line, or the list swallows the line above it
+    const r = W.document.createRange(); r.setStart(node, 0); r.collapse(true); s.removeAllRanges(); s.addRange(r);
+    W.document.execCommand(/\d/.test(typed) ? 'insertOrderedList' : 'insertUnorderedList');
     if(/\d/.test(typed)){                                                          // "5. " starts the numbering at 5 (not always at 1)
-      const num = parseInt(typed, 10), s2 = getSelection(), li2 = s2.anchorNode && (s2.anchorNode.nodeType === 1 ? s2.anchorNode : s2.anchorNode.parentElement).closest('li'), ol2 = li2 && li2.parentElement;
+      const num = parseInt(typed, 10), s2 = W.getSelection(), li2 = s2.anchorNode && (s2.anchorNode.nodeType === 1 ? s2.anchorNode : s2.anchorNode.parentElement).closest('li'), ol2 = li2 && li2.parentElement;
       if(ol2 && ol2.tagName === 'OL' && ed.contains(ol2) && ol2.children.length === 1 && num > 1) ol2.setAttribute('start', String(num));
     }
-    ed.dispatchEvent(new Event('input', {bubbles:true}));
+    ed.dispatchEvent(new W.Event('input', {bubbles:true}));
   }
-});
+}
+document.addEventListener('keydown', e => edKeydown(e, window));
 function fitPaste(h, ed){                                          // make pasted lines land the way Word or OneNote would put them
   if(!h) return h;
   const box = document.createElement('div'); box.innerHTML = h;
@@ -11074,7 +11270,7 @@ if(MOBILE){          // these run on window (capture), so they get every event b
 }
 (MOBILE ? mobInit : init)();
 </script>
-<script>window.NB_BUILD = '20261207110218';</script>
+<script>window.NB_BUILD = '20261207143802';</script>
 <script>if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>

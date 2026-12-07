@@ -1,4 +1,15 @@
-{"version":"1.79.0","build":"20261207110218","changelog":[
+{"version":"1.80.0","build":"20261207143802","changelog":[
+ {
+  "v": "1.80.0",
+  "title": "Calculator names and dates, quick actions, floating note keys",
+  "items": [
+   "Calculator blocks suggest your names while you type: type test and a list shows testing_number_1 and the others you made above, with their values. Arrow keys choose, Tab or Enter takes it, Esc closes. Function names, sum, total, avg and ans are offered too.",
+   "A mistyped name in a calculator now shows ? and the name in red (for example rent * monhts shows ? monhts) instead of nothing. Plain words are still left alone.",
+   "Date and time sums: in a calculator block, or in any note on a line that starts with calc. Examples: calc Jan 4 2026 + 14 days, Jan 4 2026 + 14 weekdays, 9 am + 8 hours, Dec 25 2026 - Dec 1 2026 (gives the days and weekdays between). Press Enter after a calc line and the answer is written after it. In a calculator block dates can be named (start = Jan 4 2026, due = start + 2 weeks).",
+   "Quick actions: set up your standard actions once in Settings > Notes > Quick actions (for example rec = Upload recording and transcript @Reid). In any note type / and the word, then Enter or Tab: the ACTION line is added. A list of your quick actions appears as you type the slash, and there is a ⚡ Quick action button on the Insert tab. Several lines make several actions.",
+   "The floating window's note now follows the main editor's typing rules: * - 1. or [] then Space starts a list or checkbox, Tab and Shift+Tab indent, Backspace on an empty bullet removes it, = answers, and first letters get a capital."
+  ]
+ },
  {
   "v": "1.79.0",
   "title": "Calculator blocks in notes",
