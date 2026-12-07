@@ -1231,11 +1231,18 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 const MOBILE = /[?&]mobile=1\b/.test(location.search) || (!(typeof window.showOpenFilePicker === 'function' && typeof window.showSaveFilePicker === 'function') && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform))));
 if(MOBILE) document.body.classList.add('mobile');
 const SHEETS_APART = !MOBILE;                              // spreadsheets have their own section (the phone copy has no such section, so there they stay in Notes)
-const APP_VERSION = '1.78.0';
+const APP_VERSION = '1.78.1';
 const SZ_LIST = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 72];          // text sizes in points (the Size menu); a size is saved as the class sz-<n>
 const SZ_CSS = SZ_LIST.map(n => `.sz-${n}{font-size:${n}pt${n >= 18 ? ';line-height:1.3' : ''}}`).join('');
 try { const st = document.createElement('style'); st.id = 'szcss'; st.textContent = SZ_CSS; document.head.appendChild(st); } catch {}
 const CHANGELOG = /*CL*/[
+ {
+  "v": "1.78.1",
+  "title": "Snooze comments on the first line",
+  "items": [
+   "Snooze comments now go on the first line of the action’s note as \"2026-12-07: your comment\", with the newest on top (before, they were added at the bottom with extra words)."
+  ]
+ },
  {
   "v": "1.78.0",
   "title": "Formatting fixes, snooze comments, replies, landing page",
@@ -10075,9 +10082,9 @@ function snoozeDialog(o, item, fld = 'snz', many){            // many = [{o, ite
   let dlg = null;
   const go = iso => {
     const cm = dlg && dlg.querySelector('#szcomment'), txt = cm ? cm.value.trim() : '';
-    if(txt && !many && fld === 'snz'){                              // the comment is written into the action's note, on a new line, with the day and until when
-      const nf = o.checklist ? 'body' : 'note', until = fmtDay(dstr(new Date(iso))) + (/T0?8:00/.test(iso) ? '' : ' ' + fmtTime(pad(new Date(iso).getHours()) + ':' + pad(new Date(iso).getMinutes())));
-      o[nf] = (o[nf] || '') + `<div>${esc(todayStr())} \u00b7 snoozed until ${esc(until)}: ${esc(txt)}</div>`;
+    if(txt && !many && fld === 'snz'){                              // the comment goes on the FIRST line of the action's note, as "yyyy-mm-dd: text" (newest on top)
+      const nf = o.checklist ? 'body' : 'note';
+      o[nf] = `<div>${esc(todayStr())}: ${esc(txt.replace(/\s*\n+\s*/g, ' '))}</div>` + (o[nf] || '');
     }
     return many ? snoozeMany(many, iso, fld) : snoozeSet(o, item, iso, fld);
   };
@@ -10086,7 +10093,7 @@ function snoozeDialog(o, item, fld = 'snz', many){            // many = [{o, ite
   const d = shDialog(many ? 'Snooze ' + many.length + ' answers' : P ? 'Snooze this answer' : 'Snooze this action', `<p>${many ? '<b>All ' + many.length + ' answers in this group</b> are put off together. ' : ''}${P ? 'Hides it from To confirm and the alerts until the time you pick, for when you need to test it first or check it later. The action itself is not changed and stays where it is everywhere else.' : 'Hides it from Today, the Actions page, the floating window and the start screen until the time you pick. The action itself, its due date and the note it lives in are not changed.'}${on ? '<br><b>Snoozed until ' + esc(snoozeLabel(o, fld)) + '.</b>' : ''}</p>
     <div class="shform">${opts.map(([l, v], k) => `<button data-sz="${k}">${l}</button>`).join('')}</div>
     <div class="shform">Until <input type="date" id="szdate" min="${todayStr()}"> <input type="time" id="sztime" value="08:00"> <button class="pri" id="szgo">Snooze until then</button></div>
-    ${!many && !P ? `<label class="szc">Why? (optional)<textarea id="szcomment" rows="2" placeholder="A short comment. It is added to this action’s note on a new line, with today’s date and when it wakes." style="width:100%;min-height:0"></textarea></label>` : ''}`, {});
+    ${!many && !P ? `<label class="szc">Why? (optional)<textarea id="szcomment" rows="2" placeholder="A short comment. It goes on the first line of this action’s note, with today’s date." style="width:100%;min-height:0"></textarea></label>` : ''}`, {});
   dlg = d;
   d.addEventListener('click', e => {
     const b = e.target.closest('[data-sz]'); if(b){ go(opts[+b.dataset.sz][1]); d.close(); return; }
@@ -10973,7 +10980,7 @@ if(MOBILE){          // these run on window (capture), so they get every event b
 }
 (MOBILE ? mobInit : init)();
 </script>
-<script>window.NB_BUILD = '20261207102028';</script>
+<script>window.NB_BUILD = '20261207105010';</script>
 <script>if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>

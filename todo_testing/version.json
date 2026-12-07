@@ -1,4 +1,11 @@
-{"version":"1.78.0","build":"20261207102028","changelog":[
+{"version":"1.78.1","build":"20261207105010","changelog":[
+ {
+  "v": "1.78.1",
+  "title": "Snooze comments on the first line",
+  "items": [
+   "Snooze comments now go on the first line of the action’s note as \"2026-12-07: your comment\", with the newest on top (before, they were added at the bottom with extra words)."
+  ]
+ },
  {
   "v": "1.78.0",
   "title": "Formatting fixes, snooze comments, replies, landing page",
