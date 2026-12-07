@@ -291,7 +291,7 @@ input.who:focus{border-color:var(--accent)}
 .addrow [data-act=addnotetoggle].on{border-color:var(--accent);color:var(--accent)}
 .clearf{cursor:pointer;color:var(--accent);font-weight:600}.warnmsg{color:var(--amber)}
 .psearch{margin:0 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.psearch input[type=search]{flex:1 1 240px;min-width:180px;box-sizing:border-box}.psearch input,.psearch select{border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:8px;padding:8px 12px;font:inherit;font-size:14px;outline:none}.psearch input:focus,.psearch select:focus{border-color:var(--accent)}.psearch input[type=date]{padding:7px 8px}.pdr{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;color:var(--mute)}
-.pwhy{display:flex;gap:6px;align-items:center;flex:1 1 260px}.pwhy[hidden]{display:none}.pwhy input{flex:1;min-width:140px;border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:7px;padding:4px 8px;font:inherit;font-size:13px}.pwhy button{border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:7px;padding:3px 10px;font:inherit;font-size:12.5px}.pwhy button.ok{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.pwhy{display:flex;gap:6px;align-items:flex-start;flex:1 1 260px}.pwhy[hidden]{display:none}.pwhy input,.pwhy textarea.whyin{flex:1;min-width:140px;border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:7px;padding:4px 8px;font:inherit;font-size:13px}.pwhy textarea.whyin{width:auto;min-height:0;height:auto;field-sizing:content;max-height:10em;resize:none;white-space:pre-wrap;overflow-wrap:anywhere;overflow-y:auto}.pwhy button{border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:7px;padding:3px 10px;font:inherit;font-size:12.5px}.pwhy button.ok{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 .pbtns,.sgbtns{display:inline-flex;gap:6px}.pbtns[hidden],.sgbtns[hidden]{display:none}.sgwholb{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}.sgwholb select{border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:7px;padding:3px 6px;font:inherit;font-size:13px}
 .pinfold{cursor:pointer;user-select:none}.pinfold:hover{color:var(--accent)}.pinfold small{margin-left:4px}
 .pinhead{padding:10px 14px 4px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
@@ -678,7 +678,7 @@ body.mobile .shbar,body.mobile .shrib,body.mobile .shfx,body.mobile .shhint,body
 .rt .calc>div::after{content:attr(data-r);position:absolute;right:0;top:0;max-width:40%;text-align:right;color:var(--accent);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:none;pointer-events:none}
 .rt .calc>div[data-e]::after{color:#c0392b}
 .calcac{position:fixed;z-index:60;min-width:200px;max-width:420px;max-height:240px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 22px #0004;font:13px Consolas,"Cascadia Mono",monospace;padding:3px}
-.calcac[hidden]{display:none}.calcac>div{display:flex;justify-content:space-between;gap:18px;padding:4px 9px;border-radius:5px;cursor:pointer}.calcac>div.on{background:var(--accent);color:#fff}.calcac small{color:var(--mute);font:12px "Segoe UI",system-ui,sans-serif;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.calcac>div.on small{color:#fffd}
+.calcac[hidden]{display:none}.calcac>div{display:flex;justify-content:space-between;gap:18px;padding:4px 9px;border-radius:5px;cursor:pointer}.calcac>div.on{background:var(--accent);color:#fff}.calcac .cgd{display:block;padding:5px 9px 6px;margin-bottom:3px;border-bottom:1px solid var(--line);cursor:default;font:12.5px "Segoe UI",system-ui,sans-serif;white-space:normal}.calcac .cgd .cur{color:var(--accent);font-weight:700;text-decoration:underline}.calcac small{color:var(--mute);font:12px "Segoe UI",system-ui,sans-serif;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.calcac>div.on small{color:#fffd}
 .qarow{display:flex;gap:6px;align-items:flex-start;margin:6px 0}.qarow .qaslash{padding-top:7px;color:var(--mute);font-weight:700}.qarow .qakey{width:110px;flex:none}.qarow textarea{flex:1;min-height:0;width:auto}
 .rt hr{border:0;height:3px;background:var(--accent);opacity:.55;border-radius:3px;margin:.9em 0}
 .rt code,.rt pre{font-family:Consolas,monospace;background:var(--hover);border-radius:4px;padding:0 4px}
@@ -1241,11 +1241,22 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 const MOBILE = /[?&]mobile=1\b/.test(location.search) || (!(typeof window.showOpenFilePicker === 'function' && typeof window.showSaveFilePicker === 'function') && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform))));
 if(MOBILE) document.body.classList.add('mobile');
 const SHEETS_APART = !MOBILE;                              // spreadsheets have their own section (the phone copy has no such section, so there they stay in Notes)
-const APP_VERSION = '1.80.0';
+const APP_VERSION = '1.81.0';
 const SZ_LIST = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 72];          // text sizes in points (the Size menu); a size is saved as the class sz-<n>
 const SZ_CSS = SZ_LIST.map(n => `.sz-${n}{font-size:${n}pt${n >= 18 ? ';line-height:1.3' : ''}}`).join('');
 try { const st = document.createElement('style'); st.id = 'szcss'; st.textContent = SZ_CSS; document.head.appendChild(st); } catch {}
 const CHANGELOG = /*CL*/[
+ {
+  "v": "1.81.0",
+  "title": "calc-only maths, plain-day differences, friendly functions, wrapping reply box",
+  "items": [
+   "Maths in notes now works only with the word calc: type calc 12 * 1.07 (or calc Jan 4 2026 + 14 days, or calc sum for the lines above) and press Enter. The automatic answer after = is gone.",
+   "Date differences now give plain days by default (Dec 18 2026 - Dec 7 2026 = 11 days). Say weekdays to get weekdays: Dec 25 2026 - Dec 1 2026 weekdays = 18 weekdays.",
+   "Calculator suggestions now include everyday function names first: average, mean, percent(part, whole), increase(200, 10%), decrease, discount(80, 25%), tax(100, 8.5%), withtax, round, roundup, rounddown, min, max, count, median, sqrt. Typing part of a name or of what it does finds them, and every suggestion shows its formula.",
+   "While you type inside a function in a calculator, its formula appears with the argument you are on highlighted, like in spreadsheets (for example DISCOUNT(price, percent) — the price after a percent off).",
+   "The reply box for Not yet (and for replying to a note answer) now wraps long text and grows, instead of scrolling sideways. Shift+Enter adds a new line; Enter sends."
+  ]
+ },
  {
   "v": "1.80.0",
   "title": "Calculator names and dates, quick actions, floating note keys",
@@ -3896,10 +3907,10 @@ const propPill = o => { const p = proposalOf(o); return p && p.kind === 'done' ?
 const propLine = (o, key) => {
   const p = proposalOf(o); if(!p) return '';
   const when = p.at ? new Date(p.at).toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) : '';
-  if(p.kind === 'back') return `<div class="propln"><span class="pn"><b>${esc(p.by)}</b> hands this back${p.note ? ': ' + esc(p.note) : ''} <small>${esc(when)}</small></span><span class="pbtns"><button class="ok" data-act="propok" data-key="${esc(key)}">↩ Take it back</button><button data-act="propno" data-key="${esc(key)}">✕ Keep with ${esc(p.by)}</button><button data-act="propsnz" data-key="${esc(key)}" title="Put this off until later">⏰ Snooze</button></span><span class="pwhy" hidden><input class="whyin" placeholder="Why? (optional)" autocomplete="off"><button class="ok" data-act="propsend" data-key="${esc(key)}">Send</button><button data-act="propback">Back</button></span></div>`;
+  if(p.kind === 'back') return `<div class="propln"><span class="pn"><b>${esc(p.by)}</b> hands this back${p.note ? ': ' + esc(p.note) : ''} <small>${esc(when)}</small></span><span class="pbtns"><button class="ok" data-act="propok" data-key="${esc(key)}">↩ Take it back</button><button data-act="propno" data-key="${esc(key)}">✕ Keep with ${esc(p.by)}</button><button data-act="propsnz" data-key="${esc(key)}" title="Put this off until later">⏰ Snooze</button></span><span class="pwhy" hidden><textarea class="whyin" rows="1" placeholder="Why? (optional)" autocomplete="off"></textarea><button class="ok" data-act="propsend" data-key="${esc(key)}">Send</button><button data-act="propback">Back</button></span></div>`;
   return p.kind === 'done'
-    ? `<div class="propln"><span class="pn"><b>${esc(p.by)}</b> says this is done${p.note ? ': ' + esc(p.note) : ''} <small>${esc(when)}</small></span><span class="pbtns"><button class="ok" data-act="propok" data-key="${esc(key)}">✓ Confirm</button><button data-act="propno" data-key="${esc(key)}">✕ Not yet</button><button data-act="propsnz" data-key="${esc(key)}" title="Put this off until later, for example until you have tested it">⏰ Snooze</button></span>${psnoozed(o) ? `<small class="psnzchip" title="Click to change">⏰ snoozed until ${esc(snoozeLabel(o, 'psnz'))}</small>` : ''}<span class="pwhy" hidden><input class="whyin" placeholder="Why not yet? (optional)" autocomplete="off"><button class="ok" data-act="propsend" data-key="${esc(key)}">Send</button><button data-act="propback">Back</button></span></div>`
-    : `<div class="propln info"><span class="pn"><b>${esc(p.by)}</b>: ${esc(p.note)} <small>${esc(when)}</small></span><span class="pbtns"><button class="ok" data-act="propno" data-key="${esc(key)}" title="Send an answer back to ${esc(p.by)}">↩ Reply</button><button data-act="propdismiss" data-key="${esc(key)}">Dismiss</button></span><span class="pwhy" hidden><input class="whyin" placeholder="Write back to ${esc(p.by)}…" autocomplete="off"><button class="ok" data-act="propsend" data-key="${esc(key)}">Send reply</button><button data-act="propback">Back</button></span></div>`;
+    ? `<div class="propln"><span class="pn"><b>${esc(p.by)}</b> says this is done${p.note ? ': ' + esc(p.note) : ''} <small>${esc(when)}</small></span><span class="pbtns"><button class="ok" data-act="propok" data-key="${esc(key)}">✓ Confirm</button><button data-act="propno" data-key="${esc(key)}">✕ Not yet</button><button data-act="propsnz" data-key="${esc(key)}" title="Put this off until later, for example until you have tested it">⏰ Snooze</button></span>${psnoozed(o) ? `<small class="psnzchip" title="Click to change">⏰ snoozed until ${esc(snoozeLabel(o, 'psnz'))}</small>` : ''}<span class="pwhy" hidden><textarea class="whyin" rows="1" placeholder="Why not yet? (optional)" autocomplete="off"></textarea><button class="ok" data-act="propsend" data-key="${esc(key)}">Send</button><button data-act="propback">Back</button></span></div>`
+    : `<div class="propln info"><span class="pn"><b>${esc(p.by)}</b>: ${esc(p.note)} <small>${esc(when)}</small></span><span class="pbtns"><button class="ok" data-act="propno" data-key="${esc(key)}" title="Send an answer back to ${esc(p.by)}">↩ Reply</button><button data-act="propdismiss" data-key="${esc(key)}">Dismiss</button></span><span class="pwhy" hidden><textarea class="whyin" rows="1" placeholder="Write back to ${esc(p.by)}…" autocomplete="off"></textarea><button class="ok" data-act="propsend" data-key="${esc(key)}">Send reply</button><button data-act="propback">Back</button></span></div>`;
 };
 function decideProposal(key, ok, why){
   const ent = findEntry(key); if(!ent) return;
@@ -3927,7 +3938,7 @@ const sugRow = sg => {
   return `<div class="sugrow"><div class="sugtext"><b>${esc(sg.by)} suggests: ${esc(sg.text)}</b><small>${sg.due ? 'due ' + esc(fmtDay(sg.due)) + ' · ' : ''}${esc(sg.note)}</small></div>
     <label class="sgwholb">Assign to <select class="sgwho" data-id="${esc(sg.id)}"><option value="">Nobody yet</option>${names.map(n => `<option value="${esc(n)}" ${n === me ? 'selected' : ''}>${esc(n)}${n === me ? ' (me)' : n === sg.by ? ' (suggested it)' : ''}</option>`).join('')}</select></label>
     <span class="sgbtns"><button class="ok" data-act="sugyes" data-id="${esc(sg.id)}">✓ Add it</button><button data-act="sugno" data-id="${esc(sg.id)}">✕ No thanks</button></span>
-    <span class="pwhy" hidden><input class="whyin" placeholder="Why not? (optional)" autocomplete="off"><button class="ok" data-act="sugsend" data-id="${esc(sg.id)}">Send</button><button data-act="propback">Back</button></span></div>`;
+    <span class="pwhy" hidden><textarea class="whyin" rows="1" placeholder="Why not? (optional)" autocomplete="off"></textarea><button class="ok" data-act="sugsend" data-id="${esc(sg.id)}">Send</button><button data-act="propback">Back</button></span></div>`;
 };
 const psnoozed = o => !!o && !!o.psnz && Date.parse(o.psnz) > Date.now();          // an answer waiting for you, put off until later (the action itself is untouched)
 function waitingEntries(withSnoozed){ return allEntries().filter(x => x.text.trim() && proposalOf(x.kind === 'task' ? x.item : x.ck) && (withSnoozed || !psnoozed(x.kind === 'task' ? x.item : x.ck))); }
@@ -7586,7 +7597,7 @@ function shRun(src, cellAt, rangeAt, gridAt){          // cellAt(r, c, sheetName
     switch(f){
       case 'SUM': return nums(A).reduce((x, y) => x + y, 0);
       case 'PRODUCT': { const v = nums(A); return v.length ? v.reduce((x, y) => x * y, 1) : 0; }
-      case 'AVERAGE': case 'AVG': { const v = nums(A); if(!v.length) throw E('#DIV/0!'); return v.reduce((x, y) => x + y, 0) / v.length; }
+      case 'AVERAGE': case 'AVG': case 'MEAN': { const v = nums(A); if(!v.length) throw E('#DIV/0!'); return v.reduce((x, y) => x + y, 0) / v.length; }
       case 'MIN': { const v = nums(A); return v.length ? Math.min(...v) : 0; }
       case 'MAX': { const v = nums(A); return v.length ? Math.max(...v) : 0; }
       case 'COUNT': return nums(A).length;
@@ -7594,6 +7605,10 @@ function shRun(src, cellAt, rangeAt, gridAt){          // cellAt(r, c, sheetName
       case 'ABS': argc(A, 1, 1); return Math.abs(num(ev(A[0])));
       case 'ROUND': case 'ROUNDUP': case 'ROUNDDOWN': argc(A, 1, 2); return round(num(ev(A[0])), A.length > 1 ? Math.max(-10, Math.min(10, Math.trunc(num(ev(A[1]))))) : 0, f === 'ROUNDUP' ? 'up' : f === 'ROUNDDOWN' ? 'down' : '');
       case 'SQRT': { argc(A, 1, 1); const x = num(ev(A[0])); if(x < 0) throw E('#NUM!'); return Math.sqrt(x); }
+      case 'PERCENT': { argc(A, 2, 2); const b = num(ev(A[1])); if(b === 0) throw E('#DIV/0!'); return num(ev(A[0])) / b * 100; }
+      case 'INCREASE': case 'WITHTAX': { argc(A, 2, 2); return num(ev(A[0])) * (1 + num(ev(A[1]))); }
+      case 'DECREASE': case 'DISCOUNT': { argc(A, 2, 2); return num(ev(A[0])) * (1 - num(ev(A[1]))); }
+      case 'TAX': { argc(A, 2, 2); return num(ev(A[0])) * num(ev(A[1])); }
       case 'POWER': { argc(A, 2, 2); const p = Math.pow(num(ev(A[0])), num(ev(A[1]))); if(!isFinite(p)) throw E('#NUM!'); return p; }
       case 'MOD': { argc(A, 2, 2); const a = num(ev(A[0])), b = num(ev(A[1])); if(b === 0) throw E('#DIV/0!'); return a - b * Math.floor(a / b); }
       case 'MEDIAN': { const v = nums(A).sort((x, y) => x - y); if(!v.length) throw E('#NUM!'); const h = v.length >> 1; return v.length % 2 ? v[h] : (v[h - 1] + v[h]) / 2; }
@@ -8209,6 +8224,7 @@ function shEndEdit(commit){
 const SH_FNS = [['IF', 'test, if_true, if_false', 'one answer or the other'], ['IFERROR', 'value, if_error', 'a fallback when there is an error'], ['AND', 'test, test, …', 'TRUE if all are true'], ['OR', 'test, test, …', 'TRUE if any is true'], ['NOT', 'test', 'flips TRUE and FALSE'],
   ['SUM', 'numbers', 'adds them up'], ['SUMIF', 'range, criteria, sum_range', 'adds up only the matching rows'], ['COUNTIF', 'range, criteria', 'how many cells match'], ['AVERAGE', 'numbers', 'the average'], ['AVG', 'numbers', 'the average (same as AVERAGE)'], ['MIN', 'numbers', 'the smallest'], ['MAX', 'numbers', 'the biggest'], ['MEDIAN', 'numbers', 'the middle value'],
   ['COUNT', 'range', 'how many cells hold a number'], ['COUNTA', 'range', 'how many cells are not empty'], ['PRODUCT', 'numbers', 'multiplies them'], ['ABS', 'number', 'without its minus sign'], ['ROUND', 'number, digits', 'rounds'], ['ROUNDUP', 'number, digits', 'rounds away from zero'], ['ROUNDDOWN', 'number, digits', 'rounds toward zero'],
+  ['MEAN', 'numbers', 'the average (same as AVERAGE)'], ['PERCENT', 'part, whole', 'what percent the part is of the whole'], ['INCREASE', 'amount, percent', 'the amount raised by a percent, like increase(200, 10%)'], ['DECREASE', 'amount, percent', 'the amount lowered by a percent'], ['DISCOUNT', 'price, percent', 'the price after a percent off, like discount(80, 25%)'], ['TAX', 'amount, rate', 'the tax on an amount, like tax(100, 8.5%)'], ['WITHTAX', 'amount, rate', 'the amount plus its tax'],
   ['SQRT', 'number', 'square root'], ['POWER', 'number, power', 'raises to a power'], ['MOD', 'number, divisor', 'the remainder'], ['LARGE', 'range, k', 'the k-th biggest'], ['SMALL', 'range, k', 'the k-th smallest'], ['RANK', 'value, range', 'its place in the range, 1 = biggest'],
   ['CONCAT', 'text, text, …', 'joins text together'], ['LEFT', 'text, count', 'the first letters'], ['RIGHT', 'text, count', 'the last letters'], ['UPPER', 'text', 'CAPITALS'], ['LEN', 'text', 'how many characters'], ['TRIM', 'text', 'removes extra spaces'],
   ['TEXT', 'value, format', 'shows a number or date in a format, like "h:mm AM/PM"'], ['TEXTBEFORE', 'text, delimiter', 'what comes before it'], ['TEXTAFTER', 'text, delimiter', 'what comes after it'], ['TEXTSPLIT', 'text, column_delimiter, [row_delimiter], [ignore_empty], [match_mode], [pad_with]', 'splits into cells to the right and below'],
@@ -10804,7 +10820,7 @@ if(!(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'))){   
   new MutationObserver(fitAll).observe($('#detail'), {childList:true, subtree:true});
   window.addEventListener('resize', fitAll);
 }
-document.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.classList && e.target.classList.contains('whyin')){ e.preventDefault(); const b = e.target.parentNode.querySelector('[data-act=propsend], [data-act=sugsend]'); if(b) b.click(); } });
+document.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey && e.target.classList && e.target.classList.contains('whyin')){ e.preventDefault(); const b = e.target.parentNode.querySelector('[data-act=propsend], [data-act=sugsend]'); if(b) b.click(); } });
 /* ---- math in notes: write a sum, type =, press Enter or Space, and the answer follows ("12*1.07=" -> "12*1.07= 12.84"; "sum=" adds the numbers on the lines above) ---- */
 function noteMathLine(ed, W = window){                                      // the text before the cursor on this line, and the text after it
   const sel = W.getSelection(); if(!sel.rangeCount || !sel.isCollapsed) return null;
@@ -10945,7 +10961,9 @@ function dcalc(src, names){                                         // -> {text,
     let B = {...nx.v}; h24 = h24 || !!B.h24; h12 = h12 || !!B.h12;
     skip(); { const tm = B.day !== null && B.min === null ? dcRead(src, pos, names) : null; if(tm && tm.v && tm.v.day === null){ B.min = tm.v.min; pos = tm.end; } }
     if((V.day === null) !== (B.day === null)) return null;
-    if(V.day !== null && V.min === null && B.min === null){ const dd = V.day - B.day, lo = Math.min(V.day, B.day), hi = Math.max(V.day, B.day); let wk = 0; for(let q = lo + 1; q <= hi; q++){ const w = dcDow(q); if(w !== 0 && w !== 6) wk++; } diff = `${dcPlural(dd, 'day')}${Math.abs(dd) > 1 ? ` (${dcPlural(dd < 0 ? -wk : wk, 'weekday')})` : ''}`; }
+    if(V.day !== null && V.min === null && B.min === null){ const dd = V.day - B.day, lo = Math.min(V.day, B.day), hi = Math.max(V.day, B.day); let wk = 0; for(let q = lo + 1; q <= hi; q++){ const w = dcDow(q); if(w !== 0 && w !== 6) wk++; }
+      skip(); const un = /^(?:in\s+|as\s+|of\s+)?(week\s*days?|business\s+days?|work(?:ing)?\s+days?|calendar\s+days?|days?)\b/i.exec(src.slice(pos)), wd = un && /^(?:in\s+|as\s+|of\s+)?(?:week|business|work)/i.test(un[0]); if(un) pos += un[0].length;          // days unless you say weekdays
+      diff = wd ? dcPlural(dd < 0 ? -wk : wk, 'weekday') : dcPlural(dd, 'day'); }
     else diff = dcSpan((V.day !== null ? V.day * 1440 : 0) + (V.min || 0) + (V.shift || 0) * 1440 - ((B.day !== null ? B.day * 1440 : 0) + (B.min || 0)));
   }
   if(diff) return {text: diff, val: null};
@@ -10963,17 +10981,19 @@ function noteCalcKey(e, ed, W){                                     // "calc Jan
   const line = noteMathLine(ed, W); if(!line || line.after.trim()) return;
   const m = /^\s*calc(?:ulate)?\s*:?\s+(.+?)\s*$/i.exec(line.before.replace(/\u00a0/g, ' ')); if(!m || /\s=\s/.test(m[1])) return;
   if(line.blk && line.blk.closest && line.blk.closest('.calc')) return;
-  const r = calcAny(m[1]); if(r === null){ toast('calc: I could not read that. Try “calc Jan 4 2026 + 14 days”, “calc Jan 4 2026 + 10 weekdays”, “calc 9 am + 8 hours” or “calc 12 * 1.07”.'); return; }
+  let r = calcAny(m[1]);
+  if(/^(?:sum|total|avg|average)$/i.test(m[1].trim()) && line.blk){ const v = noteMathValue(m[1].trim(), line); if(v !== null) r = isFinite(+v) ? calcFmt(+v) : v; }          // calc sum / calc avg: the lines above
+  if(r === null){ toast('calc: I could not read that. Try “calc 12 * 1.07”, “calc sum”, “calc Jan 4 2026 + 14 days”, “calc Jan 4 2026 + 10 weekdays” or “calc 9 am + 8 hours”.'); return; }
   W.document.execCommand('insertText', false, ' = ' + r);
 }
 /* ---- suggestions while typing: your calculator's names, and your quick actions after a / ---- */
 const miniAc = {el: null, items: [], at: 0, pick: null};
 function acHide(){ if(miniAc.el) miniAc.el.hidden = true; miniAc.items = []; }
-function acPaint(){ miniAc.el.innerHTML = miniAc.items.map((it, k) => `<div data-i="${k}" class="${k === miniAc.at ? 'on' : ''}"><span>${esc(it.l)}</span><small>${esc(it.h || '')}</small></div>`).join(''); }
-function acShow(items, pick){
-  if(!items.length){ acHide(); return; }
-  if(!miniAc.el){ miniAc.el = document.createElement('div'); miniAc.el.className = 'calcac'; miniAc.el.addEventListener('mousedown', e => { const r = e.target.closest('[data-i]'); if(!r) return; e.preventDefault(); const it = miniAc.items[+r.dataset.i], pk = miniAc.pick; acHide(); pk(it); }); document.body.appendChild(miniAc.el); }
-  miniAc.items = items; miniAc.pick = pick; miniAc.at = 0; miniAc.el.hidden = false; acPaint();
+function acPaint(){ miniAc.el.innerHTML = (miniAc.guide ? `<div class="cgd">${miniAc.guide}</div>` : '') + miniAc.items.map((it, k) => `<div data-i="${k}" class="${k === miniAc.at ? 'on' : ''}"><span>${esc(it.l)}</span><small>${esc(it.h || '')}</small></div>`).join(''); }
+function acShow(items, pick, guide){
+  if(!items.length && !guide){ acHide(); return; }
+  if(!miniAc.el){ miniAc.el = document.createElement('div'); miniAc.el.className = 'calcac'; miniAc.el.addEventListener('mousedown', e => { const r = e.target.closest('[data-i]'); if(!r){ e.preventDefault(); return; } e.preventDefault(); const it = miniAc.items[+r.dataset.i], pk = miniAc.pick; acHide(); pk(it); }); document.body.appendChild(miniAc.el); }
+  miniAc.items = items; miniAc.pick = pick; miniAc.guide = guide || ''; miniAc.at = 0; miniAc.el.hidden = false; acPaint();
   const sel = getSelection(); let rc = null; if(sel.rangeCount){ const r = sel.getRangeAt(0).cloneRange(); rc = r.getClientRects()[0] || r.getBoundingClientRect(); if(rc && !rc.width && !rc.height && !rc.top){ const el = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement; rc = el && el.getBoundingClientRect(); } }
   if(!rc){ acHide(); return; }
   const h = miniAc.el.offsetHeight, w = miniAc.el.offsetWidth; let top = rc.bottom + 4; if(top + h > innerHeight - 8) top = Math.max(8, rc.top - h - 4);
@@ -10986,6 +11006,7 @@ document.addEventListener('keydown', e => {                          // while th
   if(e.key === 'Tab' || (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey)){ e.preventDefault(); e.stopPropagation(); const it = miniAc.items[miniAc.at], pk = miniAc.pick; acHide(); pk(it); return; }
   if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); acHide(); }
 }, true);
+const CALC_FRIENDLY = ['AVERAGE', 'MEAN', 'PERCENT', 'INCREASE', 'DECREASE', 'DISCOUNT', 'TAX', 'WITHTAX', 'ROUND', 'ROUNDUP', 'ROUNDDOWN', 'MIN', 'MAX', 'COUNT', 'MEDIAN', 'SQRT', 'ABS', 'POWER', 'MOD'];          // everyday names, listed first
 function calcSuggest(ed, blk, word){
   const lc = word.toLowerCase(), res = calcRun(ed), seen = new Map();
   res.defs.forEach(d => { if(d.ln.compareDocumentPosition(blk) & Node.DOCUMENT_POSITION_FOLLOWING) seen.set(d.name.toLowerCase(), d); });          // only names defined above this line
@@ -10994,10 +11015,15 @@ function calcSuggest(ed, blk, word){
   const items = [...a, ...b].map(d => ({l: d.name, h: '= ' + d.h, ins: d.name}));
   if(word.length >= 2){
     ['sum', 'total', 'avg', 'ans', 'pi'].filter(k => k.startsWith(lc) && k !== lc).forEach(k => items.push({l: k, h: k === 'pi' ? '3.14159…' : k === 'ans' ? 'the line above' : 'adds the lines above', ins: k}));
-    SH_FNS.filter(f => f[0].toLowerCase().startsWith(lc) && f[0].toLowerCase() !== lc).slice(0, 5).forEach(f => items.push({l: f[0] + '(', h: f[1] || '', ins: f[0] + '('}));
+    const fn = f => ({l: f[0].toLowerCase() + '(', h: '(' + (f[1] || '') + ') ' + f[2], ins: f[0].toLowerCase() + '('}), has = f => f[0].toLowerCase().includes(lc) || (lc.length >= 3 && f[2].toLowerCase().includes(lc));
+    const friendly = CALC_FRIENDLY.map(n => SH_FNS.find(f => f[0] === n)).filter(Boolean), friendlyN = new Set(CALC_FRIENDLY);
+    const fl = friendly.filter(f => f[0].toLowerCase().startsWith(lc) && f[0].toLowerCase() !== lc), fo = friendly.filter(f => !fl.includes(f) && has(f));
+    const rest = SH_FNS.filter(f => !friendlyN.has(f[0]) && f[0].toLowerCase().startsWith(lc) && f[0].toLowerCase() !== lc);
+    [...fl, ...fo, ...rest].slice(0, 8).forEach(f => items.push(fn(f)));
   }
-  return items.slice(0, 8);
+  return items.slice(0, 10);
 }
+function calcGuideHtml(before){ const c = shGuideCtx(before, before.length); return c ? shGuideHtml(c.name, c.arg) : ''; }          // NAME(arg, arg) and what it does, for the function the cursor is inside
 function acBack(n){ const s = getSelection(); for(let k = 0; k < n; k++) s.modify('extend', 'backward', 'character'); }          // selects what was typed, so the next insertText replaces it (and the line itself stays)
 function acTrigger(){
   const ed = document.activeElement; if(!ed || !ed.isContentEditable || !ed.classList || !ed.classList.contains('rt') || ed.closest('.shgrid')){ acHide(); return; }
@@ -11005,8 +11031,8 @@ function acTrigger(){
   const line = noteMathLine(ed, window); if(!line || /^\w/.test(line.after)){ acHide(); return; }
   const blk = line.blk, inCalc = blk && blk.parentElement && blk.parentElement.classList.contains('calc');
   if(inCalc){
-    const m = /[A-Za-z_][A-Za-z0-9_]*$/.exec(line.before); if(!m || /[\d.]$/.test(line.before.slice(0, line.before.length - m[0].length))){ acHide(); return; }
-    const word = m[0]; acShow(calcSuggest(ed, blk, word), it => { acBack(word.length); document.execCommand('insertText', false, it.ins); });
+    const m = /[A-Za-z_][A-Za-z0-9_]*$/.exec(line.before); if(!m || /[\d.]$/.test(line.before.slice(0, line.before.length - m[0].length))){ const gd = calcGuideHtml(line.before); if(gd) acShow([], null, gd); else acHide(); return; }
+    const word = m[0]; acShow(calcSuggest(ed, blk, word), it => { acBack(word.length); document.execCommand('insertText', false, it.ins); }, calcGuideHtml(line.before));
   } else if((db.qactions || []).length){
     const m = /^\s*\/([\w-]*)$/.exec(line.before); if(!m){ acHide(); return; }
     const lc = m[1].toLowerCase(), items = db.qactions.filter(q => q.key.startsWith(lc)).map(q => ({l: '/' + q.key, h: q.text.split('\n')[0].slice(0, 60), q}));
@@ -11078,7 +11104,6 @@ function noteMathKey(e, ed, W = window){                                    // E
 function edKeydown(e, W){                                           // the editor's own keys; W is the window the editor is in (the floating window passes its own)
   const ed = e.target.closest && e.target.closest('.rt'); if(!ed) return;
   noteCalcKey(e, ed, W);
-  if((e.key === 'Enter' || e.key === ' ') && noteMathKey(e, ed, W)) return;
   if(e.key === 'Tab'){
     const cell = cellOf(W.getSelection().anchorNode);
     if(cell){                                                                       // in a table, Tab moves between cells (and adds a row after the last one)
@@ -11270,7 +11295,7 @@ if(MOBILE){          // these run on window (capture), so they get every event b
 }
 (MOBILE ? mobInit : init)();
 </script>
-<script>window.NB_BUILD = '20261207143802';</script>
+<script>window.NB_BUILD = '20261207145409';</script>
 <script>if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>

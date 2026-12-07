@@ -1,4 +1,15 @@
-{"version":"1.80.0","build":"20261207143802","changelog":[
+{"version":"1.81.0","build":"20261207145409","changelog":[
+ {
+  "v": "1.81.0",
+  "title": "calc-only maths, plain-day differences, friendly functions, wrapping reply box",
+  "items": [
+   "Maths in notes now works only with the word calc: type calc 12 * 1.07 (or calc Jan 4 2026 + 14 days, or calc sum for the lines above) and press Enter. The automatic answer after = is gone.",
+   "Date differences now give plain days by default (Dec 18 2026 - Dec 7 2026 = 11 days). Say weekdays to get weekdays: Dec 25 2026 - Dec 1 2026 weekdays = 18 weekdays.",
+   "Calculator suggestions now include everyday function names first: average, mean, percent(part, whole), increase(200, 10%), decrease, discount(80, 25%), tax(100, 8.5%), withtax, round, roundup, rounddown, min, max, count, median, sqrt. Typing part of a name or of what it does finds them, and every suggestion shows its formula.",
+   "While you type inside a function in a calculator, its formula appears with the argument you are on highlighted, like in spreadsheets (for example DISCOUNT(price, percent) — the price after a percent off).",
+   "The reply box for Not yet (and for replying to a note answer) now wraps long text and grows, instead of scrolling sideways. Shift+Enter adds a new line; Enter sends."
+  ]
+ },
  {
   "v": "1.80.0",
   "title": "Calculator names and dates, quick actions, floating note keys",
