@@ -1,4 +1,42 @@
-{"version":"1.78.0","build":"20261207102028","changelog":[
+{"version":"1.81.0","build":"20261207145409","changelog":[
+ {
+  "v": "1.81.0",
+  "title": "calc-only maths, plain-day differences, friendly functions, wrapping reply box",
+  "items": [
+   "Maths in notes now works only with the word calc: type calc 12 * 1.07 (or calc Jan 4 2026 + 14 days, or calc sum for the lines above) and press Enter. The automatic answer after = is gone.",
+   "Date differences now give plain days by default (Dec 18 2026 - Dec 7 2026 = 11 days). Say weekdays to get weekdays: Dec 25 2026 - Dec 1 2026 weekdays = 18 weekdays.",
+   "Calculator suggestions now include everyday function names first: average, mean, percent(part, whole), increase(200, 10%), decrease, discount(80, 25%), tax(100, 8.5%), withtax, round, roundup, rounddown, min, max, count, median, sqrt. Typing part of a name or of what it does finds them, and every suggestion shows its formula.",
+   "While you type inside a function in a calculator, its formula appears with the argument you are on highlighted, like in spreadsheets (for example DISCOUNT(price, percent) — the price after a percent off).",
+   "The reply box for Not yet (and for replying to a note answer) now wraps long text and grows, instead of scrolling sideways. Shift+Enter adds a new line; Enter sends."
+  ]
+ },
+ {
+  "v": "1.80.0",
+  "title": "Calculator names and dates, quick actions, floating note keys",
+  "items": [
+   "Calculator blocks suggest your names while you type: type test and a list shows testing_number_1 and the others you made above, with their values. Arrow keys choose, Tab or Enter takes it, Esc closes. Function names, sum, total, avg and ans are offered too.",
+   "A mistyped name in a calculator now shows ? and the name in red (for example rent * monhts shows ? monhts) instead of nothing. Plain words are still left alone.",
+   "Date and time sums: in a calculator block, or in any note on a line that starts with calc. Examples: calc Jan 4 2026 + 14 days, Jan 4 2026 + 14 weekdays, 9 am + 8 hours, Dec 25 2026 - Dec 1 2026 (gives the days and weekdays between). Press Enter after a calc line and the answer is written after it. In a calculator block dates can be named (start = Jan 4 2026, due = start + 2 weeks).",
+   "Quick actions: set up your standard actions once in Settings > Notes > Quick actions (for example rec = Upload recording and transcript @Reid). In any note type / and the word, then Enter or Tab: the ACTION line is added. A list of your quick actions appears as you type the slash, and there is a ⚡ Quick action button on the Insert tab. Several lines make several actions.",
+   "The floating window's note now follows the main editor's typing rules: * - 1. or [] then Space starts a list or checkbox, Tab and Shift+Tab indent, Backspace on an empty bullet removes it, = answers, and first letters get a capital."
+  ]
+ },
+ {
+  "v": "1.79.0",
+  "title": "Calculator blocks in notes",
+  "items": [
+   "New: calculator blocks in notes. Insert tab > 🧮 Calculator adds a small box where every line shows its answer on the right and updates as you type. Name a number (rent = 1200), use the name later (year = rent * 12), and use any spreadsheet function (round, sqrt, if…). sum, total and avg add up the lines above until a blank line; ans is the previous answer; lines that are only words or start with # are left alone.",
+   "Press Enter on an empty last line to leave the box. Answers are shown when you print, share as HTML or send the page to Claude, but they are never stored in the note itself.",
+   "Names work across every calculator box in the same note."
+  ]
+ },
+ {
+  "v": "1.78.1",
+  "title": "Snooze comments on the first line",
+  "items": [
+   "Snooze comments now go on the first line of the action’s note as \"2026-12-07: your comment\", with the newest on top (before, they were added at the bottom with extra words)."
+  ]
+ },
  {
   "v": "1.78.0",
   "title": "Formatting fixes, snooze comments, replies, landing page",
