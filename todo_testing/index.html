@@ -1259,11 +1259,19 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 const MOBILE = /[?&]mobile=1\b/.test(location.search) || (!(typeof window.showOpenFilePicker === 'function' && typeof window.showSaveFilePicker === 'function') && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform))));
 if(MOBILE) document.body.classList.add('mobile');
 const SHEETS_APART = !MOBILE;                              // spreadsheets have their own section (the phone copy has no such section, so there they stay in Notes)
-const APP_VERSION = '1.82.0';
+const APP_VERSION = '1.82.1';
 const SZ_LIST = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 72];          // text sizes in points (the Size menu); a size is saved as the class sz-<n>
 const SZ_CSS = SZ_LIST.map(n => `.sz-${n}{font-size:${n}pt${n >= 18 ? ';line-height:1.3' : ''}}`).join('');
 try { const st = document.createElement('style'); st.id = 'szcss'; st.textContent = SZ_CSS; document.head.appendChild(st); } catch {}
 const CHANGELOG = /*CL*/[
+ {
+  "v": "1.82.1",
+  "title": "Copy a protected note while it is still locked",
+  "items": [
+   "Copy as text on a closed password-protected note now copies everything as it is stored, still locked: the title and notebook plus the encrypted note, with no password needed. Paste that whole text into Notes > Import on another device to bring the note over, still protected. (Version 1.82.0 asked for the password and copied readable text instead.)",
+   "Exporting a closed protected note to Markdown, text or PDF still asks for the password, because those files are readable."
+  ]
+ },
  {
   "v": "1.82.0",
   "title": "Same box order everywhere, a modern password window, copy a protected note",
@@ -5090,6 +5098,7 @@ function openImportBox(){ if($('#nbdlg').open) $('#nbdlg').close(); $('#nbpastet
 function readPasted(){
   const t = $('#nbpastetext').value.trim(); if(!t){ $('#nbpastemsg').textContent = 'Paste the copied text first.'; return; }
   let j = null; try { j = JSON.parse(t); } catch {}
+  if(!j){ const a = t.indexOf(PN_BEGIN), b = t.indexOf(PN_END); if(a >= 0 && b > a) try { j = JSON.parse(t.slice(a + PN_BEGIN.length, b).trim()); } catch {} }          // a protected note copied with Copy as text
   if(j && j.app === ACTIONS_APP){ $('#nbpastemsg').textContent = 'That text is a list of actions. Open the person’s page and press Import actions.'; return; }
   const pack = j && parseImport(j);
   if(!pack){ $('#nbpastemsg').textContent = 'That doesn’t look like text copied from a note, a notebook or a data file. Copy it again from the other device, all of it.'; return; }
@@ -5852,6 +5861,10 @@ function itemAsText(i){
   if(cks.length) L.push('', 'Action items:', ...cks.map(k => `${k.done ? '[x]' : '[ ]'} ${k.text}${k.due ? ' (due ' + fmtDay(k.due) + (k.time ? ' ' + fmtTime(k.time) : '') + ')' : ''}`));
   return L.join('\n');
 }
+const PN_BEGIN = '-----BEGIN PROTECTED NOTE-----', PN_END = '-----END PROTECTED NOTE-----';
+function lockedCopyText(i){                  // Copy as text on a closed protected note: everything is copied as it is stored, still encrypted (no password needed); Notes > Import on another device brings it back protected
+  return [itemAsText(i), '', '🔒 This note is password protected, so its text and action items are copied here still encrypted. Paste all of this message into Notes > ⤒ Import to bring the note over, still protected.', '', PN_BEGIN, JSON.stringify(notePack(i)), PN_END].join('\n');
+}
 const ckAsText = (c, i) => [c.text, [c.due && 'Due ' + fmtDay(c.due) + (c.time ? ' ' + fmtTime(c.time) : ''), c.repeat && describeRepeat(c.repeat), c.assignee && 'Assigned to ' + c.assignee, 'From: ' + (i.title || 'Untitled')].filter(Boolean).join(' · '), htmlToPlain(c.note)].filter(Boolean).join('\n');
 async function copyText(t){
   try { await navigator.clipboard.writeText(t); }
@@ -5897,7 +5910,7 @@ function menuForObj(i, c, openFn){
     if(!i.pinned || i.pinAll) m.push({l: i.type === 'note' ? (i.pinAll ? 'Pin to the top of its notebook only' : 'Pin to the top of this notebook') : 'Pin to top', ic:'📌', fn: () => setPin(i, 'nb')});
     if(i.type === 'note' && !i.pinAll) m.push({l:'Pin everywhere', ic:'📍', fn: () => setPin(i, 'all')});
   }
-  m.push({sep:1}, {l: c ? 'Duplicate action' : 'Duplicate', ic: '⧉', fn: () => c ? dupCk(i, c) : dupItem(i)}, {l: c ? 'Copy action as text' : 'Copy as text', ic: '⎘', fn: async () => { if(c){ copyText(ckAsText(c, i)); return; } const j = await peekNote(i); if(j) copyText(itemAsText(j)); }});
+  m.push({sep:1}, {l: c ? 'Duplicate action' : 'Duplicate', ic: '⧉', fn: () => c ? dupCk(i, c) : dupItem(i)}, {l: c ? 'Copy action as text' : 'Copy as text', ic: '⎘', fn: () => copyText(c ? ckAsText(c, i) : i.enc && !i._k ? lockedCopyText(i) : itemAsText(i))});
   if(!c && i.type === 'note') m.push({sep:1}, {hd:'Privacy'}, ...privacyItems(i));
   if(!c) m.push({hd:'Export'}, ...exportEntries(i), {l: i.shared && i.shared.on ? 'Sharing options…' : 'Share to a folder…', ic:'⇪', fn: () => sharePageAction(i, innerWidth / 2, innerHeight / 3)});
   if(isTask){
@@ -11350,7 +11363,7 @@ if(MOBILE){          // these run on window (capture), so they get every event b
 }
 (MOBILE ? mobInit : init)();
 </script>
-<script>window.NB_BUILD = '20261208110607';</script>
+<script>window.NB_BUILD = '20261208113241';</script>
 <script>if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>

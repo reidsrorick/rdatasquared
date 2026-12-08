@@ -1,4 +1,12 @@
-{"version":"1.82.0","build":"20261208110607","changelog":[
+{"version":"1.82.1","build":"20261208113241","changelog":[
+ {
+  "v": "1.82.1",
+  "title": "Copy a protected note while it is still locked",
+  "items": [
+   "Copy as text on a closed password-protected note now copies everything as it is stored, still locked: the title and notebook plus the encrypted note, with no password needed. Paste that whole text into Notes > Import on another device to bring the note over, still protected. (Version 1.82.0 asked for the password and copied readable text instead.)",
+   "Exporting a closed protected note to Markdown, text or PDF still asks for the password, because those files are readable."
+  ]
+ },
  {
   "v": "1.82.0",
   "title": "Same box order everywhere, a modern password window, copy a protected note",
