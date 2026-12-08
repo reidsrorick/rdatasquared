@@ -1,4 +1,14 @@
-{"version":"1.81.0","build":"20261207145409","changelog":[
+{"version":"1.82.0","build":"20261208110607","changelog":[
+ {
+  "v": "1.82.0",
+  "title": "Same box order everywhere, a modern password window, copy a protected note",
+  "items": [
+   "The add box and the filter box are now in the same order on every page: on a person's page the filter box moved above the add box, like Today, Actions and the Tracker pages.",
+   "The password window is redesigned: a lock badge, larger rounded fields, a clear Cancel and Protect / Unlock / Change password button, and a strength bar while you choose a new password.",
+   "Every password field now has an eye button that shows or hides what you typed (both fields at once when you choose a new password).",
+   "Copy as text on a password-protected note that is closed now asks for the password and copies the real text and action items (it used to copy only the title and notebook). The note stays closed afterwards. Exporting it to Markdown, text or PDF does the same."
+  ]
+ },
  {
   "v": "1.81.0",
   "title": "calc-only maths, plain-day differences, friendly functions, wrapping reply box",
