@@ -618,6 +618,24 @@ body.mobile .stkbtn,body.mobile .stkmenu{display:none}
 .shrule{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}
 .shsw{display:inline-block;min-width:34px;text-align:center;border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin-right:8px}
 .shmsg{color:var(--red);font-size:12.5px;margin:8px 0 0}.shmsg[hidden]{display:none}
+.pwdlg{min-width:0;width:min(440px,92vw);padding:26px 26px 22px;border-radius:18px;box-shadow:0 24px 60px #0004}
+.pwhead{display:flex;align-items:center;gap:14px;margin-bottom:6px}.pwhead h3{margin:0;font:600 19px/1.25 Georgia,serif;word-break:break-word}
+.pwicon{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.pwsub{margin:6px 0 18px;color:var(--mute);font-size:13px;line-height:1.5}
+.pwfield{margin:0 0 12px}.pwlab{display:block;font-size:12px;font-weight:600;color:var(--mute);margin:0 0 5px;letter-spacing:.02em}
+.pwbox{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:var(--field);transition:border-color .12s,box-shadow .12s}
+.pwbox:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.pwbox input{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;outline:none;color:var(--text);font:inherit;font-size:15px;padding:11px 4px 11px 14px}
+.pweye{flex:none;border:0;background:transparent;color:var(--mute);width:42px;height:38px;margin-right:3px;border-radius:9px;display:grid;place-items:center;cursor:pointer}
+.pweye:hover{background:var(--hover2);color:var(--text)}.pweye .eyeoff{display:none}.pweye[aria-pressed=true] .eyeoff{display:block}.pweye[aria-pressed=true] .eyeon{display:none}
+.pwmeter{display:flex;align-items:center;gap:10px;margin:-4px 0 12px}.pwmeter[hidden]{display:none}
+.pwbars{display:flex;gap:4px;flex:1}.pwbars i{flex:1;height:4px;border-radius:3px;background:var(--line);transition:background .15s}
+.pwmeter[data-lv="1"] .pwbars i:nth-child(-n+1){background:var(--red)}.pwmeter[data-lv="2"] .pwbars i:nth-child(-n+2){background:#d98a00}.pwmeter[data-lv="3"] .pwbars i:nth-child(-n+3){background:#6aa84f}.pwmeter[data-lv="4"] .pwbars i{background:#2d9a55}
+.pwlevel{font-size:12px;color:var(--mute);min-width:62px;text-align:right}
+.pwfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.pwfoot button{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:10px;padding:9px 18px;font:inherit;font-size:14px;cursor:pointer}.pwfoot button:hover{background:var(--hover2)}
+.pwfoot button.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}.pwfoot button.pri:hover{filter:brightness(1.08)}
+.pwdlg .shmsg{margin:2px 0 0}
 .shfl{display:flex;flex-direction:column;gap:2px;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px}.shfl small{color:var(--mute)}
 body.mobile .shdvbtn,body.mobile .shstat{display:none}
 .shgrid th .shrz{position:absolute;right:-3px;top:0;width:7px;height:100%;cursor:col-resize;z-index:5}
@@ -1241,11 +1259,29 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 const MOBILE = /[?&]mobile=1\b/.test(location.search) || (!(typeof window.showOpenFilePicker === 'function' && typeof window.showSaveFilePicker === 'function') && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform))));
 if(MOBILE) document.body.classList.add('mobile');
 const SHEETS_APART = !MOBILE;                              // spreadsheets have their own section (the phone copy has no such section, so there they stay in Notes)
-const APP_VERSION = '1.81.0';
+const APP_VERSION = '1.82.1';
 const SZ_LIST = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 72];          // text sizes in points (the Size menu); a size is saved as the class sz-<n>
 const SZ_CSS = SZ_LIST.map(n => `.sz-${n}{font-size:${n}pt${n >= 18 ? ';line-height:1.3' : ''}}`).join('');
 try { const st = document.createElement('style'); st.id = 'szcss'; st.textContent = SZ_CSS; document.head.appendChild(st); } catch {}
 const CHANGELOG = /*CL*/[
+ {
+  "v": "1.82.1",
+  "title": "Copy a protected note while it is still locked",
+  "items": [
+   "Copy as text on a closed password-protected note now copies everything as it is stored, still locked: the title and notebook plus the encrypted note, with no password needed. Paste that whole text into Notes > Import on another device to bring the note over, still protected. (Version 1.82.0 asked for the password and copied readable text instead.)",
+   "Exporting a closed protected note to Markdown, text or PDF still asks for the password, because those files are readable."
+  ]
+ },
+ {
+  "v": "1.82.0",
+  "title": "Same box order everywhere, a modern password window, copy a protected note",
+  "items": [
+   "The add box and the filter box are now in the same order on every page: on a person's page the filter box moved above the add box, like Today, Actions and the Tracker pages.",
+   "The password window is redesigned: a lock badge, larger rounded fields, a clear Cancel and Protect / Unlock / Change password button, and a strength bar while you choose a new password.",
+   "Every password field now has an eye button that shows or hides what you typed (both fields at once when you choose a new password).",
+   "Copy as text on a password-protected note that is closed now asks for the password and copies the real text and action items (it used to copy only the title and notebook). The note stays closed afterwards. Exporting it to Markdown, text or PDF does the same."
+  ]
+ },
  {
   "v": "1.81.0",
   "title": "calc-only maths, plain-day differences, friendly functions, wrapping reply box",
@@ -4056,9 +4092,9 @@ function renderPerson(){
     <div class="type">People</div>
     <h1 class="ptitle">${esc(name)}</h1>
     <div class="tdsum"><span class="${open ? 'warn' : ''}">${open} open</span>${counts}<span class="pxfer"><button data-act="sendact" data-who="${esc(name)}" title="Copy or save ${esc(name)}’s actions to take to another device">⤓ Export actions</button><button data-act="bringact" data-who="${esc(name)}" title="Add actions from another device to ${esc(name)}">⤒ Import actions</button></span></div>
+    ${pageSearchBox('Filter this person’s items…', true)}
     <div class="addrow"><textarea class="qawrap" rows="1" id="pqa" placeholder="Add for ${esc(name)}: “call the vendor Friday 3pm”${raidKinds().length ? `, “${esc(raidOne(raidKinds()[0]).toLowerCase())}: vendor may slip”` : ''}" autocomplete="off" spellcheck="true"></textarea><button data-act="padd">Add</button></div>
     <div class="qapv" id="pqapv"></div>
-    ${pageSearchBox('Filter this person’s items…', true)}
     <div class="afilters" style="margin-bottom:6px"><label><input type="checkbox" id="adone" ${actDone ? 'checked' : ''}> Show completed</label><label>Answers <select id="aresp" title="Whether ${esc(name)} has sent an answer (done, note, hand back) that is waiting for your OK"><option value="" ${actResp === '' ? 'selected' : ''}>All items</option><option value="yes" ${actResp === 'yes' ? 'selected' : ''}>Waiting for my OK</option><option value="no" ${actResp === 'no' ? 'selected' : ''}>Nothing waiting for me</option></select></label></div>
     ${sec('', 'Actions')}${RAID_KINDS.map(k => sec(k, esc(raidMany(k)))).join('')}
     ${list.length ? '' : `<div class="empty">Nothing ${actDone ? '' : 'open '}assigned to ${esc(name)}.</div>`}`;
@@ -4819,24 +4855,50 @@ async function pwKey(pw, salt){ const km = await crypto.subtle.importKey('raw', 
 function attachSeal(i){ defHid(i, 'toJSON', function(){ const o = Object.assign({}, this); o.body = ''; o.checklist = []; return o; }); }
 async function sealItem(i){ if(!i._k || !i.enc) return; const iv = crypto.getRandomValues(new Uint8Array(12)), ct = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv}, i._k, new TextEncoder().encode(JSON.stringify({body:i.body, checklist:i.checklist})))); i.enc = {v:1, s:i.enc.s, iv:b64(iv), ct:b64(ct)}; defHid(i, '_su', i.updated); }
 async function sealDirty(){ const all = db.items.concat((db.trash || []).map(t => t.item).filter(Boolean)); for(const i of all) if(i._k && i._su !== i.updated) await sealItem(i); }
+const PW_EYE = '<svg class="eyeon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eyeoff" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5.5 19 1.5 12 1.5 12a19.6 19.6 0 0 1 5-5.7M9.9 5.2A10.4 10.4 0 0 1 12 5c6.5 0 10.5 7 10.5 7a19.5 19.5 0 0 1-2.4 3.4M1 1l22 22"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+function pwStrength(v){          // a rough guide for the meter only; nothing is enforced except the length
+  if(!v) return {n:0, t:''};
+  let k = 0; if(v.length >= 8) k++; if(v.length >= 12) k++; if(/[a-z]/.test(v) && /[A-Z]/.test(v)) k++; if(/\d/.test(v)) k++; if(/[^A-Za-z0-9]/.test(v)) k++;
+  if(v.length < 4) return {n:1, t:'Too short'};
+  return k <= 1 ? {n:1, t:'Weak'} : k === 2 ? {n:2, t:'Fair'} : k === 3 ? {n:3, t:'Good'} : {n:4, t:'Strong'};
+}
 function askPassword(title, text, again){
   return new Promise(res => {
-    const d = document.createElement('dialog'); d.className = 'shdlg';
-    d.innerHTML = `<h3>${esc(title)}</h3><div class="shdbody"><p style="margin:0 0 8px;color:var(--mute);font-size:13px">${text}</p><input type="password" class="pw1" autocomplete="off" placeholder="Password" style="width:100%">${again ? '<input type="password" class="pw2" autocomplete="off" placeholder="Type it again" style="width:100%;margin-top:6px">' : ''}</div><p class="shmsg" hidden></p><div class="dfoot"><span></span><span><button class="pri" data-d="ok">OK</button> <button data-d="close">Cancel</button></span></div>`;
+    const d = document.createElement('dialog'); d.className = 'shdlg pwdlg';
+    const field = (cls, ph, label) => `<div class="pwfield"><label class="pwlab">${label}</label><div class="pwbox"><input type="password" class="${cls}" autocomplete="off" spellcheck="false" placeholder="${ph}"><button type="button" class="pweye" data-eye title="Show the password" aria-label="Show the password" aria-pressed="false">${PW_EYE}</button></div></div>`;
+    d.innerHTML = `<div class="pwhead"><span class="pwicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span><div><h3>${esc(title)}</h3></div></div><p class="pwsub">${text}</p>${field('pw1', 'Enter password', again ? 'New password' : 'Password')}${again ? `<div class="pwmeter" hidden><span class="pwbars"><i></i><i></i><i></i><i></i></span><span class="pwlevel"></span></div>${field('pw2', 'Type it again', 'Confirm password')}` : ''}<p class="shmsg" hidden></p><div class="pwfoot"><button class="pwcancel" data-d="close">Cancel</button><button class="pri pwok" data-d="ok">${again ? 'Protect' : 'Unlock'}</button></div>`;
+    d.querySelector('.pwok').textContent = /^Open/.test(title) || /^Copy/.test(title) ? 'Unlock' : again ? (/^New/.test(title) ? 'Change password' : 'Protect note') : 'OK';
     document.body.appendChild(d); let out = null;
     const go = () => { const a = d.querySelector('.pw1').value, b = d.querySelector('.pw2'); if(!a){ shMsg(d, 'Type a password.'); return; } if(again){ if(a.length < 4){ shMsg(d, 'Use at least 4 characters.'); return; } if(a !== b.value){ shMsg(d, 'The two do not match.'); return; } } out = a; d.close(); };
-    d.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if(!b) return; if(b.dataset.d === 'ok') go(); else d.close(); });
+    d.addEventListener('click', e => {
+      const eye = e.target.closest('[data-eye]');
+      if(eye){ const show = eye.getAttribute('aria-pressed') !== 'true'; d.querySelectorAll('.pweye').forEach(b => { b.setAttribute('aria-pressed', show ? 'true' : 'false'); b.title = show ? 'Hide the password' : 'Show the password'; b.setAttribute('aria-label', b.title); b.closest('.pwbox').querySelector('input').type = show ? 'text' : 'password'; }); const f = eye.closest('.pwbox').querySelector('input'); f.focus(); return; }
+      const b = e.target.closest('[data-d]'); if(!b) return; if(b.dataset.d === 'ok') go(); else d.close();
+    });
+    d.addEventListener('input', e => {
+      shMsg(d, '');
+      if(again && e.target.classList.contains('pw1')){ const m = d.querySelector('.pwmeter'), st = pwStrength(e.target.value); m.hidden = !st.n; m.dataset.lv = st.n; m.querySelector('.pwlevel').textContent = st.t; }
+    });
     d.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); go(); } });
     d.addEventListener('close', () => { d.remove(); res(out); });
     d.showModal(); d.querySelector('.pw1').focus();
   });
 }
+async function decryptNote(i, pw){          // the readable copy of a protected note (body + action items), or throws when the password is wrong
+  const key = await pwKey(pw, unb64(i.enc.s)), pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(i.enc.iv)}, key, unb64(i.enc.ct)), o = JSON.parse(new TextDecoder().decode(pt));
+  const n = normalize({bodyFormat:'html', items:[Object.assign(JSON.parse(JSON.stringify(i)), {body: typeof o.body === 'string' ? o.body : '', checklist: Array.isArray(o.checklist) ? o.checklist : []})]}).items[0];
+  return {key, n};
+}
+async function peekNote(i){                 // for Copy as text / Export on a closed protected note: ask for the password, return a readable copy, leave the note closed
+  if(!i.enc || i._k) return i;
+  const pw = await askPassword('Copy “' + (i.title || 'Untitled') + '”', 'Enter the password to read this note’s text. The note stays closed afterwards.'); if(pw === null) return null;
+  try { return (await decryptNote(i, pw)).n; } catch { toast('That password did not open the note.'); return null; }
+}
 async function unlockNote(i){
   if(!i.enc || i._k) return true;
   const pw = await askPassword('Open “' + (i.title || 'Untitled') + '”', 'Enter the password for this note.'); if(pw === null) return false;
   try {
-    const key = await pwKey(pw, unb64(i.enc.s)), pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(i.enc.iv)}, key, unb64(i.enc.ct)), o = JSON.parse(new TextDecoder().decode(pt));
-    const n = normalize({bodyFormat:'html', items:[Object.assign(JSON.parse(JSON.stringify(i)), {body: typeof o.body === 'string' ? o.body : '', checklist: Array.isArray(o.checklist) ? o.checklist : []})]}).items[0];
+    const {key, n} = await decryptNote(i, pw);
     i.body = n.body; i.checklist = n.checklist; defHid(i, '_k', key); defHid(i, '_su', i.updated); attachSeal(i); healIds(db);
     renderAll(); return true;
   } catch { toast('That password did not open the note.'); return false; }
@@ -5036,6 +5098,7 @@ function openImportBox(){ if($('#nbdlg').open) $('#nbdlg').close(); $('#nbpastet
 function readPasted(){
   const t = $('#nbpastetext').value.trim(); if(!t){ $('#nbpastemsg').textContent = 'Paste the copied text first.'; return; }
   let j = null; try { j = JSON.parse(t); } catch {}
+  if(!j){ const a = t.indexOf(PN_BEGIN), b = t.indexOf(PN_END); if(a >= 0 && b > a) try { j = JSON.parse(t.slice(a + PN_BEGIN.length, b).trim()); } catch {} }          // a protected note copied with Copy as text
   if(j && j.app === ACTIONS_APP){ $('#nbpastemsg').textContent = 'That text is a list of actions. Open the person’s page and press Import actions.'; return; }
   const pack = j && parseImport(j);
   if(!pack){ $('#nbpastemsg').textContent = 'That doesn’t look like text copied from a note, a notebook or a data file. Copy it again from the other device, all of it.'; return; }
@@ -5798,6 +5861,10 @@ function itemAsText(i){
   if(cks.length) L.push('', 'Action items:', ...cks.map(k => `${k.done ? '[x]' : '[ ]'} ${k.text}${k.due ? ' (due ' + fmtDay(k.due) + (k.time ? ' ' + fmtTime(k.time) : '') + ')' : ''}`));
   return L.join('\n');
 }
+const PN_BEGIN = '-----BEGIN PROTECTED NOTE-----', PN_END = '-----END PROTECTED NOTE-----';
+function lockedCopyText(i){                  // Copy as text on a closed protected note: everything is copied as it is stored, still encrypted (no password needed); Notes > Import on another device brings it back protected
+  return [itemAsText(i), '', '🔒 This note is password protected, so its text and action items are copied here still encrypted. Paste all of this message into Notes > ⤒ Import to bring the note over, still protected.', '', PN_BEGIN, JSON.stringify(notePack(i)), PN_END].join('\n');
+}
 const ckAsText = (c, i) => [c.text, [c.due && 'Due ' + fmtDay(c.due) + (c.time ? ' ' + fmtTime(c.time) : ''), c.repeat && describeRepeat(c.repeat), c.assignee && 'Assigned to ' + c.assignee, 'From: ' + (i.title || 'Untitled')].filter(Boolean).join(' · '), htmlToPlain(c.note)].filter(Boolean).join('\n');
 async function copyText(t){
   try { await navigator.clipboard.writeText(t); }
@@ -5843,7 +5910,7 @@ function menuForObj(i, c, openFn){
     if(!i.pinned || i.pinAll) m.push({l: i.type === 'note' ? (i.pinAll ? 'Pin to the top of its notebook only' : 'Pin to the top of this notebook') : 'Pin to top', ic:'📌', fn: () => setPin(i, 'nb')});
     if(i.type === 'note' && !i.pinAll) m.push({l:'Pin everywhere', ic:'📍', fn: () => setPin(i, 'all')});
   }
-  m.push({sep:1}, {l: c ? 'Duplicate action' : 'Duplicate', ic: '⧉', fn: () => c ? dupCk(i, c) : dupItem(i)}, {l: c ? 'Copy action as text' : 'Copy as text', ic: '⎘', fn: () => copyText(c ? ckAsText(c, i) : itemAsText(i))});
+  m.push({sep:1}, {l: c ? 'Duplicate action' : 'Duplicate', ic: '⧉', fn: () => c ? dupCk(i, c) : dupItem(i)}, {l: c ? 'Copy action as text' : 'Copy as text', ic: '⎘', fn: () => copyText(c ? ckAsText(c, i) : i.enc && !i._k ? lockedCopyText(i) : itemAsText(i))});
   if(!c && i.type === 'note') m.push({sep:1}, {hd:'Privacy'}, ...privacyItems(i));
   if(!c) m.push({hd:'Export'}, ...exportEntries(i), {l: i.shared && i.shared.on ? 'Sharing options…' : 'Share to a folder…', ic:'⇪', fn: () => sharePageAction(i, innerWidth / 2, innerHeight / 3)});
   if(isTask){
@@ -6030,7 +6097,8 @@ function downloadFile(name, text, type){
   const a = Object.assign(document.createElement('a'), {href: URL.createObjectURL(new Blob([text], {type})), download: name});
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
 }
-function exportItem(i, fmt){
+async function exportItem(i, fmt){
+  if(i.enc && !i._k){ i = await peekNote(i); if(!i) return; }          // a closed protected note: ask for the password, export the readable copy, leave the note closed
   if(fmt === 'md'){ downloadFile(fileSlug(i) + '.md', itemToMd(i), 'text/markdown'); toast(`Saved ${fileSlug(i)}.md to your downloads.`); }
   else if(fmt === 'txt'){ downloadFile(fileSlug(i) + '.txt', itemAsText(i) + '\n', 'text/plain'); toast(`Saved ${fileSlug(i)}.txt to your downloads.`); }
   else printHtml(itemPrintHtml(i));
@@ -11295,7 +11363,7 @@ if(MOBILE){          // these run on window (capture), so they get every event b
 }
 (MOBILE ? mobInit : init)();
 </script>
-<script>window.NB_BUILD = '20261207145409';</script>
+<script>window.NB_BUILD = '20261208113241';</script>
 <script>if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>
