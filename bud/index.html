@@ -21,12 +21,13 @@
   <nav id="nav" hidden><button data-view="dashboard">Dashboard</button><button data-view="transactions">Transactions</button><button data-view="recurring">Recurring</button><button data-view="owed">Owed to me</button><button data-view="trends">Trends</button><button data-view="year">Year</button><button data-view="settings">Settings</button></nav>
   <span id="file" class="file"></span>
   <span id="status" class="status"></span><button class="btn ghost sm" id="undo" hidden>↶ Undo</button>
-  <button class="btn ghost sm icon" id="palbtn" title="Search and commands (Ctrl+K)">⌕</button><button class="btn ghost sm icon" id="tourbtn" title="Take the tour">?</button><button class="btn ghost sm icon" id="hide" title="Hide dollar amounts (for showing the app to someone)">👁</button><button class="btn ghost sm icon" id="theme" title="Switch light / dark">◐</button>
+  <button class="btn ghost sm icon" id="palbtn" title="Search and commands (Ctrl+K)">⌕</button><button class="btn ghost sm icon" id="tourbtn" title="Take the tour">?</button><button class="btn ghost sm icon" id="printbtn" title="Print this page, or save it as a PDF" aria-label="Print" hidden><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4 6V1.8h8V6M4 12H2.2V6h11.6v6H12M4 9.5h8V14.2H4z"/></svg></button><button class="btn ghost sm icon" id="hide" title="Hide dollar amounts (for showing the app to someone)">👁</button><button class="btn ghost sm icon" id="theme" title="Switch light / dark">◐</button>
 </header>
 <div id="robar" class="demobar" hidden><span><b>Read-only</b> — you’re looking at a copy of your data file. Nothing can be changed or saved on this device.</span><label class="btn ghost sm" for="rofile2">Open another file…</label><input type="file" id="rofile2" accept=".json,application/json" hidden></div>
 <div id="localbar" class="demobar" hidden></div>
 <div id="expbar" class="demobar" hidden><span><b>Experimenting</b> — change anything you like; nothing is saved until you keep it.</span><button class="btn ghost sm" id="expno">Discard</button><button class="btn sm" id="expyes">Keep changes</button></div>
 <div id="demobar" class="demobar" hidden><span><b>Sample data</b> — it's made up, and nothing you change here is saved.</span><button class="btn ghost sm" id="demotour">Take the tour</button><button class="btn sm" id="demoexit">Exit sample data</button></div>
+<div id="printhead"></div>
 <main id="view"></main>
 <footer id="ver" class="ver"></footer>
 <button id="fab" class="fab" hidden title="Add a transaction" aria-label="Add a transaction">+</button>
