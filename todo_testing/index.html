@@ -378,6 +378,7 @@ input.who:focus{border-color:var(--accent)}
 .it.noterow{grid-template-columns:1fr}.it small.when{color:var(--mute)}
 .nbgh.big{padding:14px 16px;gap:12px;font-weight:400;border-bottom:1px solid var(--line)}
 .nbgh.big .nbtxt{flex:1;min-width:0}.nbgh.big b{display:block;font-size:15px;font-weight:600}.nbgh.big small{display:block;margin-top:1px}
+.nbgh.nbtree{padding:10px 14px 10px 12px;gap:8px;top:0}.nbgh.nbtree .nbcar{width:14px;color:var(--mute);font-size:12px;flex:none}.nbgh.nbtree button{font-size:20px;opacity:.7}
 .nbgh.big .nbgo{font-size:22px;color:var(--mute);line-height:1}.nbgh.big:hover .nbgo{color:var(--accent)}
 .nbhead2{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:9px 14px;background:color-mix(in srgb,var(--nbc) 16%,var(--bg));border-left:4px solid var(--nbc);border-bottom:1px solid var(--line)}
 .nbhead2 a{color:var(--accent);cursor:pointer;text-decoration:none;font-size:13px;white-space:nowrap}.nbhead2 a:hover{text-decoration:underline}
@@ -401,8 +402,14 @@ input.who:focus{border-color:var(--accent)}
 .rt[data-empty]::before{content:attr(data-ph);color:var(--mute);float:left;height:0;pointer-events:none}
 .rt ul,.rt ol{margin:.3em 0 .3em 1.5em;padding:0}
 .rt li{margin:.1em 0}
-.rt h1{font-size:1.55em;line-height:1.3;margin:.5em 0 .2em}
+.rt h1{font-size:1.6em;line-height:1.3;margin:.5em 0 .2em}
 .rt h2{font-size:1.25em;line-height:1.3;margin:.5em 0 .2em}
+.rt h1,.rt h2,.rt h3{position:relative}
+.rt h1::before,.rt h2::before,.rt h3::before{content:'▾';position:absolute;left:-14px;top:.2em;width:14px;text-align:center;font:400 11px/1.2 sans-serif;color:var(--mute);opacity:0;cursor:pointer;text-transform:none;letter-spacing:0}
+.rt h1:hover::before,.rt h2:hover::before,.rt h3:hover::before{opacity:.8}
+.rt h1[data-hfold]::before,.rt h2[data-hfold]::before,.rt h3[data-hfold]::before{content:'▸';opacity:1;color:var(--accent)}
+.rt h1[data-hfold]::after,.rt h2[data-hfold]::after,.rt h3[data-hfold]::after{content:' ⋯';color:var(--mute);font-weight:400}
+.rt .hf-hid{display:none !important}
 .rt h3{font-size:1.05em;line-height:1.3;margin:.5em 0 .2em;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
 .rt blockquote{margin:0 0 0 2em;padding:0;border:0}
 .rt sup,.rt sub{font-size:.75em;line-height:0}
@@ -436,7 +443,8 @@ input.who:focus{border-color:var(--accent)}
 .stk[data-col] .flr{color:#1d1d1b}.stk[data-col] .flr.late .fldue{color:#c0302a}.stk[data-col] .fladd{background:#ffffff66;color:#1d1d1b;border-color:#0002}.stk[data-col] .flh,.stk[data-col] .fldue,.stk[data-col] .flhint{color:#4a4a44}
 .startdlg{min-width:480px;max-width:640px}.startlist{max-height:55vh;overflow:auto}.srow{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.srow small{display:block;color:var(--mute)}.srow.late small{color:#c0302a;font-weight:600}
 .sbt{display:flex;gap:5px;flex-shrink:0}.startoff{font-size:12.5px;color:var(--mute)}
-.mtgbar{position:sticky;top:0;z-index:7;max-height:48vh;overflow:auto;box-shadow:0 4px 14px #0003;border:1px solid var(--accent);border-radius:12px;padding:10px 14px;margin:0 0 12px;background:var(--panel);display:flex;flex-direction:column;gap:8px}
+.mtgbar.mtgfloat{position:sticky;top:0;z-index:7;max-height:48vh;overflow:auto;box-shadow:0 4px 14px #0003}.mtgbar.mtgmin .mtgcap,.mtgbar.mtgmin .mtgag{display:none}.mtgbar.mtgmin{padding:6px 14px;gap:0}.mtgtop .mtgv{border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:8px;padding:3px 9px;font-size:12px}
+.mtgbar{border:1px solid var(--accent);border-radius:12px;padding:10px 14px;margin:0 0 12px;background:var(--panel);display:flex;flex-direction:column;gap:8px}
 .mtgtop{display:flex;align-items:center;gap:10px}.mtgclock{font:600 26px Consolas,"Cascadia Mono",monospace;font-variant-numeric:tabular-nums}.mtgtag{color:var(--accent);font-weight:600;margin-right:auto}
 .mtgcap{display:flex;align-items:center;gap:8px}.mtgcap b{color:var(--accent);font-size:12px}.mtgact,.mtgadd{flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--field);color:var(--text);font-size:13.5px}
 .mtgok{color:var(--mute);max-width:40%}.mtgag{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.mtgag label{font-size:13px}.mtgag label.done{text-decoration:line-through;color:var(--mute)}.mtgag .mtgadd{flex:1 1 220px;min-width:180px}
@@ -473,7 +481,7 @@ body.focus .rail,body.focus .list,body.focus #banner,body.focus #status,body.foc
 body.focus #fmtbar{display:flex !important;justify-content:center;flex-wrap:wrap;align-items:center;gap:2px;padding:3px 10px;background:transparent;border-bottom:0}
 body.focus #fmtbar .rtabs,body.focus #fmtbar .rqat,body.focus #fmtbar .rpane[data-pane="table"]{display:none !important}
 body.focus #fmtbar .rpane{display:contents !important}
-body.focus #fmtbar .rpane>*:not([data-cmd="bold"]):not([data-cmd="italic"]):not([data-cmd="underline"]):not([data-cmd="hilitelast"]):not(#fmtblock):not(#fmtsize):not([data-cmd="checkbox"]):not([data-cmd="insertUnorderedList"]):not([data-cmd="insertOrderedList"]):not([data-cmd="link"]){display:none !important}
+body.focus #fmtbar .rpane>*:not([data-cmd="bold"]):not([data-cmd="italic"]):not([data-cmd="underline"]):not([data-cmd="hilitelast"]):not(#fmtblock):not(#fmtfont):not(#fmtsize):not([data-cmd="checkbox"]):not([data-cmd="insertUnorderedList"]):not([data-cmd="insertOrderedList"]):not([data-cmd="link"]){display:none !important}
 body.focus.focus-sheet #fmtbar{display:none !important}
 body.focus .app{grid-template-columns:1fr !important}
 body.focus #detail>:not(.title):not(.rt):not(#sheet):not(.shfx):not(.mtgbar):not(.shhead){display:none !important}
@@ -1018,6 +1026,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
       <button data-cmd="hilitelast" title="Highlight with your last color. Click it again on the highlighted text to take it off">🖍</button>
       <select id="fmthl" title="Highlight color"><option value="">Highlight…</option><option value="#ffe58a" style="background:#ffe58a;color:#222">Yellow</option><option value="#bff0c8" style="background:#bff0c8;color:#222">Green</option><option value="#bfe0ff" style="background:#bfe0ff;color:#222">Blue</option><option value="#ffc9de" style="background:#ffc9de;color:#222">Pink</option><option value="#ffd6aa" style="background:#ffd6aa;color:#222">Orange</option><option value="none">Remove highlight</option></select>
       <select id="fmtfc" title="Font color"><option value="">Font color…</option><option value="#e0514b" style="color:#e0514b">Red</option><option value="#e08a1e" style="color:#e08a1e">Orange</option><option value="#3f9b5b" style="color:#3f9b5b">Green</option><option value="#4b8fd9" style="color:#4b8fd9">Blue</option><option value="#9b6bd3" style="color:#9b6bd3">Purple</option><option value="#8a8a8a" style="color:#8a8a8a">Gray</option><option value="default">Default color</option></select>
+      <select id="fmtfont" title="Font (select the text first)"><option value="">Font</option><option value="def">Default font</option><option value="georgia" style="font-family:Georgia,serif">Georgia</option><option value="times" style="font-family:'Times New Roman',Times,serif">Times New Roman</option><option value="cambria" style="font-family:Cambria,Georgia,serif">Cambria</option><option value="arial" style="font-family:Arial,Helvetica,sans-serif">Arial</option><option value="verdana" style="font-family:Verdana,Geneva,sans-serif">Verdana</option><option value="trebuchet" style="font-family:'Trebuchet MS',sans-serif">Trebuchet MS</option><option value="calibri" style="font-family:Calibri,Carlito,sans-serif">Calibri</option><option value="segoe" style="font-family:'Segoe UI',system-ui,sans-serif">Segoe UI</option><option value="consolas" style="font-family:Consolas,'Cascadia Mono',monospace">Consolas</option><option value="courier" style="font-family:'Courier New',Courier,monospace">Courier New</option></select>
       <select id="fmtsize" title="Font size (select the text first)"><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11" selected>11</option><option value="12">12</option><option value="14">14</option><option value="16">16</option><option value="18">18</option><option value="20">20</option><option value="24">24</option><option value="28">28</option><option value="32">32</option><option value="36">36</option><option value="48">48</option><option value="72">72</option></select>
       <span class="sep"></span>
       <select id="fmtblock" title="Text style"><option value="div">Normal text</option><option value="h1">Heading</option><option value="h2">Subheading</option><option value="h3">Small heading</option></select>
@@ -1033,8 +1042,8 @@ body.mobile #mobwelcome .bad{color:var(--red)}
       <button data-cmd="outdent" title="Decrease indent (Shift+Tab)">⇤</button>
       <button data-cmd="indent" title="Increase indent (Tab)">⇥</button>
       <span class="sep"></span>
-      <button data-cmd="fold" title="Fold or unfold this bullet's sub-points (or click its bullet)">⊟ Fold</button>
-      <button data-cmd="unfoldall" title="Unfold every bullet">⊞ All</button>
+      <button data-cmd="fold" title="Fold or unfold this heading's section, or this bullet's sub-points (or click the arrow by a heading, or a bullet)">⊟ Fold</button>
+      <button data-cmd="unfoldall" title="Unfold every heading and bullet">⊞ All</button>
       </div>
       <div class="rpane" data-pane="insert" hidden>
       <button data-cmd="link" title="Add a link (Ctrl+K)">🔗</button>
@@ -1173,6 +1182,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
   <div class="setsec"><h4>Move actions between notebooks</h4><div class="setline" style="font-size:13px;color:var(--mute);display:block">Send the actions assigned to one person from this notebook, and bring them into another one, without sharing any notes or pages. For example, ideas you jot down at home that you want in your work notebook.</div><div class="setbtns"><button data-act="sendact">Send actions…</button><button data-act="bringact">Bring in actions…</button></div></div>
 </div><div class="setpane" role="tabpanel" data-spane="look" hidden>
   <div class="setsec"><h4>Appearance</h4><label class="setline">Theme <select id="settheme"><option value="auto">Match my computer</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+  <div class="setsec"><h4>Notes list</h4><label class="setline">How notebooks show <select id="nbstyle"><option value="one">Open one notebook at a time</option><option value="tree">All notebooks in one list, expand and collapse</option></select> <small style="color:var(--mute)">With the second choice every notebook has a ＋ for a new page in it, and the plain new-note button adds to the notebook of the page you are in.</small></label></div>
   <div class="setsec"><h4>Typing</h4><label class="setline"><input type="checkbox" id="autocap"> Start each line with a capital letter <small style="color:var(--mute)">When you finish the first word of a line (press Space) in a note, a title or a quick-add box, its first letter is capitalised. Undo (Ctrl + Z) takes it back.</small></label></div>
 </div><div class="setpane" role="tabpanel" data-spane="team" hidden>
   <div class="setsec"><h4>Team</h4><div class="setline" style="font-size:13px;color:var(--mute);display:block">The people and Claude projects you can assign actions to. Turn on <b>Keep a feed</b> for one and the app writes a file, in a folder you choose and share with them, listing their actions, so they can answer “done?”. You always confirm. A feed holds each action’s text, date, notes and status, not your notes.</div><div id="setfeeds"></div></div>
@@ -1259,11 +1269,28 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 const MOBILE = /[?&]mobile=1\b/.test(location.search) || (!(typeof window.showOpenFilePicker === 'function' && typeof window.showSaveFilePicker === 'function') && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform))));
 if(MOBILE) document.body.classList.add('mobile');
 const SHEETS_APART = !MOBILE;                              // spreadsheets have their own section (the phone copy has no such section, so there they stay in Notes)
-const APP_VERSION = '1.82.1';
+const APP_VERSION = '1.83.0';
 const SZ_LIST = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 72];          // text sizes in points (the Size menu); a size is saved as the class sz-<n>
-const SZ_CSS = SZ_LIST.map(n => `.sz-${n}{font-size:${n}pt${n >= 18 ? ';line-height:1.3' : ''}}`).join('');
+const FONTS = [['georgia', 'Georgia', 'Georgia,serif'], ['times', 'Times New Roman', '"Times New Roman",Times,serif'], ['cambria', 'Cambria', 'Cambria,Georgia,serif'], ['arial', 'Arial', 'Arial,Helvetica,sans-serif'], ['verdana', 'Verdana', 'Verdana,Geneva,sans-serif'], ['trebuchet', 'Trebuchet MS', '"Trebuchet MS",sans-serif'], ['calibri', 'Calibri', 'Calibri,Carlito,sans-serif'], ['segoe', 'Segoe UI', '"Segoe UI",system-ui,sans-serif'], ['consolas', 'Consolas', 'Consolas,"Cascadia Mono",monospace'], ['courier', 'Courier New', '"Courier New",Courier,monospace']];          // the Font menu; a font is saved as the class ff-<key>
+const FF_KEYS = FONTS.map(f => f[0]).concat('def');          // 'def' = the note's own font, used to switch a font off inside another font
+const FF_CSS = FONTS.map(f => `.ff-${f[0]}{font-family:${f[2]}}`).join('') + '.ff-def{font-family:Georgia,serif}';
+const SZ_CSS = FF_CSS + SZ_LIST.map(n => `.sz-${n}{font-size:${n}pt${n >= 18 ? ';line-height:1.3' : ''}}`).join('');
 try { const st = document.createElement('style'); st.id = 'szcss'; st.textContent = SZ_CSS; document.head.appendChild(st); } catch {}
 const CHANGELOG = /*CL*/[
+ {
+  "v": "1.83.0",
+  "title": "Fold headings, fonts, real sizes, meeting bar, notebooks list, pop-out shortcut",
+  "items": [
+   "Headings can be folded: hover a heading and click the little arrow to its left (or put the cursor in it and press Fold) to hide everything under it up to the next heading of the same or a higher level. The fold is kept with the note; All unfolds everything.",
+   "New Font menu next to Size on the Home tab: Georgia, Times New Roman, Cambria, Arial, Verdana, Trebuchet, Calibri, Segoe UI, Consolas and Courier New. Select text, pick a font; Default font takes it back off.",
+   "The Size menu now shows the real size of the text under the cursor, including headings and pasted text (it used to say 11 for anything without a size).",
+   "Heading sizes now match the size list (Heading 18, Subheading 14, Small heading 12), and making a line a heading drops any size left inside it, so it really looks like a heading.",
+   "Going to Today, Actions or another page from a note in Focus mode (with a keyboard shortcut) now leaves Focus mode, so the page displays normally.",
+   "The meeting bar no longer floats by default: it sits at the top of the note. Buttons on it: Minimize / Expand, and Float / Keep at top if you want it to follow you down the page.",
+   "Notes list: a new choice to show every notebook in one list that expands and collapses (Settings > Look > Notes list, or the ☰ Expand all link above the list). Each notebook has its own ＋ for a new page, and the plain new-note button adds to the notebook of the page you are in.",
+   "New shortcut Ctrl+Shift+Y pops the open note out as a sticky note (floating window)."
+  ]
+ },
  {
   "v": "1.82.1",
   "title": "Copy a protected note while it is still locked",
@@ -2518,6 +2545,7 @@ function cleanHtml(html, opt){          // opt.fromOutside: text copied from ano
       const sz = /\bsz-(s|l|xl|\d{1,2})\b/.exec(cl), fcc = /\bfc-(red|orange|green|blue|purple|gray)\b/.exec(cl); let o = inner;          // size and colour classes are kept, and the span's own style (highlight, bold...) still counts below
       if(sz && (isNaN(+sz[1]) || SZ_LIST.includes(+sz[1]))) o = `<span class="sz-${sz[1]}">${o}</span>`;
       if(fcc) o = `<span class="fc-${fcc[1]}">${o}</span>`;
+      const ffm = /\bff-([a-z0-9]+)\b/.exec(cl); if(ffm && FF_KEYS.includes(ffm[1])) o = `<span class="ff-${ffm[1]}">${o}</span>`;
       if(o !== inner) wrapped = o;
     }
     if(tag === 'TABLE') return `<table>${inner}</table>`;                    // simple tables only: rows and cells (no merged cells, widths or colours)
@@ -2538,7 +2566,8 @@ function cleanHtml(html, opt){          // opt.fromOutside: text copied from ano
       if(t === 'div' || t === 'li'){ const cb = n.getAttribute('data-cb'); if(cb === '0' || cb === '1'){ at += ` data-cb="${cb}"`; const da = n.getAttribute('data-at'); if(cb === '1' && /^\d{4}-\d\d-\d\d$/.test(da || '')) at += ` data-at="${da}"`; } }                 // a checkbox line
       if((t === 'div' || t === 'li') && n.hasAttribute('data-seq') && /^[\w\-.]{0,24}$/.test(n.getAttribute('data-seq'))) at += ` data-seq="${esc(n.getAttribute('data-seq'))}"`;           // a numbered series (EAM_1, EAM_2…)
       if(t === 'div' && /\bcalc\b/.test(n.getAttribute('class') || '')) at += ' class="calc"';          // a calculator block (its lines are the divs inside it)
-      if(t === 'li' && n.getAttribute('data-fold')) at += ' data-fold="1"';                       // a folded bullet (its sub-points are hidden)
+      if(t === 'li' && n.getAttribute('data-fold')) at += ' data-fold="1"';
+      if(headTag && n.hasAttribute('data-hfold')) at += ' data-hfold="1"';                  // a heading whose section is folded away                       // a folded bullet (its sub-points are hidden)
       if(t === 'ol'){ const st0 = parseInt(n.getAttribute('start'), 10); if(st0 > 1 && st0 < 10000) at += ` start="${st0}"`; }          // a numbered list that starts at a number other than 1
       const hc = t === 'mark' ? (/\bh-(green|blue|pink|orange)\b/.exec(n.getAttribute('class') || '') || [])[1] : '';
       out = `<${t}${at}${hc ? ` class="h-${hc}"` : ''}>${inner}</${t}>`;
@@ -3104,7 +3133,10 @@ function moveSheet(i, id){          // id: a folder id, or '' for Unfiled
 }
 let theme = 'auto', actPerson = '', todayMine = false, actNb = '', searchAll = false, lastNb = '', nbView = '', lastNoteSel = '', hideCkDone = false, metaOff = false, dateField = 'updated', datePreset = '', dateFrom = '', dateTo = '';          // nbView: the notebook whose pages the Notes list is showing ('' = the list of notebooks)
 const pinFold = new Set();          // where the Pinned strip is collapsed ('' = the notebook list, otherwise a notebook id)
-const nbFold = new Set();          // notebooks folded closed in the Notes list
+const nbFold = new Set();
+const nbTree = () => { if(MOBILE) return false; try { return localStorage.getItem('notebook-nbstyle') === 'tree'; } catch { return false; } };          // Notes list: one notebook at a time (default) or every notebook in one list that expands and collapses
+const nbOpen = new Set(); try { JSON.parse(localStorage.getItem('notebook-nbopen') || '[]').forEach(x => nbOpen.add(x)); } catch {}
+const nbOpenSave = () => { try { localStorage.setItem('notebook-nbopen', JSON.stringify([...nbOpen].slice(-200))); } catch {} };          // notebooks folded closed in the Notes list
 let tlWork = false, tlCat = '', tlHideDone = false, tlLayer = 'blocks';        // tlLayer: 'blocks' (your plan only), 'due' (tasks and actions on their due dates), or 'both'                                           // Timeline: true hides Saturday and Sunday (a Mon–Fri work week)
 let chipsOff = {all:[], note:[]}, listCat = '', datedOnly = false;     // list filter bar: which type chips are switched off (remembered), category, dated-only
 const openTrail = new Set();       // ids of actions whose history of answers is open (not saved)
@@ -3456,8 +3488,8 @@ function renderFilterBar(){
   const bar = $('#nbbar'); bar.style.display = filter === 'note' || filter === 'sheet' ? '' : 'none';
   if(filter === 'sheet') bar.innerHTML = `<a data-act="newsf" title="Make a folder to group spreadsheets">＋ Folder</a>`;
   if(filter === 'sheet') bar.style.display = sfShown() && !search.trim() ? 'none' : '';
-  if(filter === 'note') bar.innerHTML = `<a data-act="newnbtab">＋ Notebook</a><a data-act="editnb" title="Rename, recolour or delete notebooks">⚙ Manage (${db.notebooks.length})</a><a data-act="nbimport" title="Add notes or notebooks from a file, or from text copied on another device">⤒ Import</a>`;
-  const opts = document.querySelector('.list .opts'); if(opts) opts.classList.toggle('nblist', filter === 'note' && !nbView && !search.trim());
+  if(filter === 'note') bar.innerHTML = `<a data-act="nbstyle" title="${nbTree() ? 'Back to opening one notebook at a time' : 'Show every notebook in one list that you expand and collapse'}">${nbTree() ? '▤ One at a time' : '☰ Expand all'}</a><a data-act="newnbtab">＋ Notebook</a><a data-act="editnb" title="Rename, recolour or delete notebooks">⚙ Manage (${db.notebooks.length})</a><a data-act="nbimport" title="Add notes or notebooks from a file, or from text copied on another device">⤒ Import</a>`;
+  const opts = document.querySelector('.list .opts'); if(opts) opts.classList.toggle('nblist', filter === 'note' && !nbView && !search.trim() && !nbTree());
   $('#datewrap').style.display = filter === 'note' ? '' : 'none'; $('#dfield').value = dateField; $('#dpreset').value = datePreset; $('#dcustom').style.display = datePreset === 'custom' ? '' : 'none'; $('#dfrom').value = dateFrom; $('#dto').value = dateTo;
   $('#datedwrap').style.display = sortMode === 'date' ? '' : 'none';
   { const nbtn = $('#newbtn'); if(nbtn) nbtn.title = filter === 'sheet' ? 'New spreadsheet' : (filter === 'note' || filter.startsWith('nb:')) ? 'New note' : 'New item'; const sbtn = $('#newsheetbtn'); if(sbtn) sbtn.hidden = true; }
@@ -3485,7 +3517,7 @@ function fixSelection(){
   }
 }
 function enterNotes(){                                   // going to Notes keeps the notebook you were in and the page you were on
-  if(!nbById(nbView)) nbView = '';
+  if(!nbById(nbView) || nbTree()) nbView = '';
 }
 
 let landingSkip = false;
@@ -3551,7 +3583,7 @@ function renderSettings(){
   const ok = fileState === 'ready' && !writeError;
   $('#setfile').innerHTML = (fileHandle ? `<div class="setline">${ok ? 'Autosaving to' : '<span class="bad">Not saving to</span>'} <b>${esc(fileHandle.name)}</b></div>` : '<div class="setline"><b class="bad">No save file chosen</b></div>')
     + `<div class="setbtns"><button data-act="${fileHandle ? 'open' : 'create'}">${fileHandle ? 'Change file…' : 'Choose file…'}</button><button data-act="backup" title="Download a copy of all your notes">Download a backup</button></div>`;
-  $('#settheme').value = theme; $('#autocap').checked = autoCapOn(); try { renderBackupSettings(); } catch {} try { renderCalSettings(); } catch {} try { renderQaSettings(); } catch {} try { renderInstallHelp(); } catch {} renderInboxSettings(); renderRaidSettings(); renderAlertSettings(); renderKeySettings(); try { renderSetup(); } catch {}
+  $('#settheme').value = theme; $('#autocap').checked = autoCapOn(); $('#nbstyle').value = nbTree() ? 'tree' : 'one'; try { renderBackupSettings(); } catch {} try { renderCalSettings(); } catch {} try { renderQaSettings(); } catch {} try { renderInstallHelp(); } catch {} renderInboxSettings(); renderRaidSettings(); renderAlertSettings(); renderKeySettings(); try { renderSetup(); } catch {}
   const hasClaude = [...db.people, ...(db.feeds || []).map(f => f.person)].some(n => /^claude/i.test(n) || claudeStem(n)) || (db.feeds || []).some(f => f.claude), names = [...new Set([...(hasClaude ? [] : ['Claude']), ...db.people, ...(db.feeds || []).map(f => f.person)])].sort((a, b) => a.localeCompare(b));
   const sl = srcSlug(), onTeam = n => db.people.some(p => personKey(p) === personKey(n)), feedOf = n => (db.feeds || []).find(x => personKey(x.person) === personKey(n));
   const openOf = n => feedItems({person:n, titles:false}).filter(x => !x.done).length, openUnder = n => allEntries().filter(x => !x.done && (x.assignee || '').toLowerCase() === n.toLowerCase()).length;
@@ -3816,7 +3848,8 @@ function entryHtml(e, withNb){
       <time class="${w.cls||''}">${esc(w.t)}</time></div>`;
 }
 function renderList(){
-  { const si = filter === 'note' ? byId(selId) : null; if(si && si.type === 'note' && lastNoteSel !== si.id){ lastNoteSel = si.id; saveUi(); } }
+  if(nbTree() && nbView) nbView = '';
+  { const si = filter === 'note' ? byId(selId) : null; if(si && si.type === 'note' && lastNoteSel !== si.id){ lastNoteSel = si.id; if(nbTree() && nbById(nbKey(si))){ lastNb = nbKey(si); nbOpen.add(lastNb); nbOpenSave(); } saveUi(); } }
   renderFilterBar();
   const v = listEntries(), counts = {};
   let html = '', last = '';
@@ -3828,7 +3861,14 @@ function renderList(){
     const pinKey = atRoot ? '' : nbView, pinFolded = pinFold.has(pinKey);
     const pinHtml = pins.length ? `<div class="pinhead pinfold" data-act="pinfold" data-nb="${esc(pinKey)}" title="Click to ${pinFolded ? 'show' : 'hide'} the pinned pages">${pinFolded ? '▸' : '▾'} 📌 Pinned${atRoot ? ' everywhere' : ''} <small>${pins.length}</small></div>` + (pinFolded ? '' : pins.map(e => entryHtml(e, true)).join('')) : '';
     if(searching) html = v.map(e => entryHtml(e, true)).join('');
-    else if(!nbView){
+    else if(!nbView && nbTree()){
+      html = pinHtml + (pins.length ? '<div class="pinhead">Notebooks</div>' : '') + db.notebooks.map(nb => {
+        const pages = notebookPages(nb.id).filter(pg => !(SHEETS_APART && pg.sheet) && (showHidden || !pg.hidden)), last = pages.reduce((mx, pg) => (pg.updated || '') > mx ? pg.updated : mx, ''), open = nbOpen.has(nb.id);
+        const rows = v.filter(e => e.kind === 'item' && e.item.type === 'note' && nbKey(e.item) === nb.id && !pins.includes(e));
+        return `<div class="nbgh big nbtree" data-nbtree="${esc(nb.id)}" data-nbdrop="${esc(nb.id)}" data-nbmenu="${esc(nb.id)}" draggable="true" title="Click to ${open ? 'collapse' : 'expand'}. Drag to reorder." style="--nbc:${esc(nb.color)}"><span class="nbcar">${open ? '▾' : '▸'}</span><div class="nbtxt"><b>${esc(nb.name)}${nb.shared && nb.shared.on ? ' <span style="color:var(--accent);font-weight:400">⇪</span>' : ''}</b><small>${pages.length} page${pages.length === 1 ? '' : 's'}${last ? ' · edited ' + esc(fmtDay(dstr(new Date(last)))) : ''}</small></div><button data-act="nbnewpage" data-id="${esc(nb.id)}" title="New page in ${esc(nb.name)}">＋</button></div>`
+          + (open ? (rows.length ? rows.map(e => entryHtml(e)).join('') : '<div class="nbempty">No pages here. Press ＋ to add one.</div>') : '');
+      }).join('');
+    } else if(!nbView){
       html = pinHtml + (pins.length ? '<div class="pinhead">Notebooks</div>' : '') + db.notebooks.map(nb => {
         const pages = notebookPages(nb.id).filter(pg => !(SHEETS_APART && pg.sheet) && (showHidden || !pg.hidden)), last = pages.reduce((mx, pg) => (pg.updated || '') > mx ? pg.updated : mx, '');
         return `<div class="nbgh big" data-nbfold="${esc(nb.id)}" data-nbdrop="${esc(nb.id)}" data-nbmenu="${esc(nb.id)}" draggable="true" title="Click to open. Drag to reorder." style="--nbc:${esc(nb.color)}"><div class="nbtxt"><b>${esc(nb.name)}${nb.shared && nb.shared.on ? ` <span title="Shared to a folder${shareState === 'paused' ? ' (paused: the browser needs you to allow the folder again)' : ''}" style="color:var(--accent);font-weight:400">⇪${shareState === 'paused' ? ' paused' : ''}</span>` : ''}</b><small>${pages.length} page${pages.length === 1 ? '' : 's'}${last ? ' · edited ' + esc(fmtDay(dstr(new Date(last)))) : ''}</small></div><span class="nbgo">›</span></div>`;
@@ -4818,6 +4858,7 @@ function togglePanels(){                                   // both side panels a
 }
 function applyMode(){
   const app = document.querySelector('.app');
+  try { if(focusOn){ if(FULL_PAGES.includes(filter)) toggleFocus(false); else document.body.classList.toggle('focus-sheet', !!(byId(selId) || {}).sheet); } } catch {}          // Focus mode is for one note: going to Today, Actions… leaves it
   app.classList.toggle('actions-mode', FULL_PAGES.includes(filter)); app.classList.toggle('rail-off', railOff); app.classList.toggle('list-off', listOff);
   const r = document.querySelector('[data-act=togglerail]'), l = document.querySelector('[data-act=togglelist]');
   r.textContent = railOff ? '»' : '«'; r.title = railOff ? 'Show sidebar (Ctrl+\\)' : 'Hide sidebar (Ctrl+\\)';
@@ -4938,7 +4979,7 @@ function lockUi(i){                                         // a locked note sho
   d.querySelectorAll('input, textarea, select').forEach(x => { if(x.closest('.typerow, .lockbar')) return; if(x.tagName === 'SELECT' || ['date', 'time', 'checkbox'].includes(x.type)) x.disabled = true; else x.readOnly = true; });
   if(!d.querySelector('.lockbar')) d.insertAdjacentHTML('afterbegin', '<div class="lockbar">🔒 This note is locked (read-only). <button data-act="privacy">Unlock…</button></div>');
 }
-new MutationObserver(() => { try { lockUi(byId($('#detail').dataset.item)); } catch {} try { calcRefresh($('#detail')); } catch {} }).observe(document.getElementById('detail'), {childList:true, subtree:true});
+new MutationObserver(() => { try { lockUi(byId($('#detail').dataset.item)); } catch {} try { calcRefresh($('#detail')); } catch {} try { document.querySelectorAll('#detail .rt[data-f=body]').forEach(hfApply); } catch {} }).observe(document.getElementById('detail'), {childList:true, subtree:true});
 const sealedHtml = i => `<div class="typerow"><div class="type">Note</div><span class="typebtns"><button class="stkbtn" data-act="privacy">🔒 Privacy</button></span></div><h1 class="ptitle">🔑 ${esc(i.title || 'Untitled')}</h1><p class="psub">This note is password protected. Its text and action items are scrambled in your saved file.</p><div class="setbtns"><button class="pri" data-act="unlocknote">Enter the password…</button></div>`;
 function edited(i){ i.updated = now(); touch(); renderList(); renderRail(); if(stickyId && stickyId === i.id) stickyPull(); try { histNote(i); } catch {} if(stickyWin) floatSoon(); }
 function parseTags(s){ return [...new Set(s.split(/[,\s]+/).map(t => t.replace(/^#/, '').toLowerCase()).filter(Boolean))]; }
@@ -4961,7 +5002,7 @@ function newItem(kind){                      // kind: 'task', 'note' or 'meeting
   if(kind === 'sheet') i.sheet = shNew();
   let toInbox = false;
   if(kind === 'sheet' && SHEETS_APART){ i.notebook = inboxId(); const inF = sfShown() && sfView !== '_' ? sfView : ''; i.sfolder = inF; sfView = inF || '_'; lastSF = inF; filter = 'sheet'; toInbox = !inF; }
-  else if(type === 'note'){ const inside = insideNotebook(); i.notebook = inside ? nbView : inboxId(); toInbox = !inside; lastNb = i.notebook; nbView = i.notebook; const nbc = nbById(i.notebook); if(nbc && catById(nbc.category) && !i.category) i.category = nbc.category; }
+  else if(type === 'note'){ const inside = insideNotebook() || (nbTree() && filter === 'note' && !!nbById(lastNb)); i.notebook = insideNotebook() ? nbView : inside ? lastNb : inboxId(); toInbox = !inside; lastNb = i.notebook; nbView = nbTree() ? '' : i.notebook; if(nbTree()){ nbOpen.add(i.notebook); nbOpenSave(); } const nbc = nbById(i.notebook); if(nbc && catById(nbc.category) && !i.category) i.category = nbc.category; }
   db.items.push(i); selId = i.id; search = '';
   if(['task','note'].includes(filter) && filter !== type || FULL_PAGES.includes(filter) || (filter.startsWith('nb:') && type === 'task')) filter = type;
   saveUi(); touch(); renderAll();
@@ -6792,6 +6833,7 @@ const CMDS = [
   {id:'newaction', g:'Create', l:'New action', icon:'☐', keys:['N'], run:() => { newItem('task'); }},
   {id:'newnote', g:'Create', l:'New note', icon:'✎', keys:['Shift+N'], run:() => { newItem('note'); }},
   {id:'quicksticky', g:'Create', l:'Quick sticky note: a new empty note in a floating window', short:'Quick sticky', icon:'▭', keys:['Ctrl+Shift+S'], dlg:false, run:() => { quickSticky(); }},
+  {id:'stickycur', g:'Working', l:'Pop this note out as a sticky note (a floating window)', short:'Pop out', icon:'▭', keys:['Ctrl+Shift+Y'], dlg:false, run:() => { const i = byId(selId); if(!i || i.type !== 'note' || i.sheet || filter === 'sheet' || FULL_PAGES.includes(filter)){ toast('Open a note first, then pop it out.'); return; } if(!STICKY_OK()){ toast('This browser cannot open a floating window. Brave, Chrome and Edge on a computer can.'); return; } if(isSealed(i)){ toast('Enter the note’s password first.'); return; } openSticky(i.id); }},
   {id:'gosheets', g:'Go to', l:'Spreadsheets', icon:'⊞', keys:[], run:() => { if(SHEETS_APART) goView('sheet'); }},
   {id:'template', g:'Create', l:'New note from a template', short:'Template', icon:'📄', keys:[], run:() => { openTemplates(); }},
   {id:'focus', g:'Working', l:'Focus mode: only this page, with a count', short:'Focus', icon:'⛶', keys:['Ctrl+Shift+F'], dlg:false, run:() => { toggleFocus(); }},
@@ -6849,7 +6891,7 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---- Quick access toolbar for notes: pin any editor button or menu here, so it is there whichever tab is open ---- */
-const ED_SELS = {fmthl:'hilite', fmtfc:'fcolor', fmtsize:'size', fmttag:'tag', fmtblock:'formatBlock'};
+const ED_SELS = {fmthl:'hilite', fmtfc:'fcolor', fmtfont:'font', fmtsize:'size', fmttag:'tag', fmtblock:'formatBlock'};
 const edLabel = el => ((el.title || '').split(/[.(]/)[0].trim() || (el.textContent || '').trim() || el.dataset.cmd || '').replace(/^./, c => c.toUpperCase());
 function edPinnables(){          // every button and menu on the editor's tabs: [{id, tab, el, label}]
   const out = [];
@@ -6867,7 +6909,7 @@ function renderRqat(){
   bar.hidden = !q.on; bar.textContent = '';
   const lab = document.createElement('span'); lab.className = 'rqlabel'; lab.textContent = 'Quick access'; bar.appendChild(lab);
   for(const p of items){
-    if(p.el.tagName === 'SELECT'){ const c = p.el.cloneNode(true); c.removeAttribute('id'); c.dataset.qsel = p.el.id; c.value = p.el.id === 'fmtblock' ? ($('#fmtblock') || {}).value || 'div' : p.el.id === 'fmtsize' ? ($('#fmtsize') || {}).value || '11' : ''; bar.appendChild(c); }
+    if(p.el.tagName === 'SELECT'){ const c = p.el.cloneNode(true); c.removeAttribute('id'); c.dataset.qsel = p.el.id; c.value = p.el.id === 'fmtblock' ? ($('#fmtblock') || {}).value || 'div' : p.el.id === 'fmtsize' ? ($('#fmtsize') || {}).value || '11' : p.el.id === 'fmtfont' ? ($('#fmtfont') || {}).value || '' : ''; bar.appendChild(c); }
     else { const b = document.createElement('button'); b.dataset.cmd = p.id; b.title = p.el.title; b.innerHTML = p.el.innerHTML; bar.appendChild(b); }
   }
   if(!items.length){ const h = document.createElement('span'); h.className = 'rqhint'; h.textContent = 'Right-click any button below and choose Add to Quick Access Toolbar'; bar.appendChild(h); }
@@ -6882,7 +6924,7 @@ function rqatSet(id, on){
 document.getElementById('rqat').addEventListener('click', e => { if(e.target.closest('[data-rqat=edit]')) openSettings('keys'); });
 document.getElementById('rqat').addEventListener('change', e => {          // a pinned menu does what the original does
   const t = e.target, id = t.dataset && t.dataset.qsel; if(!id) return; const v = t.value, cmd = ED_SELS[id];
-  if(cmd === 'formatBlock') runCmd('formatBlock', v); else { if(cmd !== 'size') t.value = ''; if(v) runCmd(cmd, cmd === 'hilite' && v === 'none' ? '' : v); }
+  if(cmd === 'formatBlock') runCmd('formatBlock', v); else { if(cmd !== 'size' && cmd !== 'font') t.value = ''; if(v) runCmd(cmd, cmd === 'hilite' && v === 'none' ? '' : v); }
 });
 document.getElementById('fmtbar').addEventListener('contextmenu', e => {
   const el = e.target.closest('[data-cmd], select'); if(!el || el.closest('.rtabs')) return;
@@ -10085,9 +10127,11 @@ const mtgSet = m => { try { if(m) localStorage.setItem('notebook-meeting', JSON.
 const mtgElapsed = m => Math.max(0, (m.pausedAt || Date.now()) - m.start - (m.paused || 0));
 const mtgClock = ms => { const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60; return (h ? h + ':' + String(mm).padStart(2, '0') : String(mm)) + ':' + String(ss).padStart(2, '0'); };
 function mtgAgenda(){ const ed = document.querySelector('#detail .rt[data-f=body]'); return ed ? [...ed.querySelectorAll('[data-cb]')].slice(0, 15).map((el, k) => ({k, text: el.textContent.trim() || '(empty)', on: el.getAttribute('data-cb') === '1'})) : []; }
+const mtgView = () => { try { const v = JSON.parse(localStorage.getItem('notebook-mtgview') || '{}'); return {float: !!v.float, min: !!v.min}; } catch { return {float: false, min: false}; } };          // per computer: floats while you scroll (off by default), or minimised
+const mtgViewSet = v => { try { localStorage.setItem('notebook-mtgview', JSON.stringify(Object.assign(mtgView(), v))); } catch {} renderDetail(); };
 function mtgBarHtml(m){
-  const ag = mtgAgenda();
-  return `<div class="mtgbar" id="mtgbar"><div class="mtgtop"><span class="mtgclock" id="mtgclock" title="Time since you started">${mtgClock(mtgElapsed(m))}</span><span class="mtgtag">◷ Meeting${m.pausedAt ? ' · paused' : ''}</span><button data-act="mtgpause">${m.pausedAt ? '▶ Resume' : '⏸ Pause'}</button><button data-act="mtgend" class="bad">■ End meeting</button></div>
+  const ag = mtgAgenda(), mv = mtgView();
+  return `<div class="mtgbar${mv.float ? ' mtgfloat' : ''}${mv.min ? ' mtgmin' : ''}" id="mtgbar"><div class="mtgtop"><span class="mtgclock" id="mtgclock" title="Time since you started">${mtgClock(mtgElapsed(m))}</span><span class="mtgtag">◷ Meeting${m.pausedAt ? ' · paused' : ''}</span><button data-act="mtgpause">${m.pausedAt ? '▶ Resume' : '⏸ Pause'}</button><button data-act="mtgmin" class="mtgv" title="${mv.min ? 'Show the whole meeting bar' : 'Shrink the meeting bar to the clock'}">${mv.min ? '▾ Expand' : '▴ Minimize'}</button><button data-act="mtgfloat" class="mtgv" title="${mv.float ? 'Stop following you down the note: keep it at the top' : 'Keep the meeting bar in view while you scroll'}">${mv.float ? '⇧ Keep at top' : '⇩ Float'}</button><button data-act="mtgend" class="bad">■ End meeting</button></div>
     <div class="mtgcap"><b>ACTION:</b><input class="mtgact" placeholder="Capture an action, like: send the notes to Sam by Friday  (Enter, then the next one. Alt+A comes back here)" autocomplete="off"><small class="mtgok" id="mtgok"></small></div>
     <div class="mtgag"><b>Agenda</b>${ag.map(a => `<label class="${a.on ? 'done' : ''}"><input type="checkbox" data-mtgcb="${a.k}" ${a.on ? 'checked' : ''}> ${esc(a.text.slice(0, 80))}</label>`).join('') || '<small>No agenda yet.</small>'}<input class="mtgadd" placeholder="Add an agenda item…" autocomplete="off"></div></div>`;
 }
@@ -10132,7 +10176,7 @@ document.addEventListener('keydown', e => {
   if(e.defaultPrevented || (pk && !atpick.hidden)) return;          // a name was just picked from the @ list: that Enter or Tab is not a new line
   if(t && t.classList && t.classList.contains('mtgact') && e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); if(mtgCapture(t.value)){ t.value = ''; t.focus(); } return; }
   if(t && t.classList && t.classList.contains('mtgadd') && e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); mtgAddAgenda(t.value); const f = document.querySelector('#mtgbar .mtgadd'); if(f) f.focus(); return; }
-  if(e.altKey && !e.ctrlKey && (e.key === 'a' || e.key === 'A') && mtgGet() && document.getElementById('mtgbar')){ e.preventDefault(); e.stopPropagation(); document.querySelector('#mtgbar .mtgact').focus(); }
+  if(e.altKey && !e.ctrlKey && (e.key === 'a' || e.key === 'A') && mtgGet() && document.getElementById('mtgbar')){ e.preventDefault(); e.stopPropagation(); if(mtgView().min){ mtgViewSet({min: false}); } document.querySelector('#mtgbar .mtgact').focus(); }
 }, true);
 document.addEventListener('change', e => {
   const c = e.target; if(!c || !c.dataset || c.dataset.mtgcb === undefined) return;
@@ -10444,6 +10488,7 @@ document.addEventListener('click', e => {
   const pgf = e.target.closest('[data-pgfold]'); if(pgf){ const k = pgf.dataset.pgfold; if(pgFold.has(k)) pgFold.delete(k); else pgFold.add(k); pgSave(); renderRail(); return; }
   const so = e.target.closest('[data-sfopen]'); if(so && !e.target.closest('button')){ sfView = so.dataset.sfopen; fixSelection(); renderList(); renderDetail(); return; }
   const sf = e.target.closest('[data-sheetfold]'); if(sf){ const id = sf.dataset.sheetfold; if(sheetFold.has(id)) sheetFold.delete(id); else sheetFold.add(id); renderList(); return; }
+  const th = e.target.closest('.nbgh[data-nbtree]'); if(th && !e.target.closest('button')){ const id = th.dataset.nbtree; if(nbOpen.has(id)) nbOpen.delete(id); else nbOpen.add(id); nbOpenSave(); renderList(); return; }
   const gh = e.target.closest('.nbgh[data-nbfold]'); if(gh && !e.target.closest('button')){ const id = gh.dataset.nbfold; if(nbById(id)){ nbView = id; lastNb = id; saveUi(); fixSelection(); renderList(); renderDetail(); } return; }
   const pp = e.target.closest('[data-person]'); if(pp){ filter = 'person'; actPerson = pp.dataset.person; saveUi(); applyMode(); renderRail(); renderList(); renderDetail(); return; }
   const f = e.target.closest('[data-filter]'); if(f){ filter = f.dataset.filter; if(filter === 'note') enterNotes(); saveUi(); fixSelection(); applyMode(); renderRail(); renderList(); renderDetail(); return; }
@@ -10573,6 +10618,8 @@ document.addEventListener('click', e => {
     else if(act === 'hist') openHistory();
     else if(act === 'mtg') mtgStart(selId);
     else if(act === 'mtgpause') mtgPause();
+    else if(act === 'mtgmin') mtgViewSet({min: !mtgView().min});
+    else if(act === 'mtgfloat') mtgViewSet({float: !mtgView().float});
     else if(act === 'mtgend') mtgEnd();
     else if(act === 'caldownload') calDownload(a.dataset.id);
     else if(act === 'caladd'){ if(!db.cals || !db.cals.length) db.cals = [calDefault()]; if(db.cals.length >= 12){ toast('That is plenty of calendars (12).'); } else { const n = db.cals.length + 1; db.cals.push({id: uid(), name: 'Calendar ' + n, file: 'calendar-' + n + '.ics', act: true, blk: true, raid: true, cats: [], mine: false}); calSave(); } }
@@ -10596,7 +10643,8 @@ document.addEventListener('click', e => {
     else if(act === 'about') openAbout(); else if(act === 'closeabout') $('#abdlg').close(); else if(act === 'checklive') checkLive();
     else if(act === 'editnb'){ renderNbDlg(); $('#nbdlg').showModal(); } else if(act === 'closenb') $('#nbdlg').close();
     else if(act === 'nball'){ nbView = ''; renderList(); }
-    else if(act === 'nbnewpage'){ nbView = a.dataset.id; lastNb = a.dataset.id; nbFold.delete(a.dataset.id); filter = 'note'; newItem('note'); }
+    else if(act === 'nbnewpage'){ nbView = a.dataset.id; lastNb = a.dataset.id; nbFold.delete(a.dataset.id); if(nbTree()){ nbOpen.add(a.dataset.id); nbOpenSave(); } filter = 'note'; newItem('note'); }
+    else if(act === 'nbstyle'){ setNbStyle(nbTree() ? 'one' : 'tree'); }
     else if(act === 'nbfoldtoggle'){ if(db.notebooks.every(n => nbFold.has(n.id))) nbFold.clear(); else db.notebooks.forEach(n => nbFold.add(n.id)); saveUi(); renderList(); }
     else if(act === 'newnbtab'){ const nm = (prompt('Name the new notebook:') || '').trim(); if(nm){ const nb = {id:uid(), name:nm, color:nextNbColor()}; db.notebooks.push(nb); lastNb = nb.id; nbFold.delete(nb.id); saveUi(); touch(); renderAll(); } }
     else if(act === 'addnb'){ let nm = 'New notebook', k = 2; while(db.notebooks.some(x => x.name.toLowerCase() === nm.toLowerCase())) nm = 'New notebook ' + k++; const nb = {id:uid(), name:nm, color:nextNbColor()}; db.notebooks.push(nb); saveUi(); touch(); renderNbDlg(); const r = $('#nbrows').querySelector(`[data-nbn="${nb.id}"]`); if(r){ r.focus(); r.select(); } }
@@ -10637,6 +10685,8 @@ document.addEventListener('click', e => {
 });
 $('#q').addEventListener('input', e => { search = e.target.value; fixSelection(); renderList(); renderDetail(); });
 const dateChanged = () => { saveUi(); fixSelection(); renderList(); renderDetail(); };
+function setNbStyle(v){ try { localStorage.setItem('notebook-nbstyle', v === 'tree' ? 'tree' : 'one'); } catch {} nbView = ''; if($('#nbstyle')) $('#nbstyle').value = nbTree() ? 'tree' : 'one'; renderAll(); }
+$('#nbstyle').addEventListener('change', e => setNbStyle(e.target.value));
 $('#autocap').addEventListener('change', e => { try { localStorage.setItem('notebook-autocap', e.target.checked ? '1' : '0'); } catch {} });
 $('#settheme').addEventListener('change', e => { theme = e.target.value; applyTheme(); saveUi(); renderFileInfo(); });
 $('#dfield').addEventListener('change', e => { dateField = e.target.value; dateChanged(); });
@@ -10688,6 +10738,14 @@ function tableCmd(name, firstCol){
   replaceNode(table, copy.outerHTML);
   const t = ed.querySelectorAll('table')[ti], target = t && t.rows[tr2] && t.rows[tr2].cells[firstCol ? 0 : tc]; if(target) putCaret(target);
 }
+function showSize(pt){                                         // select the real size in the Size menu; a size that is not in the list is added to it for as long as it is shown
+  const menus = [$('#fmtsize'), ...document.querySelectorAll('#rqat [data-qsel=fmtsize]')];
+  for(const m of menus){
+    if(!m) continue; m.querySelectorAll('option[data-dyn]').forEach(o => o.remove());
+    if(![...m.options].some(o => +o.value === pt)){ const o = document.createElement('option'); o.value = pt; o.textContent = pt; o.dataset.dyn = '1'; const nx = [...m.options].find(x => +x.value > pt); m.insertBefore(o, nx || null); }
+    m.value = String(pt);
+  }
+}
 function fmtState(){
   const sel = getSelection(), inT = !!(sel.rangeCount && cellOf(sel.anchorNode)); $('#rtabtable').hidden = !inT;          // the Table tab is there while the cursor is in a table, and the bar jumps to it
   if(inT && !inTblPrev){ if(rtab !== 'table') rtabBack = rtab; if(!rtabOff) rtabSet('table'); }
@@ -10698,8 +10756,11 @@ function fmtState(){
   let blk = ''; try { blk = String(document.queryCommandValue('formatBlock')).toLowerCase().replace(/[<>]/g, ''); } catch {}
   $('#fmtblock').value = ['h1', 'h2', 'h3'].includes(blk) ? blk : 'div';
   document.querySelectorAll('#rqat [data-qsel=fmtblock]').forEach(x => { x.value = $('#fmtblock').value; });
-  { let sz = '11'; const an = sel.anchorNode, el = an && (an.nodeType === 1 ? an : an.parentElement), c = el && el.closest ? el.closest('[class*="sz-"]') : null, m = c && /\bsz-(\d{1,2})\b/.exec(c.className || '');
-    if(m && SZ_LIST.includes(+m[1])) sz = m[1]; $('#fmtsize').value = sz; document.querySelectorAll('#rqat [data-qsel=fmtsize]').forEach(x => { x.value = sz; }); }          // unsized text counts as 11, the normal size
+  { const an = sel.anchorNode, el = an && (an.nodeType === 1 ? an : an.parentElement); let pt = 11;
+    if(el && el.closest && el.closest('.rt')){ const px = parseFloat(getComputedStyle(el).fontSize); if(px > 0) pt = Math.round(px * 0.75); }          // the size the text really has (a heading, a pasted size, a size from a list), in points
+    showSize(pt);
+    let ff = ''; const fe = el && el.closest ? el.closest('[class*="ff-"]') : null, fm = fe && /\bff-([a-z0-9]+)\b/.exec(fe.className || ''); if(fm && fm[1] !== 'def' && FF_KEYS.includes(fm[1])) ff = fm[1];
+    $('#fmtfont').value = ff; document.querySelectorAll('#rqat [data-qsel=fmtfont]').forEach(x => { x.value = ff; }); }
 }
 document.addEventListener('selectionchange', () => {
   const s = getSelection(); if(!s.rangeCount) return;
@@ -10814,6 +10875,46 @@ function applySize(ed, arg){                                  // the Size menu: 
   ed.dispatchEvent(new Event('input', {bubbles:true}));
   fmtState();
 }
+function applyFont(ed, key){                                  // the Font menu: a font for the selected text ('def' = back to the note's own font)
+  if(!FF_KEYS.includes(key)) return;
+  const sel = getSelection();
+  if(!sel.rangeCount || sel.isCollapsed){ toast('Select the text first, then choose a font.'); return; }
+  document.execCommand('fontName', false, 'nbfonttmp');          // the browser marks the text; we turn the mark into our own class
+  const made = [];
+  ed.querySelectorAll('font[face="nbfonttmp"]').forEach(f => {
+    f.querySelectorAll('[class*="ff-"], font[face]').forEach(x => { while(x.firstChild) x.parentNode.insertBefore(x.firstChild, x); x.remove(); });
+    const sp = document.createElement('span'); sp.className = 'ff-' + key; while(f.firstChild) sp.appendChild(f.firstChild); f.replaceWith(sp); made.push(sp);
+    const par = sp.parentElement; if(par && par !== ed && /\bff-/.test(par.className || '') && par.textContent === sp.textContent) par.replaceWith(sp);
+  });
+  ed.querySelectorAll('.ff-def').forEach(x => { if(!(x.parentElement && x.parentElement.closest('[class*="ff-"]'))){ while(x.firstChild) x.parentNode.insertBefore(x.firstChild, x); x.remove(); } });          // 'default font' only needs to stay where a font is around it
+  const live = made.filter(x => x.isConnected);
+  if(live.length){ const r = document.createRange(); r.setStartBefore(live[0]); r.setEndAfter(live[live.length - 1]); sel.removeAllRanges(); sel.addRange(r); }
+  ed.dispatchEvent(new Event('input', {bubbles:true}));
+  fmtState();
+}
+function hfApply(ed){                                          // a folded heading hides what follows it, up to the next heading of the same or a higher level
+  if(!ed) return; let hide = 0;
+  for(const el of ed.children){
+    const m = /^H([1-3])$/.exec(el.tagName), lv = m ? +m[1] : 0;
+    if(hide && lv && lv <= hide) hide = 0;
+    el.classList.toggle('hf-hid', !!hide);
+    if(!hide && lv && el.hasAttribute('data-hfold')) hide = lv;
+  }
+}
+function hfToggle(h){
+  const ed = h.closest('.rt'); if(!ed) return;
+  if(h.hasAttribute('data-hfold')) h.removeAttribute('data-hfold'); else h.setAttribute('data-hfold', '1');
+  hfApply(ed);
+  const i = byId(($('#detail') || {dataset: {}}).dataset.item); if(!(i && i.locked)) ed.dispatchEvent(new Event('input', {bubbles:true}));          // the fold is kept with the note (a locked note only folds on screen)
+}
+document.addEventListener('click', e => {                          // the little arrow left of a heading
+  const h = e.target && e.target.closest && e.target.closest('.rt h1, .rt h2, .rt h3'); if(!h || e.target !== h || !(e.offsetX < 0)) return;
+  e.preventDefault(); hfToggle(h);
+}, true);
+document.addEventListener('keydown', e => {                          // Enter at a folded heading opens it first, so the new line is not hidden
+  if(e.key !== 'Enter') return; const s0 = getSelection(), n0 = s0.anchorNode, el = n0 && (n0.nodeType === 1 ? n0 : n0.parentElement), h = el && el.closest ? el.closest('.rt h1[data-hfold], .rt h2[data-hfold], .rt h3[data-hfold]') : null;
+  if(h){ h.removeAttribute('data-hfold'); hfApply(h.closest('.rt')); }
+}, true);
 function runCmd(cmd, arg){
   const ed = editorForCommand(); if(!ed) return;
   if(cmd === 'link'){
@@ -10826,9 +10927,11 @@ function runCmd(cmd, arg){
   } else if(cmd === 'hilite'){ if(arg) lastHl = arg; applyHighlight(ed, arg);
   } else if(cmd === 'fcolor'){ applyFontColor(ed, arg);
   } else if(cmd === 'size'){ applySize(ed, arg);
+  } else if(cmd === 'font'){ applyFont(ed, arg);
   } else if(cmd === 'tag'){ document.execCommand('insertText', false, arg + ': ');
   } else if(cmd === 'fold' || cmd === 'unfoldall'){
-    if(cmd === 'unfoldall') ed.querySelectorAll('li[data-fold]').forEach(li => li.removeAttribute('data-fold'));
+    if(cmd === 'unfoldall'){ ed.querySelectorAll('li[data-fold]').forEach(li => li.removeAttribute('data-fold')); ed.querySelectorAll('[data-hfold]').forEach(h => h.removeAttribute('data-hfold')); hfApply(ed); }
+    else if((() => { const s = getSelection(), el = s.anchorNode && (s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode.parentElement), h = el && el.closest ? el.closest('h1,h2,h3') : null; if(h && ed.contains(h)){ hfToggle(h); return true; } return false; })()){ /* a heading: its section folded or opened */ }
     else { const s = getSelection(), el = s.anchorNode && (s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode.parentElement), li = el && el.closest('li'); const mine = li && ed.contains(li) ? (li.querySelector(':scope > ul, :scope > ol') ? li : li.parentElement.closest('li')) : null;
       if(mine && mine.querySelector(':scope > ul, :scope > ol')){ if(mine.hasAttribute('data-fold')) mine.removeAttribute('data-fold'); else mine.setAttribute('data-fold', '1'); } else toast('Put the cursor in a bullet that has sub-points, then fold it.'); }
   } else if(cmd === 'table') insertTable(ed);
@@ -10853,6 +10956,7 @@ function runCmd(cmd, arg){
     const s1 = getSelection(), n1 = s1.anchorNode, e1 = n1 && (n1.nodeType === 1 ? n1 : n1.parentElement);
     if(arg !== 'div' && e1 && e1.closest('li') && ed.contains(e1.closest('li'))){ toast('A heading cannot sit inside a bullet or numbered list. Take the line out of the list first (press Backspace on an empty bullet, or click the list button again).'); fmtState(); return; }
     document.execCommand('formatBlock', false, '<' + arg + '>');
+    if(/^h[1-3]$/.test(arg)){ const sg = getSelection(), rg = sg.rangeCount ? sg.getRangeAt(0) : null; if(rg) ed.querySelectorAll('h1,h2,h3').forEach(h => { if(rg.intersectsNode(h)) h.querySelectorAll('[class*="sz-"], font[size]').forEach(x => { while(x.firstChild) x.parentNode.insertBefore(x.firstChild, x); x.remove(); }); }); }          // a heading has its own size: a size left inside the line would keep it looking like normal text
   }
   else document.execCommand(cmd, false, null);
   ed.dispatchEvent(new Event('input', {bubbles:true})); fmtState();
@@ -10875,7 +10979,7 @@ $('#fmtbar').addEventListener('click', e => {
 $('#fmtbar').addEventListener('dblclick', e => { const tb = e.target.closest('[data-rtab]'); if(!tb) return; e.preventDefault(); rtabOff = !rtabWas; rtabSet(tb.dataset.rtab, true); });          // double-click a tab: hide the tools, or bring them back if they were hidden
 rtabSet(rtab);
 $('#fmtblock').addEventListener('change', e => runCmd('formatBlock', e.target.value));
-for(const [id, cmd] of [['fmthl', 'hilite'], ['fmtfc', 'fcolor'], ['fmtsize', 'size'], ['fmttag', 'tag']]) $('#' + id).addEventListener('change', e => { const v = e.target.value; if(cmd !== 'size') e.target.value = ''; if(v) runCmd(cmd, cmd === 'hilite' && v === 'none' ? '' : v); });
+for(const [id, cmd] of [['fmthl', 'hilite'], ['fmtfc', 'fcolor'], ['fmtfont', 'font'], ['fmtsize', 'size'], ['fmttag', 'tag']]) $('#' + id).addEventListener('change', e => { const v = e.target.value; if(cmd !== 'size' && cmd !== 'font') e.target.value = ''; if(v) runCmd(cmd, cmd === 'hilite' && v === 'none' ? '' : v); });
 document.addEventListener('click', e => {                                           // click a bullet that has sub-points to fold / unfold it
   const li = e.target.closest && e.target.closest('.rt li'); if(!li || !li.querySelector(':scope > ul, :scope > ol')) return;
   if(e.clientX < li.getBoundingClientRect().left - 1){ if(li.hasAttribute('data-fold')) li.removeAttribute('data-fold'); else li.setAttribute('data-fold', '1'); li.closest('.rt').dispatchEvent(new Event('input', {bubbles:true})); }
@@ -11363,7 +11467,7 @@ if(MOBILE){          // these run on window (capture), so they get every event b
 }
 (MOBILE ? mobInit : init)();
 </script>
-<script>window.NB_BUILD = '20261208113241';</script>
+<script>window.NB_BUILD = '20261210160802';</script>
 <script>if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>

@@ -1,4 +1,18 @@
-{"version":"1.82.1","build":"20261208113241","changelog":[
+{"version":"1.83.0","build":"20261210160802","changelog":[
+ {
+  "v": "1.83.0",
+  "title": "Fold headings, fonts, real sizes, meeting bar, notebooks list, pop-out shortcut",
+  "items": [
+   "Headings can be folded: hover a heading and click the little arrow to its left (or put the cursor in it and press Fold) to hide everything under it up to the next heading of the same or a higher level. The fold is kept with the note; All unfolds everything.",
+   "New Font menu next to Size on the Home tab: Georgia, Times New Roman, Cambria, Arial, Verdana, Trebuchet, Calibri, Segoe UI, Consolas and Courier New. Select text, pick a font; Default font takes it back off.",
+   "The Size menu now shows the real size of the text under the cursor, including headings and pasted text (it used to say 11 for anything without a size).",
+   "Heading sizes now match the size list (Heading 18, Subheading 14, Small heading 12), and making a line a heading drops any size left inside it, so it really looks like a heading.",
+   "Going to Today, Actions or another page from a note in Focus mode (with a keyboard shortcut) now leaves Focus mode, so the page displays normally.",
+   "The meeting bar no longer floats by default: it sits at the top of the note. Buttons on it: Minimize / Expand, and Float / Keep at top if you want it to follow you down the page.",
+   "Notes list: a new choice to show every notebook in one list that expands and collapses (Settings > Look > Notes list, or the ☰ Expand all link above the list). Each notebook has its own ＋ for a new page, and the plain new-note button adds to the notebook of the page you are in.",
+   "New shortcut Ctrl+Shift+Y pops the open note out as a sticky note (floating window)."
+  ]
+ },
  {
   "v": "1.82.1",
   "title": "Copy a protected note while it is still locked",
