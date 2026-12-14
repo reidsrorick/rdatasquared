@@ -1,4 +1,12 @@
-{"version":"1.83.1","build":"20261214100311","changelog":[
+{"version":"1.83.2","build":"20261214104312","changelog":[
+ {
+  "v": "1.83.2",
+  "title": "Roomier Notes list header, Filters button",
+  "items": [
+   "The top of the Notes list is less crowded: One / All switch with a single Expand all / Collapse all button, and + Notebook, Manage and Import as small icon buttons on the same line.",
+   "The sort buttons stay on view; Hide completed, the date filters and Dated only now sit behind a Filters button (a dot shows when one is on, and it remembers if you left it open)."
+  ]
+ },
  {
   "v": "1.83.1",
   "title": "Heading fold fix, tidier Notes options bar, Expand / Collapse all",

@@ -295,7 +295,7 @@ input.who:focus{border-color:var(--accent)}
 .pbtns,.sgbtns{display:inline-flex;gap:6px}.pbtns[hidden],.sgbtns[hidden]{display:none}.sgwholb{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}.sgwholb select{border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:7px;padding:3px 6px;font:inherit;font-size:13px}
 .pinfold{cursor:pointer;user-select:none}.pinfold:hover{color:var(--accent)}.pinfold small{margin-left:4px}
 .pinhead{padding:10px 14px 4px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
-.opts.nblist>:not(#datewrap){display:none!important}
+.opts.nblist #sortseg,.opts.nblist #qscopewrap,.opts.nblist #hidewrap,.opts.nblist #datedwrap{display:none!important}
 .datef{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.datef select,.datef input{border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:7px;padding:3px 6px;font:inherit;font-size:12.5px}
 #snapdlg{width:min(860px,95vw);max-height:90vh;overflow:auto}
 #snapdlg .sncols{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:14px}
@@ -369,7 +369,11 @@ input.who:focus{border-color:var(--accent)}
 .nbbar{display:flex;flex-wrap:wrap;gap:6px 8px;padding:2px 16px 8px;font-size:12.5px;align-items:center}
 .nbbar a{color:var(--text);cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid var(--line);border-radius:8px;padding:3px 10px;background:var(--panel)}.nbbar a:hover{border-color:var(--accent);color:var(--accent)}
 .nbbar .seg{flex:none}.nbbar .seg button{white-space:nowrap;cursor:pointer}.nbbar .seg button:not(.on):hover{color:var(--accent)}
-.nbbar .nbbr{flex-basis:100%;height:0}
+.nbbar .nbbr{flex:1 1 0;min-width:0}.nbbar a.nbi{width:30px;padding:3px 0;text-align:center;font-size:14px;line-height:20px}
+.nbbar{padding:4px 16px 10px}
+.optsmore{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}.optsmore:hover{border-color:var(--accent);color:var(--accent)}.optsmore.on{background:var(--soft)}.optsmore .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-left:5px;vertical-align:middle}
+.optsx{flex-basis:100%;display:none;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 0 2px}.optsx.open{display:flex}
+.opts{padding:2px 16px 12px;gap:8px 10px}
 .nbgh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 14px;font-weight:700;background:color-mix(in srgb,var(--nbc) 16%,var(--bg));border-left:4px solid var(--nbc);border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
 .nbgh:hover{background:color-mix(in srgb,var(--nbc) 24%,var(--bg))}
 .nbgh .nbc{width:14px;color:var(--mute);font-size:11px;flex:none}
@@ -1006,10 +1010,13 @@ body.mobile #mobwelcome .bad{color:var(--red)}
     <div class="chips" id="catchips"></div>
     <div class="opts">
       <div class="seg" id="sortseg" title="How the list is ordered"><button data-sort="updated">Recent</button><button data-sort="date" title="Newest first, by when the note was created (or its page date, if you pick Page date in the date menu)">By date</button><button data-sort="az" title="By name, A to Z">A–Z</button><button data-sort="za" title="By name, Z to A">Z–A</button></div>
-      <label><input type="checkbox" id="hidedone"> Hide completed</label>
+      <button class="optsmore" id="optsmore" type="button" aria-expanded="false" title="Hide completed items, or only show a period or dated items">Filters ▾</button>
       <label id="qscopewrap" style="display:none" title="You're searching inside one notebook. Tick this to search every notebook."><input type="checkbox" id="qscope"> All notebooks</label>
+      <div class="optsx" id="optsx">
+      <label id="hidewrap"><input type="checkbox" id="hidedone"> Hide completed</label>
       <span id="datewrap" class="datef" style="display:none"><select id="dfield" title="Which date to filter on. Sorting By date uses Page date if you pick it here, otherwise when the note was created"><option value="updated">Edited</option><option value="created">Created</option><option value="page">Page date</option></select><select id="dpreset" title="Show only notes from this period"><option value="">Any time</option><option value="today">Today</option><option value="week">Last 7 days</option><option value="month">Last 30 days</option><option value="thismonth">This month</option><option value="custom">Custom range…</option></select><span id="dcustom" style="display:none"><input type="date" id="dfrom" title="From"> – <input type="date" id="dto" title="To"></span></span>
       <label id="datedwrap" title="Only show items that have a due date or note date"><input type="checkbox" id="datedonly"> Dated only</label>
+      </div>
     </div>
     <div class="items" id="items"></div>
   </section>
@@ -1271,7 +1278,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 const MOBILE = /[?&]mobile=1\b/.test(location.search) || (!(typeof window.showOpenFilePicker === 'function' && typeof window.showSaveFilePicker === 'function') && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform))));
 if(MOBILE) document.body.classList.add('mobile');
 const SHEETS_APART = !MOBILE;                              // spreadsheets have their own section (the phone copy has no such section, so there they stay in Notes)
-const APP_VERSION = '1.83.1';
+const APP_VERSION = '1.83.2';
 const SZ_LIST = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 72];          // text sizes in points (the Size menu); a size is saved as the class sz-<n>
 const FONTS = [['georgia', 'Georgia', 'Georgia,serif'], ['times', 'Times New Roman', '"Times New Roman",Times,serif'], ['cambria', 'Cambria', 'Cambria,Georgia,serif'], ['arial', 'Arial', 'Arial,Helvetica,sans-serif'], ['verdana', 'Verdana', 'Verdana,Geneva,sans-serif'], ['trebuchet', 'Trebuchet MS', '"Trebuchet MS",sans-serif'], ['calibri', 'Calibri', 'Calibri,Carlito,sans-serif'], ['segoe', 'Segoe UI', '"Segoe UI",system-ui,sans-serif'], ['consolas', 'Consolas', 'Consolas,"Cascadia Mono",monospace'], ['courier', 'Courier New', '"Courier New",Courier,monospace']];          // the Font menu; a font is saved as the class ff-<key>
 const FF_KEYS = FONTS.map(f => f[0]).concat('def');          // 'def' = the note's own font, used to switch a font off inside another font
@@ -1279,6 +1286,14 @@ const FF_CSS = FONTS.map(f => `.ff-${f[0]}{font-family:${f[2]}}`).join('') + '.f
 const SZ_CSS = FF_CSS + SZ_LIST.map(n => `.sz-${n}{font-size:${n}pt${n >= 18 ? ';line-height:1.3' : ''}}`).join('');
 try { const st = document.createElement('style'); st.id = 'szcss'; st.textContent = SZ_CSS; document.head.appendChild(st); } catch {}
 const CHANGELOG = /*CL*/[
+ {
+  "v": "1.83.2",
+  "title": "Roomier Notes list header, Filters button",
+  "items": [
+   "The top of the Notes list is less crowded: One / All switch with a single Expand all / Collapse all button, and + Notebook, Manage and Import as small icon buttons on the same line.",
+   "The sort buttons stay on view; Hide completed, the date filters and Dated only now sit behind a Filters button (a dot shows when one is on, and it remembers if you left it open)."
+  ]
+ },
  {
   "v": "1.83.1",
   "title": "Heading fold fix, tidier Notes options bar, Expand / Collapse all",
@@ -3500,9 +3515,9 @@ function renderFilterBar(){
   if(filter === 'sheet') bar.style.display = sfShown() && !search.trim() ? 'none' : '';
   if(filter === 'note'){
     const tree = nbTree(), allOpen = db.notebooks.length && db.notebooks.every(nb => nbOpen.has(nb.id));
-    bar.innerHTML = `<span class="seg" title="How the notebooks are listed"><button data-act="nbstyle" data-v="one" class="${tree ? '' : 'on'}" aria-pressed="${!tree}" title="Open one notebook at a time">▤ One at a time</button><button data-act="nbstyle" data-v="tree" class="${tree ? 'on' : ''}" aria-pressed="${tree}" title="Show every notebook in one list that you expand and collapse">☰ All notebooks</button></span>`
-      + (tree ? `<a data-act="nbexpall" title="${allOpen ? 'Fold every notebook closed' : 'Open every notebook to show its pages'}">${allOpen ? '⊟ Collapse all' : '⊞ Expand all'}</a>` : '')
-      + `<span class="nbbr"></span><a data-act="newnbtab" title="Make a new notebook">＋ Notebook</a><a data-act="editnb" title="Rename, recolour or delete notebooks">⚙ Manage (${db.notebooks.length})</a><a data-act="nbimport" title="Add notes or notebooks from a file, or from text copied on another device">⤒ Import</a>`;
+    bar.innerHTML = `<span class="seg" title="How the notebooks are listed"><button data-act="nbstyle" data-v="one" class="${tree ? '' : 'on'}" aria-pressed="${!tree}" title="Open one notebook at a time">▤ One</button><button data-act="nbstyle" data-v="tree" class="${tree ? 'on' : ''}" aria-pressed="${tree}" title="Show every notebook in one list that you expand and collapse">☰ All</button></span>`
+      + (tree ? `<a class="nbi" data-act="nbexpall" title="${allOpen ? 'Collapse all: fold every notebook closed' : 'Expand all: open every notebook to show its pages'}" aria-label="${allOpen ? 'Collapse all' : 'Expand all'}">${allOpen ? '⊟' : '⊞'}</a>` : '')
+      + `<span class="nbbr"></span><a class="nbi" data-act="newnbtab" title="New notebook" aria-label="New notebook">＋</a><a class="nbi" data-act="editnb" title="Manage notebooks (${db.notebooks.length}): rename, recolour or delete" aria-label="Manage notebooks">⚙</a><a class="nbi" data-act="nbimport" title="Import notes or notebooks from a file, or from text copied on another device" aria-label="Import">⤒</a>`;
   }
   const opts = document.querySelector('.list .opts'); if(opts) opts.classList.toggle('nblist', filter === 'note' && !nbView && !search.trim() && !nbTree());
   $('#datewrap').style.display = filter === 'note' ? '' : 'none'; $('#dfield').value = dateField; $('#dpreset').value = datePreset; $('#dcustom').style.display = datePreset === 'custom' ? '' : 'none'; $('#dfrom').value = dateFrom; $('#dto').value = dateTo;
@@ -3510,6 +3525,7 @@ function renderFilterBar(){
   { const nbtn = $('#newbtn'); if(nbtn) nbtn.title = filter === 'sheet' ? 'New spreadsheet' : (filter === 'note' || filter.startsWith('nb:')) ? 'New note' : 'New item'; const sbtn = $('#newsheetbtn'); if(sbtn) sbtn.hidden = true; }
   $('#qscopewrap').style.display = filter.startsWith('nb:') && search.trim() ? '' : 'none'; $('#qscope').checked = searchAll;
   $('#datedonly').checked = datedOnly; $('#hidedone').checked = hideDone;
+  { const on = optsOpen(), act = !!(hideDone || datedOnly || dateActive()), ob = $('#optsmore'); $('#optsx').classList.toggle('open', on); if(ob){ ob.classList.toggle('on', on); ob.setAttribute('aria-expanded', String(on)); ob.innerHTML = 'Filters ' + (on ? '▴' : '▾') + (act ? '<i class="dot" title="A filter is on"></i>' : ''); } }
 }
 const dateActive = () => filter === 'note' && !!datePreset && (datePreset !== 'custom' || !!(dateFrom || dateTo));
 function dateRange(){
@@ -10711,6 +10727,8 @@ $('#dfrom').addEventListener('change', e => { dateFrom = e.target.value; dateCha
 $('#dto').addEventListener('change', e => { dateTo = e.target.value; dateChanged(); });
 $('#datedonly').addEventListener('change', e => { datedOnly = e.target.checked; saveUi(); fixSelection(); renderList(); renderDetail(); });
 $('#qscope').addEventListener('change', e => { searchAll = e.target.checked; fixSelection(); renderList(); renderDetail(); });
+function optsOpen(){ try { return localStorage.getItem('notebook-optsopen') === '1'; } catch { return false; } }                    // the Filters row under the list's sort buttons (per computer)
+$('#optsmore').addEventListener('click', () => { try { localStorage.setItem('notebook-optsopen', optsOpen() ? '0' : '1'); } catch {} renderList(); });
 $('#hidedone').addEventListener('change', e => { hideDone = e.target.checked; saveUi(); fixSelection(); renderList(); renderDetail(); });
 /* Ctrl+S and Ctrl+\ are commands now (see CMDS) */
 document.addEventListener('visibilitychange', () => { if(document.hidden && dirty) flush(); });
@@ -11491,7 +11509,7 @@ if(MOBILE){          // these run on window (capture), so they get every event b
 }
 (MOBILE ? mobInit : init)();
 </script>
-<script>window.NB_BUILD = '20261214100311';</script>
+<script>window.NB_BUILD = '20261214104312';</script>
 <script>if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>
