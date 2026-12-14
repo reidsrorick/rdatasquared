@@ -1,4 +1,12 @@
-{"version":"1.83.0","build":"20261210160802","changelog":[
+{"version":"1.83.1","build":"20261214100311","changelog":[
+ {
+  "v": "1.83.1",
+  "title": "Heading fold fix, tidier Notes options bar, Expand / Collapse all",
+  "items": [
+   "Folding a heading no longer swallows the next heading of the same size, even when the note's headings sit inside other blocks (for example after pasting).",
+   "The options bar at the top of Notes is tidied: a switch between One at a time and All notebooks, then Expand all / Collapse all (in the all-notebooks list), and on a second line + Notebook, Manage and Import as buttons that wrap instead of being cut off."
+  ]
+ },
  {
   "v": "1.83.0",
   "title": "Fold headings, fonts, real sizes, meeting bar, notebooks list, pop-out shortcut",

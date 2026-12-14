@@ -366,8 +366,10 @@ input.who:focus{border-color:var(--accent)}
 #abdlg .okmsg{color:var(--green);font-weight:600}#abdlg .warnmsg{color:var(--amber);font-weight:600}
 .crow .mv{border:0;background:none;color:var(--mute);font-size:11px;padding:2px 5px;border-radius:5px}.crow .mv:hover{background:var(--hover);color:var(--accent)}
 .nbhead{display:flex;gap:6px;align-items:center}
-.nbbar{display:flex;gap:12px;padding:2px 16px 8px;font-size:12.5px;align-items:center}
-.nbbar a{color:var(--mute);cursor:pointer;text-decoration:none;white-space:nowrap}.nbbar a:hover{color:var(--accent);text-decoration:underline}
+.nbbar{display:flex;flex-wrap:wrap;gap:6px 8px;padding:2px 16px 8px;font-size:12.5px;align-items:center}
+.nbbar a{color:var(--text);cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid var(--line);border-radius:8px;padding:3px 10px;background:var(--panel)}.nbbar a:hover{border-color:var(--accent);color:var(--accent)}
+.nbbar .seg{flex:none}.nbbar .seg button{white-space:nowrap;cursor:pointer}.nbbar .seg button:not(.on):hover{color:var(--accent)}
+.nbbar .nbbr{flex-basis:100%;height:0}
 .nbgh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 14px;font-weight:700;background:color-mix(in srgb,var(--nbc) 16%,var(--bg));border-left:4px solid var(--nbc);border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
 .nbgh:hover{background:color-mix(in srgb,var(--nbc) 24%,var(--bg))}
 .nbgh .nbc{width:14px;color:var(--mute);font-size:11px;flex:none}
@@ -1269,7 +1271,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 const MOBILE = /[?&]mobile=1\b/.test(location.search) || (!(typeof window.showOpenFilePicker === 'function' && typeof window.showSaveFilePicker === 'function') && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform))));
 if(MOBILE) document.body.classList.add('mobile');
 const SHEETS_APART = !MOBILE;                              // spreadsheets have their own section (the phone copy has no such section, so there they stay in Notes)
-const APP_VERSION = '1.83.0';
+const APP_VERSION = '1.83.1';
 const SZ_LIST = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 72];          // text sizes in points (the Size menu); a size is saved as the class sz-<n>
 const FONTS = [['georgia', 'Georgia', 'Georgia,serif'], ['times', 'Times New Roman', '"Times New Roman",Times,serif'], ['cambria', 'Cambria', 'Cambria,Georgia,serif'], ['arial', 'Arial', 'Arial,Helvetica,sans-serif'], ['verdana', 'Verdana', 'Verdana,Geneva,sans-serif'], ['trebuchet', 'Trebuchet MS', '"Trebuchet MS",sans-serif'], ['calibri', 'Calibri', 'Calibri,Carlito,sans-serif'], ['segoe', 'Segoe UI', '"Segoe UI",system-ui,sans-serif'], ['consolas', 'Consolas', 'Consolas,"Cascadia Mono",monospace'], ['courier', 'Courier New', '"Courier New",Courier,monospace']];          // the Font menu; a font is saved as the class ff-<key>
 const FF_KEYS = FONTS.map(f => f[0]).concat('def');          // 'def' = the note's own font, used to switch a font off inside another font
@@ -1277,6 +1279,14 @@ const FF_CSS = FONTS.map(f => `.ff-${f[0]}{font-family:${f[2]}}`).join('') + '.f
 const SZ_CSS = FF_CSS + SZ_LIST.map(n => `.sz-${n}{font-size:${n}pt${n >= 18 ? ';line-height:1.3' : ''}}`).join('');
 try { const st = document.createElement('style'); st.id = 'szcss'; st.textContent = SZ_CSS; document.head.appendChild(st); } catch {}
 const CHANGELOG = /*CL*/[
+ {
+  "v": "1.83.1",
+  "title": "Heading fold fix, tidier Notes options bar, Expand / Collapse all",
+  "items": [
+   "Folding a heading no longer swallows the next heading of the same size, even when the note's headings sit inside other blocks (for example after pasting).",
+   "The options bar at the top of Notes is tidied: a switch between One at a time and All notebooks, then Expand all / Collapse all (in the all-notebooks list), and on a second line + Notebook, Manage and Import as buttons that wrap instead of being cut off."
+  ]
+ },
  {
   "v": "1.83.0",
   "title": "Fold headings, fonts, real sizes, meeting bar, notebooks list, pop-out shortcut",
@@ -3488,7 +3498,12 @@ function renderFilterBar(){
   const bar = $('#nbbar'); bar.style.display = filter === 'note' || filter === 'sheet' ? '' : 'none';
   if(filter === 'sheet') bar.innerHTML = `<a data-act="newsf" title="Make a folder to group spreadsheets">＋ Folder</a>`;
   if(filter === 'sheet') bar.style.display = sfShown() && !search.trim() ? 'none' : '';
-  if(filter === 'note') bar.innerHTML = `<a data-act="nbstyle" title="${nbTree() ? 'Back to opening one notebook at a time' : 'Show every notebook in one list that you expand and collapse'}">${nbTree() ? '▤ One at a time' : '☰ Expand all'}</a><a data-act="newnbtab">＋ Notebook</a><a data-act="editnb" title="Rename, recolour or delete notebooks">⚙ Manage (${db.notebooks.length})</a><a data-act="nbimport" title="Add notes or notebooks from a file, or from text copied on another device">⤒ Import</a>`;
+  if(filter === 'note'){
+    const tree = nbTree(), allOpen = db.notebooks.length && db.notebooks.every(nb => nbOpen.has(nb.id));
+    bar.innerHTML = `<span class="seg" title="How the notebooks are listed"><button data-act="nbstyle" data-v="one" class="${tree ? '' : 'on'}" aria-pressed="${!tree}" title="Open one notebook at a time">▤ One at a time</button><button data-act="nbstyle" data-v="tree" class="${tree ? 'on' : ''}" aria-pressed="${tree}" title="Show every notebook in one list that you expand and collapse">☰ All notebooks</button></span>`
+      + (tree ? `<a data-act="nbexpall" title="${allOpen ? 'Fold every notebook closed' : 'Open every notebook to show its pages'}">${allOpen ? '⊟ Collapse all' : '⊞ Expand all'}</a>` : '')
+      + `<span class="nbbr"></span><a data-act="newnbtab" title="Make a new notebook">＋ Notebook</a><a data-act="editnb" title="Rename, recolour or delete notebooks">⚙ Manage (${db.notebooks.length})</a><a data-act="nbimport" title="Add notes or notebooks from a file, or from text copied on another device">⤒ Import</a>`;
+  }
   const opts = document.querySelector('.list .opts'); if(opts) opts.classList.toggle('nblist', filter === 'note' && !nbView && !search.trim() && !nbTree());
   $('#datewrap').style.display = filter === 'note' ? '' : 'none'; $('#dfield').value = dateField; $('#dpreset').value = datePreset; $('#dcustom').style.display = datePreset === 'custom' ? '' : 'none'; $('#dfrom').value = dateFrom; $('#dto').value = dateTo;
   $('#datedwrap').style.display = sortMode === 'date' ? '' : 'none';
@@ -10644,7 +10659,8 @@ document.addEventListener('click', e => {
     else if(act === 'editnb'){ renderNbDlg(); $('#nbdlg').showModal(); } else if(act === 'closenb') $('#nbdlg').close();
     else if(act === 'nball'){ nbView = ''; renderList(); }
     else if(act === 'nbnewpage'){ nbView = a.dataset.id; lastNb = a.dataset.id; nbFold.delete(a.dataset.id); if(nbTree()){ nbOpen.add(a.dataset.id); nbOpenSave(); } filter = 'note'; newItem('note'); }
-    else if(act === 'nbstyle'){ setNbStyle(nbTree() ? 'one' : 'tree'); }
+    else if(act === 'nbstyle'){ setNbStyle(a.dataset.v || (nbTree() ? 'one' : 'tree')); }
+    else if(act === 'nbexpall'){ if(db.notebooks.every(nb => nbOpen.has(nb.id))) nbOpen.clear(); else db.notebooks.forEach(nb => nbOpen.add(nb.id)); nbOpenSave(); renderList(); }
     else if(act === 'nbfoldtoggle'){ if(db.notebooks.every(n => nbFold.has(n.id))) nbFold.clear(); else db.notebooks.forEach(n => nbFold.add(n.id)); saveUi(); renderList(); }
     else if(act === 'newnbtab'){ const nm = (prompt('Name the new notebook:') || '').trim(); if(nm){ const nb = {id:uid(), name:nm, color:nextNbColor()}; db.notebooks.push(nb); lastNb = nb.id; nbFold.delete(nb.id); saveUi(); touch(); renderAll(); } }
     else if(act === 'addnb'){ let nm = 'New notebook', k = 2; while(db.notebooks.some(x => x.name.toLowerCase() === nm.toLowerCase())) nm = 'New notebook ' + k++; const nb = {id:uid(), name:nm, color:nextNbColor()}; db.notebooks.push(nb); saveUi(); touch(); renderNbDlg(); const r = $('#nbrows').querySelector(`[data-nbn="${nb.id}"]`); if(r){ r.focus(); r.select(); } }
@@ -10892,14 +10908,22 @@ function applyFont(ed, key){                                  // the Font menu: 
   ed.dispatchEvent(new Event('input', {bubbles:true}));
   fmtState();
 }
-function hfApply(ed){                                          // a folded heading hides what follows it, up to the next heading of the same or a higher level
+function hfLeaves(parent, out){                                      // the note's blocks in reading order; a plain wrapper div that holds headings is opened up, so a heading inside one still counts
+  for(const el of parent.children){
+    if(/^H[1-3]$/.test(el.tagName) || el.tagName !== 'DIV' || !el.querySelector('h1,h2,h3')) out.push(el);
+    else hfLeaves(el, out);
+  }
+  return out;
+}
+function hfApply(ed){                                                // a folded heading hides what follows it, up to the next heading of the same or a higher level
   if(!ed) return; let hide = 0;
-  for(const el of ed.children){
+  for(const el of hfLeaves(ed, [])){
     const m = /^H([1-3])$/.exec(el.tagName), lv = m ? +m[1] : 0;
     if(hide && lv && lv <= hide) hide = 0;
     el.classList.toggle('hf-hid', !!hide);
     if(!hide && lv && el.hasAttribute('data-hfold')) hide = lv;
   }
+  for(const w of ed.querySelectorAll('div.hf-hid')) if(w.querySelector('h1,h2,h3')) w.classList.remove('hf-hid');      // never hide a wrapper that holds a heading
 }
 function hfToggle(h){
   const ed = h.closest('.rt'); if(!ed) return;
@@ -11467,7 +11491,7 @@ if(MOBILE){          // these run on window (capture), so they get every event b
 }
 (MOBILE ? mobInit : init)();
 </script>
-<script>window.NB_BUILD = '20261210160802';</script>
+<script>window.NB_BUILD = '20261214100311';</script>
 <script>if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>
