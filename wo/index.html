@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Intervals</title>
+  <meta name="theme-color" content="#f3f1ea">
+  <meta name="apple-mobile-web-app-title" content="Intervals">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="setup">
+  <audio id="audio" preload="auto"></audio>
+
+  <main id="setup">
+    <header>
+      <h1>Intervals</h1>
+      <output id="total" aria-label="Total time"></output>
+    </header>
+    <div id="setup-strip" class="strip" aria-hidden="true"></div>
+    <ul id="presets" aria-label="Workouts"></ul>
+    <form onsubmit="return false">
+      <div class="row work" data-field="work">
+        <span class="label">Active</span>
+        <button type="button" data-dir="-1" aria-label="Less active">−</button>
+        <span class="value"><input id="work-m" inputmode="numeric" maxlength="3" aria-label="Active minutes"><span>:</span><input id="work-s" inputmode="numeric" maxlength="2" aria-label="Active seconds"></span>
+        <button type="button" data-dir="1" aria-label="More active">+</button>
+      </div>
+      <div class="row rest" data-field="rest">
+        <span class="label">Break</span>
+        <button type="button" data-dir="-1" aria-label="Less break">−</button>
+        <span class="value"><input id="rest-m" inputmode="numeric" maxlength="3" aria-label="Break minutes"><span>:</span><input id="rest-s" inputmode="numeric" maxlength="2" aria-label="Break seconds"></span>
+        <button type="button" data-dir="1" aria-label="More break">+</button>
+      </div>
+      <div class="row rounds" data-field="rounds">
+        <span class="label">Rounds</span>
+        <button type="button" data-dir="-1" aria-label="Less rounds">−</button>
+        <span class="value"><input id="rounds" inputmode="numeric" maxlength="3" aria-label="Rounds"></span>
+        <button type="button" data-dir="1" aria-label="More rounds">+</button>
+      </div>
+      <div class="row warmup" data-field="warmup">
+        <span class="label">Warm-up</span>
+        <button type="button" data-dir="-1" aria-label="Less warm-up">−</button>
+        <span class="value"><input id="warmup-m" inputmode="numeric" maxlength="3" aria-label="Warm-up minutes"><span>:</span><input id="warmup-s" inputmode="numeric" maxlength="2" aria-label="Warm-up seconds"></span>
+        <button type="button" data-dir="1" aria-label="More warm-up">+</button>
+      </div>
+      <div class="row cooldown" data-field="cooldown">
+        <span class="label">Cool-down</span>
+        <button type="button" data-dir="-1" aria-label="Less cool-down">−</button>
+        <span class="value"><input id="cooldown-m" inputmode="numeric" maxlength="3" aria-label="Cool-down minutes"><span>:</span><input id="cooldown-s" inputmode="numeric" maxlength="2" aria-label="Cool-down seconds"></span>
+        <button type="button" data-dir="1" aria-label="More cool-down">+</button>
+      </div>
+      <div class="row prep" data-field="prep">
+        <span class="label">Get ready</span>
+        <button type="button" data-dir="-1" aria-label="Less get ready">−</button>
+        <span class="value"><input id="prep-m" inputmode="numeric" maxlength="3" aria-label="Get ready minutes"><span>:</span><input id="prep-s" inputmode="numeric" maxlength="2" aria-label="Get ready seconds"></span>
+        <button type="button" data-dir="1" aria-label="More get ready">+</button>
+      </div>
+      <label class="row awake"><span class="label">Keep screen on</span><input type="checkbox" id="awake"></label>
+    </form>
+    <button type="button" id="save">Save this workout</button>
+    <footer>
+      <p id="setup-error" role="alert"></p>
+      <button type="button" id="start">Start</button>
+    </footer>
+  </main>
+
+  <main id="run" hidden>
+    <div class="top"><span id="round"></span><span id="left"></span></div>
+    <div id="run-strip" class="strip" aria-hidden="true"></div>
+    <div class="middle">
+      <h2 id="phase" aria-live="assertive"></h2>
+      <div id="count" role="timer"></div>
+      <p id="next"></p>
+      <p id="run-error" role="alert"></p>
+    </div>
+    <div class="controls">
+      <button type="button" id="back">Back</button>
+      <button type="button" id="toggle">Pause</button>
+      <button type="button" id="forward">Skip</button>
+      <button type="button" id="end" hidden>End workout</button>
+    </div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
