@@ -1,88 +1,487 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Intervals</title>
-  <meta name="theme-color" content="#f3f1ea">
-  <meta name="apple-mobile-web-app-title" content="Intervals">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon-192.png">
-  <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Morning Shred: a 10-minute bodyweight workout</title>
+<meta name="description" content="A guided 10-minute bodyweight workout timer with two circuits, based on Adam Frater's Morning Shred Routine.">
+<meta name="theme-color" content="#14203D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F2846B'/%3E%3Ccircle cx='16' cy='20' r='9' fill='%23FFC52E'/%3E%3Cpath d='M0 20h32v6a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z' fill='%2314203D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #14203D;
+  --ink-soft: #46547A;
+  --air: #E3EFF7;
+  --line: #B4CBDC;
+  --sun: #FFC52E;
+  --white: #FFFFFF;
+  --night-text: #C9D5EC;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--air);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 Archivo, "Helvetica Neue", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3, p, ol { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid #1F5FD0; outline-offset: 3px; }
+
+.page { max-width: 1120px; margin: 0 auto; padding: 28px 20px 48px; }
+.intro { margin-bottom: 24px; }
+h1 { font-size: clamp(2.25rem, 7vw, 3.75rem); font-stretch: 125%; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.intro p { margin-top: 12px; max-width: 54ch; color: var(--ink-soft); }
+
+.layout { display: grid; gap: 32px; }
+.layout > * { min-width: 0; }
+@media (min-width: 900px) {
+  .layout { grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: start; }
+  .stage { position: sticky; top: 20px; }
+}
+
+/* Timer: the sun climbs as the workout progresses */
+.stage { background: var(--ink); color: var(--white); overflow: hidden; border-radius: 14px; }
+.sky { display: block; width: 100%; height: clamp(120px, 24vh, 220px); }
+.sky circle { transition: cy .6s linear; }
+.readout { padding: 18px 22px 22px; }
+.phase { color: var(--night-text); }
+.move { font-size: clamp(1.4rem, 4.6vw, 1.9rem); font-stretch: 112%; font-weight: 700; line-height: 1.15; min-height: 2.3em; margin-top: 2px; }
+.clock { font-size: clamp(5rem, 21vw, 8.5rem); font-stretch: 125%; font-weight: 800; line-height: .95; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.next { color: var(--night-text); margin-top: 8px; min-height: 1.5em; }
+.track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 20px; }
+.track div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+.track i { height: 8px; background: #3A4870; position: relative; overflow: hidden; }
+.track i::after { content: ""; position: absolute; inset: 0; background: var(--sun); transform: scaleX(var(--fill, 0)); transform-origin: left; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; }
+.controls button { min-height: 48px; padding: 0 18px; border-radius: 8px; border: 1px solid #6B7AA3; background: transparent; color: var(--white); font-weight: 600; }
+.controls button:hover { border-color: var(--white); }
+.controls .main { flex: 1 1 100%; min-height: 60px; background: var(--sun); border-color: var(--sun); color: var(--ink); font-size: 1.2rem; font-weight: 700; }
+.controls .main:hover { background: #FFD35E; }
+.stage :focus-visible { outline-color: var(--white); }
+
+/* Circuit picker */
+fieldset { border: 0; padding: 0; margin: 0 0 8px; min-width: 0; }
+legend { padding: 0; margin-bottom: 10px; font-size: 1.35rem; font-weight: 700; font-stretch: 112%; }
+.pick { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; }
+.pick label { position: relative; cursor: pointer; text-align: center; }
+.pick input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: inherit; }
+.pick span { display: block; padding: 11px 6px; font-weight: 600; }
+.pick input:checked + span { background: var(--ink); color: var(--white); }
+.pick input:focus-visible + span { outline: 3px solid #1F5FD0; outline-offset: -5px; }
+fieldset:disabled label { cursor: not-allowed; }
+fieldset:disabled input:not(:checked) + span { opacity: .5; }
+.daynote { color: var(--ink-soft); margin-bottom: 8px; }
+
+/* Exercises */
+.moves { list-style: none; padding: 0; }
+.moves > li { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.moves h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+.moves p { margin-top: 6px; max-width: 60ch; }
+.moves .easier { color: var(--ink-soft); }
+.moves > li[aria-current] { background: var(--white); box-shadow: inset 6px 0 0 var(--sun); padding-left: 20px; padding-right: 14px; }
+.watch { margin-top: 10px; min-height: 44px; padding: 0 14px; background: transparent; border: 1px solid var(--ink); border-radius: 8px; font-weight: 600; }
+.watch:hover { background: var(--white); }
+.clip { margin-top: 14px; aspect-ratio: 16/9; background: var(--ink); }
+.clip iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* Week */
+.week { margin-top: 36px; }
+.week h2 { font-size: 1.35rem; font-weight: 700; font-stretch: 112%; }
+.week > p { color: var(--ink-soft); margin: 4px 0 14px; }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.days button { min-width: 0; padding: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; font-weight: 600; font-size: .95rem; }
+.days button::after { content: ""; display: block; width: 20px; height: 20px; margin: 6px auto 0; border-radius: 50%; border: 2px solid var(--ink-soft); }
+.days button[aria-pressed="true"]::after { background: var(--sun); border-color: var(--ink); }
+.days button.today { border: 2px solid var(--ink); }
+.days button:disabled { cursor: default; color: var(--ink-soft); }
+.days button:disabled::after { border-style: dotted; }
+
+footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: .95rem; }
+footer p { max-width: 70ch; }
+footer p + p { margin-top: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: reduce) { .sky circle { transition: none; } }
+</style>
 </head>
-<body data-screen="setup">
-  <audio id="audio" preload="auto"></audio>
+<body>
+<div class="page">
+  <header class="intro">
+    <h1>Morning Shred</h1>
+    <p>Ten minutes, no equipment beyond a couch. Do four exercises for 45 seconds each with no break between them, rest 30 seconds, and go again until you've done three rounds.</p>
+  </header>
 
-  <main id="setup">
-    <header>
-      <h1>Intervals</h1>
-      <output id="total" aria-label="Total time"></output>
-    </header>
-    <div id="setup-strip" class="strip" aria-hidden="true"></div>
-    <ul id="presets" aria-label="Workouts"></ul>
-    <form onsubmit="return false">
-      <div class="row work" data-field="work">
-        <span class="label">Active</span>
-        <button type="button" data-dir="-1" aria-label="Less active">−</button>
-        <span class="value"><input id="work-m" inputmode="numeric" maxlength="3" aria-label="Active minutes"><span>:</span><input id="work-s" inputmode="numeric" maxlength="2" aria-label="Active seconds"></span>
-        <button type="button" data-dir="1" aria-label="More active">+</button>
+  <main class="layout">
+    <section class="stage" aria-label="Workout timer">
+      <svg class="sky" viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <rect id="skyFill" width="400" height="160" fill="#F2846B"/>
+        <circle id="sunDisc" cx="200" cy="160" r="46" fill="#FFC52E"/>
+      </svg>
+      <div class="readout">
+        <p class="phase" id="phase"></p>
+        <h2 class="move" id="move"></h2>
+        <div class="clock" id="clock" role="timer" aria-live="off"></div>
+        <p class="next" id="next"></p>
+        <div class="track" id="track" aria-hidden="true"></div>
+        <div class="controls">
+          <button class="main" id="main" type="button">Start workout</button>
+          <button id="back" type="button" hidden>Back</button>
+          <button id="skip" type="button" hidden>Skip</button>
+          <button id="end" type="button" hidden>End workout</button>
+          <button id="sound" type="button" aria-pressed="true">Beeps on</button>
+        </div>
+        <p class="sr" id="live" aria-live="polite"></p>
       </div>
-      <div class="row rest" data-field="rest">
-        <span class="label">Break</span>
-        <button type="button" data-dir="-1" aria-label="Less break">−</button>
-        <span class="value"><input id="rest-m" inputmode="numeric" maxlength="3" aria-label="Break minutes"><span>:</span><input id="rest-s" inputmode="numeric" maxlength="2" aria-label="Break seconds"></span>
-        <button type="button" data-dir="1" aria-label="More break">+</button>
-      </div>
-      <div class="row rounds" data-field="rounds">
-        <span class="label">Rounds</span>
-        <button type="button" data-dir="-1" aria-label="Less rounds">−</button>
-        <span class="value"><input id="rounds" inputmode="numeric" maxlength="3" aria-label="Rounds"></span>
-        <button type="button" data-dir="1" aria-label="More rounds">+</button>
-      </div>
-      <div class="row warmup" data-field="warmup">
-        <span class="label">Warm-up</span>
-        <button type="button" data-dir="-1" aria-label="Less warm-up">−</button>
-        <span class="value"><input id="warmup-m" inputmode="numeric" maxlength="3" aria-label="Warm-up minutes"><span>:</span><input id="warmup-s" inputmode="numeric" maxlength="2" aria-label="Warm-up seconds"></span>
-        <button type="button" data-dir="1" aria-label="More warm-up">+</button>
-      </div>
-      <div class="row cooldown" data-field="cooldown">
-        <span class="label">Cool-down</span>
-        <button type="button" data-dir="-1" aria-label="Less cool-down">−</button>
-        <span class="value"><input id="cooldown-m" inputmode="numeric" maxlength="3" aria-label="Cool-down minutes"><span>:</span><input id="cooldown-s" inputmode="numeric" maxlength="2" aria-label="Cool-down seconds"></span>
-        <button type="button" data-dir="1" aria-label="More cool-down">+</button>
-      </div>
-      <div class="row prep" data-field="prep">
-        <span class="label">Get ready</span>
-        <button type="button" data-dir="-1" aria-label="Less get ready">−</button>
-        <span class="value"><input id="prep-m" inputmode="numeric" maxlength="3" aria-label="Get ready minutes"><span>:</span><input id="prep-s" inputmode="numeric" maxlength="2" aria-label="Get ready seconds"></span>
-        <button type="button" data-dir="1" aria-label="More get ready">+</button>
-      </div>
-      <label class="row awake"><span class="label">Keep screen on</span><input type="checkbox" id="awake"></label>
-    </form>
-    <button type="button" id="save">Save this workout</button>
-    <footer>
-      <p id="setup-error" role="alert"></p>
-      <button type="button" id="start">Start</button>
-    </footer>
-  </main>
+    </section>
 
-  <main id="run" hidden>
-    <div class="top"><span id="round"></span><span id="left"></span></div>
-    <div id="run-strip" class="strip" aria-hidden="true"></div>
-    <div class="middle">
-      <h2 id="phase" aria-live="assertive"></h2>
-      <div id="count" role="timer"></div>
-      <p id="next"></p>
-      <p id="run-error" role="alert"></p>
-    </div>
-    <div class="controls">
-      <button type="button" id="back">Back</button>
-      <button type="button" id="toggle">Pause</button>
-      <button type="button" id="forward">Skip</button>
-      <button type="button" id="end" hidden>End workout</button>
+    <div>
+      <fieldset id="picker">
+        <legend>Choose your circuit</legend>
+        <div class="pick">
+          <label><input type="radio" name="circuit" value="a"><span>Mon, Wed, Fri</span></label>
+          <label><input type="radio" name="circuit" value="b"><span>Tue, Thu, Sat</span></label>
+        </div>
+      </fieldset>
+      <p class="daynote" id="daynote"></p>
+      <ol class="moves" id="moves"></ol>
+
+      <section class="week" aria-labelledby="weekTitle">
+        <h2 id="weekTitle">This week</h2>
+        <p id="weekNote">Finished workouts are marked for you. Tap a day to change it.</p>
+        <div class="days" id="days"></div>
+      </section>
     </div>
   </main>
-  <script type="module" src="app.js"></script>
+
+  <footer>
+    <p>Based on <a href="https://www.youtube.com/watch?v=y__YcYI9eow">Morning Shred Routine by Adam Frater</a> on YouTube. This is an unofficial companion page.</p>
+    <p>Go at your own pace. Stop if you feel pain, dizziness or chest discomfort, and check with a doctor first if you have an injury or a health condition.</p>
+  </footer>
+</div>
+
+<script>
+(() => {
+  // ---------- Edit your workout here ----------
+  const VIDEO = 'y__YcYI9eow';
+  const READY = 10, WORK = 45, REST = 30, ROUNDS = 3;   // seconds, seconds, seconds, rounds
+  const CIRCUITS = {
+    a: [
+      { name: 'Push-ups with a knee drive', from: 135, to: 189,
+        how: 'Do one push-up, then drive a knee toward your chest. Do another push-up and drive the other knee. Keep your core tight.',
+        easier: 'Easier: drop your knees to the floor for the push-up.' },
+      { name: 'Crunch to punches', from: 189, to: 238,
+        how: 'Hook your feet under the couch. Crunch up, twist and punch across your body, then lower your back down. Breathe out with each punch.' },
+      { name: 'Plank hip touches', from: 239, to: 291,
+        how: 'From a forearm plank, roll your right hip to the floor, then your left. Don\'t let your hips pike up or your back sink.' },
+      { name: 'Squats to squat pulses', from: 291, to: 342,
+        how: 'Do five full squats, then five small pulses in the hardest part of the squat. Keep switching between the two.' }
+    ],
+    b: [
+      { name: 'V-ups', from: 474, to: 522,
+        how: 'Lie on your back. Lift your legs and hands together until they meet, then stretch out long before the next one.',
+        easier: 'Easier: bend your knees as you come up.' },
+      { name: 'Korean dips', from: 522, to: 571,
+        how: 'Put your hands on the couch behind you with your legs out in front. Dip all the way down and press all the way up, elbows tight to your body.' },
+      { name: 'Alternating V-ups', from: 571, to: 621,
+        how: 'Lie on your back and reach one hand to the opposite foot. Lower with control, then switch sides.' },
+      { name: 'Burpee ladder', from: 622, to: 672,
+        how: 'Drop down for one push-up, then stand up into one squat. Next time do two of each, then three. Keep adding one until time runs out.' }
+    ]
+  };
+  // --------------------------------------------
+
+  const $ = id => document.getElementById(id);
+  const store = {
+    get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+  const dateKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+  let circuit = [2, 4, 6].includes(new Date().getDay()) ? 'b' : 'a';
+  let steps = [], idx = 0, left = 0, endsAt = 0, startedOn = '';
+  let state = 'idle';               // idle | running | paused | done
+  let ticker = null, lastBeep = 0;
+  let sound = store.get('shred-sound', true);
+  let audio = null, wake = null;
+
+  function buildSteps() {
+    const s = [{ type: 'ready', secs: READY, round: 1 }];
+    for (let r = 1; r <= ROUNDS; r++) {
+      CIRCUITS[circuit].forEach((m, i) => s.push({ type: 'work', secs: WORK, round: r, move: i, name: m.name }));
+      if (r < ROUNDS) s.push({ type: 'rest', secs: REST, round: r });
+    }
+    return s;
+  }
+
+  // ---------- Sound and screen ----------
+  function beep(freq, len = .12) {
+    if (!sound || !audio) return;
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(.3, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + len);
+    o.connect(g).connect(audio.destination);
+    o.start(t); o.stop(t + len);
+  }
+  // Silent on-page text for screen readers only
+  function say(text) {
+    $('live').textContent = text;
+  }
+  async function keepAwake(on) {
+    try {
+      if (on && !wake && navigator.wakeLock) {
+        const w = await navigator.wakeLock.request('screen');
+        if (state !== 'running') { w.release(); return; }
+        wake = w;
+        w.addEventListener('release', () => { if (wake === w) wake = null; });
+      } else if (!on && wake) { const w = wake; wake = null; await w.release(); }
+    } catch {}
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && state === 'running') { tick(); if (state === 'running') keepAwake(true); }
+  });
+
+  // ---------- Timer ----------
+  function announce() {
+    const s = steps[idx];
+    if (s.type === 'ready') say('Get ready. First up, ' + steps[idx + 1].name);
+    if (s.type === 'work') { beep(880, .4); say(s.name); }
+    if (s.type === 'rest') { beep(440, .5); say('Rest. Next, ' + steps[idx + 1].name); }
+  }
+  function goTo(i, startTime = Date.now()) {
+    idx = i; left = steps[i].secs; lastBeep = 0;
+    endsAt = startTime + left * 1000;
+  }
+  function tick() {
+    if (state !== 'running') return;
+    const now = Date.now();
+    let moved = false;
+    // Catches up correctly if the browser slept in the background
+    while (now >= endsAt) {
+      if (idx === steps.length - 1) return finish();
+      goTo(idx + 1, endsAt);
+      moved = true;
+    }
+    left = (endsAt - now) / 1000;
+    if (moved) announce();
+    const n = Math.ceil(left);
+    if (n <= 3 && n !== lastBeep) { lastBeep = n; beep(620); }
+    render();
+  }
+  function run() {
+    state = 'running';
+    endsAt = Date.now() + left * 1000;
+    clearInterval(ticker);
+    ticker = setInterval(tick, 100);
+    keepAwake(true);
+  }
+  function halt(next) {
+    state = next;
+    clearInterval(ticker);
+    keepAwake(false);
+  }
+  function start() {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume();
+    } catch {}
+    closeClip();
+    if (state !== 'paused') {
+      startedOn = dateKey(new Date());
+      steps = buildSteps();
+      goTo(0);
+      run();
+      announce();
+    } else run();
+    render();
+  }
+  function pause() { left = Math.max(0, (endsAt - Date.now()) / 1000); halt('paused'); render(); }
+  function finish() {
+    halt('done');
+    const log = store.get('shred-log', {});
+    log[startedOn] = true;
+    store.set('shred-log', log);
+    beep(880, .8);
+    say('Done. Great work.');
+    renderWeek(); render();
+  }
+  function jump(dir) {
+    if (dir > 0 && idx === steps.length - 1) return finish();
+    // Back restarts the current step, or goes to the previous one if it only just began
+    const target = dir > 0 ? idx + 1 : (steps[idx].secs - left > 3 ? idx : Math.max(0, idx - 1));
+    goTo(target);
+    if (state === 'running') announce();
+    render();
+  }
+
+  // ---------- Drawing ----------
+  const SKY = [[0, [242, 132, 107]], [.35, [250, 178, 120]], [.7, [168, 212, 238]], [1, [110, 184, 236]]];
+  function skyColor(p) {
+    let i = 1;
+    while (i < SKY.length - 1 && p > SKY[i][0]) i++;
+    const [p0, a] = SKY[i - 1], [p1, b] = SKY[i], t = (p - p0) / (p1 - p0);
+    return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * t)).join(',')})`;
+  }
+  const clockText = s => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  function put(id, text) { if ($(id).textContent !== text) $(id).textContent = text; }
+
+  function render() {
+    const active = state === 'running' || state === 'paused';
+    const s = active ? steps[idx] : null;
+    const total = ROUNDS * CIRCUITS[circuit].length * WORK + (ROUNDS - 1) * REST;
+    let p = state === 'done' ? 1 : 0;
+
+    if (s) {
+      const elapsed = steps.slice(1, idx).reduce((t, x) => t + x.secs, 0) + (idx ? s.secs - left : 0);
+      p = Math.min(1, elapsed / total);
+      const upcoming = steps[idx + 1];
+      put('phase', s.type === 'rest' ? `Round ${s.round} of ${ROUNDS} finished` : `Round ${s.round} of ${ROUNDS}`);
+      put('move', s.type === 'work' ? s.name : s.type === 'rest' ? 'Rest' : 'Get ready');
+      put('clock', clockText(left));
+      put('next', !upcoming ? 'Last one' : 'Next: ' + (upcoming.type === 'rest' ? 'rest' : upcoming.name));
+    } else if (state === 'done') {
+      put('phase', `${ROUNDS} rounds finished`);
+      put('move', 'Workout complete');
+      put('clock', 'Done');
+      put('next', 'Today is marked in your week.');
+    } else {
+      put('phase', circuit === 'a' ? 'Monday, Wednesday, Friday' : 'Tuesday, Thursday, Saturday');
+      put('move', 'Ready when you are');
+      put('clock', clockText(total));
+      put('next', 'First: ' + CIRCUITS[circuit][0].name);
+    }
+
+    $('skyFill').setAttribute('fill', skyColor(p));
+    $('sunDisc').setAttribute('cy', 160 - p * 95);
+
+    document.querySelectorAll('#track i').forEach((bar, n) => {
+      let fill = state === 'done' ? 1 : 0;
+      if (s) {
+        const at = steps.findIndex(x => x.type === 'work' && (x.round - 1) * CIRCUITS[circuit].length + x.move === n);
+        fill = at < idx ? 1 : at === idx ? 1 - left / s.secs : 0;
+      }
+      bar.style.setProperty('--fill', fill);
+    });
+
+    const currentMove = s ? (s.type === 'work' ? s.move : 0) : -1;
+    document.querySelectorAll('#moves > li').forEach((li, i) => {
+      if (i === currentMove) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+
+    put('main', { idle: 'Start workout', running: 'Pause', paused: 'Resume', done: 'Start again' }[state]);
+    ['back', 'skip', 'end'].forEach(id => { $(id).hidden = !active; });
+    $('picker').disabled = active;
+  }
+
+  function closeClip() {
+    document.querySelectorAll('.clip').forEach(c => c.remove());
+    document.querySelectorAll('.watch').forEach(b => { b.textContent = 'Watch the move'; b.setAttribute('aria-expanded', 'false'); });
+  }
+  function toggleClip(btn, m) {
+    // YouTube players only work on a hosted page, so open YouTube when viewed as a local file
+    if (!location.protocol.startsWith('http')) {
+      window.open(`https://www.youtube.com/watch?v=${VIDEO}&t=${m.from}s`, '_blank', 'noopener');
+      return;
+    }
+    const wasOpen = btn.getAttribute('aria-expanded') === 'true';
+    closeClip();
+    if (wasOpen) return;
+    if (state === 'running') pause();
+    const box = document.createElement('div');
+    box.className = 'clip';
+    const f = document.createElement('iframe');
+    f.title = 'Video: ' + m.name;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.src = `https://www.youtube-nocookie.com/embed/${VIDEO}?start=${m.from}&end=${m.to}&autoplay=1&playsinline=1&rel=0`;
+    box.append(f);
+    btn.after(box);
+    btn.textContent = 'Close video';
+    btn.setAttribute('aria-expanded', 'true');
+  }
+
+  function renderMoves() {
+    $('moves').replaceChildren(...CIRCUITS[circuit].map(m => {
+      const li = document.createElement('li');
+      const add = (tag, text, cls) => {
+        const e = document.createElement(tag);
+        e.textContent = text;
+        if (cls) e.className = cls;
+        li.append(e);
+        return e;
+      };
+      add('h3', m.name);
+      add('p', m.how);
+      if (m.easier) add('p', m.easier, 'easier');
+      const b = add('button', 'Watch the move', 'watch');
+      b.type = 'button';
+      b.setAttribute('aria-expanded', 'false');
+      b.setAttribute('aria-label', 'Watch the move: ' + m.name);
+      b.addEventListener('click', () => toggleClip(b, m));
+      return li;
+    }));
+    $('track').replaceChildren(...Array.from({ length: ROUNDS }, () => {
+      const d = document.createElement('div');
+      d.append(...CIRCUITS[circuit].map(() => document.createElement('i')));
+      return d;
+    }));
+  }
+
+  function renderWeek() {
+    const log = store.get('shred-log', {}), now = new Date(), today = dateKey(now);
+    const offset = (now.getDay() + 6) % 7;
+    $('days').replaceChildren(...['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label, i) => {
+      const key = dateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - offset + i));
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.dataset.key = key;
+      b.setAttribute('aria-pressed', String(!!log[key]));
+      b.disabled = key > today;
+      if (key === today) { b.className = 'today'; b.setAttribute('aria-current', 'date'); }
+      b.addEventListener('click', () => {
+        const l = store.get('shred-log', {});
+        if (l[key]) delete l[key]; else l[key] = true;
+        store.set('shred-log', l);
+        renderWeek();
+        document.querySelector(`#days [data-key="${key}"]`).focus();
+      });
+      return b;
+    }));
+    put('daynote', now.getDay() === 0
+      ? 'Sunday is a rest day in this plan. You can still pick a circuit.'
+      : 'Alternate the two circuits so your body doesn\'t get used to one.');
+  }
+
+  function renderSound() {
+    $('sound').textContent = sound ? 'Beeps on' : 'Beeps off';
+    $('sound').setAttribute('aria-pressed', String(sound));
+    $('sound').setAttribute('aria-label', 'Beeps');
+  }
+
+  // ---------- Controls ----------
+  $('main').addEventListener('click', () => state === 'running' ? pause() : start());
+  $('skip').addEventListener('click', () => jump(1));
+  $('back').addEventListener('click', () => jump(-1));
+  $('end').addEventListener('click', () => { halt('idle'); render(); $('main').focus(); });
+  $('sound').addEventListener('click', () => { sound = !sound; store.set('shred-sound', sound); renderSound(); });
+  document.querySelectorAll('[name=circuit]').forEach(r => {
+    r.checked = r.value === circuit;
+    r.addEventListener('change', () => { circuit = r.value; state = 'idle'; renderMoves(); render(); });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.code === 'Space' && !e.repeat && e.target === document.body) { e.preventDefault(); $('main').click(); }
+  });
+
+  renderMoves(); renderWeek(); renderSound(); render();
+})();
+</script>
 </body>
 </html>
