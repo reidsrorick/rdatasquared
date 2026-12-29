@@ -245,6 +245,19 @@ textarea.tx{display:block;resize:none;overflow:hidden;min-height:0;field-sizing:
 .sb{border:0;background:none;color:var(--mute);font-size:18px;line-height:1;padding:5px 9px;border-radius:7px}
 .sb:hover{background:var(--hover);color:var(--text)}
 .railtop{display:flex;align-items:flex-start;justify-content:space-between}
+#panelrevs,#paneledge{display:none}
+.amini{display:flex;flex-wrap:wrap;gap:2px;grid-column:2/-1;margin-top:2px}.amini button{border:0;background:none;color:var(--mute);font:inherit;font-size:12.5px;padding:2px 8px;border-radius:6px;cursor:pointer}.amini button:hover{background:var(--hover);color:var(--text)}
+body.mobile .amini{display:none}
+.typebtns .morebtn{display:none}
+.detailwrap.tight .detail{padding-left:16px;padding-right:16px;padding-top:14px}
+.detailwrap.tight .typebtns .morebtn{display:inline-block}
+.detailwrap.tight .typebtns:not(.all)>:not(.morebtn):not([data-act=privacy]):not([data-act=focus]){display:none}
+.detailwrap.tight .title{font-size:22px}
+.detailwrap.tight .rpane:not([hidden]),.detailwrap.tight .rqat{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.detailwrap.tight .rpane>*,.detailwrap.tight .rqat>*{flex:none}
+.detailwrap.tight .rpane select{max-width:112px}
+@media(min-width:901px) and (max-width:1150px){.app{--rw:180px;--lw:280px}.rail{overflow-x:hidden}.railtop h3{font-size:15px;white-space:nowrap}.list .nbbar{padding-left:10px;padding-right:10px;gap:5px 4px}.nbbar .seg button{padding:3px 7px}.list .opts{padding-left:10px;padding-right:10px}}
+@media(max-width:900px){.list .top{padding-top:6px;padding-bottom:4px}.list .nbbar{padding-top:2px;padding-bottom:4px}.list .opts{padding-bottom:6px}.list{max-height:36vh}}
 @media(min-width:901px){.app.rail-off{--rw:0px}.app.list-off{--lw:0px}
 .app.rail-off .rail,.app.list-off .list{display:none}
 .app.rail-off:not(.list-off):not(.actions-mode){grid-template-columns:var(--lw,330px) 1fr}
@@ -390,6 +403,7 @@ input.who:focus{border-color:var(--accent)}
 .nbhead2 a{color:var(--accent);cursor:pointer;text-decoration:none;font-size:13px;white-space:nowrap}.nbhead2 a:hover{text-decoration:underline}
 .nbhead2 .nbn{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nbhead2 small{color:var(--mute)}
 .nbhead2 button{border:0;background:none;color:var(--mute);font-size:18px;line-height:1;padding:0 6px;border-radius:6px}.nbhead2 button:hover{color:var(--accent);background:var(--hover)}
+.nbhead2 button.procbtn{font-size:12px;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:2px 9px;white-space:nowrap}
 .pgh{display:flex;gap:6px;align-items:center;padding:6px 10px 2px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);cursor:pointer;user-select:none}.pgh small{text-transform:none;letter-spacing:0}.pgh:hover{color:var(--text)}.tag.idle{opacity:.55}.tag.idle.on{opacity:1}.pgtool{padding:4px 10px}.pgtool a{font-size:11.5px;color:var(--mute);cursor:pointer}.pgtool a:hover{color:var(--text);text-decoration:underline}
 .sfhead{display:flex;align-items:center}.sfhead .pinhead{flex:1}.sfbtns{display:flex;gap:2px;padding-right:8px}.sfbtns button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:12px;padding:2px 5px;border-radius:5px}.sfbtns button:hover{background:var(--hover2);color:var(--text)}
 .impto{margin:-2px 0 8px 28px;font-size:12.5px;color:var(--mute)}.impto select{font:inherit;max-width:60%}
@@ -509,6 +523,13 @@ body.focus #sheet .shrib,body.focus #sheet .shhint{display:none}
 .tmadd{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;margin:8px 0 2px;font-size:13px}.tmadd label{display:flex;gap:6px;align-items:center;color:var(--mute)}.tmadd input[type=text]{width:150px;border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:7px;padding:4px 8px;font:inherit;outline:none}
 .tmaddg{display:flex;gap:6px;align-items:center}.tmnone{color:var(--mute);font-size:13px;margin:4px 0}.tmguest{padding:6px 12px}
 .typebtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tidybar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tidytools{display:flex;gap:14px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;background:var(--panel);padding:8px 0;border-bottom:1px solid var(--line)}
+.tidytools button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:5px 14px;font:inherit;cursor:pointer}.tidytools button:disabled{opacity:.45;cursor:default}
+.tidyrow{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-bottom:1px solid var(--line)}.tidyrow input{margin-top:4px}
+.tidymain{flex:1;min-width:0}.tidymain a{cursor:pointer;font-weight:600;overflow-wrap:anywhere}.tidymain a:hover{color:var(--accent)}.tidymain small{display:block;color:var(--mute)}.tidymain .tidytx{color:var(--text);opacity:.75}
+.tidyup{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:0 7px;color:var(--mute)}
+.tidyrow>button{border:1px solid var(--line);background:none;color:var(--text);border-radius:8px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer}
 .rt a.notelink{color:var(--accent);text-decoration:underline;cursor:pointer}.rt a.notelink.gone{opacity:.5;text-decoration:line-through}
 .linkpick{position:fixed;z-index:70;min-width:230px;max-width:360px;max-height:260px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 16px #0004;font-size:13px}
 .lpi{padding:5px 12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lpi.on,.lpi:hover{background:var(--soft)}.lpn{padding:6px 12px;color:var(--mute)}
@@ -1278,7 +1299,7 @@ body.mobile #mobwelcome .bad{color:var(--red)}
 const MOBILE = /[?&]mobile=1\b/.test(location.search) || (!(typeof window.showOpenFilePicker === 'function' && typeof window.showSaveFilePicker === 'function') && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform))));
 if(MOBILE) document.body.classList.add('mobile');
 const SHEETS_APART = !MOBILE;                              // spreadsheets have their own section (the phone copy has no such section, so there they stay in Notes)
-const APP_VERSION = '1.83.2';
+const APP_VERSION = '1.84.0';
 const SZ_LIST = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 72];          // text sizes in points (the Size menu); a size is saved as the class sz-<n>
 const FONTS = [['georgia', 'Georgia', 'Georgia,serif'], ['times', 'Times New Roman', '"Times New Roman",Times,serif'], ['cambria', 'Cambria', 'Cambria,Georgia,serif'], ['arial', 'Arial', 'Arial,Helvetica,sans-serif'], ['verdana', 'Verdana', 'Verdana,Geneva,sans-serif'], ['trebuchet', 'Trebuchet MS', '"Trebuchet MS",sans-serif'], ['calibri', 'Calibri', 'Calibri,Carlito,sans-serif'], ['segoe', 'Segoe UI', '"Segoe UI",system-ui,sans-serif'], ['consolas', 'Consolas', 'Consolas,"Cascadia Mono",monospace'], ['courier', 'Courier New', '"Courier New",Courier,monospace']];          // the Font menu; a font is saved as the class ff-<key>
 const FF_KEYS = FONTS.map(f => f[0]).concat('def');          // 'def' = the note's own font, used to switch a font off inside another font
@@ -1286,6 +1307,7 @@ const FF_CSS = FONTS.map(f => `.ff-${f[0]}{font-family:${f[2]}}`).join('') + '.f
 const SZ_CSS = FF_CSS + SZ_LIST.map(n => `.sz-${n}{font-size:${n}pt${n >= 18 ? ';line-height:1.3' : ''}}`).join('');
 try { const st = document.createElement('style'); st.id = 'szcss'; st.textContent = SZ_CSS; document.head.appendChild(st); } catch {}
 const CHANGELOG = /*CL*/[
+ {"v": "1.84.0", "title": "Undo done, tidy up notes, roomier small windows", "items": ["Marking something done now shows an Undo message (20 seconds), so an accidental Ctrl+Enter is one click to put back.", "Deleting a note opens the next note in the same notebook. If it was the last one, nothing from another notebook is opened.", "Opening Add note on an action no longer drops the whole text toolbar at the top and shifts the page: a small row of tools (bold, italic, underline, highlight, lists, checkbox, link) sits under the note box instead.", "Smaller windows are less crowded: one-line toolbar you can scroll sideways, the extra note buttons behind a More button, a smaller title, narrower side panels, and the two stray panel tabs are gone.", "New Tidy up notes page (sidebar, or right-click a notebook): lists notes that are only a title, or a line or two. Tick several and move them to the Trash at once, or press Keep."]},
  {
   "v": "1.83.2",
   "title": "Roomier Notes list header, Filters button",
@@ -2848,7 +2870,17 @@ function completeToggle(o, item, checked, by){
     toast(`Done ✓ — next due ${fmtDay(nd)}${o.time ? ' ' + fmtTime(o.time) : ''} (${lcFirst(describeRepeat(o.repeat))})`, () => { o.due = prev; o.done = false; item.updated = now(); touch(); refreshViews(); });
     return true;
   }
+  const was = {done:!!o.done, doneAt:o.doneAt || '', doneBy:o.doneBy || '', proposed:o.proposed}, log = o.proposed && db.proposals.find(x => x.id === o.proposed.id), wasLog = log ? {...log} : null;
   o.done = checked; o.doneAt = checked ? now() : ''; o.doneBy = checked ? (by || db.me || '') : '';          // when it was ticked, and who (the person whose “done?” you confirmed, or you)
+  if(checked && !was.done){          // ticked by accident (Ctrl+Enter is easy to hit): one click puts it back
+    const nm = String(o.text || item.title || '').trim();
+    toast(`Marked done${nm ? `: “${nm.length > 50 ? nm.slice(0, 50) + '…' : nm}”` : ''}`, () => {
+      o.done = false; o.doneAt = was.doneAt; o.doneBy = was.doneBy;
+      if(was.proposed){ o.proposed = was.proposed; if(log){ Object.keys(log).forEach(k => { if(!(k in wasLog)) delete log[k]; }); Object.assign(log, wasLog); } }
+      if(item.checklist && item.checklist.includes(o)) markDoneLines(item);
+      item.updated = now(); touch(); refreshViews();
+    }, 'Undo', undefined, 20000);
+  }
   if(item.checklist && item.checklist.includes(o)) markDoneLines(item);
   if(checked && o.proposed && o.proposed.kind === 'done'){ settleProposal(o.proposed.id, 'confirmed'); o.proposed = null; }          // ticking it yourself settles the proposal
   return false;
@@ -4081,7 +4113,7 @@ function actRow(x){
     <select data-ax="repeat" title="Repeat">${repeatOptions(x.repeat)}</select>
     <select data-ax="cat" title="Category: ${esc(catById(x.own) ? catById(x.own).name : blank)}" style="border-left:4px solid ${c ? esc(c.color) : 'transparent'}">${catOptions(x.own, blank)}</select>
     <input type="text" class="who" autocomplete="off" data-ax="assignee" value="${esc(x.assignee || '')}" placeholder="Assign…" title="Assigned to (try typing @Sam in the action)">
-    ${openNotes.has(x.key) ? `<div class="rt anote" contenteditable="true" spellcheck="true" data-ax="note" data-ph="Notes for this action…" ${isBlank(x.note)?'data-empty':''}>${forEditor(x.note)}</div>` : ''}${propLine(po, x.key)}${trailBlock(x.key)}</div>`;
+    ${openNotes.has(x.key) ? `<div class="rt anote" contenteditable="true" spellcheck="true" data-ax="note" data-ph="Notes for this action…" ${isBlank(x.note)?'data-empty':''}>${forEditor(x.note)}</div>${AMINI}` : ''}${propLine(po, x.key)}${trailBlock(x.key)}</div>`;
 }
 function renderActions(){
   let list = allActions().filter(x => x.text.trim());
@@ -4831,6 +4863,7 @@ function renderDetail(){
   if(filter === 'trash'){ renderTrash(); return; }
   if(filter === 'waiting'){ renderWaiting(); return; }
   if(filter === 'stale'){ renderStale(); return; }
+  if(filter === 'tidy'){ renderTidy(); return; }
   if(filter === 'procinbox'){ renderProcInbox(); return; }
   if(filter === 'inbox'){ renderInbox(); return; }
   if(filter === 'sharedwith'){ renderSharedWith(); return; }
@@ -4858,7 +4891,7 @@ function renderDetail(){
   el.innerHTML = `
     ${i.type === 'task' && proposalOf(i) ? propLine(i, i.id) : ''}
     ${replyBanner(i)}
-    <div class="typerow"><div class="type">${i.type === 'task' ? (i.raid ? RAID_META[i.raid].one : 'Action') : 'Note'}</div><span class="typebtns">${i.type === 'note' ? '<button class="stkbtn" data-act="privacy" title="Lock it, hide it, or protect it with a password">🔒 Privacy</button>' : ''}<button class="stkbtn" data-act="panels" title="Hide the sidebar and the list so the note has the whole window (Ctrl+.)">${panelsHidden() ? '⇥ Show panels' : '⇤ Hide panels'}</button><button class="stkbtn" data-act="focus" title="Hide everything but this page (Ctrl+Shift+F)">⛶ Focus</button>${i.type === 'note' && !i.sheet ? '<button class="stkbtn" data-act="mtg" title="A running clock, the agenda, and fast ACTION: capture for this meeting">◷ Meeting mode</button>' : ''}${i.type === 'note' ? `<button class="stkbtn" data-act="todaypin" title="Keep this note at the top of Today until you take it off. It does not reset each day.">${i.todayPin ? '☀ Pinned to Today' : '☀ Pin to Today'}</button>` : ''}<button class="stkbtn" data-act="sharehtml" title="Save this page as one HTML file to send to someone">🌐 Share as HTML</button>${i.type === 'note' && !i.sheet ? '<button class="stkbtn" data-act="savetpl" title="Keep this note as a template to start new notes from">📄 Save as template</button>' : ''}${i.type === 'note' && !i.sheet && STICKY_OK() ? `<button class="stkbtn" data-act="sticky" title="Open this note in a small window that floats above your other programs">▭ Sticky note</button>` : ''}</span></div>
+    <div class="typerow"><div class="type">${i.type === 'task' ? (i.raid ? RAID_META[i.raid].one : 'Action') : 'Note'}</div><span class="typebtns${moreBtns ? ' all' : ''}">${i.type === 'note' ? '<button class="stkbtn" data-act="privacy" title="Lock it, hide it, or protect it with a password">🔒 Privacy</button>' : ''}<button class="stkbtn" data-act="panels" title="Hide the sidebar and the list so the note has the whole window (Ctrl+.)">${panelsHidden() ? '⇥ Show panels' : '⇤ Hide panels'}</button><button class="stkbtn" data-act="focus" title="Hide everything but this page (Ctrl+Shift+F)">⛶ Focus</button>${i.type === 'note' && !i.sheet ? '<button class="stkbtn" data-act="mtg" title="A running clock, the agenda, and fast ACTION: capture for this meeting">◷ Meeting mode</button>' : ''}${i.type === 'note' ? `<button class="stkbtn" data-act="todaypin" title="Keep this note at the top of Today until you take it off. It does not reset each day.">${i.todayPin ? '☀ Pinned to Today' : '☀ Pin to Today'}</button>` : ''}<button class="stkbtn" data-act="sharehtml" title="Save this page as one HTML file to send to someone">🌐 Share as HTML</button>${i.type === 'note' && !i.sheet ? '<button class="stkbtn" data-act="savetpl" title="Keep this note as a template to start new notes from">📄 Save as template</button>' : ''}${i.type === 'note' && !i.sheet && STICKY_OK() ? `<button class="stkbtn" data-act="sticky" title="Open this note in a small window that floats above your other programs">▭ Sticky note</button>` : ''}<button class="stkbtn morebtn" data-act="morebtns" title="Show or hide the other buttons">⋯ More</button></span></div>
     <textarea class="title" rows="1" data-f="title" placeholder="Untitled">${esc(i.title)}</textarea>
     <div class="metahead"><a data-act="togglemeta" title="Show or hide date, time, category and the other fields">${metaOff ? '▸' : '▾'} Details</a>${metaOff ? `<small>${esc(metaSummary(i))}</small>` : ''}</div>
     <div class="meta ${metaOff ? 'off' : ''}">${meta}</div>
@@ -4880,7 +4913,7 @@ function grow(t){
   const min = t.classList.contains('big') ? 320 : /cknote|anote/.test(t.className) ? 70 : 150;
   t.style.height = Math.max(t.scrollHeight + 2, min) + 'px';
 }
-const FULL_PAGES = liveArr(() => ['actions', 'timeline', 'today', 'trash', 'person', 'waiting', 'inbox', 'sharedwith', 'stale', 'procinbox', ...RAID_KINDS]);          // pages that use the whole width instead of list + detail
+const FULL_PAGES = liveArr(() => ['actions', 'timeline', 'today', 'trash', 'person', 'waiting', 'inbox', 'sharedwith', 'stale', 'procinbox', 'tidy', ...RAID_KINDS]);          // pages that use the whole width instead of list + detail
 const panelsHidden = () => isNarrow() ? listOff : (railOff && listOff);
 function togglePanels(){                                   // both side panels away (more room for the note), or both back
   if(isNarrow()){ listOff = !listOff; if(document.body.classList.contains('drawer')) toggleDrawer(); }
@@ -5959,7 +5992,13 @@ function deleteItemUndo(i){
   const at = db.items.indexOf(i), v = visible(), vi = v.findIndex(x => x === i), links = db.plan.filter(b => b.link && b.link.item === i.id).map(b => [b, b.link]);
   const entry = {item:i, deleted:now()};
   db.items = db.items.filter(x => x !== i); db.trash.unshift(entry); links.forEach(([b]) => { b.link = null; });
-  if(selId === i.id){ const n = visible(); selId = n.length ? n[Math.min(vi, n.length - 1)].id : null; selCk = ''; }
+  if(selId === i.id){
+    if(i.type === 'note' && !i.sheet && (filter === 'note' || filter.startsWith('nb:')) && !search.trim()){          // a note: go to the next one in the same notebook, never off into another one
+      const mates = v.filter(x => x.type === 'note' && !x.sheet && nbKey(x) === nbKey(i)), mi = Math.max(0, mates.indexOf(i)), rest = mates.filter(x => x !== i);
+      selId = rest.length ? rest[Math.min(mi, rest.length - 1)].id : null;
+    } else { const n = visible(); selId = n.length ? n[Math.min(vi, n.length - 1)].id : null; }
+    selCk = '';
+  }
   touch(); renderAll();
   toast(`Moved “${i.title || 'Untitled'}” to the Trash.`, () => { db.trash = db.trash.filter(t => t !== entry); db.items.splice(Math.min(at, db.items.length), 0, i); links.forEach(([b, l]) => { b.link = l; }); touch(); renderAll(); });
 }
@@ -6054,6 +6093,7 @@ $('#items').addEventListener('contextmenu', e => {
       {l:'New page here', ic:'＋', fn: () => { lastNb = nb.id; nbView = nb.id; filter = 'note'; newItem('note'); }},
       {l:'Rename…', ic:'✎', fn: () => { const nm = (prompt('Rename the notebook:', nb.name) || '').trim(); if(nm){ nb.name = nm; touch(); renderAll(); } }},
       {l:'Move up', ic:'▲', fn: () => moveNotebookBy(nb.id, -1)}, {l:'Move down', ic:'▼', fn: () => moveNotebookBy(nb.id, 1)},
+      {l:'Tidy up this notebook…', ic:'🗂', fn: () => { tidyNb = nb.id; tidySel.clear(); goView('tidy'); }},
       {l:'Export notebook…', ic:'⤓', fn: () => openNbExport([nb.id])},
       {l: nb.shared && nb.shared.on ? 'Sharing options…' : 'Share notebook to a folder…', ic:'⇪', fn: () => nbShareAction(nb, e.clientX, e.clientY)},
       {hd:'Colour'}, ...NB_COLORS.map((c, k) => ({l:['Blue', 'Green', 'Amber', 'Purple', 'Orange', 'Teal'][k], ic: nb.color === c ? '✓' : '', dot:c, fn: () => { nb.color = c; touch(); renderList(); }})),
@@ -6874,6 +6914,7 @@ const CMDS = [
   {id:'meeting', g:'Working', l:'Meeting mode for this note', short:'Meeting', icon:'◷', keys:[], run:() => { mtgStart(selId); }},
   {id:'floatlist', g:'Working', l:'Open the floating window (pinned actions and sticky note)', short:'Floating', icon:'⇱', keys:['Ctrl+Shift+L'], dlg:false, run:() => { openFloat({note: stickyId || ''}); }},
   {id:'startsummary', g:'Working', l:'Show the start-of-day summary now', short:'Start summary', icon:'🌅', keys:[], run:() => { startScreen(true); }},
+  {id:'tidy', g:'Go to', l:'Tidy up notes (find notes with only a title)', short:'Tidy up', icon:'🗂', keys:[], run:() => { tidyNb = ''; goView('tidy'); }},
   {id:'stale', g:'Go to', l:'Stale actions', short:'Stale', icon:'🧹', keys:[], run:() => { goView('stale'); }},
   {id:'procinbox', g:'Go to', l:'Process the notes in my Inbox', short:'Process Inbox', icon:'📥', keys:[], run:() => { goView('procinbox'); }},
   {id:'newsheet', g:'Create', l:'New spreadsheet', icon:'▦', keys:[], run:() => { newItem('sheet'); }},
@@ -9724,6 +9765,59 @@ function staleAct(act, key){
 }
 document.addEventListener('change', e => { if(e.target && e.target.id === 'staledays'){ const n = Math.max(1, Math.min(3650, Math.round(+e.target.value) || 30)); try { localStorage.setItem('notebook-stale', String(n)); } catch {} renderDetail(); renderRail(); } });
 
+/* ---- tidy up: notes that are only a title (or nearly), so they can be cleared out in one go ---- */
+let tidyMode = 'empty', tidyNb = '', tidyKept = false, moreBtns = false;
+const tidySel = new Set();
+const tidyText = i => String(i.body || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+const tidyHasCk = i => (i.checklist || []).some(c => c.text.trim() || !isBlank(c.note));
+function tidyList(mode, nb, kept){          // never a spreadsheet, a hidden, locked or password note
+  return db.items.filter(i => i.type === 'note' && !i.sheet && !i.hidden && !i.locked && !i.enc && (!nb || nbKey(i) === nb) && (kept || mode === 'all' || !i.rv)
+    && (mode === 'all' || (!tidyHasCk(i) && (mode === 'empty' ? isBlank(i.body) : isBlank(i.body) || (tidyText(i).length <= 120 && !/<(?:table|hr)\b/i.test(i.body))))))
+    .sort((a, b) => String(a.updated || a.created || '').localeCompare(String(b.updated || b.created || '')));
+}
+const tidyUpcoming = i => !!i.date && i.date >= todayStr();
+function renderTidy(){
+  if(tidyNb && !nbById(tidyNb)) tidyNb = '';
+  const list = tidyList(tidyMode, tidyNb, tidyKept), kept = tidyList(tidyMode, tidyNb, true).length - tidyList(tidyMode, tidyNb, false).length;
+  [...tidySel].forEach(id => { if(!list.some(i => i.id === id)) tidySel.delete(id); });
+  const pickable = list.filter(i => !tidyUpcoming(i)), n = tidySel.size;
+  $('#detail').innerHTML = `<div class="type">Review</div><h1 class="ptitle">Tidy up notes</h1>
+    <p class="psub">Notes you may not need, oldest first. Tick the ones to remove and move them to the Trash in one go (Undo puts them back). “Keep” takes a note off this list.</p>
+    <div class="tdbar tidybar"><label>Show <select id="tidymode"><option value="empty" ${tidyMode === 'empty' ? 'selected' : ''}>Only a title</option><option value="short" ${tidyMode === 'short' ? 'selected' : ''}>A title and a line or two</option><option value="all" ${tidyMode === 'all' ? 'selected' : ''}>Every note</option></select></label>
+    <label>in <select id="tidynb"><option value="">All notebooks</option>${db.notebooks.map(nb => `<option value="${esc(nb.id)}" ${tidyNb === nb.id ? 'selected' : ''}>${esc(nb.name)}</option>`).join('')}</select></label></div>
+    ${list.length ? `<div class="tidytools"><label><input type="checkbox" id="tidyall" ${n && n >= pickable.length ? 'checked' : ''}> Select all (${pickable.length})</label><button class="pri" data-act="tidytrash" ${n ? '' : 'disabled'}>Move ${n || ''} to Trash</button></div>` : ''}
+    ${list.map(i => { const nb = nbById(nbKey(i)), tx = tidyText(i), meta = [nb ? nb.name : '', i.created ? 'created ' + fmtDay(dstr(new Date(i.created))) : '', i.date ? 'dated ' + fmtDay(i.date) : '', i.attendees ? 'with ' + i.attendees : '', i.tags.length ? '#' + i.tags.join(' #') : '', i.todayPin ? 'pinned to Today' : ''].filter(Boolean).join(' · ');
+      return `<div class="tidyrow"><input type="checkbox" data-tidy="${esc(i.id)}" ${tidySel.has(i.id) ? 'checked' : ''} aria-label="Select this note"><div class="tidymain"><a data-act="tidyopen" data-id="${esc(i.id)}" title="Open the note">${esc(i.title || 'Untitled')}</a>${tidyUpcoming(i) ? ' <span class="tidyup" title="Dated today or later, so Select all leaves it alone">upcoming</span>' : ''}<small>${esc(meta)}</small>${tx ? `<small class="tidytx">${esc(tx.slice(0, 140))}</small>` : ''}</div><button data-act="tidykeep" data-id="${esc(i.id)}" title="${i.rv ? 'You kept this one before' : 'Keep it, and take it off this list'}">${i.rv ? 'Kept' : 'Keep'}</button></div>`; }).join('') || '<div class="empty">Nothing to tidy here. 🎉</div>'}
+    ${kept > 0 && tidyMode !== 'all' ? `<p><a class="backnote" data-act="tidykept">${tidyKept ? 'Hide the ones you kept' : `Show the ${kept} you kept`}</a></p>` : ''}`;
+}
+function tidyTrash(ids){
+  const gone = db.items.filter(i => ids.includes(i.id) && !i.locked); if(!gone.length) return;
+  takeSnapshot('Before tidying up notes', true);
+  const at = gone.map(i => db.items.indexOf(i)), entries = gone.map(i => ({item:i, deleted:now()})), links = db.plan.filter(b => b.link && gone.some(i => i.id === b.link.item)).map(b => [b, b.link]);
+  db.items = db.items.filter(x => !gone.includes(x)); db.trash.unshift(...entries); links.forEach(([b]) => { b.link = null; });
+  if(gone.some(i => i.id === selId)){ selId = null; selCk = ''; }
+  tidySel.clear(); touch(); renderAll();
+  toast(`Moved ${gone.length} note${gone.length === 1 ? '' : 's'} to the Trash.`, () => { db.trash = db.trash.filter(t => !entries.includes(t)); gone.forEach((i, k) => db.items.splice(Math.min(at[k], db.items.length), 0, i)); links.forEach(([b, l]) => { b.link = l; }); touch(); renderAll(); }, 'Undo', undefined, 20000);
+}
+document.addEventListener('change', e => {
+  const t = e.target; if(!t || MOBILE) return;
+  if(t.id === 'tidymode'){ tidyMode = t.value; tidySel.clear(); renderDetail(); }
+  else if(t.id === 'tidynb'){ tidyNb = t.value; tidySel.clear(); renderDetail(); }
+  else if(t.id === 'tidyall'){ tidySel.clear(); if(t.checked) tidyList(tidyMode, tidyNb, tidyKept).filter(i => !tidyUpcoming(i)).forEach(i => tidySel.add(i.id)); renderDetail(); }
+  else if(t.dataset && t.dataset.tidy){ if(t.checked) tidySel.add(t.dataset.tidy); else tidySel.delete(t.dataset.tidy); renderDetail(); }
+});
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('[data-act]'); if(!a) return; const act = a.dataset.act;
+  if(act === 'morebtns'){ moreBtns = !moreBtns; a.closest('.typebtns').classList.toggle('all', moreBtns); }
+  else if(MOBILE) return;
+  else if(act === 'tidytrash') tidyTrash([...tidySel]);
+  else if(act === 'tidyopen') openItemById(a.dataset.id);
+  else if(act === 'tidykept'){ tidyKept = !tidyKept; renderDetail(); }
+  else if(act === 'tidykeep'){ const i = byId(a.dataset.id); if(i){ i.rv = i.rv ? '' : todayStr(); i.updated = now(); tidySel.delete(i.id); touch(); renderAll(); } }
+});
+document.addEventListener('wheel', e => { const p = e.target.closest && e.target.closest('.detailwrap.tight .rpane, .detailwrap.tight .rqat'); if(p && p.scrollWidth > p.clientWidth && !e.ctrlKey && Math.abs(e.deltaY) > Math.abs(e.deltaX)){ p.scrollLeft += e.deltaY; e.preventDefault(); } }, {passive:false});          // the one-line toolbar scrolls sideways with the wheel
+try { new ResizeObserver(es => { const w = es[0].contentRect.width; es[0].target.classList.toggle('tight', w > 0 && w < 760); }).observe(document.querySelector('.detailwrap')); } catch {}          // a narrow note pane gets a simpler header and a one-line toolbar
+
 /* ---- process the Inbox: one unfiled note at a time ---- */
 const inboxIdQuiet = () => { const nb = db.notebooks.find(n => n.id === 'inbox' || n.name.trim().toLowerCase() === 'inbox'); return nb ? nb.id : ''; };
 let procSkip = new Set(), procDoneN = 0;
@@ -9778,7 +9872,7 @@ async function renderInstallHelp(){
 
 function reviewRailHtml(){                                    // two small rows above the Trash: stale actions, and notes waiting in the Inbox
   const st = staleEntries(staleDays()).length, fl = floatEntries(true).length;
-  return (STICKY_OK() ? `<div class="f" data-act="floatopen" title="The small window that stays above your other programs, with the actions you pinned"><span>⇱ Floating window</span> <small>${fl || ''}</small></div>` : '') + `<div class="f ${filter === 'stale' ? 'on' : ''}" data-filter="stale" title="Open actions nothing has touched for ${staleDays()} days"><span>🧹 Stale actions</span> <small>${st || ''}</small></div>`
+  return (STICKY_OK() ? `<div class="f" data-act="floatopen" title="The small window that stays above your other programs, with the actions you pinned"><span>⇱ Floating window</span> <small>${fl || ''}</small></div>` : '') + `<div class="f ${filter === 'stale' ? 'on' : ''}" data-filter="stale" title="Open actions nothing has touched for ${staleDays()} days"><span>🧹 Stale actions</span> <small>${st || ''}</small></div><div class="f ${filter === 'tidy' ? 'on' : ''}" data-filter="tidy" title="Find notes that have only a title, and clear them out"><span>🗂 Tidy up notes</span> <small>${tidyList('empty', '').length || ''}</small></div>`
     ;
 }
 
@@ -11026,7 +11120,10 @@ document.addEventListener('click', e => {                                       
   const li = e.target.closest && e.target.closest('.rt li'); if(!li || !li.querySelector(':scope > ul, :scope > ol')) return;
   if(e.clientX < li.getBoundingClientRect().left - 1){ if(li.hasAttribute('data-fold')) li.removeAttribute('data-fold'); else li.setAttribute('data-fold', '1'); li.closest('.rt').dispatchEvent(new Event('input', {bubbles:true})); }
 });
-new MutationObserver(() => { $('#fmtbar').style.display = $('#detail .rt') ? '' : 'none'; }).observe($('#detail'), {childList:true, subtree:true});
+const AMINI = `<div class="amini">${[['bold', '<b>B</b>', 'Bold (Ctrl+B)'], ['italic', '<i>I</i>', 'Italic (Ctrl+I)'], ['underline', '<u>U</u>', 'Underline (Ctrl+U)'], ['hilitelast', '🖍', 'Highlight'], ['insertUnorderedList', '• List', 'Bulleted list'], ['insertOrderedList', '1. List', 'Numbered list'], ['checkbox', '☐', 'Checkbox line'], ['link', '🔗', 'Link']].map(([c, l, t]) => `<button type="button" data-am="${c}" title="${t}">${l}</button>`).join('')}</div>`;          // the few tools an action's note needs, inside the row so nothing else moves
+document.addEventListener('mousedown', e => { if(e.target.closest && e.target.closest('.amini')) e.preventDefault(); });          // keeps your selection
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-am]'); if(!b || MOBILE) return; const ed = b.closest('.act') && b.closest('.act').querySelector('.anote'); if(!ed) return; if(!ed.contains(getSelection().anchorNode)){ ed.focus(); const r = document.createRange(); r.selectNodeContents(ed); r.collapse(false); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } runCmd(b.dataset.am); });
+new MutationObserver(() => { $('#fmtbar').style.display = $('#detail .rt:not(.anote)') ? '' : 'none'; }).observe($('#detail'), {childList:true, subtree:true});
 if(!(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'))){          // older browsers can't auto-size the wrapping text boxes, so do it by hand
   const fit = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
   const fitAll = () => document.querySelectorAll('textarea.title, textarea.tx').forEach(fit);
@@ -11509,7 +11606,7 @@ if(MOBILE){          // these run on window (capture), so they get every event b
 }
 (MOBILE ? mobInit : init)();
 </script>
-<script>window.NB_BUILD = '20261214104312';</script>
+<script>window.NB_BUILD = '20261229110442';</script>
 <script>if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>

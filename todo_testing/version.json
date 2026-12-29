@@ -1,4 +1,5 @@
-{"version":"1.83.2","build":"20261214104312","changelog":[
+{"version":"1.84.0","build":"20261229110442","changelog":[
+ {"v": "1.84.0", "title": "Undo done, tidy up notes, roomier small windows", "items": ["Marking something done now shows an Undo message (20 seconds), so an accidental Ctrl+Enter is one click to put back.", "Deleting a note opens the next note in the same notebook. If it was the last one, nothing from another notebook is opened.", "Opening Add note on an action no longer drops the whole text toolbar at the top and shifts the page: a small row of tools (bold, italic, underline, highlight, lists, checkbox, link) sits under the note box instead.", "Smaller windows are less crowded: one-line toolbar you can scroll sideways, the extra note buttons behind a More button, a smaller title, narrower side panels, and the two stray panel tabs are gone.", "New Tidy up notes page (sidebar, or right-click a notebook): lists notes that are only a title, or a line or two. Tick several and move them to the Trash at once, or press Keep."]},
  {
   "v": "1.83.2",
   "title": "Roomier Notes list header, Filters button",
