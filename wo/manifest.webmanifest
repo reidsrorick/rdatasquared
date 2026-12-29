@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Morning Shred",
+  "short_name": "Shred",
+  "description": "A guided bodyweight workout with two circuits",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E3EFF7",
+  "theme_color": "#E3EFF7",
+  "icons": [
+    { "src": "icons/shred-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/shred-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/shred-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

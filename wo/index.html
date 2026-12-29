@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Morning Shred: a 10-minute bodyweight workout</title>
-<meta name="description" content="A guided 10-minute bodyweight workout timer with two circuits, based on Adam Frater's Morning Shred Routine.">
-<meta name="theme-color" content="#14203D">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F2846B'/%3E%3Ccircle cx='16' cy='20' r='9' fill='%23FFC52E'/%3E%3Cpath d='M0 20h32v6a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z' fill='%2314203D'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<title>Morning Shred: a bodyweight workout</title>
+<meta name="description" content="A guided bodyweight workout timer with two circuits, based on Adam Frater's Morning Shred Routine.">
+<meta name="theme-color" content="#E3EFF7">
+<meta name="apple-mobile-web-app-title" content="Shred">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/shred-192.png">
+<link rel="apple-touch-icon" href="icons/shred-180.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face { font-family: Archivo; src: url(archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 :root {
   --ink: #14203D;
   --ink-soft: #46547A;
@@ -34,7 +36,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid #1F5FD0; outline-offset: 3px; }
 
-.page { max-width: 1120px; margin: 0 auto; padding: 28px 20px 48px; }
+.page { max-width: 1120px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left)); }
 .intro { margin-bottom: 24px; }
 h1 { font-size: clamp(2.25rem, 7vw, 3.75rem); font-stretch: 125%; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
 .intro p { margin-top: 12px; max-width: 54ch; color: var(--ink-soft); }
@@ -45,6 +47,9 @@ h1 { font-size: clamp(2.25rem, 7vw, 3.75rem); font-stretch: 125%; font-weight: 8
   .layout { grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: start; }
   .stage { position: sticky; top: 20px; }
 }
+
+.install { margin-top: 16px; min-height: 44px; padding: 0 16px; background: transparent; border: 1px solid var(--ink); border-radius: 8px; font-weight: 600; }
+.install:hover { background: var(--white); }
 
 /* Timer: the sun climbs as the workout progresses */
 .stage { background: var(--ink); color: var(--white); overflow: hidden; border-radius: 14px; }
@@ -77,7 +82,13 @@ legend { padding: 0; margin-bottom: 10px; font-size: 1.35rem; font-weight: 700; 
 .pick input:focus-visible + span { outline: 3px solid #1F5FD0; outline-offset: -5px; }
 fieldset:disabled label { cursor: not-allowed; }
 fieldset:disabled input:not(:checked) + span { opacity: .5; }
-.daynote { color: var(--ink-soft); margin-bottom: 8px; }
+.daynote { color: var(--ink-soft); margin: 8px 0; }
+.gap { display: flex; align-items: center; gap: 8px; padding: 12px 0; border-block: 1px solid var(--line); }
+.gap span { flex: 1; font-weight: 600; }
+.gap output { min-width: 4.2em; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.gap button { width: 44px; height: 44px; padding: 0; border: 1px solid var(--ink); border-radius: 8px; background: transparent; font-size: 1.3rem; line-height: 1; }
+.gap button:hover:enabled { background: var(--white); }
+.gap button:disabled { opacity: .4; cursor: not-allowed; }
 
 /* Exercises */
 .moves { list-style: none; padding: 0; }
@@ -89,6 +100,7 @@ fieldset:disabled input:not(:checked) + span { opacity: .5; }
 .watch { margin-top: 10px; min-height: 44px; padding: 0 14px; background: transparent; border: 1px solid var(--ink); border-radius: 8px; font-weight: 600; }
 .watch:hover { background: var(--white); }
 .clip { margin-top: 14px; aspect-ratio: 16/9; background: var(--ink); }
+.clip p { color: var(--white); padding: 20px; margin: 0; }
 .clip iframe { width: 100%; height: 100%; border: 0; display: block; }
 
 /* Week */
@@ -114,7 +126,8 @@ footer p + p { margin-top: 8px; }
 <div class="page">
   <header class="intro">
     <h1>Morning Shred</h1>
-    <p>Ten minutes, no equipment beyond a couch. Do four exercises for 45 seconds each with no break between them, rest 30 seconds, and go again until you've done three rounds.</p>
+    <p>No equipment beyond a couch. Do four exercises for 45 seconds each, with a short gap to switch between them. Rest 30 seconds, and go again until you've done three rounds.</p>
+    <button class="install" id="install" type="button" hidden>Install app</button>
   </header>
 
   <main class="layout">
@@ -147,8 +160,14 @@ footer p + p { margin-top: 8px; }
           <label><input type="radio" name="circuit" value="a"><span>Mon, Wed, Fri</span></label>
           <label><input type="radio" name="circuit" value="b"><span>Tue, Thu, Sat</span></label>
         </div>
+        <p class="daynote" id="daynote"></p>
+        <div class="gap" role="group" aria-labelledby="gapLabel">
+          <span id="gapLabel">Time to switch exercises</span>
+          <button type="button" id="gapLess" aria-label="Less time to switch">−</button>
+          <output id="gapValue"></output>
+          <button type="button" id="gapMore" aria-label="More time to switch">+</button>
+        </div>
       </fieldset>
-      <p class="daynote" id="daynote"></p>
       <ol class="moves" id="moves"></ol>
 
       <section class="week" aria-labelledby="weekTitle">
@@ -169,7 +188,8 @@ footer p + p { margin-top: 8px; }
 (() => {
   // ---------- Edit your workout here ----------
   const VIDEO = 'y__YcYI9eow';
-  const READY = 10, WORK = 45, REST = 30, ROUNDS = 3;   // seconds, seconds, seconds, rounds
+  const READY = 10, WORK = 45, REST = 30, ROUNDS = 3;   // all in seconds, except ROUNDS
+  const DEFAULT_GAP = 10, MAX_GAP = 60, GAP_STEP = 5;     // time to switch exercises; adjustable on the page
   const CIRCUITS = {
     a: [
       { name: 'Push-ups with a knee drive', from: 135, to: 189,
@@ -208,12 +228,17 @@ footer p + p { margin-top: 8px; }
   let state = 'idle';               // idle | running | paused | done
   let ticker = null, lastBeep = 0;
   let sound = store.get('shred-sound', true);
+  let gap = Number(store.get('shred-gap', DEFAULT_GAP));
+  if (!(gap >= 0 && gap <= MAX_GAP)) gap = DEFAULT_GAP;
   let audio = null, wake = null;
 
   function buildSteps() {
     const s = [{ type: 'ready', secs: READY, round: 1 }];
     for (let r = 1; r <= ROUNDS; r++) {
-      CIRCUITS[circuit].forEach((m, i) => s.push({ type: 'work', secs: WORK, round: r, move: i, name: m.name }));
+      CIRCUITS[circuit].forEach((m, i) => {
+        if (i && gap) s.push({ type: 'gap', secs: gap, round: r, move: i });
+        s.push({ type: 'work', secs: WORK, round: r, move: i, name: m.name });
+      });
       if (r < ROUNDS) s.push({ type: 'rest', secs: REST, round: r });
     }
     return s;
@@ -252,6 +277,7 @@ footer p + p { margin-top: 8px; }
     const s = steps[idx];
     if (s.type === 'ready') say('Get ready. First up, ' + steps[idx + 1].name);
     if (s.type === 'work') { beep(880, .4); say(s.name); }
+    if (s.type === 'gap') { beep(440, .3); say('Next, ' + steps[idx + 1].name); }
     if (s.type === 'rest') { beep(440, .5); say('Rest. Next, ' + steps[idx + 1].name); }
   }
   function goTo(i, startTime = Date.now()) {
@@ -313,8 +339,13 @@ footer p + p { margin-top: 8px; }
   }
   function jump(dir) {
     if (dir > 0 && idx === steps.length - 1) return finish();
-    // Back restarts the current step, or goes to the previous one if it only just began
-    const target = dir > 0 ? idx + 1 : (steps[idx].secs - left > 3 ? idx : Math.max(0, idx - 1));
+    // Back restarts the current step, or goes to the previous one if it only just began.
+    // Going back never lands on the short gap between exercises.
+    let target = idx + 1;
+    if (dir < 0) {
+      target = steps[idx].type !== 'gap' && steps[idx].secs - left > 3 ? idx : Math.max(0, idx - 1);
+      if (steps[target].type === 'gap') target--;
+    }
     goTo(target);
     if (state === 'running') announce();
     render();
@@ -334,7 +365,7 @@ footer p + p { margin-top: 8px; }
   function render() {
     const active = state === 'running' || state === 'paused';
     const s = active ? steps[idx] : null;
-    const total = ROUNDS * CIRCUITS[circuit].length * WORK + (ROUNDS - 1) * REST;
+    const total = buildSteps().slice(1).reduce((t, x) => t + x.secs, 0);
     let p = state === 'done' ? 1 : 0;
 
     if (s) {
@@ -342,9 +373,9 @@ footer p + p { margin-top: 8px; }
       p = Math.min(1, elapsed / total);
       const upcoming = steps[idx + 1];
       put('phase', s.type === 'rest' ? `Round ${s.round} of ${ROUNDS} finished` : `Round ${s.round} of ${ROUNDS}`);
-      put('move', s.type === 'work' ? s.name : s.type === 'rest' ? 'Rest' : 'Get ready');
+      put('move', s.type === 'work' ? s.name : s.type === 'rest' ? 'Rest' : s.type === 'gap' ? 'Switch' : 'Get ready');
       put('clock', clockText(left));
-      put('next', !upcoming ? 'Last one' : 'Next: ' + (upcoming.type === 'rest' ? 'rest' : upcoming.name));
+      put('next', !upcoming ? 'Last one' : 'Next: ' + (upcoming.type === 'rest' ? 'rest' : upcoming.type === 'gap' ? steps[idx + 2].name : upcoming.name));
     } else if (state === 'done') {
       put('phase', `${ROUNDS} rounds finished`);
       put('move', 'Workout complete');
@@ -369,7 +400,7 @@ footer p + p { margin-top: 8px; }
       bar.style.setProperty('--fill', fill);
     });
 
-    const currentMove = s ? (s.type === 'work' ? s.move : 0) : -1;
+    const currentMove = s ? (s.move ?? 0) : -1;
     document.querySelectorAll('#moves > li').forEach((li, i) => {
       if (i === currentMove) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
     });
@@ -395,13 +426,18 @@ footer p + p { margin-top: 8px; }
     if (state === 'running') pause();
     const box = document.createElement('div');
     box.className = 'clip';
+    if (!navigator.onLine) {
+      const note = document.createElement('p');
+      note.textContent = 'Videos need an internet connection. The timer works without one.';
+      box.append(note);
+    }
     const f = document.createElement('iframe');
     f.title = 'Video: ' + m.name;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     f.src = `https://www.youtube-nocookie.com/embed/${VIDEO}?start=${m.from}&end=${m.to}&autoplay=1&playsinline=1&rel=0`;
-    box.append(f);
+    if (navigator.onLine) box.append(f);
     btn.after(box);
     btn.textContent = 'Close video';
     btn.setAttribute('aria-expanded', 'true');
@@ -466,7 +502,21 @@ footer p + p { margin-top: 8px; }
     $('sound').setAttribute('aria-label', 'Beeps');
   }
 
+  function renderGap() {
+    put('gapValue', gap ? `${gap} sec` : 'None');
+    $('gapLess').disabled = gap <= 0;
+    $('gapMore').disabled = gap >= MAX_GAP;
+  }
+  function changeGap(by) {
+    gap = Math.min(MAX_GAP, Math.max(0, gap + by));
+    store.set('shred-gap', gap);
+    state = 'idle';
+    renderGap(); render();
+  }
+
   // ---------- Controls ----------
+  $('gapLess').addEventListener('click', () => changeGap(-GAP_STEP));
+  $('gapMore').addEventListener('click', () => changeGap(GAP_STEP));
   $('main').addEventListener('click', () => state === 'running' ? pause() : start());
   $('skip').addEventListener('click', () => jump(1));
   $('back').addEventListener('click', () => jump(-1));
@@ -480,7 +530,35 @@ footer p + p { margin-top: 8px; }
     if (e.code === 'Space' && !e.repeat && e.target === document.body) { e.preventDefault(); $('main').click(); }
   });
 
-  renderMoves(); renderWeek(); renderSound(); render();
+  // ---------- Installing ----------
+  let installPrompt = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    installPrompt = e;
+    $('install').hidden = false;
+  });
+  window.addEventListener('appinstalled', () => { $('install').hidden = true; });
+  $('install').addEventListener('click', () => {
+    $('install').hidden = true;
+    if (installPrompt) installPrompt.prompt();
+    installPrompt = null;
+  });
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+  // An installed app can stay open overnight, so refresh the week and circuit on a new day
+  let shownDay = dateKey(new Date());
+  document.addEventListener('visibilitychange', () => {
+    const today = dateKey(new Date());
+    if (document.hidden || today === shownDay || state === 'running' || state === 'paused') return;
+    shownDay = today;
+    state = 'idle';
+    circuit = [2, 4, 6].includes(new Date().getDay()) ? 'b' : 'a';
+    document.querySelectorAll('[name=circuit]').forEach(r => { r.checked = r.value === circuit; });
+    renderMoves(); renderWeek(); render();
+  });
+
+  renderMoves(); renderWeek(); renderSound(); renderGap(); render();
 })();
 </script>
 </body>
